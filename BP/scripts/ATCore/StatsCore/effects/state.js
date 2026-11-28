@@ -113,10 +113,10 @@ function normalizeEffect(effect, source, existing) {
             ?? definition.maxCharges
             ?? 0,
     ) || 0));
-    const displayMode = requestedDisplayMode === "charges" && maxCharges > 0
-        ? "charges"
-        : "duration";
-    const currentCharges = displayMode === "charges"
+    const showsCharges = maxCharges > 0 &&
+        (requestedDisplayMode === "charges" || requestedDisplayMode === "charges_and_duration");
+    const displayMode = showsCharges ? requestedDisplayMode : "duration";
+    const currentCharges = showsCharges
         ? Math.min(maxCharges, Math.max(0, Math.floor(Number(
             effect.currentCharges
                 ?? effect.charges
@@ -147,7 +147,7 @@ function normalizeEffect(effect, source, existing) {
         expiresAtTick,
         displayMode,
         currentCharges,
-        maxCharges: displayMode === "charges" ? maxCharges : 0,
+        maxCharges: showsCharges ? maxCharges : 0,
         data: effect.data ?? existing?.data,
         appliedAtTick: existing?.appliedAtTick ?? system.currentTick,
         lastParticleTick: existing?.lastParticleTick ?? -Infinity,
@@ -202,6 +202,12 @@ function collapseEffectsForDisplay(effects) {
             continue;
         }
 
+        // The timed potion replaces the HUD row while active; equipment
+        // charges keep their own state and are shown again after it expires.
+        if ((effect.displayMode === "charges_and_duration") !== (existing.displayMode === "charges_and_duration")) {
+            if (effect.displayMode === "charges_and_duration") byId.set(effect.id, { ...effect });
+            continue;
+        }
         const existingExpiry = Number.isFinite(existing.expiresAtTick)
             ? existing.expiresAtTick
             : Infinity;

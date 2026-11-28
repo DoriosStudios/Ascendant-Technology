@@ -48,7 +48,7 @@ export const POTION_FAMILIES = [
     family("cursed", "cursed", 30, 90, "utilitycraft:void_essence", { native: null, statsCore: true, paletteGlyph: "curse" }),
     family("berserk", "berserk", 60, 180, "minecraft:fire_charge", { native: null, statsCore: true, paletteGlyph: "rage" }),
     family("adaptive_resilience", "adaptive_resilience", 60, 180, "utilitycraft:steel_dust", { brewInput: "resistance", native: null, statsCore: true, paletteGlyph: "fullArmor" }),
-    family("soul_collector", "soul_collector", 60, 180, "utilitycraft:enderling_tear", { native: null, statsCore: true, paletteGlyph: "soul" }),
+    family("soul_collector", "soul_collector", 30, 60, "utilitycraft:enderling_tear", { maximum: 120, native: null, statsCore: true, paletteGlyph: "soul" }),
 ];
 
 export const ALCHEMY = {
@@ -81,7 +81,11 @@ export const potionItemId = (p) => `utilitycraft:alchemical_${p.family}_${p.leve
 export function potionEffects(p) {
     const f = POTION_FAMILIES.find(f => f.id === p.family);
     if (!f) return [];
-    const duration = p.duration ?? (p.extent === "maximum" ? f.long * 4 : p.extent === "long" ? f.long : f.normal);
+    const baseDuration = p.extent === "maximum" ? f.maximum ?? f.long * 4 : p.extent === "long" ? f.long : f.normal;
+    // Older upgraded Soul Collector bottles can carry a longer stored duration.
+    const duration = f.id === "soul_collector"
+        ? Math.min(baseDuration, p.duration ?? baseDuration)
+        : p.duration ?? baseDuration;
     if (f.id === "turtle_master") return [
         { id: "resistance", amplifier: p.level + 1, duration },
         { id: "slowness", amplifier: p.level === 2 ? 5 : 3, duration },

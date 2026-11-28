@@ -1,15 +1,15 @@
 import { isEligibleAggressor } from "../shared/aggressors.js";
-import { ButtonState, EntityTypes, InputButton, system, world } from "@minecraft/server";
+import { ButtonState, EntityDamageCause, EntityTypes, InputButton, system, world } from "@minecraft/server";
 import { STATSCORE } from "../constants.js";
 import { applyStatsProcDamage, isProcDamageTarget } from "../combat/effects.js";
-import { playActivationSound, showAbilityFeedback, showHealingFeedback } from "../feedback/index.js";
+import { playActivationSound, showAbilityFeedback, showHealingFeedback, showSoulCollectorActivation } from "../feedback/index.js";
 import { STATSCORE_ICONS } from "../icons.js";
 import { getEquipmentStatsContext, getHeldStatsContext } from "../shared/context.js";
 import { getEntityHurtAttacker, getEntityHurtTarget, getEventDamageType, isStatsCoreOverrideDamage } from "../shared/damage.js";
-import { applyStatsCorePotionDefense, applyStatsCorePotionOffense, collectStatsCorePotionSoul } from "../effects/potions.js";
+import { applyStatsCorePotionDefense, applyStatsCorePotionOffense } from "../effects/potions.js";
 import { findEffectByKind } from "../shared/effectSelectors.js";
 import { applyEffectById } from "../shared/effects.js";
-import { OFFENSIVE_ENTITY_CATEGORIES, effectAppliesToEntity } from "../shared/entityCategories.js";
+import { ENTITY_CATEGORIES, OFFENSIVE_ENTITY_CATEGORIES, effectAppliesToEntity, getEntityCategory } from "../shared/entityCategories.js";
 import { getCurrentTick, rollChance } from "../utils.js";
 import { getTroubleChance, getTripleTroubleChance } from "../shared/trouble.js";
 import {
@@ -17,6 +17,9 @@ import {
     removeStatsCoreEffect,
     upsertStatsCoreEffect,
 } from "../effects/index.js";
+
+const SOUL_COLLECTOR_RADIUS = 3;
+const SOUL_COLLECTOR_SPLASH_SCALE = 0.35;
 
 const guardWindows = new Map();
 const effectCooldowns = new Map();
@@ -324,7 +327,7 @@ function applyProjectileAttributes(event, attacker, target) {
 function consumeSoulCollector(event, attacker, attributes) {
     const effect = findEffectByKind(attributes?.effects, "soul_collector");
     const state = getStatsCoreEffect(attacker, "soul_collector");
-    if (!effect || !state) return;
+    if (!effect || !state || event.damage <= 0) return;
 
     const maxCharges = Math.max(1, Math.floor(Number(effect.maxCharges ?? 5) || 5));
     const charges = Math.min(maxCharges, Math.max(0, Math.floor(Number(state.level ?? 0) || 0)));
@@ -337,57 +340,39 @@ function consumeSoulCollector(event, attacker, attributes) {
     removeStatsCoreEffect(attacker, "soul_collector");
 
     const healAmount = Math.max(0, Number(effect.healPerCharge ?? 0) || 0) * charges;
-    const target = getEntityHurtTarget(event);
+    system.run(() => healEntity(attacker, healAmount));
+    return charges;
+}
+
+function queueSoulCollectorBurst(attacker, target, damage, charges) {
+    // Capture the impact before the direct hit can kill or unload the target.
+    const impact = { dimension: target.dimension, location: target.location };
+    const targetId = target.id;
+    const attackerId = attacker.id;
+    const targetIsPlayer = target.typeId === "minecraft:player";
+    const targetIsBaby = !targetIsPlayer && target.hasComponent("minecraft:is_baby");
+    const splashDamage = damage * SOUL_COLLECTOR_SPLASH_SCALE;
     system.run(() => {
-        healEntity(attacker, healAmount);
-        spawnSoulCollectorBurst(target, attacker);
-        showAbilityFeedback(attacker, `Soul Collector x${charges}`, STATSCORE_ICONS.soul);
+        try {
+            const nearby = impact.dimension.getEntities({
+                location: impact.location,
+                maxDistance: SOUL_COLLECTOR_RADIUS,
+            });
+            for (const entity of nearby) {
+                if (entity.isValid === false || entity.id === attackerId || entity.id === targetId) continue;
+                if (entity.typeId === "minecraft:player") {
+                    if (!targetIsPlayer) continue;
+                } else {
+                    if (getEntityCategory(entity) === ENTITY_CATEGORIES.ally) continue;
+                    if (!targetIsBaby && entity.hasComponent("minecraft:is_baby")) continue;
+                }
+                applyStatsProcDamage(entity, splashDamage, attacker, EntityDamageCause.entityExplosion);
+            }
+        } catch {
+            // The impact chunk may have unloaded before the deferred blast.
+        }
+        showSoulCollectorActivation(attacker, impact, charges);
     });
-}
-
-function getValidParticleAnchor(...entities) {
-    for (const entity of entities) {
-        try {
-            if (entity?.isValid === false || !entity?.dimension || !entity?.location) continue;
-            return entity;
-        } catch { }
-    }
-
-    return null;
-}
-
-function spawnSoulCollectorBurst(target, attacker) {
-    // The struck entity can already be invalid when a full Soul Collector
-    // discharge kills it. In that case emit the effect from the wielder.
-    const entity = getValidParticleAnchor(target, attacker);
-    if (!entity) return false;
-
-    const location = {
-        x: Number(entity.location.x ?? 0),
-        y: Number(entity.location.y ?? 0) + 0.8,
-        z: Number(entity.location.z ?? 0),
-    };
-    let spawned = false;
-    // Do not treat a successful API call as proof that a custom particle was
-    // rendered: Bedrock can silently discard an unavailable identifier. The
-    // two vanilla emitters therefore always accompany the custom soul burst.
-    for (const particleId of [
-        "ascendant:soul_harvester",
-        "ascendant:soul_harvester_blast",
-        "minecraft:totem_particle",
-        "minecraft:critical_hit_emitter",
-    ]) {
-        try {
-            entity.dimension.spawnParticle?.(particleId, location);
-            spawned = true;
-        } catch { }
-    }
-
-    try {
-        playActivationSound(attacker, "ascendant.statscore.soul_explosion", { volume: 0.85, pitch: 1 });
-    } catch { }
-
-    return spawned;
 }
 
 function applyGuardWorm(event, player) {
@@ -425,11 +410,15 @@ function handleEntityHurtBefore(event) {
     const attacker = getEntityHurtAttacker(event);
     if (!isEligibleAggressor(attacker) || attacker.id === target.id) return;
 
-    applyStatsCorePotionOffense(event, attacker, target);
+    const potionCharges = applyStatsCorePotionOffense(event, attacker, target) ?? 0;
 
     applyProjectileAttributes(event, attacker, target);
     const context = getHeldStatsContext(attacker);
-    if (context) consumeSoulCollector(event, attacker, context.attributes);
+    const equipmentCharges = context ? consumeSoulCollector(event, attacker, context.attributes) ?? 0 : 0;
+    const spentCharges = potionCharges + equipmentCharges;
+    if (spentCharges > 0 && event.damage > 0) {
+        queueSoulCollectorBurst(attacker, target, event.damage, spentCharges);
+    }
 }
 
 function handleHealBefore(event) {
@@ -635,8 +624,6 @@ function handleEntityDie(event) {
     const projectile = event?.damageSource?.damagingProjectile;
     const attacker = getEntityHurtAttacker(event);
     if (!isEligibleAggressor(attacker)) return;
-
-    collectStatsCorePotionSoul(attacker);
 
     const shot = projectile
         ? projectileProfiles.get(entityKey(projectile)) ?? getRecentShot(attacker)

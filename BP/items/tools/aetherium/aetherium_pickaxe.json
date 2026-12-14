@@ -13,10 +13,13 @@
             "minecraft:tags": {
                 "tags": [
                     "minecraft:is_pickaxe",
+                    "utilitycraft:harvests_niobium",
                     "minecraft:is_tool",
                     "minecraft:transformable_items",
                     "minecraft:diamond_tier",
-                    "minecraft:netherite_tier"
+                    "minecraft:netherite_tier",
+                    "minecraft:digger",
+                    "minecraft:iron_tier"
                 ]
             },
             "minecraft:max_stack_size": 1,

@@ -26,7 +26,11 @@
                     "minecraft:is_tool",
                     "utilitycraft:is_aiot",
                     "minecraft:netherite_tier",
-                    "minecraft:transformable_items"
+                    "minecraft:transformable_items",
+                    "minecraft:digger",
+                    "minecraft:iron_tier",
+                    "minecraft:diamond_tier",
+                    "utilitycraft:harvests_niobium"
                 ]
             },
             "minecraft:icon": "utilitycraft_aetherium_aiot",

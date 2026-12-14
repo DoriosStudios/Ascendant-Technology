@@ -16,7 +16,8 @@ import { singularityFabricatorRecipeDefinitions } from "./singularityFabricator.
 export const duplicatorExclusions = new Map([
     ["utilitycraft:duplicator", "Cannot Duplicate Itself"],
     ["utilitycraft:singularity_fabricator", "Cannot Duplicate \nSingularity Machinery"],
-    ["utilitycraft:aetherium_crystal", "Use Singularity Fabricator on Shards"],
+    ["utilitycraft:dark_matter_crystal", "Cannot Duplicate Dark Matter Crystals"],
+    ["utilitycraft:aetherium_crystal", "Cannot Duplicate Aetherium Crystals"],
     ["utilitycraft:aetherium_crystal_block", "Cannot Duplicate \nMineral Blocks"],
     ["utilitycraft:lucky_sword", "Cannot Duplicate \nLucky Tools"],
     ["utilitycraft:lucky_pickaxe", "Cannot Duplicate \nLucky Tools"],
@@ -32,10 +33,11 @@ export const duplicatorExclusions = new Map([
 ]);
 
 for (const recipe of singularityFabricatorRecipeDefinitions) {
-    duplicatorExclusions.set(recipe.input, "Use Singularity Fabricator");
+    duplicatorExclusions.set(recipe.input, "Cannot Duplicate This Material");
 }
 
 registerDuplicatorExclusions(duplicatorExclusions);
+registerDuplicatorPatternExclusion(/^utilitycraft:[a-z0-9_]+_singularity$/, "Cannot Duplicate Singularities");
 
 registerDuplicatorPatternExclusion(/^minecraft:(?:[a-z_]+_)?banner$/, "Cannot Duplicate Banners");
 registerDuplicatorPatternExclusion(

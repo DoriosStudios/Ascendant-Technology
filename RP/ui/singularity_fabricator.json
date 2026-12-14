@@ -53,15 +53,6 @@
                     "offset": [
                         -101,
                         -7
-                    ],
-                    "bindings": [
-                        {
-                            "binding_type": "view",
-                            "source_control_name": "recipes_toggle_button",
-                            "source_property_name": "(not #toggle_state)",
-                            "target_property_name": "#visible",
-                            "resolve_sibling_scope": false
-                        }
                     ]
                 }
             },
@@ -84,15 +75,6 @@
                         0.9,
                         0.9,
                         0.9
-                    ],
-                    "bindings": [
-                        {
-                            "binding_type": "view",
-                            "source_control_name": "recipes_toggle_button",
-                            "source_property_name": "(not #toggle_state)",
-                            "target_property_name": "#visible",
-                            "resolve_sibling_scope": false
-                        }
                     ]
                 }
             },
@@ -101,53 +83,9 @@
                     "$collection_index": 8,
                     "$has_bg": false,
                     "offset": [
-                        -50,
+                        59,
                         0
                     ]
-                }
-            },
-            {
-                "template_input@uc.input_1_slot": {
-                    "anchor_from": "top_middle",
-                    "anchor_to": "top_middle",
-                    "offset": [
-                        -18,
-                        29
-                    ],
-                    "collection_index": 3
-                }
-            },
-            {
-                "process_progress@uc.progress_display": {
-                    "anchor_from": "top_middle",
-                    "anchor_to": "top_middle",
-                    "offset": [
-                        10,
-                        22
-                    ],
-                    "collection_index": 2
-                }
-            },
-            {
-                "original_output@uc.output_1_slot": {
-                    "anchor_from": "top_middle",
-                    "anchor_to": "top_middle",
-                    "offset": [
-                        54,
-                        20
-                    ],
-                    "collection_index": 9
-                }
-            },
-            {
-                "copy_output@uc.output_2_slot": {
-                    "anchor_from": "top_middle",
-                    "anchor_to": "top_middle",
-                    "offset": [
-                        54,
-                        38
-                    ],
-                    "collection_index": 10
                 }
             },
             {
@@ -202,40 +140,174 @@
                         134
                     ],
                     "$info_panel_offset": [
-                        10.0,
+                        10,
                         7
                     ]
                 }
             },
             {
-                "recipe_book@at_machine_recipes.book": {
-                    "anchor_from": "top_left",
-                    "anchor_to": "top_left",
+                "material_withdrawal@singularity_fabricator.fabricator_slot": {
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
                     "offset": [
-                        -101,
-                        -7
+                        -30,
+                        24
                     ],
-                    "$recipe_rows": "at_machine_recipes.singularity_fabricator_rows",
-                    "$recipe_selection": "at_machine_recipes.singularity_fabricator_selection"
+                    "size": [
+                        24,
+                        24
+                    ],
+                    "collection_index": 23,
+                    "layer": 3,
+                    "$stack_count_required": false
                 }
             },
             {
-                "recipe_card_anchor": {
-                    "type": "panel",
-                    "size": [
-                        176,
-                        166
-                    ],
+                "material_input@singularity_fabricator.fabricator_slot": {
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
                     "offset": [
-                        10,
-                        40
+                        -30,
+                        24
+                    ],
+                    "size": [
+                        24,
+                        24
+                    ],
+                    "collection_index": 3,
+                    "layer": 7,
+                    "$deposit_overlay": true,
+                    "bindings": [
+                        {
+                            "binding_type": "collection_details",
+                            "binding_collection_name": "container_items"
+                        },
+                        {
+                            "binding_type": "collection",
+                            "binding_collection_name": "container_items",
+                            "binding_name": "#item_id_aux"
+                        },
+                        {
+                            "binding_name": "#inventory_selected_item"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((#inventory_selected_item > 0) or (#item_id_aux > 0))",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "process_progress": {
+                    "type": "button",
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "offset": [
+                        0,
+                        19
+                    ],
+                    "size": [
+                        34,
+                        34
+                    ],
+                    "focus_enabled": false,
+                    "button_mappings": [],
+                    "collection_index": 2,
+                    "bindings": [
+                        {
+                            "binding_type": "collection_details",
+                            "binding_collection_name": "container_items"
+                        }
                     ],
                     "controls": [
                         {
-                            "recipe_card@at_common.button_card": {
-                                "$card_offset": [0, 4],
-                                "$card_buttons_ref": "singularity_fabricator.recipe_card_buttons"
+                            "item@common.item_renderer": {
+                                "anchor_from": "center",
+                                "anchor_to": "center",
+                                "size": [
+                                    32,
+                                    32
+                                ]
                             }
+                        },
+                        {
+                            "stock_count@at_core.collection_text": {
+                                "anchor_from": "top_middle",
+                                "anchor_to": "top_middle",
+                                "offset": [
+                                    0,
+                                    32
+                                ],
+                                "size": [
+                                    112,
+                                    12
+                                ],
+                                "$text_scale": 0.75,
+                                "$text_alignment": "center",
+                                "$localize": false,
+                                "layer": 5,
+                                "controls": [
+                                    {
+                                        "direct@at_core._collection_text_direct": {
+                                            "shadow": true
+                                        }
+                                    },
+                                    {
+                                        "cached@at_core._collection_text_cached": {
+                                            "shadow": true
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "singularity_output@singularity_fabricator.fabricator_slot": {
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "offset": [
+                        30,
+                        24
+                    ],
+                    "size": [
+                        24,
+                        24
+                    ],
+                    "collection_index": 9,
+                    "layer": 3
+                }
+            },
+            {
+                "legacy_output@singularity_fabricator.fabricator_slot": {
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "offset": [
+                        30,
+                        61
+                    ],
+                    "size": [
+                        18,
+                        18
+                    ],
+                    "collection_index": 10,
+                    "layer": 3,
+                    "bindings": [
+                        {
+                            "binding_type": "collection_details",
+                            "binding_collection_name": "container_items"
+                        },
+                        {
+                            "binding_type": "collection",
+                            "binding_collection_name": "container_items",
+                            "binding_name": "#hover_text"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "(not (#hover_text = ''))",
+                            "target_property_name": "#visible"
                         }
                     ]
                 }
@@ -318,8 +390,67 @@
                     "$toggle_name": "machine_recipe_views",
                     "$card_tab_index": 0,
                     "$card_icon": "textures/ui/inventory_icon",
-                    "$card_icon_size": [19, 13],
+                    "$card_icon_size": [
+                        19,
+                        13
+                    ],
                     "$card_tooltip": "ui.utilitycraft:machine_view.machine"
+                }
+            }
+        ]
+    },
+    "fabricator_slot@common.container_slot_button_prototype": {
+        "$stack_count_required|default": true,
+        "$deposit_overlay|default": false,
+        "$slot_texture|default": "textures/ui/cell_image",
+        "$cell_image_size": [
+            "100%",
+            "100%"
+        ],
+        "controls": [
+            {
+                "background": {
+                    "type": "image",
+                    "texture": "$slot_texture",
+                    "size": [
+                        "100%",
+                        "100%"
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "collection",
+                            "binding_collection_name": "container_items",
+                            "binding_name": "#item_id_aux"
+                        },
+                        {
+                            "binding_type": "view",
+                            "source_property_name": "((not $deposit_overlay) or (#item_id_aux > 0))",
+                            "target_property_name": "#visible"
+                        }
+                    ]
+                }
+            },
+            {
+                "hover@$highlight_control": {}
+            },
+            {
+                "item@common.item_renderer": {
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "size": [
+                        16,
+                        16
+                    ],
+                    "layer": 2
+                }
+            },
+            {
+                "count@common.stack_count_label": {
+                    "offset": [
+                        -1,
+                        -1
+                    ],
+                    "layer": 3
                 }
             }
         ]

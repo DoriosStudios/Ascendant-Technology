@@ -80,6 +80,144 @@
         "utilitycraft_containment_matrix": {
             "textures": "textures/items/machinery/containment_matrix"
         },
+        "utilitycraft_cobblestone_singularity": {
+            "textures": "textures/items/singularities/cobblestone_singularity"
+        },
+        "utilitycraft_deepslate_singularity": {
+            "textures": "textures/items/singularities/deepslate_singularity"
+        },
+        "utilitycraft_wood_singularity": {
+            "textures": "textures/items/singularities/wood_singularity"
+        },
+        "utilitycraft_coal_singularity": {
+            "textures": "textures/items/singularities/coal_singularity"
+        },
+        "utilitycraft_iron_singularity": {
+            "textures": "textures/items/singularities/iron_singularity"
+        },
+        "utilitycraft_copper_singularity": {
+            "textures": "textures/items/singularities/copper_singularity"
+        },
+        "utilitycraft_gold_singularity": {
+            "textures": "textures/items/singularities/gold_singularity"
+        },
+        "utilitycraft_redstone_singularity": {
+            "textures": "textures/items/singularities/redstone_singularity"
+        },
+        "utilitycraft_lapis_lazuli_singularity": {
+            "textures": "textures/items/singularities/lapis_lazuli_singularity"
+        },
+        "utilitycraft_diamond_singularity": {
+            "textures": "textures/items/singularities/diamond_singularity"
+        },
+        "utilitycraft_emerald_singularity": {
+            "textures": "textures/items/singularities/emerald_singularity"
+        },
+        "utilitycraft_nether_quartz_singularity": {
+            "textures": "textures/items/singularities/nether_quartz_singularity"
+        },
+        "utilitycraft_ancient_debris_singularity": {
+            "textures": "textures/items/singularities/ancient_debris_singularity"
+        },
+        "utilitycraft_netherite_singularity": {
+            "textures": "textures/items/singularities/netherite_singularity"
+        },
+        "utilitycraft_amethyst_singularity": {
+            "textures": "textures/items/singularities/amethyst_singularity"
+        },
+        "utilitycraft_echo_singularity": {
+            "textures": "textures/items/singularities/echo_singularity"
+        },
+        "utilitycraft_glowstone_singularity": {
+            "textures": "textures/items/singularities/glowstone_singularity"
+        },
+        "utilitycraft_prismarine_crystal_singularity": {
+            "textures": "textures/items/singularities/prismarine_crystal_singularity"
+        },
+        "utilitycraft_sulfur_singularity": {
+            "textures": "textures/items/singularities/sulfur_singularity"
+        },
+        "utilitycraft_cinnabar_singularity": {
+            "textures": "textures/items/singularities/cinnabar_singularity"
+        },
+        "utilitycraft_steel_singularity": {
+            "textures": "textures/items/singularities/steel_singularity"
+        },
+        "utilitycraft_energized_iron_singularity": {
+            "textures": "textures/items/singularities/energized_iron_singularity"
+        },
+        "utilitycraft_lead_singularity": {
+            "textures": "textures/items/singularities/lead_singularity"
+        },
+        "utilitycraft_uranium_singularity": {
+            "textures": "textures/items/singularities/uranium_singularity"
+        },
+        "utilitycraft_silicon_singularity": {
+            "textures": "textures/items/singularities/silicon_singularity"
+        },
+        "utilitycraft_titanium_singularity": {
+            "textures": "textures/items/singularities/titanium_singularity"
+        },
+        "utilitycraft_tungsten_singularity": {
+            "textures": "textures/items/singularities/tungsten_singularity"
+        },
+        "utilitycraft_aetherium_crystal_singularity": {
+            "textures": "textures/items/singularities/aetherium_crystal_singularity"
+        },
+        "utilitycraft_refined_aetherium_crystal_singularity": {
+            "textures": "textures/items/singularities/refined_aetherium_crystal_singularity"
+        },
+        "utilitycraft_aetherium_metal_singularity": {
+            "textures": "textures/items/singularities/aetherium_metal_singularity"
+        },
+        "utilitycraft_niobium_singularity": {
+            "textures": "textures/items/singularities/niobium_singularity"
+        },
+        "utilitycraft_incandescent_niobium_singularity": {
+            "textures": "textures/items/singularities/incandescent_niobium_singularity"
+        },
+        "utilitycraft_dark_matter_crystal_singularity": {
+            "textures": "textures/items/singularities/dark_matter_crystal_singularity"
+        },
+        "utilitycraft_kyarium_singularity": {
+            "textures": "textures/items/singularities/kyarium_singularity"
+        },
+        "utilitycraft_tin_singularity": {
+            "textures": "textures/items/singularities/tin_singularity"
+        },
+        "utilitycraft_bronze_singularity": {
+            "textures": "textures/items/singularities/bronze_singularity"
+        },
+        "utilitycraft_fluorite_singularity": {
+            "textures": "textures/items/singularities/fluorite_singularity"
+        },
+        "utilitycraft_darloonite_singularity": {
+            "textures": "textures/items/singularities/darloonite_singularity"
+        },
+        "utilitycraft_charged_darloonite_singularity": {
+            "textures": "textures/items/singularities/charged_darloonite_singularity"
+        },
+        "utilitycraft_fluxite_singularity": {
+            "textures": "textures/items/singularities/fluxite_singularity"
+        },
+        "utilitycraft_flux_singularity": {
+            "textures": "textures/items/singularities/flux_singularity"
+        },
+        "utilitycraft_null_crystal_singularity": {
+            "textures": "textures/items/singularities/null_crystal_singularity"
+        },
+        "utilitycraft_flux_crystal_singularity": {
+            "textures": "textures/items/singularities/flux_crystal_singularity"
+        },
+        "utilitycraft_certus_quartz_singularity": {
+            "textures": "textures/items/singularities/certus_quartz_singularity"
+        },
+        "utilitycraft_charged_certus_singularity": {
+            "textures": "textures/items/singularities/charged_certus_singularity"
+        },
+        "utilitycraft_fluix_singularity": {
+            "textures": "textures/items/singularities/fluix_singularity"
+        },
         "utilitycraft_contaminated_hide": {
             "textures": "textures/items/misc/contaminated_hide"
         },

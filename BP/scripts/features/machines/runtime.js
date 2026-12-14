@@ -59,7 +59,7 @@ export function displayTemperature(machine, heat, maxHeat, slot = 2, nameTag = "
  * @param {boolean} running
  * @param {string} title
  * @param {Array<string | { title: string, lines: string[] }>} [sections]
- * @param {{ energyCost?: number, rateMultiplier?: number, batch?: number, sectionTitle?: string }} [options]
+ * @param {{ energyCost?: number, rateMultiplier?: number, batch?: number, sectionTitle?: string, fixedEnergyCost?: boolean }} [options]
  */
 export function renderMachineInfo(machine, running, title, sections = [], options = {}) {
     setRunning(machine, running);
@@ -67,7 +67,9 @@ export function renderMachineInfo(machine, running, title, sections = [], option
 
     machine.energy.display(0);
 
-    const consumption = Math.max(Number.EPSILON, Number(machine.boosts?.consumption) || 1);
+    const consumption = options.fixedEnergyCost
+        ? 1
+        : Math.max(Number.EPSILON, Number(machine.boosts?.consumption) || 1);
     const speed = Math.max(0, Number(machine.boosts?.speed) || 1);
     const efficiency = 1 / consumption;
     const batch = Math.max(1, Math.floor(options.batch ?? machine.boosts?.process_batch ?? 1));

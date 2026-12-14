@@ -1,0 +1,18 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": { "identifier": "utilitycraft:singularity_fabricator" },
+        "tags": ["utilitycraft_workbench"],
+        "pattern": ["NEN", "MCM", "RTR"],
+        "key": {
+            "N": { "item": "utilitycraft:niobium" },
+            "E": { "item": "utilitycraft:advanced_energy_core" },
+            "M": { "item": "utilitycraft:advanced_containment_matrix" },
+            "C": { "item": "utilitycraft:reinforced_machine_case" },
+            "R": { "item": "utilitycraft:resonant_casing" },
+            "T": { "item": "utilitycraft:advanced_thermal_regulator" }
+        },
+        "result": { "item": "utilitycraft:singularity_fabricator", "count": 1 },
+        "unlock": [{ "item": "utilitycraft:resonant_casing" }]
+    }
+}

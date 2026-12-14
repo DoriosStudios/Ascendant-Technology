@@ -2,15 +2,18 @@
 
 import { resourceCost } from "../../ATCore/machinery/upgradeEffects.js";
 
-import { ItemStack } from "@minecraft/server";
+import { ItemStack, ItemTypes } from "@minecraft/server";
 import * as DoriosLib from "DoriosLib/index.js";
-import { EnergyStorage, FluidStorage } from "DoriosCore/index.js";
+import { FluidStorage } from "DoriosCore/index.js";
 import { registerIOInterface } from "../../ATCore/machinery/ioRegistration.js";
 import { Machine, registerATMachine } from "../../ATCore/machinery/atMachine.js";
-import { getSingularityRecipe } from "../../ATCore/cloning/index.js";
-import { advanceProcess } from "../../ATCore/processing/index.js";
+import { singularityCompressionInputs, singularityCompressionRecipes } from "../../config/recipes/singularityCompression.js";
+import { createResourceLore } from "../../DoriosCore/machinery/resourceLore.js";
+import { CREATIVE_TAG, DEFAULT_PROGRESS_TYPE, INFINITE_STORAGE_TAG, MODERN_PROGRESS_SCALE } from "../../DoriosCore/machinery/constants.js";
+import { TickScheduler } from "../../DoriosCore/machinery/tickScheduler.js";
+import { dropAllItems } from "../../DoriosCore/utils/entity.js";
+import { queueBlockDestruction, replaceNativeBlockDrop, takeNativeDropSnapshot } from "../../DoriosCore/utils/nativeDrops.js";
 import {
-    displayProgress,
     ensureMachineInventoryLayout,
     renderStatus,
     setDynamicNumber,
@@ -19,7 +22,8 @@ import {
 } from "./runtime.js";
 
 const ID = "utilitycraft:singularity_fabricator";
-const INVENTORY_SIZE = 23;
+const INVENTORY_SIZE = 24;
+const WITHDRAW_SLOT = 23;
 const SLOT_LAYOUTS = {
     22: [
         0, 1, 2, 3, 4, 5, 6, -1,
@@ -42,26 +46,31 @@ const LAYOUT_KEY = "ascendant:singularity_fabricator_layout";
 const LAYOUT_VERSION = "contiguous_upgrades_v1";
 const INPUT_SLOT = 3;
 const FLUID_DISPLAY_SLOT = 8;
-const ORIGINAL_OUTPUT_SLOT = 9;
-const COPY_OUTPUT_SLOT = 10;
+const OUTPUT_SLOT = 9;
+const LEGACY_OUTPUT_SLOT = 10;
 const DARK_MATTER = "dark_matter";
-const RECIPE_KEY = "ascendant:singularity_fabricator_recipe";
-const MACHINE_UPDATES_PER_SECOND = 5;
+const STOCK_KEY = "ascendant:singularity_fabricator_stock";
+const STOCK_LORE_PREFIX = "§r§5§r§f";
+// The old progress value represented efficiency-adjusted work, not energy drawn.
+const PROGRESS_KEY = "ascendant:singularity_fabricator_energy_paid";
+const ENERGY_STEP = 1_000;
+const CAPACITY = 1_000_000_000;
+const FLUID_PER_CRAFT = 240;
 const FLUID_IO_RATE = 128000;
-const itemMaximums = new Map();
+
 
 registerIOInterface(ID, {
     automaticDefaults: true,
     items: {
         buttonSlots: [11, 12, 13, 14, 15, 16],
         anyInputSlots: [INPUT_SLOT],
-        anyOutputSlots: [ORIGINAL_OUTPUT_SLOT, COPY_OUTPUT_SLOT],
+        anyOutputSlots: [OUTPUT_SLOT, LEGACY_OUTPUT_SLOT],
         modes: [
             { id: "disabled" },
             { id: "input_1", inputSlots: [INPUT_SLOT] },
-            { id: "output_1", outputSlots: [ORIGINAL_OUTPUT_SLOT] },
-            { id: "output_2", outputSlots: [COPY_OUTPUT_SLOT] },
-            { id: "output_3", outputSlots: [ORIGINAL_OUTPUT_SLOT, COPY_OUTPUT_SLOT] },
+            { id: "output_1", outputSlots: [OUTPUT_SLOT] },
+            { id: "output_2", outputSlots: [LEGACY_OUTPUT_SLOT] },
+            { id: "output_3", outputSlots: [OUTPUT_SLOT, LEGACY_OUTPUT_SLOT] },
         ],
     },
     liquids: {
@@ -77,6 +86,10 @@ registerIOInterface(ID, {
 
 registerATMachine(ID, {
     beforeOnPlayerPlace(event, { params: settings }) {
+        const held = event.player.getComponent("equippable")?.getEquipment("Mainhand");
+        const carried = held?.typeId === ID && DoriosLib.player.isSurvival(event.player)
+            ? readCarriedStock(held)
+            : undefined;
         Machine.spawnEntity(event, settings, () => {
             const machine = new Machine(event.block, { ...settings, ignoreTick: true });
             if (!machine.valid) return;
@@ -84,7 +97,7 @@ registerATMachine(ID, {
             machine.blockSlots([FLUID_DISPLAY_SLOT]);
             setUiItem(machine.container, 2, "utilitycraft:progress_right_big_bar_00");
             setDynamicNumber(machine.entity, "dorios:energy_cost_0", settings.machine.energy_cost);
-            setDynamicString(machine.entity, RECIPE_KEY, "");
+            if (carried) writeStock(machine.entity, carried);
             setDynamicString(machine.entity, LAYOUT_KEY, LAYOUT_VERSION);
 
             const tank = new FluidStorage(machine.entity, 0);
@@ -96,233 +109,189 @@ registerATMachine(ID, {
     onTick(event, { params: settings }) {
         const machine = new Machine(event.block, settings);
         if (!machine.valid) return;
-        if (!ensureMachineInventoryLayout(
-            machine, INVENTORY_SIZE, SLOT_LAYOUTS[machine.container.size] ?? [],
-            LAYOUT_KEY, LAYOUT_VERSION, PREVIOUS_SLOT_LAYOUT,
-        )) return;
+        // Complete the previous 23-slot permutation before appending the withdrawal slot.
+        if (machine.container.size !== INVENTORY_SIZE) {
+            if (!ensureMachineInventoryLayout(machine, 23, SLOT_LAYOUTS[machine.container.size] ?? [],
+                LAYOUT_KEY, LAYOUT_VERSION, PREVIOUS_SLOT_LAYOUT)) return;
+            machine.ensureInventoryLayout(INVENTORY_SIZE, Array.from({ length: 23 }, (_, slot) => slot));
+            return;
+        }
 
         machine.processIO({ maxFluidMovedPerTick: FLUID_IO_RATE });
         const tank = new FluidStorage(machine.entity, 0);
         if (tank.getType() === "empty") tank.setType(DARK_MATTER);
 
+        const reserve = readStock(machine.entity.getDynamicProperty(STOCK_KEY));
+        const displayed = machine.container.getItem(WITHDRAW_SLOT);
         const input = machine.container.getItem(INPUT_SLOT);
-        if (!input) {
-            resetProcess(machine, tank, settings.machine.energy_cost, "Insert Template", "");
-            return;
-        }
+        const deposit = input && singularityCompressionInputs.get(input.typeId);
+        const displayedMaterial = displayed && singularityCompressionInputs.get(displayed.typeId);
+        // Touch swaps and quick moves can place a deposit directly in the withdrawal slot.
+        const displayedUnits = displayedMaterial ? displayed.amount * displayedMaterial.units : 0;
+        const convertible = displayedMaterial
+            && displayed.isStackableWith(new ItemStack(displayed.typeId))
+            && (!reserve?.amount || reserve.family === displayedMaterial.recipe.family)
+            && (reserve?.amount ?? 0) + displayedUnits <= CAPACITY;
+        const stored = (reserve?.amount ?? 0) + (convertible ? displayedUnits : 0);
+        const family = convertible ? displayedMaterial.recipe.family : reserve?.family;
+        const accepted = deposit && (!stored || family === deposit.recipe.family)
+            && input.isStackableWith(new ItemStack(input.typeId))
+            ? Math.min(input.amount, Math.max(0, Math.floor((CAPACITY - stored) / deposit.units))) : 0;
+        const recipe = accepted ? deposit.recipe : singularityCompressionRecipes.get(family);
+        let total = stored + (accepted ? accepted * deposit.units : 0);
+        const cost = settings.machine.energy_cost;
+        // The shared rate includes the energy-cost multiplier. Compression
+        // keeps its fixed DE requirement and uses only the speed multiplier.
+        const compressionRate = settings.machine.rate_speed_base * machine.boosts.speed;
+        let running = false;
+        let status = "Insert Material";
+        let progress = machine.entity.getDynamicProperty(PROGRESS_KEY);
+        progress = typeof progress === "number" && reserve?.family === recipe?.family && total ? progress : 0;
+        if (!recipe && input) status = "Invalid Material";
+        if (recipe) {
+            const energyBeforeTick = machine.energy.get();
+            const fluidBeforeTick = tank.get();
+            const storedOutput = machine.container.getItem(OUTPUT_SLOT);
+            const output = new ItemStack(recipe.output);
+            const outputCapacity = !storedOutput || storedOutput.isStackableWith(output)
+                ? output.maxAmount - (storedOutput?.amount ?? 0)
+                : 0;
+            try {
+                const fluidCrafts = tank.getType() === DARK_MATTER
+                    ? Math.floor(tank.get() / FLUID_PER_CRAFT)
+                    : 0;
+                const available = Math.floor(total / recipe.required);
+                if (!available) status = input && deposit?.recipe.family !== recipe.family
+                    ? "Different Material"
+                    : "Needs More Input";
+                else if (!outputCapacity) status = "Output Full";
+                else if (!fluidCrafts) status = "Needs Dark Matter";
+                else {
+                    const craftLimit = Math.min(available, outputCapacity, fluidCrafts);
+                    const remainingCost = craftLimit * cost - progress;
+                    const unlimited = machine.entity.hasTag(INFINITE_STORAGE_TAG) || machine.entity.hasTag(CREATIVE_TAG);
+                    // The energy scoreboard stores GDE-scale balances in steps of 1 kDE.
+                    // Debit in those same steps so stored energy and recipe progress agree.
+                    const budget = Math.min(unlimited ? Infinity : energyBeforeTick,
+                        compressionRate * machine.processingInterval, remainingCost);
+                    const energyPaid = Math.floor(budget / ENERGY_STEP) * ENERGY_STEP;
+                    if (energyPaid > 0 && !unlimited) machine.energy.set(energyBeforeTick - energyPaid);
+                    progress += energyPaid;
 
-        const recipe = getSingularityRecipe(input.typeId);
-        if (!recipe) {
-            resetProcess(machine, tank, settings.machine.energy_cost, "Invalid Template", "");
-            return;
+                    const crafted = Math.floor(progress / cost);
+                    if (crafted > 0) {
+                        output.amount = (storedOutput?.amount ?? 0) + crafted;
+                        tank.consume(resourceCost(machine, crafted * FLUID_PER_CRAFT, FLUID_PER_CRAFT));
+                        machine.container.setItem(OUTPUT_SLOT, output);
+                        total -= crafted * recipe.required;
+                    }
+                    progress = total > 0 ? progress - crafted * cost : 0;
+                    running = energyPaid > 0 || crafted > 0;
+                    status = running ? "Compressing" : "No Energy";
+                }
+                if (accepted) {
+                    const rest = input.amount > accepted ? input.clone() : undefined;
+                    if (rest) rest.amount -= accepted;
+                    machine.container.setItem(INPUT_SLOT, rest);
+                }
+                settleReserve(machine, recipe, total, displayed, convertible);
+            } catch (error) {
+                if (accepted) machine.container.setItem(INPUT_SLOT, input);
+                machine.container.setItem(OUTPUT_SLOT, storedOutput);
+                tank.set(fluidBeforeTick);
+                machine.energy.set(energyBeforeTick);
+                throw error;
+            }
         }
-
-        if (input.amount < recipe.input.amount) {
-            resetProcess(machine, tank, recipe.energyCost, "Needs More Input", recipe.id);
-            return;
+        setDynamicNumber(machine.entity, PROGRESS_KEY, progress);
+        setDynamicNumber(machine.entity, "dorios:energy_cost_0", cost);
+        if (machine.shouldUpdateUI) {
+            tank.display(FLUID_DISPLAY_SLOT);
         }
-
-        if (machine.entity.getDynamicProperty(RECIPE_KEY) !== recipe.id) {
-            setDynamicString(machine.entity, RECIPE_KEY, recipe.id);
-            setDynamicNumber(machine.entity, "dorios:progress_0", 0);
-        }
-
-        const tankType = tank.getType();
-        if (tankType !== DARK_MATTER) {
-            pauseProcess(machine, tank, recipe.energyCost, "Wrong Liquid");
-            return;
-        }
-
-        const fluidCrafts = Math.floor(tank.get() / recipe.fluid.amount);
-        if (fluidCrafts <= 0) {
-            pauseProcess(
-                machine,
-                tank,
-                recipe.energyCost,
-                `Needs ${FluidStorage.formatFluid(recipe.fluid.amount)} Dark Matter`,
-            );
-            return;
-        }
-
-        const originalOutput = machine.container.getItem(ORIGINAL_OUTPUT_SLOT);
-        const copyOutput = machine.container.getItem(COPY_OUTPUT_SLOT);
-        const originalCrafts = getMatchingOutputCraftCapacity(
-            originalOutput,
-            input,
-            recipe.input.amount,
-        );
-        const copyCrafts = recipe.output.id === input.typeId
-            ? getMatchingOutputCraftCapacity(copyOutput, input, recipe.output.amount)
-            : getSimpleOutputCraftCapacity(copyOutput, recipe.output.id, recipe.output.amount);
-
-        if (originalCrafts <= 0) {
-            pauseProcess(
-                machine,
-                tank,
-                recipe.energyCost,
-                !originalOutput || originalOutput.isStackableWith(input)
-                    ? "Original Output Full"
-                    : "Original Output Conflict",
-            );
-            return;
-        }
-        if (copyCrafts <= 0) {
-            pauseProcess(
-                machine,
-                tank,
-                recipe.energyCost,
-                isCopyCompatible(copyOutput, input, recipe.output.id)
-                    ? "Copy Output Full"
-                    : "Copy Output Conflict",
-            );
-            return;
-        }
-
-        const inputCrafts = Math.floor(input.amount / recipe.input.amount);
-        const maxCrafts = Math.min(inputCrafts, fluidCrafts, originalCrafts, copyCrafts);
-        const result = advanceProcess(machine, {
-            progress: machine.getProgress(),
-            cost: recipe.energyCost,
-            maxCrafts,
-            batch: 1,
-            rateMultiplier: getRecipeRateMultiplier(
-                settings.machine.rate_speed_base,
-                recipe.energyCost,
-                recipe.timeSeconds,
-            ),
+        renderFabricatorUI(machine, recipe, total, cost, progress);
+        renderStatus(machine, running, status, [], {
+            batch: 1, fixedEnergyCost: true, rateMultiplier: 1 / machine.boosts.consumption,
         });
-
-        if (result.processCount > 0) {
-            const originalTemplate = cloneWithAmount(input, recipe.input.amount);
-            const copyTemplate = recipe.output.id === input.typeId
-                ? cloneWithAmount(input, recipe.output.amount)
-                : new ItemStack(recipe.output.id, recipe.output.amount);
-            // The original is returned separately; preserving that transfer would duplicate it.
-            consumeInput(machine.container, input, result.processCount * recipe.input.amount);
-            tank.consume(resourceCost(machine, result.processCount * recipe.fluid.amount, recipe.fluid.amount));
-            insertClonedOutput(
-                machine.container,
-                ORIGINAL_OUTPUT_SLOT,
-                originalOutput,
-                originalTemplate,
-                result.processCount,
-            );
-            insertClonedOutput(
-                machine.container,
-                COPY_OUTPUT_SLOT,
-                copyOutput,
-                copyTemplate,
-                result.processCount,
-            );
-        }
-
-        setDynamicNumber(machine.entity, "dorios:progress_0", result.progress);
-        setDynamicNumber(machine.entity, "dorios:energy_cost_0", recipe.energyCost);
-        displayProgress(machine, recipe.energyCost);
-        if (machine.shouldUpdateUI) tank.display(FLUID_DISPLAY_SLOT);
-
-        const active = result.energyUsed > 0 || result.processCount > 0;
-        renderStatus(
-            machine,
-            active,
-            active ? "Replicating" : "No Energy",
-            machine.shouldUpdateUI ? recipeStatusLines(recipe, tank) : undefined,
-        );
     },
 
     onPlayerBreak(event) {
-        Machine.onDestroy(event);
+        const { block, dimension } = event;
+        const entity = dimension.getEntitiesAtBlockLocation(block.location).find(candidate =>
+            candidate.getComponent("minecraft:type_family")?.hasTypeFamily("utilitycraft:block_container"));
+        if (!readStock(entity?.getDynamicProperty(STOCK_KEY))) {
+            Machine.onDestroy(event);
+            return;
+        }
+        const nativeDrop = takeNativeDropSnapshot(dimension, block.location, ID);
+        const position = block.center();
+        queueBlockDestruction(entity, () => {
+            const item = new ItemStack(ID);
+            const stock = readStock(entity.getDynamicProperty(STOCK_KEY));
+            const lore = createResourceLore(entity);
+            const inv = entity.getComponent("minecraft:inventory").container;
+            const visible = inv.size > WITHDRAW_SLOT ? inv.getItem(WITHDRAW_SLOT) : undefined;
+            const recipe = singularityCompressionRecipes.get(stock.family);
+            const packStack = visible?.typeId === recipe.input && visible.isStackableWith(new ItemStack(recipe.input))
+                && stock.amount + visible.amount <= CAPACITY;
+            const amount = stock.amount + (packStack ? visible.amount : 0);
+            if (amount) lore.push(`${STOCK_LORE_PREFIX}${amount} × ${stock.family.replaceAll("_", " ")}`);
+            item.setLore(lore);
+            if (!replaceNativeBlockDrop(nativeDrop, item)) dimension.spawnItem(item, position);
+            if (packStack) inv.setItem(WITHDRAW_SLOT, undefined);
+            TickScheduler.releaseTickGroup(entity);
+            dropAllItems(entity);
+            entity.remove();
+        });
     },
 });
 
-function getMatchingOutputCraftCapacity(current, template, amountPerCraft) {
-    if (!current) return Math.floor(template.maxAmount / amountPerCraft);
-    if (!current.isStackableWith(template)) return 0;
-    return Math.floor(Math.max(0, current.maxAmount - current.amount) / amountPerCraft);
-}
-
-function getSimpleOutputCraftCapacity(current, typeId, amountPerCraft) {
-    if (current && current.typeId !== typeId) return 0;
-    const maximum = current?.maxAmount ?? getItemMaximum(typeId);
-    return Math.floor(Math.max(0, maximum - (current?.amount ?? 0)) / amountPerCraft);
-}
-
-function isCopyCompatible(current, input, outputTypeId) {
-    if (!current) return true;
-    return outputTypeId === input.typeId
-        ? current.isStackableWith(input)
-        : current.typeId === outputTypeId;
-}
-
-function getItemMaximum(typeId) {
-    if (itemMaximums.has(typeId)) return itemMaximums.get(typeId);
-    let maximum = 0;
+// Slot 23 holds paid physical items. Only the rest belongs in the persistent reserve.
+function settleReserve(machine, recipe, amount, displayed, convertible) {
+    const canFill = (!displayed || convertible) && amount > 0 && ItemTypes.get(recipe.input);
+    const next = canFill ? new ItemStack(recipe.input) : undefined;
+    if (next) next.amount = Math.min(next.maxAmount, amount);
+    const physical = next?.amount ?? 0;
+    const remaining = amount - physical;
+    if (remaining > CAPACITY) throw new Error("Fabricator reserve exceeds capacity");
+    const replace = (convertible || !displayed) && (displayed?.amount !== next?.amount || displayed?.typeId !== next?.typeId);
+    if (replace) machine.container.setItem(WITHDRAW_SLOT, next);
     try {
-        maximum = new ItemStack(typeId, 1).maxAmount;
+        writeStock(machine.entity, { family: recipe.family, amount: remaining });
+    } catch (error) {
+        if (replace) machine.container.setItem(WITHDRAW_SLOT, displayed);
+        throw error;
+    }
+}
+
+function readStock(value) {
+    if (typeof value !== "string" || !value) return;
+    try {
+        const stock = JSON.parse(value);
+        if (validStock(stock)) return stock;
     } catch {}
-    itemMaximums.set(typeId, maximum);
-    return maximum;
 }
 
-function cloneWithAmount(stack, amount) {
-    const result = stack.clone();
-    result.amount = amount;
-    return result;
+function readCarriedStock(item) {
+    const line = item.getLore().find(value => value.startsWith(STOCK_LORE_PREFIX));
+    const match = line?.slice(STOCK_LORE_PREFIX.length).match(/^(\d+) × ([a-z0-9 ]+)$/);
+    if (!match) return;
+    const stock = { family: match[2].replaceAll(" ", "_"), amount: Number(match[1]) };
+    if (validStock(stock) && stock.amount > 0) return stock;
 }
 
-function consumeInput(container, input, amount) {
-    if (amount >= input.amount) container.setItem(INPUT_SLOT, undefined);
-    else {
-        input.amount -= amount;
-        container.setItem(INPUT_SLOT, input);
-    }
+function validStock(stock) {
+    return singularityCompressionRecipes.has(stock?.family)
+        && Number.isSafeInteger(stock.amount) && stock.amount >= 0 && stock.amount <= CAPACITY;
 }
 
-function insertClonedOutput(container, slot, current, template, crafts) {
-    const amount = template.amount * crafts;
-    if (current) {
-        current.amount += amount;
-        container.setItem(slot, current);
-        return;
-    }
-
-    const output = template.clone();
-    output.amount = amount;
-    container.setItem(slot, output);
+function writeStock(entity, stock) {
+    setDynamicString(entity, STOCK_KEY, JSON.stringify(stock));
 }
 
-function getRecipeRateMultiplier(baseRate, cost, timeSeconds) {
-    const updates = Math.max(1, Math.round(timeSeconds * MACHINE_UPDATES_PER_SECOND));
-    return cost / (Math.max(Number.EPSILON, baseRate) * updates);
-}
-
-function resetProcess(machine, tank, cost, message, recipeKey) {
-    setDynamicString(machine.entity, RECIPE_KEY, recipeKey);
-    setDynamicNumber(machine.entity, "dorios:progress_0", 0);
-    pauseProcess(machine, tank, cost, message);
-}
-
-function pauseProcess(machine, tank, cost, message) {
-    setDynamicNumber(machine.entity, "dorios:energy_cost_0", cost);
-    displayProgress(machine, cost);
-    if (machine.shouldUpdateUI) tank.display(FLUID_DISPLAY_SLOT);
-    renderStatus(machine, false, message);
-}
-
-function recipeStatusLines(recipe, tank) {
-    return [
-        `\u00A7r\u00A77Template: \u00A7f${DoriosLib.text.formatIdentifier(recipe.input.id)}`,
-        `\u00A7r\u00A77Rarity: \u00A7d${DoriosLib.text.capitalizeFirst(recipe.rarity)}`,
-        `\u00A7r\u00A77Time: \u00A7f${formatDuration(recipe.timeSeconds)}`,
-        `\u00A7r\u00A77Cost: \u00A7f${EnergyStorage.formatEnergyToText(recipe.energyCost)}`,
-        `\u00A7r\u00A77Dark Matter: \u00A7f${FluidStorage.formatFluid(recipe.fluid.amount)}`,
-        `\u00A7r\u00A77Stored: \u00A7f${FluidStorage.formatFluid(tank.get())}`,
-    ];
-}
-
-function formatDuration(seconds) {
-    if (seconds < 60) return `${seconds}s`;
-    const minutes = Math.floor(seconds / 60);
-    const remaining = seconds % 60;
-    return remaining > 0 ? `${minutes}m ${remaining}s` : `${minutes}m`;
+function renderFabricatorUI(machine, recipe, total, cost, progress) {
+    const frame = Math.min(MODERN_PROGRESS_SCALE, Math.floor(progress / cost * MODERN_PROGRESS_SCALE));
+    const typeId = `utilitycraft:${DEFAULT_PROGRESS_TYPE}_${String(frame).padStart(2, "0")}`;
+    const count = recipe ? `§f${total} §7/ §e${recipe.required}` : " ";
+    const previous = machine.container.getItem(2);
+    if (previous?.typeId !== typeId || previous.nameTag !== count) setUiItem(machine.container, 2, typeId, count);
 }

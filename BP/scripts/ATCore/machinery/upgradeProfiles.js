@@ -210,7 +210,7 @@ export const UPGRADE_PROFILES = {
     },
     "utilitycraft:singularity_fabricator": {
         slots: [4, 5, 6, 7],
-        energy_cap: 1000000000,
+        energy_cap: 128_000_000_000,
         fluid_cap: 1024000,
         fluid_types: 1,
         resource_efficiency: true,

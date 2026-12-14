@@ -55,6 +55,39 @@
         "utilitycraft_essence_module_preview": {
             "textures": "textures/blocks/multiblock/efficiency_module_north"
         },
+        "utilitycraft_aetherium_case": {
+            "textures": "textures/blocks/multiblock/aetherium_case"
+        },
+        "utilitycraft_aetherium_plated_block": {
+            "textures": "textures/blocks/multiblock/block_of_aetherium_plate"
+        },
+        "utilitycraft_aetherium_bricks": {
+            "textures": "textures/blocks/multiblock/aetherium_bricks"
+        },
+        "utilitycraft_tempered_aetherium_glass": {
+            "textures": "textures/blocks/multiblock/aetherium_glass"
+        },
+        "utilitycraft_reinforced_aetherium_glass": {
+            "textures": "textures/blocks/multiblock/reinforced_aetherium_glass"
+        },
+        "utilitycraft_aetherium_hazard_block": {
+            "textures": "textures/blocks/multiblock/stamped_aetherium_plate"
+        },
+        "utilitycraft_aetherium_vent_panel": {
+            "textures": "textures/blocks/multiblock/aetherium_vent"
+        },
+        "utilitycraft_fluid_crystallizer": {
+            "textures": "textures/blocks/multiblock/block_of_aetherium"
+        },
+        "utilitycraft_aetherium_energy_port": {
+            "textures": "textures/blocks/multiblock/aetherium_energy_port"
+        },
+        "utilitycraft_aetherium_fluid_port": {
+            "textures": "textures/blocks/multiblock/aetherium_fluid_valve"
+        },
+        "utilitycraft_aetherium_item_port": {
+            "textures": "textures/blocks/multiblock/aetherium_item_input"
+        },
         "utilitycraft_titanium_case": {
             "textures": "textures/blocks/multiblock/titanium_case"
         },

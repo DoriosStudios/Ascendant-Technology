@@ -182,6 +182,9 @@
         "utilitycraft_absolute_chip": {
             "textures": "textures/items/machinery/absolute_chip"
         },
+        "utilitycraft_dark_matter_crystal": {
+            "textures": "textures/items/ores/dark_matter_crystal"
+        },
         "utilitycraft_kyarium": {
             "textures": "textures/items/ores/kyarium"
         },

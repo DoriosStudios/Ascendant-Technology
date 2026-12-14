@@ -1,0 +1,33 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "utilitycraft:tempered_aetherium_glass"
+        },
+        "tags": [
+            "utilitycraft_workbench"
+        ],
+        "pattern": [
+            "GGG",
+            "GAG",
+            "GGG"
+        ],
+        "key": {
+            "G": {
+                "item": "minecraft:glass"
+            },
+            "A": {
+                "item": "utilitycraft:aetherium_plate"
+            }
+        },
+        "result": {
+            "item": "utilitycraft:tempered_aetherium_glass",
+            "count": 8
+        },
+        "unlock": [
+            {
+                "item": "minecraft:glass"
+            }
+        ]
+    }
+}

@@ -1,6 +1,7 @@
 {
     "ui_defs": [
         "ui/at_core.json",
+        "ui/fluid_crystallizer.json",
         "ui/mob_chamber.json",
         "ui/at_common.json",
         "ui/at_button_card.json",

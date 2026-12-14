@@ -1,0 +1,33 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "utilitycraft:aetherium_fluid_port"
+        },
+        "tags": [
+            "utilitycraft_workbench"
+        ],
+        "pattern": [
+            " P ",
+            "PCP",
+            " P "
+        ],
+        "key": {
+            "P": {
+                "item": "utilitycraft:fluid_pipe"
+            },
+            "C": {
+                "item": "utilitycraft:aetherium_case"
+            }
+        },
+        "result": {
+            "item": "utilitycraft:aetherium_fluid_port",
+            "count": 1
+        },
+        "unlock": [
+            {
+                "item": "utilitycraft:fluid_pipe"
+            }
+        ]
+    }
+}

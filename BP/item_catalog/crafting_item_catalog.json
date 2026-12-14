@@ -25,6 +25,25 @@
                     },
                     {
                         "group_identifier": {
+                            "icon": "utilitycraft:aetherium_case",
+                            "name": "at:itemGroup.name.aetherium_multiblock"
+                        },
+                        "items": [
+                            "utilitycraft:aetherium_case",
+                            "utilitycraft:aetherium_plated_block",
+                            "utilitycraft:aetherium_bricks",
+                            "utilitycraft:tempered_aetherium_glass",
+                            "utilitycraft:reinforced_aetherium_glass",
+                            "utilitycraft:aetherium_hazard_block",
+                            "utilitycraft:aetherium_vent_panel",
+                            "utilitycraft:fluid_crystallizer",
+                            "utilitycraft:aetherium_energy_port",
+                            "utilitycraft:aetherium_fluid_port",
+                            "utilitycraft:aetherium_item_port"
+                        ]
+                    },
+                    {
+                        "group_identifier": {
                             "icon": "utilitycraft:arc_press_forge",
                             "name": "at:itemGroup.name.superior_machines"
                         },
@@ -1132,6 +1151,7 @@
                             "utilitycraft:aetherium_storage_part",
                             "utilitycraft:aetherium_dust",
                             "utilitycraft:refined_aetherium_crystal",
+                            "utilitycraft:dark_matter_crystal",
                             "utilitycraft:titanium_block",
                             "utilitycraft:raw_titanium_block",
                             "utilitycraft:raw_titanium",

@@ -11,6 +11,39 @@
     "utilitycraft:essence_module": {
         "sound": "metal"
     },
+    "utilitycraft:aetherium_case": {
+        "sound": "metal"
+    },
+    "utilitycraft:aetherium_plated_block": {
+        "sound": "metal"
+    },
+    "utilitycraft:aetherium_bricks": {
+        "sound": "metal"
+    },
+    "utilitycraft:tempered_aetherium_glass": {
+        "sound": "glass"
+    },
+    "utilitycraft:reinforced_aetherium_glass": {
+        "sound": "glass"
+    },
+    "utilitycraft:aetherium_hazard_block": {
+        "sound": "metal"
+    },
+    "utilitycraft:aetherium_vent_panel": {
+        "sound": "metal"
+    },
+    "utilitycraft:fluid_crystallizer": {
+        "sound": "metal"
+    },
+    "utilitycraft:aetherium_energy_port": {
+        "sound": "metal"
+    },
+    "utilitycraft:aetherium_fluid_port": {
+        "sound": "metal"
+    },
+    "utilitycraft:aetherium_item_port": {
+        "sound": "metal"
+    },
     "utilitycraft:titanium_case": {
         "sound": "metal"
     },

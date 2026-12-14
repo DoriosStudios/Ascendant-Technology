@@ -1,0 +1,416 @@
+{
+    "namespace": "fluid_crystallizer",
+    "fluid_crystallizer_top": {
+        "type": "collection_panel",
+        "anchor_from": "center",
+        "anchor_to": "center",
+        "size": [
+            196,
+            72
+        ],
+        "offset": [
+            0,
+            -40
+        ],
+        "collection_name": "container_items",
+        "$item_collection_name": "container_items",
+        "controls": [
+            {
+                "screen": {
+                    "type": "image",
+                    "texture": "textures/ui/dialog_background_opaque",
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "$cell_image_size": [
+                        200,
+                        166
+                    ],
+                    "size": [
+                        204,
+                        166
+                    ],
+                    "offset": [
+                        0,
+                        40
+                    ],
+                    "layer": -1
+                }
+            },
+            {
+                "title": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        3,
+                        0
+                    ],
+                    "size": [
+                        110,
+                        11
+                    ],
+                    "type": "label",
+                    "text": "entity.utilitycraft:fluid_crystallizer.name",
+                    "localize": true,
+                    "font_scale_factor": 0.76,
+                    "color": [
+                        0.22,
+                        0.22,
+                        0.22
+                    ]
+                }
+            },
+            {
+                "power@at_core.collection_text": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        117,
+                        1
+                    ],
+                    "size": [
+                        78,
+                        10
+                    ],
+                    "collection_index": 0,
+                    "layer": 3,
+                    "$text_scale": 0.65,
+                    "$text_color": [
+                        0.12,
+                        0.35,
+                        0.22
+                    ],
+                    "$localize": false
+                }
+            },
+            {
+                "row_aetherium_crystal": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        2,
+                        12
+                    ],
+                    "size": [
+                        192,
+                        28
+                    ],
+                    "type": "image",
+                    "texture": "textures/ui/white",
+                    "uv": [
+                        4,
+                        4
+                    ],
+                    "uv_size": [
+                        1,
+                        1
+                    ],
+                    "color": [
+                        0.23,
+                        0.13,
+                        0.24
+                    ],
+                    "keep_ratio": false,
+                    "layer": 0
+                }
+            },
+            {
+                "icon_aetherium_crystal": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        7,
+                        18
+                    ],
+                    "size": [
+                        16,
+                        16
+                    ],
+                    "type": "image",
+                    "texture": "textures/items/ores/aetherium_crystal",
+                    "layer": 2
+                }
+            },
+            {
+                "cost_aetherium_crystal@at_core.collection_text": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        29,
+                        16
+                    ],
+                    "size": [
+                        102,
+                        10
+                    ],
+                    "collection_index": 3,
+                    "$localize": false,
+                    "$text_scale": 0.68,
+                    "$text_color": [
+                        1,
+                        0.91,
+                        0.68
+                    ],
+                    "layer": 2
+                }
+            },
+            {
+                "tank_aetherium_crystal@at_core.collection_text": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        29,
+                        27
+                    ],
+                    "size": [
+                        102,
+                        10
+                    ],
+                    "collection_index": 1,
+                    "layer": 3,
+                    "$text_scale": 0.7,
+                    "$text_color": [
+                        0.84,
+                        0.94,
+                        1
+                    ],
+                    "$localize": false
+                }
+            },
+            {
+                "progress_aetherium_crystal@uc.progress_display": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        133,
+                        14
+                    ],
+                    "size": [
+                        24,
+                        24
+                    ],
+                    "collection_index": 3,
+                    "$cell_image_size": [
+                        24,
+                        24
+                    ],
+                    "$item_renderer_panel_size": [
+                        24,
+                        24
+                    ],
+                    "$item_renderer_size": [
+                        24,
+                        24
+                    ]
+                }
+            },
+            {
+                "output_aetherium_crystal@uc.output_1_slot": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        165,
+                        13
+                    ],
+                    "size": [
+                        26,
+                        26
+                    ],
+                    "collection_index": 5
+                }
+            },
+            {
+                "row_dark_matter_crystal": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        2,
+                        41
+                    ],
+                    "size": [
+                        192,
+                        28
+                    ],
+                    "type": "image",
+                    "texture": "textures/ui/white",
+                    "uv": [
+                        4,
+                        4
+                    ],
+                    "uv_size": [
+                        1,
+                        1
+                    ],
+                    "color": [
+                        0.13,
+                        0.13,
+                        0.21
+                    ],
+                    "keep_ratio": false,
+                    "layer": 0
+                }
+            },
+            {
+                "icon_dark_matter_crystal": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        7,
+                        47
+                    ],
+                    "size": [
+                        16,
+                        16
+                    ],
+                    "type": "image",
+                    "texture": "textures/items/ores/dark_matter_crystal",
+                    "layer": 2
+                }
+            },
+            {
+                "cost_dark_matter_crystal@at_core.collection_text": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        29,
+                        45
+                    ],
+                    "size": [
+                        102,
+                        10
+                    ],
+                    "collection_index": 4,
+                    "$localize": false,
+                    "$text_scale": 0.68,
+                    "$text_color": [
+                        1,
+                        0.91,
+                        0.68
+                    ],
+                    "layer": 2
+                }
+            },
+            {
+                "tank_dark_matter_crystal@at_core.collection_text": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        29,
+                        56
+                    ],
+                    "size": [
+                        102,
+                        10
+                    ],
+                    "collection_index": 2,
+                    "layer": 3,
+                    "$text_scale": 0.7,
+                    "$text_color": [
+                        0.84,
+                        0.94,
+                        1
+                    ],
+                    "$localize": false
+                }
+            },
+            {
+                "progress_dark_matter_crystal@uc.progress_display": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        133,
+                        43
+                    ],
+                    "size": [
+                        24,
+                        24
+                    ],
+                    "collection_index": 4,
+                    "$cell_image_size": [
+                        24,
+                        24
+                    ],
+                    "$item_renderer_panel_size": [
+                        24,
+                        24
+                    ],
+                    "$item_renderer_size": [
+                        24,
+                        24
+                    ]
+                }
+            },
+            {
+                "output_dark_matter_crystal@uc.output_2_slot": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        165,
+                        42
+                    ],
+                    "size": [
+                        26,
+                        26
+                    ],
+                    "collection_index": 6
+                }
+            }
+        ]
+    },
+    "utility_panel": {
+        "type": "panel",
+        "controls": [
+            {
+                "container_gamepad_helpers@common.container_gamepad_helpers": {}
+            },
+            {
+                "flying_item_renderer@common.flying_item_renderer": {
+                    "layer": 40
+                }
+            },
+            {
+                "selected_item_details_factory@common.selected_item_details_factory": {}
+            },
+            {
+                "item_lock_notification_factory@common.item_lock_notification_factory": {}
+            },
+            {
+                "root_panel@common.root_panel": {
+                    "layer": 1,
+                    "controls": [
+                        {
+                            "common_panel@common.common_panel": {
+                                "$show_close_button": false
+                            }
+                        },
+                        {
+                            "chest_panel": {
+                                "type": "panel",
+                                "layer": 5,
+                                "controls": [
+                                    {
+                                        "fluid_crystallizer_top@fluid_crystallizer.fluid_crystallizer_top": {}
+                                    },
+                                    {
+                                        "inventory_panel_bottom_half_with_label@common.inventory_panel_bottom_half_with_label": {}
+                                    },
+                                    {
+                                        "hotbar_grid@common.hotbar_grid_template": {}
+                                    },
+                                    {
+                                        "inventory_take_progress_icon_button@common.inventory_take_progress_icon_button": {}
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+                        },
+                        {
+                            "gamepad_cursor@common.gamepad_cursor_button": {}
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

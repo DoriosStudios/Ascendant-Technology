@@ -1,0 +1,33 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "utilitycraft:aetherium_vent_panel"
+        },
+        "tags": [
+            "utilitycraft_workbench"
+        ],
+        "pattern": [
+            "PTP",
+            "T T",
+            "PTP"
+        ],
+        "key": {
+            "P": {
+                "item": "utilitycraft:aetherium_plate"
+            },
+            "T": {
+                "item": "utilitycraft:tungsten"
+            }
+        },
+        "result": {
+            "item": "utilitycraft:aetherium_vent_panel",
+            "count": 4
+        },
+        "unlock": [
+            {
+                "item": "utilitycraft:aetherium_plate"
+            }
+        ]
+    }
+}

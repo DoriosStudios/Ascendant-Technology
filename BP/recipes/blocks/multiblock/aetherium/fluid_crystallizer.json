@@ -1,0 +1,42 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "utilitycraft:fluid_crystallizer"
+        },
+        "tags": [
+            "utilitycraft_workbench"
+        ],
+        "pattern": [
+            "ACA",
+            "RFR",
+            "ATA"
+        ],
+        "key": {
+            "A": {
+                "item": "utilitycraft:aetherium_plate"
+            },
+            "C": {
+                "item": "utilitycraft:absolute_chip"
+            },
+            "R": {
+                "item": "utilitycraft:refined_aetherium_crystal"
+            },
+            "F": {
+                "item": "utilitycraft:aetherium_case"
+            },
+            "T": {
+                "item": "utilitycraft:expert_fluid_tank"
+            }
+        },
+        "result": {
+            "item": "utilitycraft:fluid_crystallizer",
+            "count": 1
+        },
+        "unlock": [
+            {
+                "item": "utilitycraft:aetherium_plate"
+            }
+        ]
+    }
+}

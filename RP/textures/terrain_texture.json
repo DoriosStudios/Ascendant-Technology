@@ -7,6 +7,45 @@
         "utilitycraft_distribution_pad": {
             "textures": "textures/blocks/transportation/distribution_pad"
         },
+        "utilitycraft_advanced_resonant_casing_side": {
+            "textures": "textures/blocks/machines/advanced_resonant_casing_side"
+        },
+        "utilitycraft_advanced_resonant_casing_cap": {
+            "textures": "textures/blocks/machines/advanced_resonant_casing_cap"
+        },
+        "utilitycraft_expert_resonant_casing_side": {
+            "textures": "textures/blocks/machines/expert_resonant_casing_side"
+        },
+        "utilitycraft_expert_resonant_casing_cap": {
+            "textures": "textures/blocks/machines/expert_resonant_casing_cap"
+        },
+        "utilitycraft_ultimate_resonant_casing_side": {
+            "textures": "textures/blocks/machines/ultimate_resonant_casing_side"
+        },
+        "utilitycraft_ultimate_resonant_casing_cap": {
+            "textures": "textures/blocks/machines/ultimate_resonant_casing_cap"
+        },
+        "utilitycraft_absolute_resonant_casing_side": {
+            "textures": "textures/blocks/machines/absolute_resonant_casing_side"
+        },
+        "utilitycraft_absolute_resonant_casing_cap": {
+            "textures": "textures/blocks/machines/absolute_resonant_casing_cap"
+        },
+        "utilitycraft_pure_resonant_casing_side": {
+            "textures": "textures/blocks/machines/pure_resonant_casing_side"
+        },
+        "utilitycraft_pure_resonant_casing_cap": {
+            "textures": "textures/blocks/machines/pure_resonant_casing_cap"
+        },
+        "utilitycraft_resonant_casing_side": {
+            "textures": "textures/blocks/machines/resonant_casing_side"
+        },
+        "utilitycraft_resonant_casing_cap": {
+            "textures": "textures/blocks/machines/resonant_casing_cap"
+        },
+        "utilitycraft_resonant_casing_base": {
+            "textures": "textures/blocks/machines/resonant_casing_base"
+        },
         "utilitycraft_mob_chamber_controller_preview": {
             "textures": "textures/blocks/multiblock/titanium_case"
         },

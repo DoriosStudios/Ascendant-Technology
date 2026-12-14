@@ -4,7 +4,8 @@
         "description": {
             "identifier": "utilitycraft:superior_machine_case",
             "menu_category": {
-                "category": "construction"
+                "category": "construction",
+                "group": "at:itemGroup.name.machine_casings"
             }
         },
         "components": {

@@ -79,6 +79,17 @@
                     },
                     {
                         "group_identifier": {
+                            "icon": "utilitycraft:resonant_casing",
+                            "name": "at:itemGroup.name.machine_casings"
+                        },
+                        "items": [
+                            "utilitycraft:superior_machine_case",
+                            "utilitycraft:reinforced_machine_case",
+                            "utilitycraft:resonant_casing"
+                        ]
+                    },
+                    {
+                        "group_identifier": {
                             "icon": "utilitycraft:basic_power_beacon",
                             "name": "at:itemGroup.name.power_beacons"
                         },

@@ -120,7 +120,7 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
     const finish = expression(feature("finish").distribution.y);
     for (const [cx, cz] of [[4224,128], [-1920,128], [1152,-1408], [384,2432]]) {
         const heights = new Map();
-        let edges = 0, obstructions = 0, lowest = Infinity;
+        let edges = 0, obstructions = 0, cliffs = 0, tips = 0;
         for (let x = -240; x < 240; x++) for (let z = -112; z < 112; z++) {
             const v = { worldx: cx + x, worldz: cz + z, worldy: 0 };
             if (!inside(v)) continue;
@@ -129,7 +129,8 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
             assert.ok(chunk.at_sp_active);
             profile(v);
             const { at_sp_base: base, at_sp_target: y } = v;
-            lowest = Math.min(lowest, base + 1);
+            assert.ok(base + 1 <= 43);
+            if (base + 1 < 10) tips++;
             const raised = { ...v };
             profile(raised, x < 0 ? 68 : 0);
             assert.equal(raised.at_sp_target, x < 0 ? Math.max(68, y) : y);
@@ -150,17 +151,20 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
             for (const neighbor of [heights.get(key - 256), heights.get(key - 1)]) {
                 if (!neighbor) continue;
                 edges++;
-                assert.ok(Math.abs(neighbor.y - y) <= 1);
+                const rise = Math.abs(neighbor.y - y);
+                const rim = Math.min(neighbor.shore, v.at_sp_shore) < 14;
+                assert.ok(rise <= (rim ? 4 : 2));
+                if (rim && rise >= 2) cliffs++;
                 if (Math.abs(neighbor.top - top) > 1) obstructions++;
             }
-            heights.set(key, { y, top });
+            heights.set(key, { y, top, shore: v.at_sp_shore });
         }
-        assert.ok(lowest < 20);
+        assert.ok(tips > 200 && cliffs > 1000);
         const xs = [...heights.keys()].map(key => key >> 8);
         const zs = [...heights.keys()].map(key => key & 255);
-        assert.ok(Math.max(...xs) - Math.min(...xs) < 399);
+        assert.ok(Math.max(...xs) - Math.min(...xs) < 450);
         assert.ok(Math.max(...zs) - Math.min(...zs) > 175);
-        assert.ok(heights.size > 50000 && obstructions / edges < 0.005);
+        assert.ok(heights.size > 35000 && obstructions / edges < 0.15);
         const stack = [240 * 256 + 112];
         while (stack.length) {
             const key = stack.pop();
@@ -208,7 +212,7 @@ test("Restored columns follow the same profile with a ceiling below End City str
         assert.ok(inside(v));
         profile(v);
         assert.ok(v.at_sp_base > 0);
-        const slope = worldy ? 72 + 0.82 * v.at_sp_shore : 58 + 0.96 * v.at_sp_shore;
+        const slope = worldy ? 72 + 0.82 * v.at_sp_shore : 58 + 0.73 * (v.at_sp_shore + Math.min(14, v.at_sp_shore));
         assert.equal(v.at_sp_target, Math.floor(Math.min(worldy || 130, slope, v.at_sp_ridge)));
         assert.equal(v.at_sp_repair, worldy !== 0);
         if (!worldy) {

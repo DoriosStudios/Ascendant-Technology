@@ -23,9 +23,15 @@ Conferir em chunks novos se as raízes acompanham as encostas, se as clareiras a
 
 ### Picos das Almas
 
+![Relevo atual dos Picos das Almas em duas vistas](pics/soul-peaks-diamonds.jpg)
+
+Três losangos de tamanhos e posições variáveis formam a ilha. A subida é mais acentuada nos primeiros 14 blocos de distância da borda e perde inclinação no interior. Na parte inferior, os espinhos descem até Y 2. A imagem usa blocos extraídos do Bedrock Dedicated Server 1.26.70.3 na seed 87013. O recorte isola o maciço do terreno ao redor, com iluminação e textura de End Stone aproximadas. A varredura encontrou terreno nas 44.511 colunas previstas.
+
+#### Perfil arredondado anterior
+
 ![Comparação dos Picos das Almas em planta e em corte na mesma escala](pics/soul-peaks-profiles.png)
 
-Na simulação sobre o vazio em X 4224, Z 128, a ilha passou de 450 × 168 para 362 × 200 blocos. Três massas de cantos arredondados se unem e as reentrâncias variam por região. A borda começa em Y 58 e as cristas inferiores descem até Y 4 neste exemplo. O corte acompanha Z 128. Chunks já gerados conservam o relevo anterior. A recuperação manual de lacunas antigas continua usando o perfil original.
+Na simulação anterior sobre o vazio em X 4224, Z 128, a ilha passou de 450 × 168 para 362 × 200 blocos. Três massas de cantos arredondados se unem e as reentrâncias variam por região. A borda começa em Y 58 e as cristas inferiores descem até Y 4 neste exemplo. O corte acompanha Z 128. Chunks já gerados conservam o relevo anterior. A recuperação manual de lacunas antigas continua usando o perfil original.
 
 A [regra regional](../BP/feature_rules/soul_peaks_rule.json) reserva uma janela de 480 × 224 blocos nas células alternadas com a Floresta cujo centro fica a mais de 1.500 blocos da origem. A [silhueta da ilha](../BP/features/soul_peaks_gate.json) e o [perfil das encostas](../BP/features/soul_peaks_prepare.json) dependem das coordenadas. Assim, a montanha atravessa o vazio e as bordas de ilhas vanilla sem reiniciar a subida. O preenchimento com End Sand preserva blocos sólidos existentes. O mapa de alturas também eleva a borda sobre terreno existente até Y 68. Pequenas manchas de End Stone podem aparecer no encontro com ilhas vanilla.
 

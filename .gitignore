@@ -20,6 +20,7 @@ Desktop.ini
 *.log
 node_modules/
 builds/
+build/
 dist/
 tools/generate_dark_matter_capsules.py
 to_do.md

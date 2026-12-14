@@ -1,0 +1,99 @@
+{
+    "format_version": "1.12.0",
+    "minecraft:geometry": [
+        {
+            "description": {
+                "identifier": "geometry.utilitycraft_soul_tuft",
+                "texture_width": 16,
+                "texture_height": 16,
+                "visible_bounds_width": 2,
+                "visible_bounds_height": 2,
+                "visible_bounds_offset": [
+                    0,
+                    0.5,
+                    0
+                ]
+            },
+            "bones": [
+                {
+                    "name": "tuft",
+                    "pivot": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "cubes": [
+                        {
+                            "origin": [
+                                -7,
+                                0,
+                                0
+                            ],
+                            "size": [
+                                14,
+                                12,
+                                0
+                            ],
+                            "pivot": [
+                                0,
+                                0,
+                                0
+                            ],
+                            "rotation": [
+                                0,
+                                -45,
+                                0
+                            ],
+                            "uv": {
+                                "north": {
+                                    "uv": [
+                                        1,
+                                        4
+                                    ],
+                                    "uv_size": [
+                                        14,
+                                        12
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "origin": [
+                                -7,
+                                0,
+                                0
+                            ],
+                            "size": [
+                                14,
+                                12,
+                                0
+                            ],
+                            "pivot": [
+                                0,
+                                0,
+                                0
+                            ],
+                            "rotation": [
+                                0,
+                                45,
+                                0
+                            ],
+                            "uv": {
+                                "north": {
+                                    "uv": [
+                                        1,
+                                        4
+                                    ],
+                                    "uv_size": [
+                                        14,
+                                        12
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

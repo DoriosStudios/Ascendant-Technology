@@ -1,0 +1,12 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:sequence_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_column"
+        },
+        "features": [
+            "utilitycraft:corrupted_end_plains_grass",
+            "utilitycraft:corrupted_end_plains_sand_layers"
+        ]
+    }
+}

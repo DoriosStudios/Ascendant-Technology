@@ -875,6 +875,7 @@ tile.utilitycraft:aetherium_storage_cell.tooltip=§r§7- Stockage: §f6400 KB (6
 item.utilitycraft:aetherium_storage_part=Composant de stockage d’Aetherium
 tile.utilitycraft:aetherium_storage_part.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:end_sand.name=Sable de l’End
+tile.utilitycraft:corrupted_grass.name=Herbe corrompue
 tile.utilitycraft:end_sand.tooltip=§r§o§9@UC: Ascendant Technology
 
 ## AT machine upgrades
@@ -3896,6 +3897,13 @@ tile.utilitycraft:raw_niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
 item.utilitycraft:raw_niobium_dust=Poussière de niobium brut
 item.utilitycraft:raw_niobium_dust.tooltip=§r§o§9@UC: Ascendant Technology
 item.utilitycraft:raw_niobium=Niobium brut
+tile.utilitycraft:soul_grass.name=Herbe des âmes
+tile.utilitycraft:soul_tuft.name=Touffe des âmes
+tile.utilitycraft:dark_matter_liquid.name=Matière noire liquide
+tile.utilitycraft:dark_matter_liquid.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:soul_riverbank.name=Rive des âmes
+tile.utilitycraft:soul_deadwood.name=Bûche morte des âmes
+tile.utilitycraft:soul_deadwood.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:niobium_block.name=Bloc de niobium
 tile.utilitycraft:niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:distribution_pad.name=Plaque de distribution

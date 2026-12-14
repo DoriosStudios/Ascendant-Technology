@@ -874,6 +874,7 @@ tile.utilitycraft:aetherium_storage_cell.tooltip=§r§7- 存储容量: §f6400 K
 item.utilitycraft:aetherium_storage_part=以太存储组件
 tile.utilitycraft:aetherium_storage_part.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:end_sand.name=末地沙
+tile.utilitycraft:corrupted_grass.name=腐化草方块
 tile.utilitycraft:end_sand.tooltip=§r§o§9@UC: Ascendant Technology
 
 ## AT machine upgrades
@@ -3895,6 +3896,13 @@ tile.utilitycraft:raw_niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
 item.utilitycraft:raw_niobium_dust=粗铌粉
 item.utilitycraft:raw_niobium_dust.tooltip=§r§o§9@UC: Ascendant Technology
 item.utilitycraft:raw_niobium=粗铌
+tile.utilitycraft:soul_grass.name=灵魂草方块
+tile.utilitycraft:soul_tuft.name=灵魂草簇
+tile.utilitycraft:dark_matter_liquid.name=液态暗物质
+tile.utilitycraft:dark_matter_liquid.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:soul_riverbank.name=灵魂河岸
+tile.utilitycraft:soul_deadwood.name=灵魂枯木原木
+tile.utilitycraft:soul_deadwood.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:niobium_block.name=铌块
 tile.utilitycraft:niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:distribution_pad.name=分发踏板

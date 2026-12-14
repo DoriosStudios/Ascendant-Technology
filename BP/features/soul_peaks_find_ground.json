@@ -1,0 +1,23 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:search_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_find_ground"
+        },
+        "places_feature": "utilitycraft:soul_peaks_ground_candidate",
+        "search_volume": {
+            "min": [
+                0,
+                -16,
+                0
+            ],
+            "max": [
+                0,
+                0,
+                0
+            ]
+        },
+        "search_axis": "-y",
+        "required_successes": 1
+    }
+}

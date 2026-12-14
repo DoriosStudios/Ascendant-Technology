@@ -1,0 +1,46 @@
+{
+    "format_version": "1.21.80",
+    "minecraft:block_culling_rules": {
+        "description": {
+            "identifier": "utilitycraft:dark_matter_liquid"
+        },
+        "rules": [
+            {
+                "geometry_part": {
+                    "bone": "liquid",
+                    "cube": 0,
+                    "face": "north"
+                },
+                "direction": "north",
+                "condition": "same_block"
+            },
+            {
+                "geometry_part": {
+                    "bone": "liquid",
+                    "cube": 0,
+                    "face": "south"
+                },
+                "direction": "south",
+                "condition": "same_block"
+            },
+            {
+                "geometry_part": {
+                    "bone": "liquid",
+                    "cube": 0,
+                    "face": "east"
+                },
+                "direction": "east",
+                "condition": "same_block"
+            },
+            {
+                "geometry_part": {
+                    "bone": "liquid",
+                    "cube": 0,
+                    "face": "west"
+                },
+                "direction": "west",
+                "condition": "same_block"
+            }
+        ]
+    }
+}

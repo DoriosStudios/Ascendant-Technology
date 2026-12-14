@@ -1,0 +1,13 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_summit_decoration"
+        },
+        "features": [
+            "utilitycraft:soul_peaks_dense_niobium",
+            "utilitycraft:soul_peaks_vegetation"
+        ],
+        "early_out": "first_success"
+    }
+}

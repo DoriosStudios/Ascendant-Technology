@@ -1,0 +1,22 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_dead_trees"
+        },
+        "features": [
+            [
+                "utilitycraft:soul_tree_fork",
+                5
+            ],
+            [
+                "utilitycraft:soul_tree_snag",
+                4
+            ],
+            [
+                "utilitycraft:soul_tree_windswept",
+                3
+            ]
+        ]
+    }
+}

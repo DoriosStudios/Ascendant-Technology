@@ -1,0 +1,28 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:outer_end_vegetation_scatter"
+        },
+        "places_feature": "utilitycraft:corrupted_end_plains_vegetation",
+        "distribution": {
+            "iterations": "v.at_end_vegetated ? 4 : 0",
+            "coordinate_eval_order": "xzy",
+            "x": {
+                "distribution": "uniform",
+                "extent": [
+                    0,
+                    15
+                ]
+            },
+            "z": {
+                "distribution": "uniform",
+                "extent": [
+                    0,
+                    15
+                ]
+            },
+            "y": "q.heightmap(v.worldx, v.worldz)"
+        }
+    }
+}

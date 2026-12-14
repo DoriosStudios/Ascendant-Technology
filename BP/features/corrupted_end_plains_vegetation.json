@@ -1,0 +1,18 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_vegetation"
+        },
+        "features": [
+            [
+                "utilitycraft:corrupted_end_plains_shrub",
+                3
+            ],
+            [
+                "utilitycraft:corrupted_end_plains_tree",
+                1
+            ]
+        ]
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_dense_niobium"
+        },
+        "places_feature": "utilitycraft:niobium_end_dense_vein",
+        "distribution": {
+            "iterations": "v.at_sp_index == v.at_sp_dense_column && v.at_sp_target >= 80 ? 1 : 0",
+            "coordinate_eval_order": "xyz",
+            "x": 0,
+            "y": "v.at_sp_target + 1 - v.worldy",
+            "z": 0
+        }
+    }
+}

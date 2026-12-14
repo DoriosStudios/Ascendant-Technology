@@ -1,0 +1,14 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_surface"
+        },
+        "features": [
+            "utilitycraft:soul_peaks_river_gate",
+            "utilitycraft:soul_peaks_riverbank_gate",
+            "utilitycraft:soul_peaks_summit_gate"
+        ],
+        "early_out": "first_success"
+    }
+}

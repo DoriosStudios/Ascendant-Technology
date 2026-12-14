@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_sand_layers"
+        },
+        "places_feature": "utilitycraft:outer_end_surface_sand",
+        "distribution": {
+            "iterations": "v.at_cp_layer = 0; return math.min(v.at_cp_height - 1, 3 + math.floor(4 * (1 - math.min(1, v.at_cp_shape))));",
+            "coordinate_eval_order": "xyz",
+            "x": 0,
+            "y": "v.at_cp_layer = v.at_cp_layer + 1; return -v.at_cp_layer;",
+            "z": 0
+        }
+    }
+}

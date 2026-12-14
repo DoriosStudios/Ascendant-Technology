@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_niobium_veins"
+        },
+        "places_feature": "utilitycraft:niobium_end_vein",
+        "distribution": {
+            "iterations": 6,
+            "coordinate_eval_order": "xzy",
+            "x": "v.at_sp_chunk_x + math.random_integer(1, 14) - v.worldx",
+            "y": "math.random_integer(80, 136) - v.worldy",
+            "z": "v.at_sp_chunk_z + math.random_integer(1, 14) - v.worldz"
+        }
+    }
+}

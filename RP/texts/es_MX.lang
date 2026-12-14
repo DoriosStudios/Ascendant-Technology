@@ -1127,6 +1127,7 @@ tile.utilitycraft:aetherium_storage_cell.tooltip=§r§7- Almacenamiento: §f6400
 item.utilitycraft:aetherium_storage_part=Componente de Almacenamiento de Aetherium
 tile.utilitycraft:aetherium_storage_part.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:end_sand.name=Arena del End
+tile.utilitycraft:corrupted_grass.name=Pasto corrompido
 tile.utilitycraft:end_sand.tooltip=§r§o§9@UC: Ascendant Technology
 
 ## AT machine upgrades
@@ -3914,6 +3915,13 @@ tile.utilitycraft:raw_niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
 item.utilitycraft:raw_niobium_dust=Polvo de niobio en bruto
 item.utilitycraft:raw_niobium_dust.tooltip=§r§o§9@UC: Ascendant Technology
 item.utilitycraft:raw_niobium=Niobio en bruto
+tile.utilitycraft:soul_grass.name=Pasto de almas
+tile.utilitycraft:soul_tuft.name=Mata de almas
+tile.utilitycraft:dark_matter_liquid.name=Materia oscura líquida
+tile.utilitycraft:dark_matter_liquid.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:soul_riverbank.name=Ribera de las almas
+tile.utilitycraft:soul_deadwood.name=Tronco seco de las almas
+tile.utilitycraft:soul_deadwood.tooltip=§r§o§9@UC: Ascendant Technology
 item.utilitycraft:unstable_niobium=Niobio inestable
 item.utilitycraft:conditioned_niobium=Niobio acondicionado
 item.utilitycraft:incandescent_niobium=Niobio incandescente

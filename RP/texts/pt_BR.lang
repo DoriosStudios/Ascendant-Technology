@@ -1194,6 +1194,9 @@ tile.utilitycraft:aetherium_storage_cell.tooltip=§r§7- Armazenamento: §f6400 
 item.utilitycraft:aetherium_storage_part=Componente de Armazenamento de Aetherium
 tile.utilitycraft:aetherium_storage_part.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:end_sand.name=Areia do Fim
+tile.utilitycraft:corrupted_grass.name=Grama Corrompida
+tile.utilitycraft:corrupted_log.name=Tronco Corrompido
+tile.utilitycraft:corrupted_leaves.name=Folhas Corrompidas
 tile.utilitycraft:end_sand.tooltip=§r§o§9@UC: Ascendant Technology
 
 ## AT machine upgrades
@@ -3921,6 +3924,13 @@ tile.utilitycraft:raw_niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
 item.utilitycraft:raw_niobium_dust=Pó de Nióbio Bruto
 item.utilitycraft:raw_niobium_dust.tooltip=§r§o§9@UC: Ascendant Technology
 item.utilitycraft:raw_niobium=Nióbio Bruto
+tile.utilitycraft:soul_grass.name=Grama das Almas
+tile.utilitycraft:soul_tuft.name=Tufo das Almas
+tile.utilitycraft:dark_matter_liquid.name=Matéria Escura Líquida
+tile.utilitycraft:dark_matter_liquid.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:soul_riverbank.name=Margem das Almas
+tile.utilitycraft:soul_deadwood.name=Tronco Seco das Almas
+tile.utilitycraft:soul_deadwood.tooltip=§r§o§9@UC: Ascendant Technology
 item.utilitycraft:unstable_niobium=Nióbio Instável
 item.utilitycraft:conditioned_niobium=Nióbio Condicionado
 item.utilitycraft:incandescent_niobium=Nióbio Incandescente

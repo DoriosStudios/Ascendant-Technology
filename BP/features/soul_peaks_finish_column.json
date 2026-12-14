@@ -1,0 +1,13 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_finish_column"
+        },
+        "features": [
+            "utilitycraft:soul_peaks_finish",
+            "utilitycraft:soul_peaks_chorus_cleanup"
+        ],
+        "early_out": "none"
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "utilitycraft:outer_end_vegetation_rule",
+            "places_feature": "utilitycraft:outer_end_vegetation_scatter"
+        },
+        "conditions": {
+            "placement_pass": "after_surface_pass",
+            "minecraft:biome_filter": [
+                {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "the_end"
+                }
+            ]
+        },
+        "distribution": {
+            "iterations": 1,
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_end_cell_x = math.floor(v.worldx / 768); v.at_end_cell_z = math.floor(v.worldz / 256); v.at_end_x = v.worldx - v.at_end_cell_x * 768 - 384; v.at_end_z = (v.worldz - v.at_end_cell_z * 256 - 128) * 1.5; v.at_end_peaks = math.mod(math.abs(v.at_end_cell_x + v.at_end_cell_z), 2) == 1; v.at_end_vegetated = v.worldx * v.worldx + v.worldz * v.worldz > 1440000 && !v.at_end_peaks && math.abs(v.at_end_x) <= 280 && math.abs(v.at_end_z) <= 184; return 0;"
+        }
+    }
+}

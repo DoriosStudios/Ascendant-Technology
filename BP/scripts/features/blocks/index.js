@@ -4,3 +4,4 @@ import "./distributionPad.js";
 import "./resourceTanks.js";
 import "./mobMagnet.js";
 import "./mobSlasher.js";
+import "./darkMatterLiquid.js";

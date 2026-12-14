@@ -451,6 +451,30 @@
     "utilitycraft:creative_dark_matter_tank": {
         "sound": "metal"
     },
+    "utilitycraft:dark_matter_liquid": {
+        "sound": "slime"
+    },
+    "utilitycraft:soul_riverbank": {
+        "sound": "grass"
+    },
+    "utilitycraft:soul_deadwood": {
+        "sound": "stem"
+    },
+    "utilitycraft:soul_grass": {
+        "sound": "grass"
+    },
+    "utilitycraft:soul_tuft": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:corrupted_grass": {
+        "sound": "grass"
+    },
+    "utilitycraft:corrupted_log": {
+        "sound": "stem"
+    },
+    "utilitycraft:corrupted_leaves": {
+        "sound": "azalea_leaves"
+    },
     "utilitycraft:creative_cryofluid_tank": {
         "sound": "metal"
     }

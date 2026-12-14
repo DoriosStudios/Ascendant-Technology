@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_chunk"
+        },
+        "places_feature": "utilitycraft:corrupted_end_plains_gate",
+        "distribution": {
+            "iterations": "v.at_cp_index = -1; return v.at_cp_active ? 256 : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": "v.at_cp_index = v.at_cp_index + 1; return math.mod(v.at_cp_index, 16);",
+            "z": "math.floor(v.at_cp_index / 16)",
+            "y": "v.at_end_cell_x = math.floor(v.worldx / 768); v.at_end_cell_z = math.floor(v.worldz / 256); v.at_end_x = v.worldx - v.at_end_cell_x * 768 - 384; v.at_end_z = (v.worldz - v.at_end_cell_z * 256 - 128) * 1.5; v.at_cp_long = v.at_end_x / 248; v.at_cp_width = 105 + 18 * math.cos(v.at_end_x * 1.85) + 9 * math.sin(v.at_end_x * 4.1); v.at_cp_cross = (v.at_end_z - 25 * math.sin(v.at_end_x * 0.93)) / v.at_cp_width; v.at_cp_shape = v.at_cp_long * v.at_cp_long + v.at_cp_cross * v.at_cp_cross; v.at_cp_edge = 1 + 0.13 * math.sin(v.at_end_z * 3.3 + v.at_end_x * 1.7) + 0.08 * math.cos(v.at_end_z * 5.2 - v.at_end_x * 2.2); v.at_cp_height = v.at_cp_shape <= v.at_cp_edge && v.worldx * v.worldx + v.worldz * v.worldz > 1440000 ? q.heightmap(v.worldx, v.worldz) : 0; return math.max(0, v.at_cp_height - 1);"
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:sequence_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_chorus_ground"
+        },
+        "features": [
+            "utilitycraft:soul_peaks_clear_chorus",
+            "utilitycraft:soul_peaks_find_ground"
+        ]
+    }
+}

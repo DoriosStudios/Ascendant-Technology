@@ -1,0 +1,58 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:dark_matter_liquid",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:geometry": {
+                "identifier": "geometry.utilitycraft_dark_matter_liquid",
+                "culling": "utilitycraft:dark_matter_liquid"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "utilitycraft_dark_matter_liquid",
+                    "render_method": "opaque",
+                    "face_dimming": true
+                }
+            },
+            "minecraft:friction": 0.4,
+            "minecraft:collision_box": {
+                "origin": [
+                    -8,
+                    0,
+                    -8
+                ],
+                "size": [
+                    16,
+                    14,
+                    16
+                ]
+            },
+            "minecraft:selection_box": {
+                "origin": [
+                    -8,
+                    0,
+                    -8
+                ],
+                "size": [
+                    16,
+                    14,
+                    16
+                ]
+            },
+            "minecraft:light_dampening": 1,
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0.8
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 3
+            },
+            "minecraft:loot": "loot_tables/blocks/dark_matter_liquid.json",
+            "utilitycraft:dark_matter_drag": {}
+        }
+    }
+}

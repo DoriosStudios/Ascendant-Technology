@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.20",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_gate"
+        },
+        "places_feature": "utilitycraft:corrupted_end_plains_column",
+        "distribution": {
+            "iterations": "v.at_cp_height > 0 ? 1 : 0",
+            "coordinate_eval_order": "xyz",
+            "x": 0,
+            "y": 0,
+            "z": 0
+        }
+    }
+}

@@ -26,8 +26,9 @@
       "minecraft:jump.static": {},
       "minecraft:can_climb": {},
       "minecraft:behavior.float": {"priority": 0},
+      "minecraft:behavior.hurt_by_target": { "priority": 1, "alert_same_type": false },
       "minecraft:behavior.nearest_attackable_target": {
-        "priority": 1,
+        "priority": 2,
         "must_see": true,
         "must_see_forget_duration": 2,
         "within_radius": 24,

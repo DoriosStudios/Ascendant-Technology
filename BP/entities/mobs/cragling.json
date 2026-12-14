@@ -66,6 +66,7 @@
         "priority": 1,
         "speed_multiplier": 1.1
       },
+      "minecraft:behavior.hurt_by_target": { "priority": 1, "alert_same_type": false },
       "minecraft:behavior.nearest_attackable_target": {
         "priority": 2,
         "within_radius": 10,

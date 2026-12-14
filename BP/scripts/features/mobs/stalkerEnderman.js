@@ -10,6 +10,7 @@ const RAGE_DISTANCE = 3.6;
 const HIT_DISTANCE = 2.8;
 const HIT_DAMAGE = 12;
 const RUN_SPEED = 0.26;
+const RETALIATE_TICKS = 20 * 12;
 const MAX_HUNT_TICKS = 20 * 55;
 const RAD_TO_DEG = 180 / Math.PI;
 const ANGRY = "utilitycraft:stalker_angry";
@@ -52,7 +53,7 @@ function release(id) {
     const hunt = hunts.get(id);
     if (!hunt) return;
     hunts.delete(id);
-    if (stalkerByPlayer.get(hunt.player.id) === id) stalkerByPlayer.delete(hunt.player.id);
+    if (hunt.player && stalkerByPlayer.get(hunt.player.id) === id) stalkerByPlayer.delete(hunt.player.id);
     if (!hunts.size && job !== undefined) {
         system.clearRun(job);
         job = undefined;
@@ -83,7 +84,7 @@ function isStaring(player, stalker) {
     return dot >= 0.983 && clearLine(player.dimension, eye, line);
 }
 
-function facePlayer(stalker, player) {
+function faceTarget(stalker, player) {
     const line = vector(stalker.getHeadLocation(), player.getHeadLocation());
     stalker.setRotation({
         x: -Math.atan2(line.y, Math.hypot(line.x, line.z)) * RAD_TO_DEG,
@@ -148,8 +149,8 @@ function runTowards(stalker, player, distance) {
     return true;
 }
 
-function attack(hunt, now, distance, hasLine) {
-    const { stalker, player } = hunt;
+function attack(hunt, player, now, distance, hasLine) {
+    const { stalker } = hunt;
     if (hunt.strikeAt && now >= hunt.strikeAt) {
         hunt.strikeAt = 0;
         if (distance <= HIT_DISTANCE && hasLine) {
@@ -178,6 +179,25 @@ function attack(hunt, now, distance, hasLine) {
 function think(hunt, now) {
     const { stalker, player } = hunt;
     if (!stalker.isValid) return release(hunt.id);
+    if (hunt.aggressor) {
+        const target = hunt.aggressor;
+        if (now < hunt.defendUntil && canRetaliate(stalker, target)) {
+            if (target.typeId === "minecraft:player") {
+                hunt.stareSince = isStaring(target, stalker) ? (hunt.stareSince ?? now) : undefined;
+                if (hunt.stareSince !== undefined && now - hunt.stareSince >= STARE_TICKS) return vanish(hunt, true);
+            }
+            const distance = vector(stalker.location, target.location).length;
+            const sight = distance <= HIT_DISTANCE && clearLine(stalker.dimension, stalker.getHeadLocation(),
+                vector(stalker.getHeadLocation(), target.getHeadLocation()));
+            faceTarget(stalker, target);
+            return attack(hunt, target, now, distance, sight);
+        }
+        hunt.aggressor = hunt.stareSince = undefined;
+        hunt.strikeAt = hunt.poseUntil = 0;
+        stalker.setProperty(STRIKING, false);
+        stalker.setProperty(ANGRY, hunt.angry);
+        if (!player) return release(hunt.id);
+    }
     if (!isHuntable(player) || now >= hunt.expires) return vanish(hunt, false);
     const distance = vector(stalker.location, player.location).length;
     if (distance > DESPAWN_DISTANCE) return vanish(hunt, false);
@@ -185,7 +205,7 @@ function think(hunt, now) {
     const watched = isStaring(player, stalker);
     hunt.stareSince = watched ? (hunt.stareSince ?? now) : undefined;
     if (watched && now - hunt.stareSince >= STARE_TICKS) return vanish(hunt, true);
-    facePlayer(stalker, player);
+    faceTarget(stalker, player);
 
     const near = distance <= RAGE_DISTANCE + 0.5;
     const sight = near && clearLine(stalker.dimension, stalker.getHeadLocation(),
@@ -196,7 +216,7 @@ function think(hunt, now) {
         stalker.setProperty(ANGRY, true);
         stalker.dimension.playSound("mob.endermen.scream", stalker.location, { volume: 0.85, pitch: 1.25 });
     }
-    if (hunt.angry) return attack(hunt, now, distance, sight);
+    if (hunt.angry) return attack(hunt, player, now, distance, sight);
     if (!watched && now >= hunt.nextApproach) {
         approach(stalker, player, distance, false);
         hunt.nextApproach = now + 42 + Math.floor(Math.random() * 19);
@@ -239,6 +259,32 @@ function watch(stalker) {
     stalkerByPlayer.set(player.id, stalker.id);
     job ??= system.runInterval(tickHunts, THINK_TICKS);
 }
+
+// Keep the original player reservation while fighting off another attacker.
+function canRetaliate(stalker, target) {
+    if (!target?.isValid || target.id === stalker.id || target.dimension.id !== stalker.dimension.id) return false;
+    if (target.typeId === "minecraft:player" && !isHuntable(target)) return false;
+    return (target.getComponent("minecraft:health")?.currentValue ?? 0) > 0 &&
+        vector(stalker.location, target.location).length <= WATCH_DISTANCE;
+}
+
+world.afterEvents.entityHurt.subscribe(({ hurtEntity: stalker, damageSource }) => {
+    if (!stalker.isValid || stalker.typeId !== TYPE || stalker.dimension.id !== END) return;
+    const target = damageSource.damagingEntity;
+    if (!canRetaliate(stalker, target)) return;
+    const now = system.currentTick;
+    const hunt = hunts.get(stalker.id) ?? { id: stalker.id, stalker, angry: false, nextAttack: 0, nextApproach: 0 };
+    if (hunt.aggressor?.id !== target.id) {
+        hunt.stareSince = undefined;
+        hunt.strikeAt = hunt.poseUntil = 0;
+        stalker.setProperty(STRIKING, false);
+    }
+    hunt.aggressor = target;
+    hunt.defendUntil = now + RETALIATE_TICKS;
+    stalker.setProperty(ANGRY, true);
+    hunts.set(stalker.id, hunt);
+    job ??= system.runInterval(tickHunts, THINK_TICKS);
+});
 
 function queueWatch(entity) {
     if (entity?.isValid && entity.typeId === TYPE) system.run(() => watch(entity));

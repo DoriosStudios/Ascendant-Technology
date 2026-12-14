@@ -137,6 +137,7 @@ The **Bloomling**, **Cragling**, **Hushling**, **Reefling** and **Riftcaller** a
 - Added the **Pitch Lizard**, a predator that hunts players and Soul Goats.
 - Added the **Reefling**. It spawns in groups of 2–4 on Nacre Stone near water and fights back when attacked.
 - Added the **Riftcaller**, which summons Rift Seals in combat.
+- Fixed Reeflings, Hushlings, Craglings, Riftcallers and Stalker Endermen ignoring attacks from other mobs. Stalkers resume their original hunt once the threat passes.
 - Added the **Soul Goat**. Use wheat to lure and breed it.
 - Added the **Stalker Enderman**. It closes the distance when you look away. Hold its gaze to make it vanish before it gets close enough to attack.
 

@@ -72,16 +72,7 @@
       },
       "minecraft:behavior.hurt_by_target": {
         "priority": 1,
-        "alert_same_type": false,
-        "entity_types": [
-          {
-            "filters": {
-              "test": "is_family",
-              "subject": "other",
-              "value": "player"
-            }
-          }
-        ]
+        "alert_same_type": false
       },
       "minecraft:behavior.move_to_water": {
         "priority": 5,

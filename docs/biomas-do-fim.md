@@ -4,16 +4,16 @@ O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Este plano propõe uma 
 
 ## Dois recortes da geração atual
 
-![Planícies Corrompidas e Picos das Almas, simulados em volumes de 96 blocos por eixo](pics/end-recortes.jpg)
+![Floresta Corrompida e Picos das Almas, simulados em volumes de 96 blocos por eixo](pics/end-recortes.jpg)
 
 Cada volume contém 96 × 96 × 96 posições, incluindo o ar. A base de End Stone é sintética. As coordenadas abaixo alimentam as fórmulas de geração do AT. Uma seed real pode ter vazio ou outra ilha na mesma posição. A simulação usa as texturas do AT, exceto pela representação da End Stone, e aproxima o sorteio de vegetação, a distribuição de minério e a iluminação. Não inclui criaturas, construções vanilla nem atualizações de fluidos.
 
 | Recorte | Limites inclusivos | O que observar |
 | --- | --- | --- |
-| Corrupted End Plains | X 1872–1967, Y 42–137, Z 96–191 | A máscara cobre 9.012 das 9.216 colunas. A simulação posicionou 23 árvores, 894 tufos e plumas, 154 lírios e 68 orquídeas. |
+| Corrupted Forest | X 1872–1967, Y 42–137, Z 96–191 | A máscara cobre 9.012 das 9.216 colunas. A simulação posicionou 23 árvores, 894 tufos e plumas, 154 lírios e 68 orquídeas. |
 | Soul Peaks | X 4176–4271, Y 54–149, Z 80–175 | Há 1.784 colunas com gelo, 969 de grama com geada, 28 árvores secas, 774 tufos e 129 Sinos de Geada. |
 
-**Planícies.** A [regra de superfície](../BP/features/corrupted_end_plains_column.json) alterna Grama Corrompida e manchas de Terra do Fim sobre três a sete camadas de End Sand. A borda clara do recorte é End Stone. Tufos, plumas, Lírios do Crepúsculo e Orquídeas do Véu nascem nos dois tipos de superfície. Também é possível plantá-los em End Sand.
+**Floresta.** A [regra de superfície](../BP/features/corrupted_end_plains_column.json) alterna Grama Corrompida e manchas de Terra do Fim sobre três a sete camadas de End Sand. A borda clara do recorte é End Stone. Tufos, plumas, Lírios do Crepúsculo e Orquídeas do Véu nascem nos dois tipos de superfície. Também é possível plantá-los em End Sand.
 
 ![Três árvores corrompidas e as sete novas texturas](pics/corrupted-grove.jpg)
 
@@ -25,7 +25,7 @@ Conferir em chunks novos se as raízes acompanham as encostas, se as clareiras a
 
 O gelo acompanha as encostas a partir de Y 88. Uma borda azulada de duas camadas envolve faixas escuras de até quatro blocos. Nos núcleos mais frios, a partir de Y 113, há bolsas de matéria escura líquida sob três blocos de gelo. A Grama das Almas Gelada conserva o identificador `utilitycraft:soul_riverbank` para manter o habitat do Pitch Lizard, inclusive em chunks antigos. Os Sinos de Geada são mais frequentes nessa faixa. A mudança de geração afeta chunks novos.
 
-As texturas de topo usam pesos por bioma. Há seis variações nas Planícies, quatro nas Escarpas e três nos Picos. A grama com geada marca a transição para a geleira e não entra na seleção aleatória da grama comum.
+As texturas de topo usam pesos por bioma. Há seis variações na Floresta, quatro nas Escarpas e três nos Picos. A grama com geada marca a transição para a geleira e não entra na seleção aleatória da grama comum.
 
 As [Escarpas de Âmbar](bioma-escarpas-de-ambar.md) já contam com uma referência regional própria. Usar suas verificações de espaço livre como ponto de partida para ilhas suspensas.
 
@@ -86,7 +86,7 @@ Os estudos usam volumes de 96³ com materiais provisórios. O recorte define o t
 
 ## Geração e validação comuns
 
-1. Mapear as células de 768 × 256 das Planícies e dos Picos e as faixas de Âmbar. Preservar as máscaras atuais no primeiro teste. Procurar áreas restantes com suporte para os quatro primeiros ambientes e espaço vazio para o último. Medir a frequência real antes de fixar pesos.
+1. Mapear as células de 768 × 256 da Floresta e dos Picos e as faixas de Âmbar. Preservar as máscaras atuais no primeiro teste. Procurar áreas restantes com suporte para os quatro primeiros ambientes e espaço vazio para o último. Medir a frequência real antes de fixar pesos.
 2. Escolher candidatos por coordenadas com ordenação determinística. Resolver sobreposição entre vizinhos antes de colocar estruturas. Limitar os testes de chão e espaço aos candidatos. Evitar varreduras contínuas por script.
 3. Se as áreas livres forem insuficientes, comparar a cobertura com uma variante que redistribua células inteiras em chunks novos. Medir distância ao primeiro recurso, áreas cortadas e continuidade com chunks antigos antes de adotar a alteração.
 4. Validar em pelo menos três seeds, nos dois sinais de X e Z e entrando por lados opostos. Registrar tempo de geração, vazamento de fluidos, superfícies de spawn e acesso sem combate. Conferir separadamente as superfícies colocadas pelo jogador.

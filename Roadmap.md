@@ -181,11 +181,11 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 
 | Mob | Status | Encounter or next step |
 |---|---|---|
-| **Bloomling** | 🟢 Implemented | Corrupted End Plains. Interact with an Enderling Tear or Pure Enderling Tear to open its flower. |
+| **Bloomling** | 🟢 Implemented | Corrupted Forest. Interact with an Enderling Tear or Pure Enderling Tear to open its flower. |
 | **Cragling** | 🟢 Implemented | Amber Cliffs. Attacks players and seeks shade in daylight. |
 | **End Cow** | 🟢 Implemented | Natural End spawns. Drops Raw Void Steak. |
 | **End Pig** | 🟢 Implemented | Natural End spawns. |
-| **Hushling** | 🟢 Implemented | Corrupted End Plains. Freezes under a player's gaze and resumes moving when the player looks away. |
+| **Hushling** | 🟢 Implemented | Corrupted Forest. Freezes under a player's gaze and resumes moving when the player looks away. |
 | **Pitch Lizard** | 🟢 Implemented | Natural End spawns. Hunts players and Soul Goats. |
 | **Reefling** | 🟢 Implemented | Spawn egg only until Nacre Reefs have real water. Returns to water and retaliates when hurt. |
 | **Riftcaller** | 🟢 Implemented | Amber Cliffs terraces. Summons Rift Seals in combat. |
@@ -212,7 +212,7 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 
 - The four rules use the End biome tag and surface blocks. Matching player-placed surfaces can also qualify. Hostile encounters require Easy or higher. Weights are relative selection values.
 - Natural Riftcallers need footing around the spawn and at least two ways off the immediate platform. Check each spawn once. Preserve command and egg placement.
-- End Cows and End Pigs share the plains. Soul Goats occupy summits and Pitch Lizards hunt on frosted grass beside glaciers. Keep Stalker Endermen rare across the End.
+- End Cows and End Pigs share the forest. Soul Goats occupy summits and Pitch Lizards hunt on frosted grass beside glaciers. Keep Stalker Endermen rare across the End.
 - Reserve natural Reefling groups for Nacre Reefs. Test groups of 2–4 on Nacre Stone within six blocks of water, with weight 14 and a surface cap of 8. Liquid Dark Matter cannot serve as the water source.
 - Compare encounters in multiple seeds and at different simulation distances. Check Hushling visibility through trees, Cragling attacks on slopes and Riftcaller seal evasion near cliffs.
 
@@ -224,7 +224,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 
 | Biome | Status | Terrain | Resource and use |
 |---|---|---|---|
-| **Corrupted End Plains** | 🟢 Implemented | Rooted violet trees, hanging vines and flowering clearings on Corrupted Grass and End Dirt over End Sand | Corrupted Fiber for grapples and filters |
+| **Corrupted Forest** | 🟢 Implemented | Rooted violet trees, hanging vines and flowering clearings on Corrupted Grass and End Dirt over End Sand | Corrupted Fiber for grapples and filters |
 | **Soul Peaks** | 🟢 Implemented | Teal ridges, Dark Matter glaciers, Frostbells, deadwood and dense Niobium | Collect Liquid Dark Matter for industry |
 | **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
 | **Nacre Reefs** | ⚪ Proposed | Pearl and coral basins, shallow water channels and colonies | End Nacre for the Cryo Reservoir |
@@ -237,7 +237,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 
 Keep the seven eras. Every environmental material must have a use and a route independent of combat. Visiting all eight regions stays optional. No new mandatory Singularities. Test these numbers before adopting them.
 
-- **Corrupted End Plains** — Shear leaves for fiber or break normally for decoration. Four leaves make one sapling or four fibers in the Residue Processor. Grow saplings on Corrupted Grass and add explicit Genetic Seed Synthesizer support. Reserve fiber for the Grapple and Particle Condenser cartridges.
+- **Corrupted Forest** — Shear leaves for fiber or break normally for decoration. Four leaves make one sapling or four fibers in the Residue Processor. Grow saplings on Corrupted Grass and add explicit Genetic Seed Synthesizer support. Reserve fiber for the Grapple and Particle Condenser cartridges.
 - **Soul Peaks** — Tap liquid pockets beneath thick ice. Consume one liquid block per 1,000 mB collected into an existing capsule, up to 8,000 mB. Test against the renewable Void Essence route (100 mB plus a bottle and Crushed Endstone yields essence worth 500 mB). Consider optional Pitch Lizard drops. Keep Niobium available outside the peaks.
 - **Amber Cliffs** — Replace the current self-drop with one raw Sunamber per ore unless mined with Silk Touch. Press four into one Sunamber Lens in either press. Allow raw duplication after discovery. Use lenses in the Probe and future Aurora's Lance optics. Keep existing laser recipes intact.
 - **Nacre Reefs** — Harvest one Nacre from a mature colony without destroying its base. Move the base by breaking it. One colony and four Nacres produce two colonies. Grow on the correct substrate beside water. Target one Nacre per minute and reset age on Verdant Cultivator harvest. Deliver colonies, Reefling spawns and the Cryo Reservoir together.
@@ -257,7 +257,7 @@ Keep the seven eras. Every environmental material must have a use and a route in
 - Expand Corrupted Wood, Emberwood and Soul Deadwood into stripped logs, wood, planks, stairs, slabs, fences, gates, trapdoors and doors. Propagate the first two, evaluate Deadwood duplication and include Emberwood in Wood Singularity equivalents.
 - Extend Duskstone, Amber and Banded Shale, Nacre Stone, Crystalstone, Vitrified Stone, Pale Stone and Fractured Stone with polished, brick, chiseled, stair, slab and wall variants. Use pillars and tiles selectively.
 - Reuse existing casings, glass, ports and panels. Consider Tungsten refractories, Niobium panels and Kyarium lighting.
-- Place an Abandoned Research Facility in Aetherium Fields or Corrupted End Plains, a Broken Containment Vault and Extinct Creature Remains in Soul Peaks, and Solar Obelisks in Amber Cliffs. Reward exploration with materials, damaged components and clues about Aetherium. Keep advanced machines craftable through normal progression.
+- Place an Abandoned Research Facility in Aetherium Fields or Corrupted Forest, a Broken Containment Vault and Extinct Creature Remains in Soul Peaks, and Solar Obelisks in Amber Cliffs. Reward exploration with materials, damaged components and clues about Aetherium. Keep advanced machines craftable through normal progression.
 
 ---
 
@@ -864,7 +864,7 @@ The consolidated plan is a design proposal. New recipes, rates and post-Kyarium 
 | Phase | Scope | Acceptance check |
 |---|---|---|
 | A — Industrial progression | Recipes, Duplicator, compression, Matrix and power | Craft the first ingot without cycles or free matter. |
-| B — Existing End | Corrupted End Plains, Soul Peaks and Amber Cliffs | Each expedition yields something useful with or without mobs. |
+| B — Existing End | Corrupted Forest, Soul Peaks and Amber Cliffs | Each expedition yields something useful with or without mobs. |
 | C — Field equipment | Probe, Grapple, Power Cell and recharge | Test persistence, collisions, fall risk, multiplayer, controller, keyboard and touch. |
 | D — New environments | Nacre Reefs first, then Fields, Barrens, Wastes and Expanse | Validate terrain, wildlife, resource renewal and industrial applications together. |
 | E — Post-Kyarium | Replication, generators, Condenser and Phasers | Measure the production gain after the first ingot. |

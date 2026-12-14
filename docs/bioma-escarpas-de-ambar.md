@@ -4,7 +4,7 @@ Regiões de ilhas ocres no Fim externo. Os bosques de Braseiras e as grandes mes
 
 ## Geração regional
 
-A regra `amber_cliffs_region_rule` usa a grade de 768 × 256 do Fim externo. Seleciona a faixa livre do lado das Planícies Corrompidas, entre o limite da célula e o início da cobertura vegetal. O centro de referência precisa estar a mais de 1.500 blocos da origem.
+A regra `amber_cliffs_region_rule` usa a grade de 768 × 256 do Fim externo. Seleciona a faixa livre do lado da Floresta Corrompida, entre o limite da célula e o início da cobertura vegetal. O centro de referência precisa estar a mais de 1.500 blocos da origem.
 
 Em espaço livre, são 17 formações numa área de 95 × 223 blocos. A posição, a inversão do traçado e a altura são calculadas a partir das coordenadas da região. A orientação das estruturas varia. Os níveis de referência das extremidades diferem em 48 blocos. A altura de cada ponto de pouso depende do relevo local.
 

@@ -116,7 +116,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 - Added **Amber Cliffs** to the outer End. Look for one or two large central islands and nine smaller launch platforms among up to 17 formations.
 - Step on a **Skybell** or interact with it for two seconds of Levitation XIII followed by eight seconds of Slow Falling. Sneak to avoid launching.
-- Added **Corrupted End Plains** with three large tree shapes, exposed roots and hanging vines. Corrupted Tufts, Corrupted Plumes, Dusk Lilies and Veil Orchids grow on Corrupted Grass and patches of End Dirt above End Sand.
+- Added **Corrupted Forest** with three large tree shapes, exposed roots and hanging vines. Corrupted Tufts, Corrupted Plumes, Dusk Lilies and Veil Orchids grow on Corrupted Grass and patches of End Dirt above End Sand.
 - Updated corrupted tree bark, leaves and Soul Tufts. Corrupted Grass now has six surface textures, Amber Grass has four and Soul Grass has three.
 - Added **End Niobium Ore** and **Dense End Niobium Ore** in the outer End.
 - Added **Soul Peaks** with irregular ridges, Dark Matter Ice, Frostbells and deadwood groves. Pitch Lizards hunt on Frosted Soul Grass along glacier edges.

@@ -1,0 +1,57 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_plume",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:collision_box": false,
+            "minecraft:selection_box": {
+                "origin": [
+                    -5,
+                    0,
+                    -5
+                ],
+                "size": [
+                    10,
+                    15,
+                    10
+                ]
+            },
+            "minecraft:geometry": "geometry.utilitycraft_soul_tuft",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "utilitycraft_corrupted_plume",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": false,
+                    "face_dimming": false
+                }
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0.1
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 0
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:loot": "loot_tables/blocks/corrupted_plume.json",
+            "minecraft:placement_filter": {
+                "conditions": [
+                    {
+                        "allowed_faces": [
+                            "up"
+                        ],
+                        "block_filter": [
+                            "utilitycraft:corrupted_grass",
+                            "utilitycraft:end_dirt",
+                            "utilitycraft:end_sand"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

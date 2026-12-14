@@ -885,6 +885,13 @@ tile.utilitycraft:aetherium_storage_cell.tooltip=§r§7- 存储容量: §f6400 K
 item.utilitycraft:aetherium_storage_part=以太存储组件
 tile.utilitycraft:aetherium_storage_part.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:end_sand.name=末地沙
+tile.utilitycraft:corrupted_tuft.name=腐化草丛
+tile.utilitycraft:corrupted_plume.name=腐化羽草
+tile.utilitycraft:dusk_lily.name=暮色百合
+tile.utilitycraft:veil_orchid.name=帷幕兰
+tile.utilitycraft:corrupted_vine.name=腐化藤蔓
+tile.utilitycraft:end_dirt.name=末地泥土
+tile.utilitycraft:corrupted_roots.name=腐化根须
 tile.utilitycraft:corrupted_grass.name=腐化草方块
 tile.utilitycraft:end_sand.tooltip=§r§o§9@UC: Ascendant Technology
 

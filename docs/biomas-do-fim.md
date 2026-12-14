@@ -6,14 +6,20 @@ O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Este plano propõe uma 
 
 ![Planícies Corrompidas e Picos das Almas, simulados em volumes de 96 blocos por eixo](pics/end-recortes.jpg)
 
-Cada volume contém 96 × 96 × 96 posições, incluindo o ar. A base de End Stone é sintética. As coordenadas abaixo alimentam as fórmulas de geração do AT. Uma seed real pode ter vazio ou outra ilha na mesma posição. A simulação usa as texturas do AT, exceto pela representação da End Stone, e aproxima o sorteio de vegetação, o formato das copas, a distribuição de minério e a iluminação. Não inclui criaturas, construções vanilla nem atualizações de fluidos.
+Cada volume contém 96 × 96 × 96 posições, incluindo o ar. A base de End Stone é sintética. As coordenadas abaixo alimentam as fórmulas de geração do AT. Uma seed real pode ter vazio ou outra ilha na mesma posição. A simulação usa as texturas do AT, exceto pela representação da End Stone, e aproxima o sorteio de vegetação, a distribuição de minério e a iluminação. Não inclui criaturas, construções vanilla nem atualizações de fluidos.
 
 | Recorte | Limites inclusivos | O que observar |
 | --- | --- | --- |
-| Corrupted End Plains | X 1872–1967, Y 42–137, Z 96–191 | A máscara cobre 9.012 das 9.216 colunas. A simulação posicionou 43 árvores e 96 arbustos. |
+| Corrupted End Plains | X 1872–1967, Y 42–137, Z 96–191 | A máscara cobre 9.012 das 9.216 colunas. A simulação posicionou 23 árvores, 894 tufos e plumas, 154 lírios e 68 orquídeas. |
 | Soul Peaks | X 4176–4271, Y 54–149, Z 80–175 | Há 1.784 colunas com gelo, 969 de grama com geada, 28 árvores secas, 774 tufos e 129 Sinos de Geada. |
 
-**Planícies.** A [regra de superfície](../BP/features/corrupted_end_plains_column.json) cobre a End Stone com Corrupted Grass e tenta substituir de três a sete camadas inferiores por End Sand. Neste trecho a borda clara é End Stone. Para produzir as clareiras de areia descritas no Roadmap, testar pequenas áreas de End Sand exposta dentro da máscara. Medir quanto espaço sobra para árvores e arbustos, que exigem Corrupted Grass.
+**Planícies.** A [regra de superfície](../BP/features/corrupted_end_plains_column.json) alterna Grama Corrompida e manchas de Terra do Fim sobre três a sete camadas de End Sand. A borda clara do recorte é End Stone. Tufos, plumas, Lírios do Crepúsculo e Orquídeas do Véu nascem nos dois tipos de superfície. Também é possível plantá-los em End Sand.
+
+![Três árvores corrompidas e as sete novas texturas](pics/corrupted-grove.jpg)
+
+Os [três modelos](../BP/features/corrupted_end_plains_crowns.json) têm tronco 2 × 2, raízes que penetram uma camada abaixo da superfície e trepadeiras penduradas nas folhas. O Manto tem a copa larga, a Agulha cresce em andares e a Bifurcada abre os galhos em duas direções. As medidas incluem as raízes. A geração escolhe uma das quatro orientações e procura Grama Corrompida com até dois blocos de desnível a cinco blocos do tronco nos quatro pontos cardeais.
+
+Conferir em chunks novos se as raízes acompanham as encostas, se as clareiras ainda permitem o surgimento dos animais e se as trepadeiras perdem o suporte ao quebrar a folha. Árvores existentes permanecem como foram geradas.
 
 **Picos.** A [preparação do relevo](../BP/features/soul_peaks_prepare.json) combina dobras, depressões e patamares com o apoio da ilha. O recorte pressupõe apoio contínuo nas quatro direções. A base continua sendo End Sand. Entre a areia e a grama há até quatro camadas de Duskstone. As árvores secas se concentram em bosques, com clareiras entre eles.
 

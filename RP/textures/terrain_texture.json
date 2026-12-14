@@ -221,6 +221,27 @@
         "utilitycraft_soul_tuft": {
             "textures": "textures/blocks/nature/soul_tuft"
         },
+        "utilitycraft_corrupted_tuft": {
+            "textures": "textures/blocks/nature/corrupted_tuft"
+        },
+        "utilitycraft_corrupted_plume": {
+            "textures": "textures/blocks/nature/corrupted_plume"
+        },
+        "utilitycraft_dusk_lily": {
+            "textures": "textures/blocks/nature/dusk_lily"
+        },
+        "utilitycraft_veil_orchid": {
+            "textures": "textures/blocks/nature/veil_orchid"
+        },
+        "utilitycraft_corrupted_vine": {
+            "textures": "textures/blocks/nature/corrupted_vine"
+        },
+        "utilitycraft_end_dirt": {
+            "textures": "textures/blocks/nature/end_dirt"
+        },
+        "utilitycraft_corrupted_roots": {
+            "textures": "textures/blocks/nature/corrupted_roots"
+        },
         "utilitycraft_corrupted_log": {
             "textures": "textures/blocks/nature/corrupted_log"
         },

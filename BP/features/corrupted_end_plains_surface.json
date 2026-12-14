@@ -1,0 +1,13 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_surface"
+        },
+        "features": [
+            "utilitycraft:corrupted_end_plains_grass_gate",
+            "utilitycraft:corrupted_end_plains_dirt_gate"
+        ],
+        "early_out": "first_success"
+    }
+}

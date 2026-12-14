@@ -5,7 +5,7 @@
             "identifier": "utilitycraft:corrupted_end_plains_column"
         },
         "features": [
-            "utilitycraft:corrupted_end_plains_grass",
+            "utilitycraft:corrupted_end_plains_surface",
             "utilitycraft:corrupted_end_plains_sand_layers"
         ]
     }

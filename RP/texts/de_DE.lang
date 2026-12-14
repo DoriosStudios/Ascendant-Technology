@@ -1098,6 +1098,13 @@ tile.utilitycraft:aetherium_storage_cell.tooltip=§r§7- Speicher: §f6400 KB (6
 item.utilitycraft:aetherium_storage_part=Aetherium-Speicherkomponente
 tile.utilitycraft:aetherium_storage_part.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:end_sand.name=Endsand
+tile.utilitycraft:corrupted_tuft.name=Verdorbenes Grasbüschel
+tile.utilitycraft:corrupted_plume.name=Verdorbenes Federgras
+tile.utilitycraft:dusk_lily.name=Dämmerlilie
+tile.utilitycraft:veil_orchid.name=Schleierorchidee
+tile.utilitycraft:corrupted_vine.name=Verdorbene Ranke
+tile.utilitycraft:end_dirt.name=Enderde
+tile.utilitycraft:corrupted_roots.name=Verdorbene Wurzeln
 tile.utilitycraft:corrupted_grass.name=Verderbtes Gras
 tile.utilitycraft:end_sand.tooltip=§r§o§9@UC: Ascendant Technology
 

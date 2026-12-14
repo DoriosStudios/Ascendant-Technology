@@ -563,8 +563,29 @@
     "utilitycraft:soul_tuft": {
         "sound": "azalea_leaves"
     },
+    "utilitycraft:corrupted_tuft": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:corrupted_plume": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:dusk_lily": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:veil_orchid": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:corrupted_vine": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:end_dirt": {
+        "sound": "gravel"
+    },
     "utilitycraft:corrupted_grass": {
         "sound": "grass"
+    },
+    "utilitycraft:corrupted_roots": {
+        "sound": "stem"
     },
     "utilitycraft:corrupted_log": {
         "sound": "stem"

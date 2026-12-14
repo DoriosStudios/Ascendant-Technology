@@ -885,6 +885,13 @@ tile.utilitycraft:aetherium_storage_cell.tooltip=§r§7- ストレージ: §f640
 item.utilitycraft:aetherium_storage_part=エーテリウムストレージ部品
 tile.utilitycraft:aetherium_storage_part.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:end_sand.name=エンドの砂
+tile.utilitycraft:corrupted_tuft.name=侵食された草むら
+tile.utilitycraft:corrupted_plume.name=侵食されたススキ
+tile.utilitycraft:dusk_lily.name=黄昏のユリ
+tile.utilitycraft:veil_orchid.name=帳のラン
+tile.utilitycraft:corrupted_vine.name=侵食されたツタ
+tile.utilitycraft:end_dirt.name=エンドの土
+tile.utilitycraft:corrupted_roots.name=侵食された根
 tile.utilitycraft:corrupted_grass.name=腐敗した草ブロック
 tile.utilitycraft:end_sand.tooltip=§r§o§9@UC: Ascendant Technology
 

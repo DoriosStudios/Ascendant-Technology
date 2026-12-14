@@ -1,0 +1,14 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:single_block_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_root_bed"
+        },
+        "places_block": "utilitycraft:end_dirt",
+        "enforce_placement_rules": false,
+        "enforce_survivability_rules": false,
+        "may_replace": [
+            "utilitycraft:corrupted_grass"
+        ]
+    }
+}

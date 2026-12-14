@@ -885,6 +885,13 @@ tile.utilitycraft:aetherium_storage_cell.tooltip=§r§7- Хранилище: §f
 item.utilitycraft:aetherium_storage_part=Компонент хранения Эфириума
 tile.utilitycraft:aetherium_storage_part.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:end_sand.name=Песок Края
+tile.utilitycraft:corrupted_tuft.name=Пучок искажённой травы
+tile.utilitycraft:corrupted_plume.name=Искажённый ковыль
+tile.utilitycraft:dusk_lily.name=Сумеречная лилия
+tile.utilitycraft:veil_orchid.name=Орхидея завесы
+tile.utilitycraft:corrupted_vine.name=Искажённая лиана
+tile.utilitycraft:end_dirt.name=Земля Края
+tile.utilitycraft:corrupted_roots.name=Искажённые корни
 tile.utilitycraft:corrupted_grass.name=Искажённая трава
 tile.utilitycraft:end_sand.tooltip=§r§o§9@UC: Ascendant Technology
 

@@ -886,6 +886,13 @@ tile.utilitycraft:aetherium_storage_cell.tooltip=§r§7- Stockage: §f6400 KB (6
 item.utilitycraft:aetherium_storage_part=Composant de stockage d’Aetherium
 tile.utilitycraft:aetherium_storage_part.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:end_sand.name=Sable de l’End
+tile.utilitycraft:corrupted_tuft.name=Touffe corrompue
+tile.utilitycraft:corrupted_plume.name=Plumeau corrompu
+tile.utilitycraft:dusk_lily.name=Lys du crépuscule
+tile.utilitycraft:veil_orchid.name=Orchidée du voile
+tile.utilitycraft:corrupted_vine.name=Liane corrompue
+tile.utilitycraft:end_dirt.name=Terre de l’End
+tile.utilitycraft:corrupted_roots.name=Racines corrompues
 tile.utilitycraft:corrupted_grass.name=Herbe corrompue
 tile.utilitycraft:end_sand.tooltip=§r§o§9@UC: Ascendant Technology
 

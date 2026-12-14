@@ -7,10 +7,15 @@
         "places_block": "utilitycraft:corrupted_leaves",
         "enforce_placement_rules": false,
         "enforce_survivability_rules": false,
-        "may_replace": ["minecraft:air"],
+        "may_replace": [
+            "minecraft:air"
+        ],
         "may_attach_to": {
             "min_sides_must_attach": 1,
-            "bottom": ["utilitycraft:corrupted_grass"]
+            "bottom": [
+                "utilitycraft:corrupted_grass",
+                "utilitycraft:end_dirt"
+            ]
         }
     }
 }

@@ -224,7 +224,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 
 | Biome | Status | Terrain | Resource and use |
 |---|---|---|---|
-| **Corrupted End Plains** | 🟢 Implemented | Violet groves, Corrupted Grass and End sand clearings | Corrupted Fiber for grapples and filters |
+| **Corrupted End Plains** | 🟢 Implemented | Rooted violet trees, hanging vines and flowering clearings on Corrupted Grass and End Dirt over End Sand | Corrupted Fiber for grapples and filters |
 | **Soul Peaks** | 🟢 Implemented | Teal ridges, Dark Matter glaciers, Frostbells, deadwood and dense Niobium | Collect Liquid Dark Matter for industry |
 | **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
 | **Nacre Reefs** | ⚪ Proposed | Pearl and coral basins, shallow water channels and colonies | End Nacre for the Cryo Reservoir |

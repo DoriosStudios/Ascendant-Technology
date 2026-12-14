@@ -1,0 +1,27 @@
+{
+    "format_version": "1.26.30",
+    "minecraft:structure_template_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_tree_mantle"
+        },
+        "structure_name": "utilitycraft:corrupted_tree_mantle",
+        "adjustment_radius": 0,
+        "facing_direction": "random",
+        "rotate_around_center": true,
+        "constraints": {
+            "block_intersection": {
+                "block_allowlist": [
+                    "minecraft:air",
+                    "utilitycraft:end_dirt",
+                    "utilitycraft:corrupted_grass",
+                    "utilitycraft:end_sand",
+                    "utilitycraft:corrupted_tuft",
+                    "utilitycraft:corrupted_plume",
+                    "utilitycraft:dusk_lily",
+                    "utilitycraft:veil_orchid"
+                ],
+                "only_check_intersection_for_motion_blocking_blocks": false
+            }
+        }
+    }
+}

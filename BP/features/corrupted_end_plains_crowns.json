@@ -1,0 +1,22 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_crowns"
+        },
+        "features": [
+            [
+                "utilitycraft:corrupted_tree_mantle",
+                4
+            ],
+            [
+                "utilitycraft:corrupted_tree_spire",
+                3
+            ],
+            [
+                "utilitycraft:corrupted_tree_fork",
+                3
+            ]
+        ]
+    }
+}

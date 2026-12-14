@@ -6,7 +6,7 @@
         },
         "places_feature": "utilitycraft:corrupted_end_plains_vegetation",
         "distribution": {
-            "iterations": "v.at_end_vegetated ? 4 : 0",
+            "iterations": "v.at_end_vegetated ? 47 : 0",
             "coordinate_eval_order": "xzy",
             "x": {
                 "distribution": "uniform",

@@ -1145,6 +1145,13 @@ tile.utilitycraft:aetherium_storage_cell.tooltip=§r§7- Almacenamiento: §f6400
 item.utilitycraft:aetherium_storage_part=Componente de Almacenamiento de Aetherium
 tile.utilitycraft:aetherium_storage_part.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:end_sand.name=Arena del End
+tile.utilitycraft:corrupted_tuft.name=Mata corrupta
+tile.utilitycraft:corrupted_plume.name=Plumero corrupto
+tile.utilitycraft:dusk_lily.name=Lirio del ocaso
+tile.utilitycraft:veil_orchid.name=Orquídea del velo
+tile.utilitycraft:corrupted_vine.name=Enredadera corrupta
+tile.utilitycraft:end_dirt.name=Tierra del End
+tile.utilitycraft:corrupted_roots.name=Raíces corruptas
 tile.utilitycraft:corrupted_grass.name=Pasto corrompido
 tile.utilitycraft:end_sand.tooltip=§r§o§9@UC: Ascendant Technology
 

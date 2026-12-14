@@ -179,11 +179,17 @@ This prevents infinite energy loops and maintains game balance.
 
 ### Fuel Types Comparison
 
-| Fuel | Duration | Power | Effectiveness | Speed/Fuel | Efficiency Cost | Use Case |
-|------|----------|-------|---------------|------------|-----------------|----------|
-| **Titanium** | 500 ticks | 1.0 | 1.25× | +0.438 | -25% | Balanced, long-lasting |
-| **Copper Ingot** | 400 ticks | 0.5 | 2.0× | +0.350 | -50% | High efficiency, lower power |
-| **Energized Iron** | 50 ticks | 3.0 | 1.5× | +1.575 | -75% | Maximum burst power |
+| Fuel | Duration (tower cycles) | Power | Effectiveness | Overclock level with one active slot |
+|------|-------------------------|-------|---------------|--------------------------------------|
+| **Titanium** | 500 | 1.0 | 1.25× | 1.25 |
+| **Copper Ingot** | 400 | 0.5 | 2.0× | 1.0 |
+| **Energized Iron** | 50 | 3.0 | 1.5× | 4.5 |
+| **Niobium** | 600 | 4.0 | 2.25× | 9.0 |
+| **Unstable Niobium** | 720 | 5.0 | 2.5× | 12.5 |
+
+The tower sums active fuel power, multiplies it by the highest active effectiveness, and caps the resulting level at 100. Eight active slots of Unstable Niobium reach that cap while the tower has enough energy.
+
+The tower also accepts compact blocks of Titanium, Copper, Energized Iron, and Niobium. Each block burns for nine times as many tower cycles as its ingot, with the same power and effectiveness per cycle.
 
 ### Fuel Mixing Strategies
 

@@ -123,6 +123,21 @@
                     },
                     {
                         "group_identifier": {
+                            "icon": "utilitycraft:basic_decay_generator",
+                            "name": "at:itemGroup.name.decay_generators"
+                        },
+                        "items": [
+                            "utilitycraft:basic_decay_generator",
+                            "utilitycraft:advanced_decay_generator",
+                            "utilitycraft:expert_decay_generator",
+                            "utilitycraft:ultimate_decay_generator",
+                            "utilitycraft:absolute_decay_generator",
+                            "utilitycraft:pure_decay_generator",
+                            "utilitycraft:kyarium_decay_generator"
+                        ]
+                    },
+                    {
+                        "group_identifier": {
                             "icon": "utilitycraft:compressed_titanium_block",
                             "name": "at:itemGroup.name.compressed_blocks"
                         },

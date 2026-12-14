@@ -3959,6 +3959,22 @@ tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- Matéria escura — 
 tile.utilitycraft:creative_cryofluid_tank.name=Tanque criativo de Cryofluid
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- Cryofluid — Infinito\n§o§9@UC: Ascendant Technology
 
+entity.utilitycraft:decay_generator.name=Gerador de Decaimento
+at:itemGroup.name.decay_generators=Geradores de Decaimento
+tile.utilitycraft:basic_decay_generator.name=Gerador de Decaimento Básico
+tile.utilitycraft:advanced_decay_generator.name=Gerador de Decaimento Avançado
+tile.utilitycraft:expert_decay_generator.name=Gerador de Decaimento Especialista
+tile.utilitycraft:ultimate_decay_generator.name=Gerador de Decaimento Supremo
+tile.utilitycraft:absolute_decay_generator.name=Gerador de Decaimento Absoluto
+tile.utilitycraft:pure_decay_generator.name=Gerador de Decaimento Puro
+tile.utilitycraft:kyarium_decay_generator.name=Gerador de Decaimento de Kyarium
+ui.ascendant:decay_generator.tier=Tier
+ui.ascendant:decay_generator.source=Fonte
+ui.ascendant:decay_generator.generation=Geração / disponível
+ui.ascendant:decay_generator.exporting=Enviando
+ui.ascendant:decay_generator.buffer=Reserva de energia
+ui.ascendant:decay_generator.info=Coloque o gerador sobre um bloco-fonte. Ferro Energizado requer Avançado, Aetherium requer Absoluto e Nióbio ou Urânio requer Puro. Conecte um cabo de energia para enviar a produção.
+
 at:itemGroup.name.singularities=Singularidades
 item.utilitycraft:cobblestone_singularity=Singularidade de Pedregulho
 item.utilitycraft:deepslate_singularity=Singularidade de Ardosiabissal

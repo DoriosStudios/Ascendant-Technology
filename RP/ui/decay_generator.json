@@ -1,0 +1,330 @@
+{
+    "namespace": "decay_generator",
+    "decay_generator_top": {
+        "type": "collection_panel",
+        "anchor_from": "center",
+        "anchor_to": "center",
+        "size": [
+            180,
+            72
+        ],
+        "offset": [
+            0,
+            -40
+        ],
+        "collection_name": "container_items",
+        "$item_collection_name": "container_items",
+        "controls": [
+            {
+                "machine_name@uc.machine_name": {}
+            },
+            {
+                "machine_screen": {
+                    "type": "image",
+                    "texture": "textures/ui/decay_generator/panel",
+                    "size": [
+                        174,
+                        56
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        3,
+                        13
+                    ],
+                    "layer": 0
+                }
+            },
+            {
+                "extractor": {
+                    "type": "image",
+                    "texture": "textures/ui/decay_generator/extractor",
+                    "size": [
+                        32,
+                        42
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        11,
+                        20
+                    ],
+                    "layer": 1
+                }
+            },
+            {
+                "tier_caption": {
+                    "type": "label",
+                    "text": "ui.ascendant:decay_generator.tier",
+                    "localize": true,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        49,
+                        17
+                    ],
+                    "size": [
+                        59,
+                        10
+                    ],
+                    "font_scale_factor": 0.52,
+                    "color": [
+                        0.59,
+                        0.74,
+                        0.79
+                    ],
+                    "layer": 2
+                }
+            },
+            {
+                "tier_value@uc.text_label": {
+                    "collection_index": 1,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        109,
+                        17
+                    ],
+                    "size": [
+                        65,
+                        10
+                    ],
+                    "$text_scale": 0.53,
+                    "layer": 2
+                }
+            },
+            {
+                "source_caption": {
+                    "type": "label",
+                    "text": "ui.ascendant:decay_generator.source",
+                    "localize": true,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        49,
+                        27
+                    ],
+                    "size": [
+                        59,
+                        10
+                    ],
+                    "font_scale_factor": 0.52,
+                    "color": [
+                        0.59,
+                        0.74,
+                        0.79
+                    ],
+                    "layer": 2
+                }
+            },
+            {
+                "source_value@uc.text_label": {
+                    "collection_index": 2,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        109,
+                        27
+                    ],
+                    "size": [
+                        65,
+                        10
+                    ],
+                    "$text_scale": 0.53,
+                    "layer": 2
+                }
+            },
+            {
+                "generation_caption": {
+                    "type": "label",
+                    "text": "ui.ascendant:decay_generator.generation",
+                    "localize": true,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        49,
+                        37
+                    ],
+                    "size": [
+                        59,
+                        10
+                    ],
+                    "font_scale_factor": 0.52,
+                    "color": [
+                        0.59,
+                        0.74,
+                        0.79
+                    ],
+                    "layer": 2
+                }
+            },
+            {
+                "generation_value@uc.text_label": {
+                    "collection_index": 3,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        109,
+                        37
+                    ],
+                    "size": [
+                        65,
+                        10
+                    ],
+                    "$text_scale": 0.53,
+                    "layer": 2
+                }
+            },
+            {
+                "exporting_caption": {
+                    "type": "label",
+                    "text": "ui.ascendant:decay_generator.exporting",
+                    "localize": true,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        49,
+                        47
+                    ],
+                    "size": [
+                        59,
+                        10
+                    ],
+                    "font_scale_factor": 0.52,
+                    "color": [
+                        0.59,
+                        0.74,
+                        0.79
+                    ],
+                    "layer": 2
+                }
+            },
+            {
+                "exporting_value@uc.text_label": {
+                    "collection_index": 4,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        109,
+                        47
+                    ],
+                    "size": [
+                        65,
+                        10
+                    ],
+                    "$text_scale": 0.53,
+                    "layer": 2
+                }
+            },
+            {
+                "buffer_caption": {
+                    "type": "label",
+                    "text": "ui.ascendant:decay_generator.buffer",
+                    "localize": true,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        49,
+                        57
+                    ],
+                    "size": [
+                        59,
+                        10
+                    ],
+                    "font_scale_factor": 0.52,
+                    "color": [
+                        0.59,
+                        0.74,
+                        0.79
+                    ],
+                    "layer": 2
+                }
+            },
+            {
+                "buffer_value@uc.text_label": {
+                    "collection_index": 5,
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        109,
+                        57
+                    ],
+                    "size": [
+                        65,
+                        10
+                    ],
+                    "$text_scale": 0.53,
+                    "layer": 2
+                }
+            },
+            {
+                "info_tab@at_common.machine_info_tab": {
+                    "$info_description": "ui.ascendant:decay_generator.info",
+                    "$info_panel_size": [
+                        120,
+                        134
+                    ],
+                    "$info_panel_offset": [
+                        10,
+                        7
+                    ]
+                }
+            }
+        ]
+    },
+    "utility_panel": {
+        "type": "panel",
+        "controls": [
+            {
+                "container_gamepad_helpers@common.container_gamepad_helpers": {}
+            },
+            {
+                "flying_item_renderer@common.flying_item_renderer": {
+                    "layer": 40
+                }
+            },
+            {
+                "selected_item_details_factory@common.selected_item_details_factory": {}
+            },
+            {
+                "item_lock_notification_factory@common.item_lock_notification_factory": {}
+            },
+            {
+                "root_panel@common.root_panel": {
+                    "layer": 1,
+                    "controls": [
+                        {
+                            "common_panel@common.common_panel": {}
+                        },
+                        {
+                            "chest_panel": {
+                                "type": "panel",
+                                "layer": 5,
+                                "controls": [
+                                    {
+                                        "decay_generator_top@decay_generator.decay_generator_top": {}
+                                    },
+                                    {
+                                        "inventory_panel_bottom_half_with_label@common.inventory_panel_bottom_half_with_label": {}
+                                    },
+                                    {
+                                        "hotbar_grid@common.hotbar_grid_template": {}
+                                    },
+                                    {
+                                        "inventory_take_progress_icon_button@common.inventory_take_progress_icon_button": {}
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+                        },
+                        {
+                            "gamepad_cursor@common.gamepad_cursor_button": {}
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

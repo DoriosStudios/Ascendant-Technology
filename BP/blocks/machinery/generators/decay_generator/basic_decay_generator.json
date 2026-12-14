@@ -1,0 +1,135 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:basic_decay_generator",
+            "menu_category": {
+                "category": "construction",
+                "group": "at:itemGroup.name.decay_generators"
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": [
+                        "minecraft:cardinal_direction"
+                    ],
+                    "y_rotation_offset": 180
+                }
+            },
+            "states": {
+                "utilitycraft:has_selection": [
+                    true,
+                    false
+                ],
+                "utilitycraft:on": [
+                    false,
+                    true
+                ]
+            }
+        },
+        "components": {
+            "utilitycraft:decay_generator": {
+                "tier": 0
+            },
+            "minecraft:geometry": "geometry.utilitycraft_decay_generator",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "utilitycraft_basic_decay_generator_off",
+                    "render_method": "opaque"
+                }
+            },
+            "minecraft:tick": {
+                "interval_range": [
+                    4,
+                    4
+                ]
+            },
+            "minecraft:collision_box": {
+                "origin": [
+                    -8,
+                    0,
+                    -8
+                ],
+                "size": [
+                    16,
+                    16,
+                    16
+                ]
+            },
+            "minecraft:selection_box": {
+                "origin": [
+                    -8,
+                    0,
+                    -8
+                ],
+                "size": [
+                    16,
+                    16,
+                    16
+                ]
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 2
+            },
+            "minecraft:destructible_by_explosion": false,
+            "tag:dorios:generator": {},
+            "tag:dorios:energy": {},
+            "tag:minecraft:is_pickaxe_item_destructible": {}
+        },
+        "permutations": [
+            {
+                "condition": "!q.block_state('utilitycraft:has_selection')",
+                "components": {
+                    "minecraft:selection_box": false
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            270,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            180,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:on')",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_basic_decay_generator_on",
+                            "render_method": "opaque"
+                        }
+                    },
+                    "minecraft:light_emission": 4
+                }
+            }
+        ]
+    }
+}

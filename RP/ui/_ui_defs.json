@@ -48,6 +48,7 @@
         "ui/overclock_tower.json",
         "ui/overclock_relay.json",
         "ui/power_beacon.json",
+        "ui/decay_generator.json",
         "ui/vaporworks_processor.json",
         "ui/recipes/infuser.json",
         "ui/recipes/crusher.json",

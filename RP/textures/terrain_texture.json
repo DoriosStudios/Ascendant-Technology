@@ -538,6 +538,48 @@
         "utilitycraft_liquifier_on": {
             "textures": "textures/blocks/machines/liquifier_on"
         },
+        "utilitycraft_basic_decay_generator_off": {
+            "textures": "textures/blocks/generators/basic_decay_generator_off"
+        },
+        "utilitycraft_basic_decay_generator_on": {
+            "textures": "textures/blocks/generators/basic_decay_generator_on"
+        },
+        "utilitycraft_advanced_decay_generator_off": {
+            "textures": "textures/blocks/generators/advanced_decay_generator_off"
+        },
+        "utilitycraft_advanced_decay_generator_on": {
+            "textures": "textures/blocks/generators/advanced_decay_generator_on"
+        },
+        "utilitycraft_expert_decay_generator_off": {
+            "textures": "textures/blocks/generators/expert_decay_generator_off"
+        },
+        "utilitycraft_expert_decay_generator_on": {
+            "textures": "textures/blocks/generators/expert_decay_generator_on"
+        },
+        "utilitycraft_ultimate_decay_generator_off": {
+            "textures": "textures/blocks/generators/ultimate_decay_generator_off"
+        },
+        "utilitycraft_ultimate_decay_generator_on": {
+            "textures": "textures/blocks/generators/ultimate_decay_generator_on"
+        },
+        "utilitycraft_absolute_decay_generator_off": {
+            "textures": "textures/blocks/generators/absolute_decay_generator_off"
+        },
+        "utilitycraft_absolute_decay_generator_on": {
+            "textures": "textures/blocks/generators/absolute_decay_generator_on"
+        },
+        "utilitycraft_pure_decay_generator_off": {
+            "textures": "textures/blocks/generators/pure_decay_generator_off"
+        },
+        "utilitycraft_pure_decay_generator_on": {
+            "textures": "textures/blocks/generators/pure_decay_generator_on"
+        },
+        "utilitycraft_kyarium_decay_generator_off": {
+            "textures": "textures/blocks/generators/NA_decay_generator_off"
+        },
+        "utilitycraft_kyarium_decay_generator_on": {
+            "textures": "textures/blocks/generators/NA_decay_generator_on"
+        },
         "utilitycraft_residue_processor_off": {
             "textures": "textures/blocks/machines/legacy_atlases/residue_processor_off"
         },

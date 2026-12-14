@@ -307,6 +307,27 @@
     "utilitycraft:overclock_relay": {
         "sound": "metal"
     },
+    "utilitycraft:basic_decay_generator": {
+        "sound": "metal"
+    },
+    "utilitycraft:advanced_decay_generator": {
+        "sound": "metal"
+    },
+    "utilitycraft:expert_decay_generator": {
+        "sound": "metal"
+    },
+    "utilitycraft:ultimate_decay_generator": {
+        "sound": "metal"
+    },
+    "utilitycraft:absolute_decay_generator": {
+        "sound": "metal"
+    },
+    "utilitycraft:pure_decay_generator": {
+        "sound": "metal"
+    },
+    "utilitycraft:kyarium_decay_generator": {
+        "sound": "metal"
+    },
     "utilitycraft:residue_processor": {
         "sound": "metal"
     },

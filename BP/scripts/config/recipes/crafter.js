@@ -162,6 +162,20 @@ export const crafterRecipeAdditions = {
             output: "utilitycraft:arcane_enchanter",
             amount: 1,
         },
+    "steel_ingot,thermal_regulator,steel_ingot,containment_matrix,basic_thermo_generator,superior_machine_case,redstone_block,energy_core,basic_chip":
+        { output: "utilitycraft:basic_decay_generator", amount: 1 },
+    "steel_block,advanced_thermal_regulator,steel_block,advanced_containment_matrix,basic_decay_generator,superior_machine_case,energized_iron_block,advanced_energy_core,advanced_chip":
+        { output: "utilitycraft:advanced_decay_generator", amount: 1 },
+    "titanium_block,expert_thermal_regulator,titanium_block,expert_containment_matrix,advanced_decay_generator,superior_machine_case,energized_iron_block,expert_energy_core,expert_chip":
+        { output: "utilitycraft:expert_decay_generator", amount: 1 },
+    "tungsten_block,ultimate_thermal_regulator,tungsten_block,ultimate_containment_matrix,expert_decay_generator,reinforced_machine_case,energized_iron_block,ultimate_energy_core,ultimate_chip":
+        { output: "utilitycraft:ultimate_decay_generator", amount: 1 },
+    "aetherium_block,absolute_thermal_regulator,aetherium_block,absolute_containment_matrix,ultimate_decay_generator,reinforced_machine_case,reinforced_titanium_glass,absolute_energy_core,absolute_chip":
+        { output: "utilitycraft:absolute_decay_generator", amount: 1 },
+    "niobium_block,pure_thermal_regulator,niobium_block,pure_containment_matrix,absolute_decay_generator,resonant_casing,incandescent_niobium,pure_energy_core,niobium":
+        { output: "utilitycraft:pure_decay_generator", amount: 1 },
+    "aetherium_block,pure_thermal_regulator,aetherium_block,pure_containment_matrix,pure_decay_generator,resonant_casing,incandescent_niobium,pure_energy_core,kyarium":
+        { output: "utilitycraft:kyarium_decay_generator", amount: 1 },
     // BP/recipes/blocks/machinery/machines/kyarium_matrix.json
     "aetherium_block,crafting_table,aetherium_block,absolute_chip,catalyst_weaver,absolute_chip,aetherium_block,reinforced_machine_case,aetherium_block":
         { output: "utilitycraft:kyarium_matrix", amount: 1 },

@@ -1,0 +1,50 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "utilitycraft:ultimate_decay_generator"
+        },
+        "tags": [
+            "utilitycraft_workbench"
+        ],
+        "pattern": [
+            "RTR",
+            "CPM",
+            "SEB"
+        ],
+        "key": {
+            "R": {
+                "item": "utilitycraft:tungsten_block"
+            },
+            "T": {
+                "item": "utilitycraft:ultimate_thermal_regulator"
+            },
+            "C": {
+                "item": "utilitycraft:ultimate_containment_matrix"
+            },
+            "P": {
+                "item": "utilitycraft:expert_decay_generator"
+            },
+            "M": {
+                "item": "utilitycraft:reinforced_machine_case"
+            },
+            "S": {
+                "item": "utilitycraft:energized_iron_block"
+            },
+            "E": {
+                "item": "utilitycraft:ultimate_energy_core"
+            },
+            "B": {
+                "item": "utilitycraft:ultimate_chip"
+            }
+        },
+        "result": {
+            "item": "utilitycraft:ultimate_decay_generator"
+        },
+        "unlock": [
+            {
+                "item": "utilitycraft:expert_decay_generator"
+            }
+        ]
+    }
+}

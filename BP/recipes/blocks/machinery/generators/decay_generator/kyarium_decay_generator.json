@@ -1,0 +1,50 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "utilitycraft:kyarium_decay_generator"
+        },
+        "tags": [
+            "utilitycraft_workbench"
+        ],
+        "pattern": [
+            "RTR",
+            "CPM",
+            "SEB"
+        ],
+        "key": {
+            "R": {
+                "item": "utilitycraft:aetherium_block"
+            },
+            "T": {
+                "item": "utilitycraft:pure_thermal_regulator"
+            },
+            "C": {
+                "item": "utilitycraft:pure_containment_matrix"
+            },
+            "P": {
+                "item": "utilitycraft:pure_decay_generator"
+            },
+            "M": {
+                "item": "utilitycraft:resonant_casing"
+            },
+            "S": {
+                "item": "utilitycraft:incandescent_niobium"
+            },
+            "E": {
+                "item": "utilitycraft:pure_energy_core"
+            },
+            "B": {
+                "item": "utilitycraft:kyarium"
+            }
+        },
+        "result": {
+            "item": "utilitycraft:kyarium_decay_generator"
+        },
+        "unlock": [
+            {
+                "item": "utilitycraft:kyarium"
+            }
+        ]
+    }
+}

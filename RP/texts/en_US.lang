@@ -3948,6 +3948,22 @@ tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- Dark Matter — Infi
 tile.utilitycraft:creative_cryofluid_tank.name=Creative Cryofluid Tank
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- Cryofluid — Infinite\n§o§9@UC: Ascendant Technology
 
+entity.utilitycraft:decay_generator.name=Decay Generator
+at:itemGroup.name.decay_generators=Decay Generators
+tile.utilitycraft:basic_decay_generator.name=Basic Decay Generator
+tile.utilitycraft:advanced_decay_generator.name=Advanced Decay Generator
+tile.utilitycraft:expert_decay_generator.name=Expert Decay Generator
+tile.utilitycraft:ultimate_decay_generator.name=Ultimate Decay Generator
+tile.utilitycraft:absolute_decay_generator.name=Absolute Decay Generator
+tile.utilitycraft:pure_decay_generator.name=Pure Decay Generator
+tile.utilitycraft:kyarium_decay_generator.name=Kyarium Decay Generator
+ui.ascendant:decay_generator.tier=Tier
+ui.ascendant:decay_generator.source=Source
+ui.ascendant:decay_generator.generation=Generation / available
+ui.ascendant:decay_generator.exporting=Exporting
+ui.ascendant:decay_generator.buffer=Energy buffer
+ui.ascendant:decay_generator.info=Place the generator directly above a source block. Energized Iron requires Advanced, Aetherium requires Absolute, and Niobium or Uranium requires Pure. Connect an energy cable to export power.
+
 at:itemGroup.name.singularities=Singularities
 item.utilitycraft:cobblestone_singularity=Cobblestone Singularity
 item.utilitycraft:deepslate_singularity=Deepslate Singularity

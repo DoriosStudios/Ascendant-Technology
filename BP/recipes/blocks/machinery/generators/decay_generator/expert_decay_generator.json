@@ -1,0 +1,50 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "utilitycraft:expert_decay_generator"
+        },
+        "tags": [
+            "utilitycraft_workbench"
+        ],
+        "pattern": [
+            "RTR",
+            "CPM",
+            "SEB"
+        ],
+        "key": {
+            "R": {
+                "item": "utilitycraft:titanium_block"
+            },
+            "T": {
+                "item": "utilitycraft:expert_thermal_regulator"
+            },
+            "C": {
+                "item": "utilitycraft:expert_containment_matrix"
+            },
+            "P": {
+                "item": "utilitycraft:advanced_decay_generator"
+            },
+            "M": {
+                "item": "utilitycraft:superior_machine_case"
+            },
+            "S": {
+                "item": "utilitycraft:energized_iron_block"
+            },
+            "E": {
+                "item": "utilitycraft:expert_energy_core"
+            },
+            "B": {
+                "item": "utilitycraft:expert_chip"
+            }
+        },
+        "result": {
+            "item": "utilitycraft:expert_decay_generator"
+        },
+        "unlock": [
+            {
+                "item": "utilitycraft:advanced_decay_generator"
+            }
+        ]
+    }
+}

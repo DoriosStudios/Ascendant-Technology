@@ -1,0 +1,26 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:single_block_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_ice_tip_3"
+        },
+        "places_block": {
+            "name": "utilitycraft:dark_matter_ice",
+            "states": {
+                "utilitycraft:ice_variant": 2,
+                "utilitycraft:frosted": false
+            }
+        },
+        "enforce_placement_rules": false,
+        "enforce_survivability_rules": false,
+        "may_replace": [
+            "minecraft:air"
+        ],
+        "may_attach_to": {
+            "min_sides_must_attach": 1,
+            "bottom": [
+                "utilitycraft:dark_matter_ice"
+            ]
+        }
+    }
+}

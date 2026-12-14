@@ -1,0 +1,22 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_ice_variants"
+        },
+        "features": [
+            [
+                "utilitycraft:soul_peaks_ice",
+                6
+            ],
+            [
+                "utilitycraft:soul_peaks_ice_2",
+                3
+            ],
+            [
+                "utilitycraft:soul_peaks_ice_3",
+                1
+            ]
+        ]
+    }
+}

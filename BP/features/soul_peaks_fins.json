@@ -4,7 +4,7 @@
         "description": {
             "identifier": "utilitycraft:soul_peaks_fins"
         },
-        "places_feature": "utilitycraft:soul_peaks_ice_tip",
+        "places_feature": "utilitycraft:soul_peaks_ice_tip_variants",
         "distribution": {
             "iterations": "v.at_sp_tip = 0; return v.at_sp_core && v.at_sp_detail > 0.38 ? 1 + math.floor(4 * (v.at_sp_detail - 0.38)) : 0;",
             "coordinate_eval_order": "xyz",

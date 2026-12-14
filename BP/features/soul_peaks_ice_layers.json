@@ -4,7 +4,7 @@
         "description": {
             "identifier": "utilitycraft:soul_peaks_ice_layers"
         },
-        "places_feature": "utilitycraft:soul_peaks_ice",
+        "places_feature": "utilitycraft:soul_peaks_ice_variants",
         "distribution": {
             "iterations": "v.at_sp_layer = 1; return v.at_sp_core ? 3 : 4;",
             "coordinate_eval_order": "xyz",

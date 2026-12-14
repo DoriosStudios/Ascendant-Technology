@@ -10,6 +10,11 @@
                 "utilitycraft:frosted": [
                     false,
                     true
+                ],
+                "utilitycraft:ice_variant": [
+                    0,
+                    1,
+                    2
                 ]
             }
         },
@@ -39,6 +44,28 @@
                     "minecraft:material_instances": {
                         "*": {
                             "texture": "utilitycraft_dark_matter_rime",
+                            "render_method": "opaque"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('utilitycraft:frosted') && q.block_state('utilitycraft:ice_variant') == 1",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_dark_matter_ice_2",
+                            "render_method": "opaque"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('utilitycraft:frosted') && q.block_state('utilitycraft:ice_variant') == 2",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_dark_matter_ice_3",
                             "render_method": "opaque"
                         }
                     }

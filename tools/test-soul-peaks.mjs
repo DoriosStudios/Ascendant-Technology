@@ -76,3 +76,26 @@ test("Frosted banks retain the Pitch Lizard habitat and support Frostbells", () 
     assert.equal(rim.name, ice.description.identifier);
     assert.ok(ice.description.states["utilitycraft:frosted"].includes(rim.states["utilitycraft:frosted"]));
 });
+
+test("Glacier layers and fins select one texture per ice state", () => {
+    const atlas = read("RP/textures/terrain_texture.json").texture_data;
+    const ice = read("BP/blocks/nature/dark_matter_ice.json")["minecraft:block"];
+    const paths = [ice, ...ice.permutations].map(({ components }) => {
+        const key = components["minecraft:material_instances"]["*"].texture;
+        const path = atlas[key].textures;
+        assert.equal(typeof path, "string");
+        readFileSync("RP/" + path + ".png");
+        return path;
+    });
+    assert.equal(new Set(paths).size, 4);
+    for (const route of ["ice_layers", "fins"]) {
+        const selector = feature(route).places_feature.split(":")[1];
+        const { features } = read("BP/features/" + selector + ".json")["minecraft:weighted_random_feature"];
+        assert.deepEqual(features.map(([, weight]) => weight), [6, 3, 1]);
+        features.forEach(([id], index) => {
+            const block = feature(id.split("utilitycraft:soul_peaks_")[1]).places_block;
+            assert.equal(block.name ?? block, ice.description.identifier);
+            assert.equal(block.states?.["utilitycraft:ice_variant"] ?? 0, index);
+        });
+    }
+});

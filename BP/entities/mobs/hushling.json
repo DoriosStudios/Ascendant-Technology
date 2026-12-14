@@ -1,0 +1,100 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "utilitycraft:hushling",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "utilitycraft:watched": { "type": "bool", "default": false, "client_sync": true }
+      }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["hushling", "enderling", "monster", "mob"] },
+      "minecraft:health": { "value": 30, "max": 30 },
+      "minecraft:collision_box": { "width": 0.85, "height": 2.2 },
+      "minecraft:physics": {},
+      "minecraft:nameable": {},
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": { "avoid_water": true, "can_path_over_water": false },
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:despawn": { "despawn_from_distance": {} },
+      "minecraft:experience_reward": { "on_death": "query.last_hit_by_player ? 5 : 0" },
+      "minecraft:looked_at": {
+        "search_radius": 24,
+        "find_players_only": false,
+        "filters": {
+          "all_of": [
+            { "test": "is_family", "subject": "other", "value": "player" },
+            { "test": "actor_health", "subject": "other", "operator": ">", "value": 0 }
+          ]
+        },
+        "set_target": "never",
+        "field_of_view": 90,
+        "scale_fov_by_distance": false,
+        "line_of_sight_obstruction_type": "collision_for_camera",
+        "look_at_locations": [
+          { "location": "head" },
+          { "location": "body" },
+          { "location": "feet", "vertical_offset": 0.35 }
+        ],
+        "looked_at_cooldown": 0,
+        "looked_at_event": { "event": "utilitycraft:freeze", "target": "self" },
+        "not_looked_at_event": { "event": "utilitycraft:resume", "target": "self" }
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "within_radius": 20,
+        "must_see": true,
+        "must_see_forget_duration": 2,
+        "reselect_targets": true,
+        "entity_types": [
+          {
+            "filters": { "test": "is_family", "subject": "other", "value": "player" },
+            "max_dist": 20
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "utilitycraft:hunting": {
+        "minecraft:movement": { "value": 0.28 },
+        "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
+        "minecraft:behavior.float": { "priority": 0 },
+        "minecraft:attack": { "damage": 6 },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 2,
+          "speed_multiplier": 1,
+          "track_target": true,
+          "reach_multiplier": 1.55,
+          "attack_duration": 1.2,
+          "hit_delay_pct": 0.5
+        }
+      },
+      "utilitycraft:still": {
+        "minecraft:movement": { "value": 0 },
+        "minecraft:body_rotation_blocked": {},
+        "minecraft:knockback_resistance": { "value": 1 },
+        "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": { "component_groups": ["utilitycraft:hunting"] }
+      },
+      "utilitycraft:freeze": {
+        "filters": { "test": "bool_property", "domain": "utilitycraft:watched", "value": false },
+        "remove": { "component_groups": ["utilitycraft:hunting"] },
+        "add": { "component_groups": ["utilitycraft:still"] },
+        "set_property": { "utilitycraft:watched": true }
+      },
+      "utilitycraft:resume": {
+        "filters": { "test": "bool_property", "domain": "utilitycraft:watched", "value": true },
+        "remove": { "component_groups": ["utilitycraft:still"] },
+        "add": { "component_groups": ["utilitycraft:hunting"] },
+        "set_property": { "utilitycraft:watched": false }
+      }
+    }
+  }
+}

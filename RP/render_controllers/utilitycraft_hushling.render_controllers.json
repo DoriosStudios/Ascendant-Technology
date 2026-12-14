@@ -1,0 +1,13 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.utilitycraft_hushling": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "arrays": {
+        "textures": { "Array.phase": ["Texture.default", "Texture.still", "Texture.strike"] }
+      },
+      "textures": ["Array.phase[query.property('utilitycraft:watched') ? 1 : (query.is_delayed_attacking ? 2 : 0)]"]
+    }
+  }
+}

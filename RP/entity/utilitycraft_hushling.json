@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:hushling",
+      "materials": { "default": "entity_alphatest" },
+      "textures": {
+        "default": "textures/entity/mobs/hushling",
+        "still": "textures/entity/mobs/hushling_still",
+        "strike": "textures/entity/mobs/hushling_strike"
+      },
+      "geometry": { "default": "geometry.utilitycraft_hushling" },
+      "animations": {
+        "behavior": "controller.animation.utilitycraft_hushling.behavior",
+        "idle": "animation.utilitycraft_hushling.idle",
+        "blink": "animation.utilitycraft_hushling.blink",
+        "stalk": "animation.utilitycraft_hushling.stalk",
+        "veil": "animation.utilitycraft_hushling.veil",
+        "strike": "animation.utilitycraft_hushling.strike"
+      },
+      "scripts": {
+        "animate": [
+          "behavior",
+          { "blink": "!query.property('utilitycraft:watched') && !query.is_delayed_attacking" }
+        ]
+      },
+      "render_controllers": ["controller.render.utilitycraft_hushling"],
+      "spawn_egg": { "base_color": "#231B36", "overlay_color": "#FF884C" }
+    }
+  }
+}

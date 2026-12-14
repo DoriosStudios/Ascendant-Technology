@@ -3127,6 +3127,8 @@ tile.utilitycraft:alchemical_station.tooltip=§r§7Accepts upgrades:\n  §a§
 ## Localization parity (0.9.4)
 dorios:itemGroup.name.mob_grinding=Mob Grinding
 dorios:itemGroup.name.pipes=Pipes
+entity.utilitycraft:hushling.name=Hushling
+item.spawn_egg.entity.utilitycraft:hushling.name=Hushling Spawn Egg
 entity.utilitycraft:ascane_engine.name=§fEnchantment Station
 item.utilitycraft:arcane_00=Arcane Energy
 item.utilitycraft:arcane_01=Arcane Energy

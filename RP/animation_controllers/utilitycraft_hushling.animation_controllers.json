@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.utilitycraft_hushling.behavior": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": ["idle"],
+          "transitions": [
+            { "watched": "query.property('utilitycraft:watched')" },
+            { "attacking": "query.is_delayed_attacking" },
+            { "stalking": "query.ground_speed > 0.08" }
+          ],
+          "blend_transition": 0.1
+        },
+        "stalking": {
+          "animations": ["stalk"],
+          "transitions": [
+            { "watched": "query.property('utilitycraft:watched')" },
+            { "attacking": "query.is_delayed_attacking" },
+            { "idle": "query.ground_speed < 0.04" }
+          ],
+          "blend_transition": 0.08
+        },
+        "attacking": {
+          "animations": ["strike"],
+          "transitions": [
+            { "watched": "query.property('utilitycraft:watched')" },
+            { "stalking": "!query.is_delayed_attacking && query.ground_speed > 0.08" },
+            { "idle": "!query.is_delayed_attacking" }
+          ],
+          "blend_transition": 0.08
+        },
+        "watched": {
+          "animations": ["veil"],
+          "transitions": [
+            { "stalking": "!query.property('utilitycraft:watched') && query.ground_speed > 0.08" },
+            { "idle": "!query.property('utilitycraft:watched')" }
+          ],
+          "blend_transition": 0.22
+        }
+      }
+    }
+  }
+}

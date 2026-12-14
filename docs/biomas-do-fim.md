@@ -27,7 +27,11 @@ Conferir em chunks novos se as raízes acompanham as encostas, se as clareiras a
 
 A [regra regional](../BP/feature_rules/soul_peaks_rule.json) reserva uma janela de 480 × 224 blocos nas células alternadas com a Floresta cujo centro fica a mais de 1.500 blocos da origem. A [silhueta da ilha](../BP/features/soul_peaks_chunk.json) e o [perfil das encostas](../BP/features/soul_peaks_prepare.json) dependem das coordenadas. Assim, a montanha atravessa o vazio e as bordas de ilhas vanilla sem reiniciar a subida. O preenchimento com End Sand preserva blocos sólidos existentes. O mapa de alturas serve apenas para limpar plantas de coro acima do novo topo.
 
-Na simulação centrada em X 4224, Z 128, as 53.780 colunas formam uma ilha contínua de Y 72 a 128 na superfície. Entre colunas vizinhas nos eixos X e Z, o terreno varia em até um bloco. Incluindo as pontas de gelo, 0,043% das passagens excedem esse desnível. A medição exclui vegetação, minérios salientes e estruturas externas.
+![Picos das Almas antes e depois da correção, com o relevo isolado da End Stone](pics/soul-peaks-bedrock.jpg)
+
+A comparação usa os blocos gerados na seed 87013, com iluminação aproximada e sem o terreno vanilla ao redor. No Bedrock Dedicated Server 1.26.70.3, a varredura de 480 × 224 blocos ao redor de X 4224, Z 128 confirmou as 53.780 colunas previstas nas seeds 87013, 7777 e 123456. A ilha é contínua de Y 72 a 128 na superfície, com pontas de gelo até Y 130. Entre colunas vizinhas nos eixos X e Z, o terreno varia em até um bloco. Incluindo as pontas de gelo, 0,043% das passagens excedem esse desnível. A medição exclui vegetação, minérios salientes e estruturas externas.
+
+Em cada repetição do [preenchimento](../BP/features/soul_peaks_raise.json), o Bedrock atualiza `v.worldy` com a última posição, mas aplica o deslocamento à origem fixa. O contador sobe um bloco por vez a partir da base. As [camadas de gelo](../BP/features/soul_peaks_ice_layers.json) seguem a mesma regra a partir da superfície.
 
 Entre a areia e a grama há até quatro camadas de Duskstone. As árvores secas se concentram em bosques, com clareiras entre eles.
 

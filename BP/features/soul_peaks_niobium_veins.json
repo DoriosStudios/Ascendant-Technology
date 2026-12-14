@@ -6,11 +6,11 @@
         },
         "places_feature": "utilitycraft:niobium_end_vein",
         "distribution": {
-            "iterations": 6,
+            "iterations": "v.at_sp_ore_x = v.at_sp_chunk_x - v.worldx; v.at_sp_ore_z = v.at_sp_chunk_z - v.worldz; v.at_sp_ore_y = v.worldy; return 6;",
             "coordinate_eval_order": "xzy",
-            "x": "v.at_sp_chunk_x + math.random_integer(1, 14) - v.worldx",
-            "y": "math.random_integer(80, 136) - v.worldy",
-            "z": "v.at_sp_chunk_z + math.random_integer(1, 14) - v.worldz"
+            "x": "v.at_sp_ore_x + math.random_integer(1, 14)",
+            "y": "math.random_integer(80, 136) - v.at_sp_ore_y",
+            "z": "v.at_sp_ore_z + math.random_integer(1, 14)"
         }
     }
 }

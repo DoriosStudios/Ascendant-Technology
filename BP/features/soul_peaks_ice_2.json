@@ -14,7 +14,8 @@
         "enforce_placement_rules": false,
         "enforce_survivability_rules": false,
         "may_replace": [
-            "utilitycraft:end_sand"
+            "utilitycraft:end_sand",
+            "minecraft:air"
         ]
     }
 }

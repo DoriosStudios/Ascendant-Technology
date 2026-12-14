@@ -9,10 +9,11 @@ const feature = name => Object.values(read("BP/features/soul_peaks_" + name + ".
 function expression(code) {
     assert.match(code, /^[\d .;,()?:+*/%<>=!&|_a-z-]+$/);
     for (const token of code.match(/[a-z_][a-z_0-9.]*/g) ?? []) {
-        assert.match(token, /^(return|math\.(floor|sqrt|mod|abs|clamp|sin|cos|min|max)|q\.heightmap|v\.(world[xyz]|at_(sp|end)_[a-z_]+))$/);
+        assert.match(token, /^(return|math\.(floor|sqrt|mod|abs|clamp|sin|cos|min|max|random_integer)|q\.heightmap|v\.(world[xyz]|at_(sp|end)_[a-z_]+))$/);
     }
     const evaluate = Function("v", "math", "q", '"use strict"; ' + (code.includes("return") ? code : "return " + code));
     const math = {
+        random_integer: (a, b) => Math.floor((a + b) / 2),
         floor: Math.floor, sqrt: Math.sqrt, abs: Math.abs, min: Math.min, max: Math.max,
         clamp: (a, lo, hi) => Math.min(hi, Math.max(lo, a)), mod: (a, b) => a % b,
         sin: a => Math.sin(a * Math.PI / 180), cos: a => Math.cos(a * Math.PI / 180),
@@ -28,7 +29,7 @@ const count = name => expression(feature(name).distribution.iterations);
 const gates = feature("surface").features.map(id => count(id.replace("utilitycraft:soul_peaks_", "")));
 const inside = count("gate");
 const pocketY = expression(feature("pocket").distribution.y);
-const finY = expression(feature("fins").distribution.y);
+const layerY = expression(feature("ice_layers").distribution.y);
 const layers = count("ice_layers"), pocket = count("pocket"), mantle = count("mantle");
 
 test("Soul Peaks route every column to one surface and keep liquid below solid ice", () => {
@@ -47,17 +48,18 @@ test("Soul Peaks route every column to one surface and keep liquid below solid i
             if (v.at_sp_ice) {
                 ice++;
                 levels.add(v.at_sp_target);
+                const thickness = layers(v);
+                const first = pocket(v) ? -2 : -3;
+                assert.equal(thickness, 1 - first + v.at_sp_tip);
+                for (let offset = first; offset <= v.at_sp_tip; offset++) {
+                    v.worldy = v.at_sp_target + layerY(v);
+                    assert.equal(v.worldy, v.at_sp_target + offset);
+                }
                 if (pocket(v)) {
                     cores++;
                     assert.ok(v.at_sp_target >= 113);
-                    assert.equal(layers(v), 3);
-                    // A sequence can pass the preceding layer's position to its next feature.
-                    for (const offset of [0, -1, -2]) {
-                        const origin = { ...v, worldy: v.at_sp_target + offset, at_sp_tip: 0 };
-                        assert.equal(origin.worldy + pocketY(origin), v.at_sp_target - 3);
-                        assert.equal(origin.worldy + finY(origin), v.at_sp_target + 1);
-                    }
-                }
+                    assert.equal(v.worldy + pocketY(v), v.at_sp_target - 3);
+                } else assert.equal(v.at_sp_tip, 0);
             } else if (v.at_sp_frost) frost++;
             else grass++;
         }
@@ -88,16 +90,18 @@ test("Glacier layers and fins select one texture per ice state", () => {
         return path;
     });
     assert.equal(new Set(paths).size, 4);
-    for (const route of ["ice_layers", "fins"]) {
-        const selector = feature(route).places_feature.split(":")[1];
-        const { features } = read("BP/features/" + selector + ".json")["minecraft:weighted_random_feature"];
-        assert.deepEqual(features.map(([, weight]) => weight), [6, 3, 1]);
-        features.forEach(([id], index) => {
-            const block = feature(id.split("utilitycraft:soul_peaks_")[1]).places_block;
-            assert.equal(block.name ?? block, ice.description.identifier);
-            assert.equal(block.states?.["utilitycraft:ice_variant"] ?? 0, index);
-        });
-    }
+    assert.deepEqual(feature("glacier").features, ["utilitycraft:soul_peaks_ice_layers", "utilitycraft:soul_peaks_pocket"]);
+    const selector = feature("ice_layers").places_feature.split(":")[1];
+    const { features } = read("BP/features/" + selector + ".json")["minecraft:weighted_random_feature"];
+    assert.deepEqual(features.map(([, weight]) => weight), [6, 3, 1]);
+    features.forEach(([id], index) => {
+        const variant = feature(id.split("utilitycraft:soul_peaks_")[1]);
+        const block = variant.places_block;
+        assert.equal(block.name ?? block, ice.description.identifier);
+        assert.equal(block.states?.["utilitycraft:ice_variant"] ?? 0, index);
+        assert.ok(variant.may_replace.includes("minecraft:air"));
+        assert.ok(variant.may_replace.includes("utilitycraft:end_sand"));
+    });
 });
 
 test("The same relief spans void, island edges and chunk boundaries", () => {
@@ -110,7 +114,6 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
     const raise = count("raise"), start = expression(feature("prepare").distribution.y);
     const lift = expression(feature("raise").distribution.y);
     const finish = expression(feature("finish").distribution.y);
-    const fins = count("fins");
     for (const [cx, cz] of [[4224,128], [-1920,128], [1152,-1408], [384,2432]]) {
         const heights = new Map();
         let edges = 0, obstructions = 0;
@@ -130,11 +133,15 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
             assert.ok(base > 0 && base < y);
             v.worldy = start(v);
             const steps = raise(v);
-            assert.equal(v.worldy + lift(v), base + 1);
-            v.at_sp_step = steps - 1;
-            assert.equal(v.worldy + lift(v), y);
+            // Bedrock exposes the last position in worldy, but offsets still use the scatter origin.
+            const origin = v.worldy;
+            for (let step = 1; step <= steps; step++) {
+                v.worldy = origin + lift(v);
+                assert.equal(v.worldy, base + step);
+            }
+            assert.equal(v.worldy, y);
             assert.equal(v.worldy + finish(v), y);
-            const top = y + fins(v);
+            const top = y + (v.at_sp_core ? layers(v) - 3 : 0);
             const key = (x + 240) * 256 + z + 112;
             for (const neighbor of [heights.get(key - 256), heights.get(key - 1)]) {
                 if (!neighbor) continue;
@@ -151,6 +158,29 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
             if (heights.delete(key)) stack.push(key - 256, key + 256, key - 1, key + 1);
         }
         assert.equal(heights.size, 0, "one connected island");
+    }
+});
+
+test("Chorus cleanup and vein attempts stay relative to their original scatter positions", () => {
+    const clean = count("chorus_cleanup"), next = expression(feature("chorus_cleanup").distribution.y);
+    for (const origin of [60, 72, 74]) {
+        const v = { worldy: origin, at_sp_target: 72, at_sp_top: 78 };
+        const steps = clean(v);
+        assert.equal(steps, 6);
+        for (let i = 1; i <= steps; i++) {
+            v.worldy = origin + next(v);
+            assert.equal(v.worldy, 72 + i);
+        }
+    }
+    const veins = feature("niobium_veins").distribution;
+    const origin = { worldx: -17, worldz: 143, worldy: 123 };
+    const v = { ...origin, at_sp_chunk_x: -32, at_sp_chunk_z: 128 };
+    const attempts = count("niobium_veins")(v);
+    assert.equal(attempts, 6);
+    const axes = [...veins.coordinate_eval_order].map(axis => ["world" + axis, expression(veins[axis])]);
+    for (let i = 0; i < attempts; i++) {
+        for (const [key, offset] of axes) v[key] = origin[key] + offset(v);
+        assert.deepEqual([v.worldx, v.worldy, v.worldz], [-25, 108, 135]);
     }
 });
 

@@ -9,7 +9,7 @@
             "iterations": "v.at_sp_step = 0; return v.at_sp_target - v.at_sp_base;",
             "coordinate_eval_order": "xyz",
             "x": 0,
-            "y": "v.at_sp_step = v.at_sp_step + 1; return v.at_sp_base + v.at_sp_step - v.worldy;",
+            "y": "v.at_sp_step = v.at_sp_step + 1; return v.at_sp_step;",
             "z": 0
         }
     }

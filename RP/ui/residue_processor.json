@@ -174,7 +174,7 @@
                     "anchor_to": "top_middle",
                     "offset": [
                         44,
-                        16
+                        21
                     ],
                     "collection_index": 8
                 }
@@ -185,8 +185,8 @@
                     "anchor_from": "top_middle",
                     "anchor_to": "top_middle",
                     "offset": [
-                        64,
-                        16
+                        62,
+                        21
                     ],
                     "collection_index": 9
                 }
@@ -198,7 +198,7 @@
                     "anchor_to": "top_middle",
                     "offset": [
                         44,
-                        44
+                        39
                     ],
                     "collection_index": 16
                 }
@@ -209,8 +209,8 @@
                     "anchor_from": "top_middle",
                     "anchor_to": "top_middle",
                     "offset": [
-                        64,
-                        44
+                        62,
+                        39
                     ],
                     "collection_index": 17
                 }

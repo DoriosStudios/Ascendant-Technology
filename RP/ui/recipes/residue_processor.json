@@ -8,7 +8,11 @@
             -7
         ],
         "$recipe_rows": "residue_processor.recipe_rows",
-        "$recipe_selection": "residue_processor.recipe_selection"
+        "$recipe_selection": "residue_processor.recipe_selection",
+        "$recipe_grid_background_size": [92, 66],
+        "$recipe_scroll_size": [92, 62],
+        "$recipe_selection_offset": [8, 93],
+        "$recipe_selection_size": [88, 68]
     },
     "recipe_rows": {
         "type": "stack_panel",
@@ -66,6 +70,8 @@
                                 "$toggle_default_state": false,
                                 "$toggle_hover_text": "tile.podzol.name",
                                 "$toggle_hover_text_localize": true,
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "uc.recipe_vanilla_block_podzol",
                                 "$recipe_icon": "textures/blocks/dirt_podzol_top",
                                 "$toggle_layer": 2
                             }
@@ -88,6 +94,8 @@
                                 "$toggle_default_state": false,
                                 "$toggle_hover_text": "tile.bone_block.name",
                                 "$toggle_hover_text_localize": true,
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "uc.recipe_vanilla_block_bone_block",
                                 "$recipe_icon": "textures/blocks/bone_block_side",
                                 "$toggle_layer": 2
                             }
@@ -165,6 +173,8 @@
                                 "$toggle_default_state": false,
                                 "$toggle_hover_text": "tile.seagrass.name",
                                 "$toggle_hover_text_localize": true,
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "at_recipe_icons.minecraft_seagrass",
                                 "$recipe_icon": "textures/blocks/seagrass",
                                 "$toggle_layer": 2
                             }
@@ -286,6 +296,8 @@
                                 "$toggle_default_state": false,
                                 "$toggle_hover_text": "tile.hardened_clay.name",
                                 "$toggle_hover_text_localize": true,
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "at_recipe_icons.minecraft_hardened_clay",
                                 "$recipe_icon": "textures/blocks/hardened_clay",
                                 "$toggle_layer": 2
                             }
@@ -308,6 +320,8 @@
                                 "$toggle_default_state": false,
                                 "$toggle_hover_text": "tile.dead_tube_coral_block.name",
                                 "$toggle_hover_text_localize": true,
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "at_recipe_icons.minecraft_dead_tube_coral_block",
                                 "$recipe_icon": "textures/blocks/coral_blue_dead",
                                 "$toggle_layer": 2
                             }
@@ -341,6 +355,8 @@
                                 "$toggle_default_state": false,
                                 "$toggle_hover_text": "tile.dead_brain_coral_block.name",
                                 "$toggle_hover_text_localize": true,
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "at_recipe_icons.minecraft_dead_brain_coral_block",
                                 "$recipe_icon": "textures/blocks/coral_pink_dead",
                                 "$toggle_layer": 2
                             }
@@ -363,6 +379,8 @@
                                 "$toggle_default_state": false,
                                 "$toggle_hover_text": "tile.dead_bubble_coral_block.name",
                                 "$toggle_hover_text_localize": true,
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "at_recipe_icons.minecraft_dead_bubble_coral_block",
                                 "$recipe_icon": "textures/blocks/coral_purple_dead",
                                 "$toggle_layer": 2
                             }
@@ -385,6 +403,8 @@
                                 "$toggle_default_state": false,
                                 "$toggle_hover_text": "tile.dead_fire_coral_block.name",
                                 "$toggle_hover_text_localize": true,
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "at_recipe_icons.minecraft_dead_fire_coral_block",
                                 "$recipe_icon": "textures/blocks/coral_red_dead",
                                 "$toggle_layer": 2
                             }
@@ -407,6 +427,8 @@
                                 "$toggle_default_state": false,
                                 "$toggle_hover_text": "tile.dead_horn_coral_block.name",
                                 "$toggle_hover_text_localize": true,
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "at_recipe_icons.minecraft_dead_horn_coral_block",
                                 "$recipe_icon": "textures/blocks/coral_yellow_dead",
                                 "$toggle_layer": 2
                             }
@@ -440,6 +462,8 @@
                                 "$toggle_default_state": false,
                                 "$toggle_hover_text": "tile.dirt_with_roots.name",
                                 "$toggle_hover_text_localize": true,
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "uc.recipe_vanilla_block_dirt_with_roots",
                                 "$recipe_icon": "textures/blocks/dirt_with_roots",
                                 "$toggle_layer": 2
                             }
@@ -462,6 +486,8 @@
                                 "$toggle_default_state": false,
                                 "$toggle_hover_text": "tile.muddy_mangrove_roots.name",
                                 "$toggle_hover_text_localize": true,
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "at_recipe_icons.minecraft_muddy_mangrove_roots",
                                 "$recipe_icon": "textures/blocks/muddy_mangrove_roots_side",
                                 "$toggle_layer": 2
                             }
@@ -471,11 +497,18 @@
             }
         ]
     },
+    "drop_arrow": {
+        "type": "image",
+        "texture": "textures/ui/arrow_down_small",
+        "size": [11, 9],
+        "offset": [0, -12],
+        "layer": 7
+    },
     "recipe_selection": {
         "type": "panel",
         "size": [
             88,
-            44
+            68
         ],
         "controls": [
             {
@@ -483,15 +516,15 @@
                     "$recipe_control_name": "residue_recipe_0",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
                                 "$slot_item_texture": "textures/items/misc/void_essence",
                                 "$slot_hover_text": "item.utilitycraft:void_essence",
@@ -501,19 +534,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -524,8 +545,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -541,8 +562,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/ores/aetherium_shards",
                                 "$slot_hover_text": "item.utilitycraft:aetherium_shard",
@@ -560,8 +581,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -577,8 +598,8 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/iron_nugget",
                                 "$slot_hover_text": "item.iron_nugget.name",
@@ -596,8 +617,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -617,16 +638,18 @@
                     "$recipe_control_name": "residue_recipe_1",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_podzol",
                                 "$slot_item_texture": "textures/blocks/dirt_podzol_top",
                                 "$slot_hover_text": "tile.podzol.name",
                                 "$has_slot_hover": true,
@@ -635,19 +658,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -658,8 +669,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -675,8 +686,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/dye_powder_white",
                                 "$slot_hover_text": "item.bone_meal.name",
@@ -694,8 +705,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -711,8 +722,8 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/rotten_flesh",
                                 "$slot_hover_text": "item.rotten_flesh.name",
@@ -730,8 +741,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -751,16 +762,18 @@
                     "$recipe_control_name": "residue_recipe_2",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_bone_block",
                                 "$slot_item_texture": "textures/blocks/bone_block_side",
                                 "$slot_hover_text": "tile.bone_block.name",
                                 "$has_slot_hover": true,
@@ -769,19 +782,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -792,8 +793,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -809,8 +810,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/dye_powder_white",
                                 "$slot_hover_text": "item.bone_meal.name",
@@ -828,8 +829,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -849,15 +850,15 @@
                     "$recipe_control_name": "residue_recipe_3",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
                                 "$slot_item_texture": "textures/items/rotten_flesh",
                                 "$slot_hover_text": "item.rotten_flesh.name",
@@ -867,19 +868,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -890,8 +879,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -907,8 +896,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/leather",
                                 "$slot_hover_text": "item.leather.name",
@@ -926,8 +915,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -943,8 +932,8 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/dye_powder_white",
                                 "$slot_hover_text": "item.bone_meal.name",
@@ -962,8 +951,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -983,15 +972,15 @@
                     "$recipe_control_name": "residue_recipe_4",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
                                 "$slot_item_texture": "textures/items/dusts/ender_pearl_dust",
                                 "$slot_hover_text": "item.utilitycraft:ender_pearl_dust",
@@ -1001,19 +990,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -1024,8 +1001,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1041,8 +1018,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/ender_pearl",
                                 "$slot_hover_text": "item.ender_pearl.name",
@@ -1060,8 +1037,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1077,9 +1054,11 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_gravel",
                                 "$slot_item_texture": "textures/blocks/gravel",
                                 "$slot_hover_text": "tile.gravel.name",
                                 "$has_slot_hover": true,
@@ -1096,8 +1075,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1117,16 +1096,18 @@
                     "$recipe_control_name": "residue_recipe_5",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_seagrass",
                                 "$slot_item_texture": "textures/blocks/seagrass",
                                 "$slot_hover_text": "tile.seagrass.name",
                                 "$has_slot_hover": true,
@@ -1135,19 +1116,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -1158,8 +1127,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1175,8 +1144,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/dye_powder_white",
                                 "$slot_hover_text": "item.bone_meal.name",
@@ -1194,8 +1163,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1215,15 +1184,15 @@
                     "$recipe_control_name": "residue_recipe_6",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
                                 "$slot_item_texture": "textures/items/bamboo",
                                 "$slot_hover_text": "item.bamboo.name",
@@ -1233,19 +1202,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -1256,8 +1213,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1273,8 +1230,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/dusts/charcoal_dust",
                                 "$slot_hover_text": "item.utilitycraft:charcoal_dust",
@@ -1292,8 +1249,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1313,15 +1270,15 @@
                     "$recipe_control_name": "residue_recipe_7",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
                                 "$slot_item_texture": "textures/items/gunpowder",
                                 "$slot_hover_text": "item.gunpowder.name",
@@ -1331,19 +1288,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -1354,8 +1299,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1371,8 +1316,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/dye_powder_white",
                                 "$slot_hover_text": "item.bone_meal.name",
@@ -1390,8 +1335,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1407,8 +1352,8 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/dusts/charcoal_dust",
                                 "$slot_hover_text": "item.utilitycraft:charcoal_dust",
@@ -1426,8 +1371,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1443,9 +1388,11 @@
                             "output_2@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    9,
-                                    0
+                                    -9,
+                                    20
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_sulfur_spike",
                                 "$slot_item_texture": "textures/blocks/sulfur_spike_up_tip",
                                 "$slot_hover_text": "tile.sulfur_spike.name",
                                 "$has_slot_hover": true,
@@ -1462,8 +1409,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    9,
-                                    15
+                                    -29,
+                                    20
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1483,15 +1430,15 @@
                     "$recipe_control_name": "residue_recipe_8",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
                                 "$slot_item_texture": "textures/items/arrow",
                                 "$slot_hover_text": "item.arrow.name",
@@ -1501,19 +1448,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -1524,8 +1459,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1541,8 +1476,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/flint",
                                 "$slot_hover_text": "item.flint.name",
@@ -1560,8 +1495,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1577,8 +1512,8 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/stick",
                                 "$slot_hover_text": "item.stick.name",
@@ -1596,8 +1531,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1613,8 +1548,8 @@
                             "output_2@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    9,
-                                    0
+                                    -9,
+                                    20
                                 ],
                                 "$slot_item_texture": "textures/items/feather",
                                 "$slot_hover_text": "item.feather.name",
@@ -1632,8 +1567,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    9,
-                                    15
+                                    -29,
+                                    20
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1653,15 +1588,15 @@
                     "$recipe_control_name": "residue_recipe_9",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
                                 "$slot_item_texture": "textures/items/string",
                                 "$slot_hover_text": "item.string.name",
@@ -1671,19 +1606,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -1694,8 +1617,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1711,9 +1634,11 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_web",
                                 "$slot_item_texture": "textures/blocks/web",
                                 "$slot_hover_text": "tile.web.name",
                                 "$has_slot_hover": true,
@@ -1730,8 +1655,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1751,16 +1676,18 @@
                     "$recipe_control_name": "residue_recipe_10",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_hardened_clay",
                                 "$slot_item_texture": "textures/blocks/hardened_clay",
                                 "$slot_hover_text": "tile.hardened_clay.name",
                                 "$has_slot_hover": true,
@@ -1769,19 +1696,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -1792,8 +1707,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1809,8 +1724,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/clay_ball",
                                 "$slot_hover_text": "item.clay_ball.name",
@@ -1828,8 +1743,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1845,8 +1760,8 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/brick",
                                 "$slot_hover_text": "item.brick.name",
@@ -1864,8 +1779,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1881,8 +1796,8 @@
                             "output_2@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    9,
-                                    0
+                                    -9,
+                                    20
                                 ],
                                 "$slot_item_texture": "textures/items/miner_pottery_sherd",
                                 "$slot_hover_text": "item.miner_pottery_sherd.name",
@@ -1900,8 +1815,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    9,
-                                    15
+                                    -29,
+                                    20
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1917,8 +1832,8 @@
                             "output_3@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    27,
-                                    0
+                                    9,
+                                    20
                                 ],
                                 "$slot_item_texture": "textures/items/explorer_pottery_sherd",
                                 "$slot_hover_text": "item.explorer_pottery_sherd.name",
@@ -1936,8 +1851,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    15
+                                    29,
+                                    20
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -1957,16 +1872,18 @@
                     "$recipe_control_name": "residue_recipe_11",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_dead_tube_coral_block",
                                 "$slot_item_texture": "textures/blocks/coral_blue_dead",
                                 "$slot_hover_text": "tile.dead_tube_coral_block.name",
                                 "$has_slot_hover": true,
@@ -1975,19 +1892,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -1998,8 +1903,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2015,8 +1920,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/pebbles/calcite_pebble",
                                 "$slot_hover_text": "item.utilitycraft:calcite_pebble",
@@ -2034,8 +1939,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2051,9 +1956,11 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_sand",
                                 "$slot_item_texture": "textures/blocks/sand",
                                 "$slot_hover_text": "tile.sand.name",
                                 "$has_slot_hover": true,
@@ -2070,8 +1977,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2087,9 +1994,11 @@
                             "output_2@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    9,
-                                    0
+                                    -9,
+                                    20
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_sponge",
                                 "$slot_item_texture": "textures/blocks/sponge",
                                 "$slot_hover_text": "tile.sponge.name",
                                 "$has_slot_hover": true,
@@ -2106,8 +2015,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    9,
-                                    15
+                                    -29,
+                                    20
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2127,16 +2036,18 @@
                     "$recipe_control_name": "residue_recipe_12",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_dead_brain_coral_block",
                                 "$slot_item_texture": "textures/blocks/coral_pink_dead",
                                 "$slot_hover_text": "tile.dead_brain_coral_block.name",
                                 "$has_slot_hover": true,
@@ -2145,19 +2056,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -2168,8 +2067,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2185,8 +2084,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/pebbles/calcite_pebble",
                                 "$slot_hover_text": "item.utilitycraft:calcite_pebble",
@@ -2204,8 +2103,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2221,9 +2120,11 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_sand",
                                 "$slot_item_texture": "textures/blocks/sand",
                                 "$slot_hover_text": "tile.sand.name",
                                 "$has_slot_hover": true,
@@ -2240,8 +2141,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2257,9 +2158,11 @@
                             "output_2@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    9,
-                                    0
+                                    -9,
+                                    20
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_sponge",
                                 "$slot_item_texture": "textures/blocks/sponge",
                                 "$slot_hover_text": "tile.sponge.name",
                                 "$has_slot_hover": true,
@@ -2276,8 +2179,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    9,
-                                    15
+                                    -29,
+                                    20
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2297,16 +2200,18 @@
                     "$recipe_control_name": "residue_recipe_13",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_dead_bubble_coral_block",
                                 "$slot_item_texture": "textures/blocks/coral_purple_dead",
                                 "$slot_hover_text": "tile.dead_bubble_coral_block.name",
                                 "$has_slot_hover": true,
@@ -2315,19 +2220,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -2338,8 +2231,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2355,8 +2248,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/pebbles/calcite_pebble",
                                 "$slot_hover_text": "item.utilitycraft:calcite_pebble",
@@ -2374,8 +2267,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2391,9 +2284,11 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_sand",
                                 "$slot_item_texture": "textures/blocks/sand",
                                 "$slot_hover_text": "tile.sand.name",
                                 "$has_slot_hover": true,
@@ -2410,8 +2305,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2427,9 +2322,11 @@
                             "output_2@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    9,
-                                    0
+                                    -9,
+                                    20
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_sponge",
                                 "$slot_item_texture": "textures/blocks/sponge",
                                 "$slot_hover_text": "tile.sponge.name",
                                 "$has_slot_hover": true,
@@ -2446,8 +2343,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    9,
-                                    15
+                                    -29,
+                                    20
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2467,16 +2364,18 @@
                     "$recipe_control_name": "residue_recipe_14",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_dead_fire_coral_block",
                                 "$slot_item_texture": "textures/blocks/coral_red_dead",
                                 "$slot_hover_text": "tile.dead_fire_coral_block.name",
                                 "$has_slot_hover": true,
@@ -2485,19 +2384,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -2508,8 +2395,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2525,8 +2412,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/pebbles/calcite_pebble",
                                 "$slot_hover_text": "item.utilitycraft:calcite_pebble",
@@ -2544,8 +2431,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2561,9 +2448,11 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_sand",
                                 "$slot_item_texture": "textures/blocks/sand",
                                 "$slot_hover_text": "tile.sand.name",
                                 "$has_slot_hover": true,
@@ -2580,8 +2469,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2597,9 +2486,11 @@
                             "output_2@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    9,
-                                    0
+                                    -9,
+                                    20
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_sponge",
                                 "$slot_item_texture": "textures/blocks/sponge",
                                 "$slot_hover_text": "tile.sponge.name",
                                 "$has_slot_hover": true,
@@ -2616,8 +2507,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    9,
-                                    15
+                                    -29,
+                                    20
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2637,16 +2528,18 @@
                     "$recipe_control_name": "residue_recipe_15",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_dead_horn_coral_block",
                                 "$slot_item_texture": "textures/blocks/coral_yellow_dead",
                                 "$slot_hover_text": "tile.dead_horn_coral_block.name",
                                 "$has_slot_hover": true,
@@ -2655,19 +2548,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -2678,8 +2559,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2695,8 +2576,8 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
                                 "$slot_item_texture": "textures/items/pebbles/calcite_pebble",
                                 "$slot_hover_text": "item.utilitycraft:calcite_pebble",
@@ -2714,8 +2595,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2731,9 +2612,11 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_sand",
                                 "$slot_item_texture": "textures/blocks/sand",
                                 "$slot_hover_text": "tile.sand.name",
                                 "$has_slot_hover": true,
@@ -2750,8 +2633,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2767,9 +2650,11 @@
                             "output_2@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    9,
-                                    0
+                                    -9,
+                                    20
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_sponge",
                                 "$slot_item_texture": "textures/blocks/sponge",
                                 "$slot_hover_text": "tile.sponge.name",
                                 "$has_slot_hover": true,
@@ -2786,8 +2671,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    9,
-                                    15
+                                    -29,
+                                    20
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2807,16 +2692,18 @@
                     "$recipe_control_name": "residue_recipe_16",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_dirt_with_roots",
                                 "$slot_item_texture": "textures/blocks/dirt_with_roots",
                                 "$slot_hover_text": "tile.dirt_with_roots.name",
                                 "$has_slot_hover": true,
@@ -2825,19 +2712,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -2848,8 +2723,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2865,9 +2740,11 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_dirt",
                                 "$slot_item_texture": "textures/blocks/dirt",
                                 "$slot_hover_text": "tile.dirt.name",
                                 "$has_slot_hover": true,
@@ -2884,8 +2761,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2901,9 +2778,11 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_hanging_roots",
                                 "$slot_item_texture": "textures/blocks/hanging_roots",
                                 "$slot_hover_text": "tile.hanging_roots.name",
                                 "$has_slot_hover": true,
@@ -2920,8 +2799,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2937,8 +2816,8 @@
                             "output_2@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    9,
-                                    0
+                                    -9,
+                                    20
                                 ],
                                 "$slot_item_texture": "textures/items/dye_powder_white",
                                 "$slot_hover_text": "item.bone_meal.name",
@@ -2956,8 +2835,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    9,
-                                    15
+                                    -29,
+                                    20
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -2977,16 +2856,18 @@
                     "$recipe_control_name": "residue_recipe_17",
                     "size": [
                         88,
-                        44
+                        68
                     ],
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    -18
+                                    0,
+                                    -26
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.minecraft_muddy_mangrove_roots",
                                 "$slot_item_texture": "textures/blocks/muddy_mangrove_roots_side",
                                 "$slot_hover_text": "tile.muddy_mangrove_roots.name",
                                 "$has_slot_hover": true,
@@ -2995,19 +2876,7 @@
                             }
                         },
                         {
-                            "arrow": {
-                                "type": "image",
-                                "texture": "textures/ui/steam_recipe_arrow",
-                                "size": [
-                                    14,
-                                    10
-                                ],
-                                "offset": [
-                                    0,
-                                    -18
-                                ],
-                                "layer": 7
-                            }
+                            "arrow@residue_processor.drop_arrow": {}
                         },
                         {
                             "cost": {
@@ -3018,8 +2887,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    27,
-                                    -18
+                                    28,
+                                    -26
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -3035,9 +2904,11 @@
                             "output_0@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -27,
-                                    0
+                                    -9,
+                                    2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_mud",
                                 "$slot_item_texture": "textures/blocks/mud",
                                 "$slot_hover_text": "tile.mud.name",
                                 "$has_slot_hover": true,
@@ -3054,8 +2925,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -27,
-                                    15
+                                    -29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [
@@ -3071,9 +2942,11 @@
                             "output_1@uc.recipe_slot_overlay": {
                                 "bindings": [],
                                 "$slot_offset": [
-                                    -9,
-                                    0
+                                    9,
+                                    2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_mangrove_roots",
                                 "$slot_item_texture": "textures/blocks/mangrove_roots_side",
                                 "$slot_hover_text": "tile.mangrove_roots.name",
                                 "$has_slot_hover": true,
@@ -3090,8 +2963,8 @@
                                     8
                                 ],
                                 "offset": [
-                                    -9,
-                                    15
+                                    29,
+                                    2
                                 ],
                                 "font_scale_factor": 0.5,
                                 "color": [

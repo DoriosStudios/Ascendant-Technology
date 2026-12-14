@@ -219,6 +219,9 @@ tile.utilitycraft:absolute_chip.tooltip=§r§o§9@UC: Ascendant Technology
 
 tile.utilitycraft:autosieve.name=自动筛机
 tile.utilitycraft:autosieve.tooltip=§r§7接受的升级:\n  §a§r, §b§r, §d§r, §6§r\n§o§9@UtilityCraft
+entity.utilitycraft:bloomling.name=绽花灵
+item.spawn_egg.entity.utilitycraft:bloomling.name=绽花灵刷怪蛋
+action.interact.utilitycraft.bloomling=让花绽放
 entity.utilitycraft:autosieve.name=自动筛机
 tile.utilitycraft:autofisher.name=自动钓鱼机
 tile.utilitycraft:autofisher.tooltip=§r§7接受的升级:\n  §a§r, §b§r, §d§r, §6§r\n§o§9@UtilityCraft

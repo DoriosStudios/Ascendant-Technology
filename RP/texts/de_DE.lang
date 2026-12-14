@@ -219,6 +219,9 @@ tile.utilitycraft:absolute_chip.tooltip=§r§o§9UC: Ascendant Technology
 
 tile.utilitycraft:autosieve.name=Autosieb
 tile.utilitycraft:autosieve.tooltip=§r§7Akzeptiert Upgrades:\n  §a§r, §b§r, §d§r, §6§r\n§o§9@UtilityCraft
+entity.utilitycraft:bloomling.name=Bloomling
+item.spawn_egg.entity.utilitycraft:bloomling.name=Bloomling-Spawn-Ei
+action.interact.utilitycraft.bloomling=Zum Blühen bringen
 entity.utilitycraft:autosieve.name=Autosieb
 tile.utilitycraft:autofisher.name=Automatischer Fischer
 tile.utilitycraft:autofisher.tooltip=§r§7Akzeptiert Upgrades:\n  §a§r, §b§r, §d§r, §6§r\n§o§9@UtilityCraft

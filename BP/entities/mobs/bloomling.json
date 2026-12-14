@@ -1,0 +1,81 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "utilitycraft:bloomling",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "utilitycraft:blooming": { "type": "bool", "default": false, "client_sync": true }
+      }
+    },
+    "component_groups": {
+      "utilitycraft:flower_open": {
+        "minecraft:timer": {
+          "time": 5,
+          "looping": false,
+          "time_down_event": { "event": "utilitycraft:close_flower", "target": "self" }
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["bloomling", "enderling", "mob"] },
+      "minecraft:health": { "value": 12, "max": 12 },
+      "minecraft:collision_box": { "width": 0.7, "height": 1.65 },
+      "minecraft:nameable": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
+      "minecraft:movement": { "value": 0.18 },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": { "avoid_water": true, "can_path_over_water": false },
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:behavior.float": { "priority": 0 },
+      "minecraft:behavior.panic": { "priority": 1, "speed_multiplier": 1.4 },
+      "minecraft:behavior.tempt": {
+        "priority": 2,
+        "speed_multiplier": 1.1,
+        "within_radius": 8,
+        "stop_distance": 1.5,
+        "items": ["utilitycraft:enderling_tear", "utilitycraft:pure_enderling_tear"]
+      },
+      "minecraft:behavior.random_stroll": { "priority": 3, "speed_multiplier": 0.65 },
+      "minecraft:behavior.look_at_player": { "priority": 4, "look_distance": 6 },
+      "minecraft:behavior.random_look_around": { "priority": 5 },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "action.interact.utilitycraft.bloomling",
+            "use_item": false,
+            "swing": true,
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  { "test": "bool_property", "subject": "self", "domain": "utilitycraft:blooming", "value": false },
+                  {
+                    "any_of": [
+                      { "test": "has_equipment", "subject": "other", "domain": "hand", "value": "utilitycraft:enderling_tear" },
+                      { "test": "has_equipment", "subject": "other", "domain": "hand", "value": "utilitycraft:pure_enderling_tear" }
+                    ]
+                  }
+                ]
+              },
+              "event": "utilitycraft:open_flower",
+              "target": "self"
+            }
+          }
+        ]
+      }
+    },
+    "events": {
+      "utilitycraft:open_flower": {
+        "set_property": { "utilitycraft:blooming": true },
+        "add": { "component_groups": ["utilitycraft:flower_open"] }
+      },
+      "utilitycraft:close_flower": {
+        "set_property": { "utilitycraft:blooming": false },
+        "remove": { "component_groups": ["utilitycraft:flower_open"] }
+      }
+    }
+  }
+}

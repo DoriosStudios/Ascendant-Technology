@@ -219,6 +219,9 @@ upgrade.utilitycraft:stack_upgrade.name=§6Amélioration de Pile§r
 
 tile.utilitycraft:autosieve.name=Tamis Automatique
 tile.utilitycraft:autosieve.tooltip=§r§7Améliorations acceptées :\n  §a§r, §b§r, §d§r, §6§r\n§o§9@UtilityCraft
+entity.utilitycraft:bloomling.name=Bloomling
+item.spawn_egg.entity.utilitycraft:bloomling.name=Œuf d’apparition de Bloomling
+action.interact.utilitycraft.bloomling=Faire fleurir
 entity.utilitycraft:autosieve.name=Tamis Automatique
 tile.utilitycraft:autofisher.name=Pêcheur Automatique
 tile.utilitycraft:autofisher.tooltip=§r§7Améliorations acceptées :\n  §a§r, §b§r, §d§r, §6§r\n§o§9@UtilityCraft

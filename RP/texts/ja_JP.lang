@@ -219,6 +219,9 @@ upgrade.utilitycraft:stack_upgrade.name=§6スタックアップグレード§r
 
 tile.utilitycraft:autosieve.name=オートシーバー
 tile.utilitycraft:autosieve.tooltip=§r§7対応アップグレード:\n  §a§r, §b§r, §d§r, §6§r\n§o§9@UtilityCraft
+entity.utilitycraft:bloomling.name=ブルームリング
+item.spawn_egg.entity.utilitycraft:bloomling.name=ブルームリングのスポーンエッグ
+action.interact.utilitycraft.bloomling=花を咲かせる
 entity.utilitycraft:autosieve.name=オートシーバー
 tile.utilitycraft:autofisher.name=自動釣り機
 tile.utilitycraft:autofisher.tooltip=§r§7対応アップグレード:\n  §a§r, §b§r, §d§r, §6§r\n§o§9@UtilityCraft

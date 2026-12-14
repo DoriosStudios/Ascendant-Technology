@@ -1,0 +1,11 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.utilitycraft_bloomling": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "arrays": { "textures": { "Array.flower": ["Texture.default", "Texture.open"] } },
+      "textures": ["Array.flower[query.property('utilitycraft:blooming')]"]
+    }
+  }
+}

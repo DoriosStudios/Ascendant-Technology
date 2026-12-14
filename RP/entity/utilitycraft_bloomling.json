@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:bloomling",
+      "materials": { "default": "entity_alphatest" },
+      "textures": {
+        "default": "textures/entity/mobs/bloomling",
+        "open": "textures/entity/mobs/bloomling_open"
+      },
+      "geometry": { "default": "geometry.utilitycraft_bloomling" },
+      "animations": {
+        "locomotion": "controller.animation.utilitycraft_bloomling.locomotion",
+        "flower": "controller.animation.utilitycraft_bloomling.flower",
+        "idle": "animation.utilitycraft_bloomling.idle",
+        "walk": "animation.utilitycraft_bloomling.walk",
+        "air": "animation.utilitycraft_bloomling.air",
+        "blink": "animation.utilitycraft_bloomling.blink",
+        "bloom": "animation.utilitycraft_bloomling.bloom",
+        "look": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          "locomotion",
+          "flower",
+          "blink",
+          { "look": "query.property('utilitycraft:blooming') ? 0.0 : 0.35" }
+        ]
+      },
+      "render_controllers": ["controller.render.utilitycraft_bloomling"],
+      "spawn_egg": { "base_color": "#201D37", "overlay_color": "#F58FEE" }
+    }
+  }
+}

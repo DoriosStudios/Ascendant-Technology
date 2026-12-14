@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.utilitycraft_bloomling.locomotion": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [{ "idle": "!query.property('utilitycraft:blooming')" }],
+          "transitions": [
+            { "air": "!query.is_on_ground" },
+            { "walk": "query.ground_speed > 0.08" }
+          ],
+          "blend_transition": 0.15
+        },
+        "walk": {
+          "animations": ["walk"],
+          "transitions": [
+            { "air": "!query.is_on_ground" },
+            { "idle": "query.ground_speed < 0.04" }
+          ],
+          "blend_transition": 0.12
+        },
+        "air": {
+          "animations": ["air"],
+          "transitions": [
+            { "walk": "query.is_on_ground && query.ground_speed > 0.08" },
+            { "idle": "query.is_on_ground" }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.utilitycraft_bloomling.flower": {
+      "initial_state": "closed",
+      "states": {
+        "closed": {
+          "transitions": [{ "open": "query.property('utilitycraft:blooming')" }],
+          "blend_transition": 0.15
+        },
+        "open": {
+          "animations": ["bloom"],
+          "transitions": [{ "closed": "!query.property('utilitycraft:blooming')" }],
+          "blend_transition": 0.1
+        }
+      }
+    }
+  }
+}

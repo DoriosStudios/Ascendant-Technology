@@ -219,6 +219,9 @@ tile.utilitycraft:absolute_chip.tooltip=§r§o§9@UC: Ascendant Technology
 
 tile.utilitycraft:autosieve.name=Автосито
 tile.utilitycraft:autosieve.tooltip=§r§7Принимает улучшения:\n  §a§r, §b§r, §d§r, §6§r\n§o§9@UtilityCraft
+entity.utilitycraft:bloomling.name=Блумлинг
+item.spawn_egg.entity.utilitycraft:bloomling.name=Яйцо призыва Блумлинга
+action.interact.utilitycraft.bloomling=Вызвать цветение
 entity.utilitycraft:autosieve.name=Автосито
 tile.utilitycraft:autofisher.name=Авторыбак
 tile.utilitycraft:autofisher.tooltip=§r§7Принимает улучшения:\n  §a§r, §b§r, §d§r, §6§r\n§o§9@UtilityCraft

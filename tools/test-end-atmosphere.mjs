@@ -54,12 +54,12 @@ function start(...players) {
 test("Each player sees their own terrain without a repeated push or shared particles", () => {
     const a = visitor("cold", "utilitycraft:dark_matter_ice");
     const b = visitor("warm", "utilitycraft:amber_grass");
-    const c = visitor("plain", "utilitycraft:corrupted_grass");
+    const c = visitor("forest-floor", "utilitycraft:corrupted_grass");
     const sim = start(a, b, c);
     sim.advance(100);
     assert.deepEqual(a.commands, [peaks]);
     assert.deepEqual(b.commands, [cliffs]);
-    assert.deepEqual(c.commands, []);
+    assert.deepEqual(c.commands, ["fog @s push utilitycraft:corrupted_forest " + stack]);
     assert.equal(a.probes, 50);
     assert.equal(a.particles.length, 10);
     assert.ok(a.particles.every(({ name, pos }) => name === "utilitycraft:glacier_wisp" && pos.y === 88.05));

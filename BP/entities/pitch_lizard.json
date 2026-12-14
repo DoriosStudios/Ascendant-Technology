@@ -1,0 +1,125 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "utilitycraft:pitch_lizard",
+            "is_spawnable": true,
+            "is_summonable": true
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": [
+                    "pitch_lizard",
+                    "monster",
+                    "mob"
+                ]
+            },
+            "minecraft:health": {
+                "value": 24,
+                "max": 24
+            },
+            "minecraft:movement": {
+                "value": 0.26
+            },
+            "minecraft:collision_box": {
+                "width": 0.95,
+                "height": 0.68
+            },
+            "minecraft:movement.basic": {},
+            "minecraft:jump.static": {},
+            "minecraft:navigation.walk": {
+                "can_path_over_water": true,
+                "avoid_damage_blocks": true
+            },
+            "minecraft:physics": {},
+            "minecraft:nameable": {},
+            "minecraft:behavior.float": {
+                "priority": 0
+            },
+            "minecraft:pushable": {
+                "is_pushable": true,
+                "is_pushable_by_piston": true
+            },
+            "minecraft:home": {
+                "restriction_radius": 12,
+                "restriction_type": "all_movement"
+            },
+            "minecraft:attack": {
+                "damage": 7
+            },
+            "minecraft:behavior.hurt_by_target": {
+                "priority": 1
+            },
+            "minecraft:behavior.nearest_attackable_target": {
+                "priority": 2,
+                "must_see": true,
+                "must_see_forget_duration": 2,
+                "reselect_targets": false,
+                "within_radius": 8,
+                "entity_types": [
+                    {
+                        "filters": {
+                            "test": "is_family",
+                            "subject": "other",
+                            "value": "player"
+                        },
+                        "max_dist": 7
+                    },
+                    {
+                        "filters": {
+                            "test": "is_family",
+                            "subject": "other",
+                            "value": "soul_goat"
+                        },
+                        "max_dist": 6
+                    }
+                ]
+            },
+            "minecraft:behavior.delayed_attack": {
+                "priority": 3,
+                "attack_duration": 0.65,
+                "hit_delay_pct": 0.34,
+                "speed_multiplier": 1.25,
+                "reach_multiplier": 2.1,
+                "track_target": true,
+                "melee_fov": 120,
+                "x_max_rotation": 60,
+                "y_max_head_rotation": 65,
+                "control_flags": [
+                    "move",
+                    "look"
+                ]
+            },
+            "minecraft:behavior.go_home": {
+                "priority": 6,
+                "interval": 4,
+                "goal_radius": 2,
+                "speed_multiplier": 0.85
+            },
+            "minecraft:behavior.look_at_player": {
+                "priority": 8,
+                "look_distance": 12,
+                "probability": 0.12
+            },
+            "minecraft:behavior.random_look_around": {
+                "priority": 9
+            },
+            "minecraft:experience_reward": {
+                "on_death": "query.last_hit_by_player ? math.random_integer(4, 7) : 0"
+            },
+            "minecraft:ambient_sound_interval": {
+                "value": 9.0,
+                "range": 8.0,
+                "event_name": "ambient"
+            },
+            "minecraft:despawn": {
+                "despawn_from_distance": {}
+            }
+        },
+        "events": {
+            "minecraft:entity_spawned": {
+                "set_home_position": {}
+            }
+        }
+    }
+}

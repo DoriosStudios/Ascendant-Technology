@@ -1,0 +1,46 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "utilitycraft:soul_goat",
+            "spawn_egg": {
+                "base_color": "#253d4d",
+                "overlay_color": "#aad9d6"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/entity/mobs/soul_goat"
+            },
+            "geometry": {
+                "default": "geometry.utilitycraft_soul_goat"
+            },
+            "animations": {
+                "idle": "animation.utilitycraft_soul_goat.idle",
+                "walk": "animation.utilitycraft_soul_goat.walk",
+                "jump": "animation.utilitycraft_soul_goat.jump",
+                "look": "animation.utilitycraft_soul_goat.look"
+            },
+            "scripts": {
+                "animate": [
+                    {
+                        "idle": "1.0"
+                    },
+                    {
+                        "walk": "query.is_on_ground && query.modified_move_speed > 0.025"
+                    },
+                    {
+                        "jump": "!query.is_on_ground"
+                    },
+                    {
+                        "look": "1.0"
+                    }
+                ]
+            },
+            "render_controllers": [
+                "controller.render.default"
+            ]
+        }
+    }
+}

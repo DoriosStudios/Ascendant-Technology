@@ -1,0 +1,35 @@
+{
+    "format_version": "1.8.0",
+    "minecraft:spawn_rules": {
+        "description": {
+            "identifier": "utilitycraft:soul_goat",
+            "population_control": "animal"
+        },
+        "conditions": [
+            {
+                "minecraft:spawns_on_surface": {},
+                "minecraft:biome_filter": {
+                    "test": "has_biome_tag",
+                    "value": "the_end"
+                },
+                "minecraft:spawns_on_block_filter": [
+                    "utilitycraft:soul_grass"
+                ],
+                "minecraft:height_filter": {
+                    "min": 86,
+                    "max": 142
+                },
+                "minecraft:weight": {
+                    "default": 13
+                },
+                "minecraft:herd": {
+                    "min_size": 2,
+                    "max_size": 4
+                },
+                "minecraft:density_limit": {
+                    "surface": 6
+                }
+            }
+        ]
+    }
+}

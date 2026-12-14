@@ -2,6 +2,12 @@
     "resource_pack_name": "UtilityCraft Expanded",
     "texture_name": "atlas.items",
     "texture_data": {
+        "utilitycraft_raw_void_steak": {
+            "textures": "textures/items/food/raw_void_steak"
+        },
+        "utilitycraft_void_steak": {
+            "textures": "textures/items/food/void_steak"
+        },
         "utilitycraft_raw_niobium_dust": {
             "textures": "textures/items/ores/raw_niobium_dust"
         },

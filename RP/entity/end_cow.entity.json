@@ -1,0 +1,38 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "utilitycraft:end_cow",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/entity/mobs/end_cow"
+            },
+            "geometry": {
+                "default": "geometry.cow"
+            },
+            "animations": {
+                "setup": "animation.cow.setup.v1.0",
+                "walk": "animation.quadruped.walk",
+                "look": "animation.common.look_at_target"
+            },
+            "scripts": {
+                "animate": [
+                    "setup",
+                    {
+                        "walk": "query.modified_move_speed"
+                    },
+                    "look"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.default"
+            ],
+            "spawn_egg": {
+                "base_color": "#352340",
+                "overlay_color": "#bd8ed9"
+            }
+        }
+    }
+}

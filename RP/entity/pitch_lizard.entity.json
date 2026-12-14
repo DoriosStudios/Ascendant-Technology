@@ -1,0 +1,44 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "utilitycraft:pitch_lizard",
+            "spawn_egg": {
+                "base_color": "#1d1729",
+                "overlay_color": "#65b3ab"
+            },
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/entity/mobs/pitch_lizard"
+            },
+            "geometry": {
+                "default": "geometry.utilitycraft_pitch_lizard"
+            },
+            "animations": {
+                "idle": "animation.utilitycraft_pitch_lizard.idle",
+                "walk": "animation.utilitycraft_pitch_lizard.walk",
+                "bite": "animation.utilitycraft_pitch_lizard.bite",
+                "look": "animation.utilitycraft_pitch_lizard.look"
+            },
+            "scripts": {
+                "animate": [
+                    {
+                        "idle": "1.0"
+                    },
+                    {
+                        "walk": "query.modified_move_speed > 0.025"
+                    },
+                    {
+                        "bite": "query.is_delayed_attacking"
+                    },
+                    "look"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.default"
+            ]
+        }
+    }
+}

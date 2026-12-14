@@ -1,0 +1,338 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.utilitycraft_pitch_lizard.idle": {
+            "loop": true,
+            "bones": {
+                "body": {
+                    "position": [
+                        0,
+                        "math.sin(query.anim_time * 135) * 0.10",
+                        0
+                    ]
+                },
+                "tail_base": {
+                    "rotation": [
+                        0,
+                        "math.sin(query.anim_time * 95) * 7",
+                        0
+                    ]
+                },
+                "tail_mid": {
+                    "rotation": [
+                        0,
+                        "math.sin(query.anim_time * 95 - 38) * 11",
+                        0
+                    ]
+                },
+                "tail_tip": {
+                    "rotation": [
+                        0,
+                        "math.sin(query.anim_time * 95 - 75) * 16",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.utilitycraft_pitch_lizard.walk": {
+            "loop": true,
+            "bones": {
+                "front_left": {
+                    "rotation": [
+                        "math.cos(query.modified_distance_moved * 60) * 32 * math.min(1, query.modified_move_speed * 3)",
+                        0,
+                        0
+                    ]
+                },
+                "front_right": {
+                    "rotation": [
+                        "math.cos(query.modified_distance_moved * 60 + 180) * 32 * math.min(1, query.modified_move_speed * 3)",
+                        0,
+                        0
+                    ]
+                },
+                "back_left": {
+                    "rotation": [
+                        "math.cos(query.modified_distance_moved * 60 + 180) * 32 * math.min(1, query.modified_move_speed * 3)",
+                        0,
+                        0
+                    ]
+                },
+                "back_right": {
+                    "rotation": [
+                        "math.cos(query.modified_distance_moved * 60) * 32 * math.min(1, query.modified_move_speed * 3)",
+                        0,
+                        0
+                    ]
+                },
+                "body": {
+                    "rotation": [
+                        0,
+                        0,
+                        "math.sin(query.modified_distance_moved * 60) * 4"
+                    ]
+                },
+                "tail_base": {
+                    "rotation": [
+                        0,
+                        "math.sin(query.modified_distance_moved * 60 + 180) * 12",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.utilitycraft_pitch_lizard.look": {
+            "loop": true,
+            "bones": {
+                "head": {
+                    "rotation": [
+                        "math.clamp(query.target_x_rotation, -56, 56)",
+                        "math.clamp(query.target_y_rotation, -65, 65)",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.utilitycraft_pitch_lizard.bite": {
+            "animation_length": 0.65,
+            "bones": {
+                "body": {
+                    "rotation": {
+                        "0.0": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "0.12": [
+                            -8,
+                            0,
+                            0
+                        ],
+                        "0.22": [
+                            5,
+                            0,
+                            0
+                        ],
+                        "0.47": [
+                            0,
+                            0,
+                            0
+                        ]
+                    },
+                    "position": {
+                        "0.0": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "0.12": [
+                            0,
+                            0,
+                            1
+                        ],
+                        "0.22": [
+                            0,
+                            0,
+                            -2
+                        ],
+                        "0.47": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                },
+                "jaw": {
+                    "rotation": {
+                        "0.0": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "0.13": [
+                            33,
+                            0,
+                            0
+                        ],
+                        "0.22": [
+                            3,
+                            0,
+                            0
+                        ],
+                        "0.47": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            }
+        },
+        "animation.utilitycraft_soul_goat.idle": {
+            "loop": true,
+            "bones": {
+                "body": {
+                    "position": [
+                        0,
+                        "math.sin(query.anim_time * 118) * 0.12",
+                        0
+                    ]
+                },
+                "beard": {
+                    "rotation": [
+                        "math.sin(query.anim_time * 170) * 3",
+                        0,
+                        0
+                    ]
+                },
+                "tail": {
+                    "rotation": [
+                        0,
+                        "math.sin(query.anim_time * 200) * 9",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.utilitycraft_soul_goat.walk": {
+            "loop": true,
+            "bones": {
+                "front_left": {
+                    "rotation": [
+                        "math.cos(query.modified_distance_moved * 56) * 38 * math.min(1, query.modified_move_speed * 3)",
+                        0,
+                        0
+                    ]
+                },
+                "front_right": {
+                    "rotation": [
+                        "math.cos(query.modified_distance_moved * 56 + 180) * 38 * math.min(1, query.modified_move_speed * 3)",
+                        0,
+                        0
+                    ]
+                },
+                "back_left": {
+                    "rotation": [
+                        "math.cos(query.modified_distance_moved * 56 + 180) * 38 * math.min(1, query.modified_move_speed * 3)",
+                        0,
+                        0
+                    ]
+                },
+                "back_right": {
+                    "rotation": [
+                        "math.cos(query.modified_distance_moved * 56) * 38 * math.min(1, query.modified_move_speed * 3)",
+                        0,
+                        0
+                    ]
+                },
+                "body": {
+                    "rotation": [
+                        0,
+                        0,
+                        "math.sin(query.modified_distance_moved * 56) * 3"
+                    ]
+                }
+            }
+        },
+        "animation.utilitycraft_soul_goat.jump": {
+            "loop": true,
+            "bones": {
+                "front_left": {
+                    "rotation": [
+                        -40,
+                        0,
+                        0
+                    ]
+                },
+                "front_right": {
+                    "rotation": [
+                        -34,
+                        0,
+                        0
+                    ]
+                },
+                "back_left": {
+                    "rotation": [
+                        28,
+                        0,
+                        0
+                    ]
+                },
+                "back_right": {
+                    "rotation": [
+                        33,
+                        0,
+                        0
+                    ]
+                },
+                "head": {
+                    "rotation": [
+                        -11,
+                        0,
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.utilitycraft_soul_goat.look": {
+            "loop": true,
+            "bones": {
+                "head": {
+                    "rotation": [
+                        "math.clamp(query.target_x_rotation, -21, 21)",
+                        "math.clamp(query.target_y_rotation, -49, 49)",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.utilitycraft_stalker_enderman.strike": {
+            "animation_length": 0.52,
+            "bones": {
+                "rightArm": {
+                    "rotation": {
+                        "0.0": [
+                            -15,
+                            0,
+                            0
+                        ],
+                        "0.14": [
+                            -111,
+                            0,
+                            0
+                        ],
+                        "0.28": [
+                            -58,
+                            0,
+                            0
+                        ],
+                        "0.5": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                },
+                "leftArm": {
+                    "rotation": {
+                        "0.0": [
+                            -6,
+                            0,
+                            0
+                        ],
+                        "0.23": [
+                            -69,
+                            0,
+                            0
+                        ],
+                        "0.49": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

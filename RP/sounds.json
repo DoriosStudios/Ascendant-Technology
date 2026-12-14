@@ -1,6 +1,57 @@
 {
 	"entity_sounds": {
 		"entities": {
+			"utilitycraft:pitch_lizard": {
+				"volume": 0.65,
+				"pitch": [0.54, 0.72],
+				"events": {
+					"ambient": "mob.silverfish.say",
+					"hurt": "mob.silverfish.hit",
+					"death": "mob.silverfish.kill",
+					"step": "mob.silverfish.step",
+					"attack.strong": "mob.silverfish.hit"
+				}
+			},
+			"utilitycraft:soul_goat": {
+				"volume": 0.8,
+				"pitch": [0.82, 1.16],
+				"events": {
+					"ambient": "mob.goat.ambient",
+					"hurt": "mob.goat.hurt",
+					"death": "mob.goat.death",
+					"step": "mob.goat.step"
+				}
+			},
+			"utilitycraft:stalker_enderman": {
+				"volume": 0.65,
+				"pitch": [0.88, 1.05],
+				"events": {
+					"ambient": "mob.endermen.idle",
+					"hurt": "mob.endermen.hit",
+					"death": "mob.endermen.death"
+				}
+			},
+			"utilitycraft:end_cow": {
+				"volume": 0.75,
+				"pitch": [0.72, 0.9],
+				"events": {
+					"ambient": "mob.cow.say",
+					"hurt": "mob.cow.hurt",
+					"death": "mob.cow.hurt",
+					"step": "mob.cow.step",
+					"milk": "mob.cow.milk"
+				}
+			},
+			"utilitycraft:end_pig": {
+				"volume": 0.7,
+				"pitch": [0.78, 0.95],
+				"events": {
+					"ambient": "mob.pig.say",
+					"hurt": "mob.pig.say",
+					"death": "mob.pig.death",
+					"step": "mob.pig.step"
+				}
+			},
 			"utilitycraft:snareling": {
 				"volume": 1.0,
 				"pitch": [

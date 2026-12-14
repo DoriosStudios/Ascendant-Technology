@@ -1,0 +1,50 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "utilitycraft:stalker_enderman",
+            "spawn_egg": {
+                "base_color": "#14181a",
+                "overlay_color": "#78e94b"
+            },
+            "materials": {
+                "default": "enderman",
+                "invisible": "enderman_invisible"
+            },
+            "textures": {
+                "default": "textures/entity/mobs/stalker_enderman"
+            },
+            "geometry": {
+                "default": "geometry.enderman.v1.8"
+            },
+            "animations": {
+                "base_pose": "animation.enderman.base_pose",
+                "move": "animation.humanoid.move",
+                "arms_legs": "animation.enderman.arms_legs",
+                "scary_face": "animation.enderman.scary_face",
+                "strike": "animation.utilitycraft_stalker_enderman.strike"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.tcos0 = math.cos(query.modified_distance_moved * 38.17) * math.min(1.0, query.ground_speed / 4.0) * 28.65;"
+                ],
+                "animate": [
+                    "base_pose",
+                    {
+                        "move": "query.property('utilitycraft:stalker_angry') && query.is_on_ground && query.ground_speed > 0.12"
+                    },
+                    "arms_legs",
+                    {
+                        "scary_face": "query.property('utilitycraft:stalker_angry')"
+                    },
+                    {
+                        "strike": "query.property('utilitycraft:stalker_striking')"
+                    }
+                ]
+            },
+            "render_controllers": [
+                "controller.render.enderman"
+            ]
+        }
+    }
+}

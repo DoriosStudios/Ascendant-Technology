@@ -1,0 +1,21 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_furnace": {
+        "description": {
+            "identifier": "utilitycraft:cook_void_steak"
+        },
+        "tags": [
+            "furnace",
+            "smoker",
+            "campfire",
+            "soul_campfire"
+        ],
+        "unlock": [
+            {
+                "item": "utilitycraft:raw_void_steak"
+            }
+        ],
+        "input": "utilitycraft:raw_void_steak",
+        "output": "utilitycraft:void_steak"
+    }
+}

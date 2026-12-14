@@ -1,0 +1,70 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "utilitycraft:stalker_enderman",
+            "is_spawnable": true,
+            "is_summonable": true,
+            "properties": {
+                "utilitycraft:stalker_natural": {
+                    "type": "bool",
+                    "default": false
+                },
+                "utilitycraft:stalker_angry": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "utilitycraft:stalker_striking": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                }
+            }
+        },
+        "component_groups": {
+            "utilitycraft:stalker_natural": {
+                "minecraft:despawn": {
+                    "despawn_from_distance": {}
+                }
+            }
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": [
+                    "stalker_enderman",
+                    "enderman",
+                    "monster",
+                    "mob"
+                ]
+            },
+            "minecraft:health": {
+                "value": 12,
+                "max": 12
+            },
+            "minecraft:collision_box": {
+                "width": 0.6,
+                "height": 2.9
+            },
+            "minecraft:physics": {},
+            "minecraft:nameable": {},
+            "minecraft:pushable": {
+                "is_pushable": true,
+                "is_pushable_by_piston": true
+            },
+            "minecraft:experience_reward": {
+                "on_death": "query.last_hit_by_player ? math.random_integer(4, 7) : 0"
+            }
+        },
+        "events": {
+            "utilitycraft:stalker_natural_spawn": {
+                "set_property": {
+                    "utilitycraft:stalker_natural": true
+                },
+                "add": {
+                    "component_groups": ["utilitycraft:stalker_natural"]
+                }
+            }
+        }
+    }
+}

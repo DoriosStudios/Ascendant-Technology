@@ -12,107 +12,6 @@ Feature status legend for machines, items, mobs and biomes
 
 ---
 
-# Version 1.0 progression plan
-
-Version 1.0 organizes the main progression into seven material eras, **Titanium → Tungsten → Aetherium Crystal → Aetherium Metal → Niobium → Singularities → Kyarium**.
-
-The planned progression combines the decisions recorded in [Progression Summary](extras/Progression_Summary.md) and the proposed machine placement in [Machine Progression Map](extras/progression_ptbr.md). Implementation markers elsewhere in this roadmap describe existing features. The 1.0 changes below remain planned until their recipes, mechanics, and acquisition paths are implemented.
-
-This roadmap also incorporates the latest confirmations from this planning review and the recovered progression and generator design exports. Proposed balance values are identified in their corresponding sections.
-
-## Progression milestones
-
-| Era | Material identity | Progression role |
-|---|---|---|
-| Titanium | Cold, stability, and cryogenics | Introduces Cryo Chamber and Cryofluid, with Cold Fusion Reactor as the culmination of its technological line |
-| Tungsten | Heat resistance, high thermal capacity, and heavy industry | Supplies industrial infrastructure for the horizontal Superior Machines program and Aetherium synthesis |
-| Aetherium Crystal | Cold, unstable alien matter associated with the souls of extinct End creatures | Supplies reagents, catalysts, enchanting, refinement, and StatsCore technology, culminating in Catalyst Weaver |
-| Aetherium Metal | Artificial alloy combining anomalous properties, structural strength, and industrial synthesis | Opens advanced storage, logistics, Overclock, Absolute generation, Liquifier, and Energizer |
-| Niobium | Purity, exceptional conductivity, precision, and confinement | Enables extreme-energy components, advanced replication, remote transport, and the Decay Generator power route |
-| Singularities | Extreme material concentration and industrial scale | Uses the Singularity Fabricator and the Kyarium Matrix's 9×9 grid to reach the final material |
-| Kyarium | The Perfect Gem and the final material of the main progression | Rewards the completed industrial chain with final generators, equipment, Particle Condenser, and Universal Phaser |
-
-The 1.0 roster incorporates the [earlier machine progression map](extras/progression_ptbr.md) and subsequent scope decisions recorded here. Individual mechanics and balance values that remain open are tracked below.
-
-## Progression design principles
-
-- Earlier materials retain applications wherever their properties support the technology. Titanium's cryogenic line can culminate in Cold Fusion Reactor throughout the broader progression.
-- Each era introduces a distinct material identity and gameplay role. Crystal and metallic Aetherium have their own applications.
-- Superior Machines provide optional, parallel throughput and automation upgrades within one shared tier.
-- New players have a clear recommended route. Experienced UtilityCraft players can use existing knowledge and infrastructure to solve production requirements through alternative setups.
-- Singularities reward sustained bulk production and resource handling at scale.
-- Kyarium concludes the main material progression. Later additions focus on lateral expansion, challenges, convenience, and rewards.
-
-## Machine and infrastructure placement
-
-- **Titanium** introduces Compactor, Decompactor, the Steam Boiler/Vaporizer line, Cryo Chamber, Cryo Reservoir, and Cold Fusion Reactor. Steam Boiler and Vaporizer carry forward the processing role previously assigned to Vaporworks Processor.
-- **Tungsten** introduces the [Superior Machines program](#superior-machines-program). The branches share the Superior tier and provide production choices within that stage.
-- **Aetherium Crystals** covers Enchantment Station, Refining Table, Alchemical Station, Essence Collector, Mob Chamber, and Catalyst Weaver.
-- **Aetherium Metal** covers Absolute Container, Liquifier, Fluid Crystallizer, Energizer, Residue Processor, Laser Barrier, Laser Bridge, and Network Center. It also covers the Absolute generator/storage line, Overclock Tower, Overclock Relay, Reinforced Cable, Universal Cable, Universal Importer, Universal Exporter, and Power Beacons.
-  - The stage's generator/storage roster includes Absolute Furnator, Absolute Magmator, Absolute Thermo Generator, Absolute Solar Panel, and Absolute Battery.
-- **Niobium** introduces the main Decay Generator power route alongside Climate Controller, Duplicator, and Aurora's Lance. Quantum Reactor remains a candidate for an optional generator. Item Phaser, Liquid Phaser, and Gas Phaser join the transport line. Energy Core, Thermal Regulator, Containment Cell, Resonant Casing, Way Device, Resonance Probe and Niobium Grapple belong to this stage.
-- **Singularities** use the Singularity Fabricator for compression and the powered Kyarium Matrix for assembly. Build the Matrix first to craft the components needed by the Fabricator.
-- **Kyarium** unlocks the Kyarium Decay Generator, armor and tools. Other generator families, Particle Condenser and Universal Phaser remain planned.
-
-### Proposed production priorities
-
-- **Main progression** uses the Decay Generator for power, the reworked Singularity Fabricator for compression, and the 9×9 Kyarium Matrix for final assembly. The development recipe includes the Dark Matter Crystal Singularity when its Fluid Crystallizer route is available. Quantum Reactor remains a separate design candidate.
-- **Functional expansion candidates** include Cryo Reservoir, Cold Fusion Reactor, Essence Collector, Mob Chamber, Climate Controller, Aurora's Lance, the three specialized Phasers, Particle Condenser, and Universal Phaser. Their era placement is recorded above. Their production priority remains open.
-- Keep the UtilityCraft 3.7/3.8 redstone update in its own planning scope.
-
-## Aetherium synthesis
-
-- **Current recipe baseline:** Workbench and Assembler already use the same pre-Aetherium ingredients for Cryo Chamber, the three cryogenic specialists, and Catalyst Weaver. Each specialist is crafted from Cryo Chamber. Both Cryo Chamber and Cryofluid Synthesizer can supply the Cryofluid required for the first Aetherium Ingot.
-- **Construction decision:** Determine whether Catalyst Weaver construction should itself require a cryogenic component. Its current recipe uses Infuser, Superior Machine Case, Expert Fluid Tank, Ultimate Chips, and Steel Blocks. The synthesis recipe already requires Cryofluid.
-- **Confirmed material:** Keep the existing **Aetherium Shard** (`utilitycraft:aetherium_shard`) in the synthesis recipes.
-- The Catalyst Weaver accepts the following synthesis inputs.
-
-| Input | Amount |
-|---|---:|
-| Netherite Ingot | 1 |
-| Titanium Dust | 8 |
-| Tungsten Dust | 8 |
-| Aetherium Shards or Aetherium Crystals | 8 shards or 2 crystals |
-| Ender Pearl Dust | 8 |
-| Cryofluid | 1,600 mB |
-
-- Use **Titanium & Tungsten Dust**, with the subtitle **Mixed** and identifier `tingstanium_dust`. Combining one Titanium Dust with one Tungsten Dust produces two Mixed Dust.
-- Keep the two automation recipes that consume 16 Mixed Dust in place of the eight Titanium Dust and eight Tungsten Dust. Both the shard and crystal recipes also remain available with separate metal powders.
-- **Initial Overworld balance:** The ordinary-vein placement chance increased from `1/48` to `1/36` in each of the three existing height bands. Validate the resulting ore availability in newly generated chunks before settling the final rate.
-- **First playtest:** Craft the entry machines in Survival, produce Cryofluid before the first Aetherium Ingot, and compare ore counts in equivalent newly generated Overworld samples from the baseline and the adjusted build. Count ordinary veins and dense deposits separately.
-
-## Niobium and replication
-
-- Obtain raw Niobium through End mining or sieving. Its End distribution should be less abundant than local Aetherium while supporting deliberate acquisition.
-- Process Niobium through four confirmed stages.
-  1. Obtain raw Niobium through mining or sieving.
-  2. Use Energizer and a considerable energy input to produce unstable Niobium.
-  3. Condition the unstable Niobium in Catalyst Weaver using Liquified Aetherium.
-  4. Stabilize the conditioned Niobium through cryogenic processing to obtain its usable form.
-- Move Duplicator construction to the Niobium stage. Liquifier and Liquified Aetherium remain part of its operating chain.
-- The Matrix crafts Thermal Regulators, Energy Cores and Containment Cells in six tiers from Basic through Pure.
-- Keep **Reinforced Machine Case** as the Singularity Fabricator chassis. Change that case's recipe to use Aetherium Blocks in place of ingots, and give the Fabricator a Niobium dependency through its advanced components.
-- **Resonant Casing** upgrades the Reinforced Machine Case in the 9×9 Matrix.
-- Explore dedicated Niobium utilities for powered equipment, mobility, and resource handling. The Portable Power Cell is a candidate power source. A conventional Niobium armor and tool set remains outside this proposal.
-
-## Singularities and Kyarium
-
-- The [Singularity catalog](docs/singularity-catalog.md) covers 46 families, including Cobblestone, Deepslate and Wood. Supported blocks and compressed forms count toward their material totals.
-- The **Singularity Fabricator** spends **1 TDE per Singularity** and 240 mB of Dark Matter at base efficiency. Its 128 GDE buffer needs continuous replenishment during compression.
-- The **Kyarium Matrix** draws **400 DE/s** while loaded, even with its screen closed. It holds 1,024,000 DE. The first ingot takes one Singularity from each active pre-Kyarium family, in any order.
-- The recipe book and craft check use the same active set. Optional add-ons can supply extra families. Uranium requires a sieve route and Dark Matter Crystal requires the crystallization chain.
-- The first ingot unlocks four armor pieces, eight tools and the last Decay Generator tier. The Ascendant Omni-Tool and other planned Kyarium generators remain separate projects.
-
-### Singularity balance proposal
-
-The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each family a canonical unit and a proposed cost based on acquisition, processing, automation, and shared inputs. Ascendant Technology ships every Singularity in the catalog. The Matrix recipe adapts to the materials obtainable with the active packs. The Nuclear expansion is outside this scope. Measure sustained output in Survival, especially where several required families share a bottleneck like Echo Shards, Netherite, or Cryofluid.
-- Credit each form by its verified conversion ratio. For example, an Iron Block contributes 9 Iron and a Quartz Block contributes 4 Quartz. Author compressed-form equivalents explicitly where supported.
-- The Fabricator keeps surplus material within one family and preserves stored material on pickup. Verify withdrawal, pickup and replacement with a partially paid cycle.
-- The Duplicator excludes finished Singularities and Dark Matter Crystals. Test other conversion systems for shortcuts.
-- Measure sustained generation and transfer during compression with speed upgrades and overclock enabled.
-
----
-
 # Summary by category
 
 ## Machines
@@ -259,6 +158,107 @@ Keep the seven eras. Every environmental material must have a use and a route in
 - Extend Duskstone, Amber and Banded Shale, Nacre Stone, Crystalstone, Vitrified Stone, Pale Stone and Fractured Stone with polished, brick, chiseled, stair, slab and wall variants. Use pillars and tiles selectively.
 - Reuse existing casings, glass, ports and panels. Consider Tungsten refractories, Niobium panels and Kyarium lighting.
 - Place an Abandoned Research Facility in Aetherium Fields or Corrupted Forest, a Broken Containment Vault and Extinct Creature Remains in Soul Peaks, and Solar Obelisks in Amber Cliffs. Reward exploration with materials, damaged components and clues about Aetherium. Keep advanced machines craftable through normal progression.
+
+---
+
+# Version 1.0 progression plan
+
+Version 1.0 organizes the main progression into seven material eras, **Titanium → Tungsten → Aetherium Crystal → Aetherium Metal → Niobium → Singularities → Kyarium**.
+
+The planned progression combines the decisions recorded in [Progression Summary](extras/Progression_Summary.md) and the proposed machine placement in [Machine Progression Map](extras/progression_ptbr.md). Implementation markers elsewhere in this roadmap describe existing features. The 1.0 changes below remain planned until their recipes, mechanics, and acquisition paths are implemented.
+
+This roadmap also incorporates the latest confirmations from this planning review and the recovered progression and generator design exports. Proposed balance values are identified in their corresponding sections.
+
+## Progression milestones
+
+| Era | Material identity | Progression role |
+|---|---|---|
+| Titanium | Cold, stability, and cryogenics | Introduces Cryo Chamber and Cryofluid, with Cold Fusion Reactor as the culmination of its technological line |
+| Tungsten | Heat resistance, high thermal capacity, and heavy industry | Supplies industrial infrastructure for the horizontal Superior Machines program and Aetherium synthesis |
+| Aetherium Crystal | Cold, unstable alien matter associated with the souls of extinct End creatures | Supplies reagents, catalysts, enchanting, refinement, and StatsCore technology, culminating in Catalyst Weaver |
+| Aetherium Metal | Artificial alloy combining anomalous properties, structural strength, and industrial synthesis | Opens advanced storage, logistics, Overclock, Absolute generation, Liquifier, and Energizer |
+| Niobium | Purity, exceptional conductivity, precision, and confinement | Enables extreme-energy components, advanced replication, remote transport, and the Decay Generator power route |
+| Singularities | Extreme material concentration and industrial scale | Uses the Singularity Fabricator and the Kyarium Matrix's 9×9 grid to reach the final material |
+| Kyarium | The Perfect Gem and the final material of the main progression | Rewards the completed industrial chain with final generators, equipment, Particle Condenser, and Universal Phaser |
+
+The 1.0 roster incorporates the [earlier machine progression map](extras/progression_ptbr.md) and subsequent scope decisions recorded here. Individual mechanics and balance values that remain open are tracked below.
+
+## Progression design principles
+
+- Earlier materials retain applications wherever their properties support the technology. Titanium's cryogenic line can culminate in Cold Fusion Reactor throughout the broader progression.
+- Each era introduces a distinct material identity and gameplay role. Crystal and metallic Aetherium have their own applications.
+- Superior Machines provide optional, parallel throughput and automation upgrades within one shared tier.
+- New players have a clear recommended route. Experienced UtilityCraft players can use existing knowledge and infrastructure to solve production requirements through alternative setups.
+- Singularities reward sustained bulk production and resource handling at scale.
+- Kyarium concludes the main material progression. Later additions focus on lateral expansion, challenges, convenience, and rewards.
+
+## Machine and infrastructure placement
+
+- **Titanium** introduces Compactor, Decompactor, the Steam Boiler/Vaporizer line, Cryo Chamber, Cryo Reservoir, and Cold Fusion Reactor. Steam Boiler and Vaporizer carry forward the processing role previously assigned to Vaporworks Processor.
+- **Tungsten** introduces the [Superior Machines program](#superior-machines-program). The branches share the Superior tier and provide production choices within that stage.
+- **Aetherium Crystals** covers Enchantment Station, Refining Table, Alchemical Station, Essence Collector, Mob Chamber, and Catalyst Weaver.
+- **Aetherium Metal** covers Absolute Container, Liquifier, Fluid Crystallizer, Energizer, Residue Processor, Laser Barrier, Laser Bridge, and Network Center. It also covers the Absolute generator/storage line, Overclock Tower, Overclock Relay, Reinforced Cable, Universal Cable, Universal Importer, Universal Exporter, and Power Beacons.
+  - The stage's generator/storage roster includes Absolute Furnator, Absolute Magmator, Absolute Thermo Generator, Absolute Solar Panel, and Absolute Battery.
+- **Niobium** introduces the main Decay Generator power route alongside Climate Controller, Duplicator, and Aurora's Lance. Quantum Reactor remains a candidate for an optional generator. Item Phaser, Liquid Phaser, and Gas Phaser join the transport line. Energy Core, Thermal Regulator, Containment Cell, Resonant Casing, Way Device, Resonance Probe and Niobium Grapple belong to this stage.
+- **Singularities** use the Singularity Fabricator for compression and the powered Kyarium Matrix for assembly. Build the Matrix first to craft the components needed by the Fabricator.
+- **Kyarium** unlocks the Kyarium Decay Generator, armor and tools. Other generator families, Particle Condenser and Universal Phaser remain planned.
+
+### Proposed production priorities
+
+- **Main progression** uses the Decay Generator for power, the reworked Singularity Fabricator for compression, and the 9×9 Kyarium Matrix for final assembly. The development recipe includes the Dark Matter Crystal Singularity when its Fluid Crystallizer route is available. Quantum Reactor remains a separate design candidate.
+- **Functional expansion candidates** include Cryo Reservoir, Cold Fusion Reactor, Essence Collector, Mob Chamber, Climate Controller, Aurora's Lance, the three specialized Phasers, Particle Condenser, and Universal Phaser. Their era placement is recorded above. Their production priority remains open.
+- Keep the UtilityCraft 3.7/3.8 redstone update in its own planning scope.
+
+## Aetherium synthesis
+
+- **Current recipe baseline:** Workbench and Assembler already use the same pre-Aetherium ingredients for Cryo Chamber, the three cryogenic specialists, and Catalyst Weaver. Each specialist is crafted from Cryo Chamber. Both Cryo Chamber and Cryofluid Synthesizer can supply the Cryofluid required for the first Aetherium Ingot.
+- **Construction decision:** Determine whether Catalyst Weaver construction should itself require a cryogenic component. Its current recipe uses Infuser, Superior Machine Case, Expert Fluid Tank, Ultimate Chips, and Steel Blocks. The synthesis recipe already requires Cryofluid.
+- **Confirmed material:** Keep the existing **Aetherium Shard** (`utilitycraft:aetherium_shard`) in the synthesis recipes.
+- The Catalyst Weaver accepts the following synthesis inputs.
+
+| Input | Amount |
+|---|---:|
+| Netherite Ingot | 1 |
+| Titanium Dust | 8 |
+| Tungsten Dust | 8 |
+| Aetherium Shards or Aetherium Crystals | 8 shards or 2 crystals |
+| Ender Pearl Dust | 8 |
+| Cryofluid | 1,600 mB |
+
+- Use **Titanium & Tungsten Dust**, with the subtitle **Mixed** and identifier `tingstanium_dust`. Combining one Titanium Dust with one Tungsten Dust produces two Mixed Dust.
+- Keep the two automation recipes that consume 16 Mixed Dust in place of the eight Titanium Dust and eight Tungsten Dust. Both the shard and crystal recipes also remain available with separate metal powders.
+- **Initial Overworld balance:** The ordinary-vein placement chance increased from `1/48` to `1/36` in each of the three existing height bands. Validate the resulting ore availability in newly generated chunks before settling the final rate.
+- **First playtest:** Craft the entry machines in Survival, produce Cryofluid before the first Aetherium Ingot, and compare ore counts in equivalent newly generated Overworld samples from the baseline and the adjusted build. Count ordinary veins and dense deposits separately.
+
+## Niobium and replication
+
+- Obtain raw Niobium through End mining or sieving. Its End distribution should be less abundant than local Aetherium while supporting deliberate acquisition.
+- Process Niobium through four confirmed stages.
+  1. Obtain raw Niobium through mining or sieving.
+  2. Use Energizer and a considerable energy input to produce unstable Niobium.
+  3. Condition the unstable Niobium in Catalyst Weaver using Liquified Aetherium.
+  4. Stabilize the conditioned Niobium through cryogenic processing to obtain its usable form.
+- Move Duplicator construction to the Niobium stage. Liquifier and Liquified Aetherium remain part of its operating chain.
+- The Matrix crafts Thermal Regulators, Energy Cores and Containment Cells in six tiers from Basic through Pure.
+- Keep **Reinforced Machine Case** as the Singularity Fabricator chassis. Change that case's recipe to use Aetherium Blocks in place of ingots, and give the Fabricator a Niobium dependency through its advanced components.
+- **Resonant Casing** upgrades the Reinforced Machine Case in the 9×9 Matrix.
+- Explore dedicated Niobium utilities for powered equipment, mobility, and resource handling. The Portable Power Cell is a candidate power source. A conventional Niobium armor and tool set remains outside this proposal.
+
+## Singularities and Kyarium
+
+- The [Singularity catalog](docs/singularity-catalog.md) covers 46 families, including Cobblestone, Deepslate and Wood. Supported blocks and compressed forms count toward their material totals.
+- The **Singularity Fabricator** spends **1 TDE per Singularity** and 240 mB of Dark Matter at base efficiency. Its 128 GDE buffer needs continuous replenishment during compression.
+- The **Kyarium Matrix** draws **400 DE/s** while loaded, even with its screen closed. It holds 1,024,000 DE. The first ingot takes one Singularity from each active pre-Kyarium family, in any order.
+- The recipe book and craft check use the same active set. Optional add-ons can supply extra families. Uranium requires a sieve route and Dark Matter Crystal requires the crystallization chain.
+- The first ingot unlocks four armor pieces, eight tools and the last Decay Generator tier. The Ascendant Omni-Tool and other planned Kyarium generators remain separate projects.
+
+### Singularity balance proposal
+
+The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each family a canonical unit and a proposed cost based on acquisition, processing, automation, and shared inputs. Ascendant Technology ships every Singularity in the catalog. The Matrix recipe adapts to the materials obtainable with the active packs. The Nuclear expansion is outside this scope. Measure sustained output in Survival, especially where several required families share a bottleneck like Echo Shards, Netherite, or Cryofluid.
+- Credit each form by its verified conversion ratio. For example, an Iron Block contributes 9 Iron and a Quartz Block contributes 4 Quartz. Author compressed-form equivalents explicitly where supported.
+- The Fabricator keeps surplus material within one family and preserves stored material on pickup. Verify withdrawal, pickup and replacement with a partially paid cycle.
+- The Duplicator excludes finished Singularities and Dark Matter Crystals. Test other conversion systems for shortcuts.
+- Measure sustained generation and transfer during compression with speed upgrades and overclock enabled.
 
 ---
 

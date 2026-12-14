@@ -1,6 +1,6 @@
 # Biomas do Fim · estudos para a 1.0
 
-O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Este plano propõe uma ordem de prototipagem para os cinco novos. Os nomes em português são provisórios. Valores de frequência, receitas e dimensões aqui descritos são hipóteses de teste.
+O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Os Recifes de Nácar estão em prototipagem. Os quatro ambientes seguintes ainda são estudos conceituais. Os nomes em português são provisórios. Valores de frequência, receitas e dimensões aqui descritos são hipóteses de teste.
 
 ## Dois recortes da geração atual
 
@@ -40,21 +40,25 @@ Simulação com as texturas do AT e distância de renderização de 12 chunks. A
 
 O [script](../BP/scripts/features/environment/endAtmosphere.js) verifica cinco colunas por jogador no Fim a cada dez ticks. Pelo menos duas superfícies características precisam coincidir e superar a contagem da outra região. Construções com esses blocos também podem ativar o efeito. A névoa persiste por até dois segundos fora da região ou dez segundos no ar nas Escarpas, com limite de 48 blocos desde a última detecção. Ao mudar de dimensão, o jogador deve perder apenas a camada do AT. Testar também após reconectar e com dois jogadores em regiões diferentes.
 
-## Cinco propostas
+## Cinco estudos de conceito
 
 ![Estudos de relevo e cor para os cinco biomas propostos](pics/end-propostas.jpg)
 
 Os estudos usam volumes de 96³ com materiais provisórios. O recorte define o tamanho da amostra. Uma região pode atravessar várias amostras. Cada ambiente deve oferecer uma maneira de colher seu recurso sem combate e uma razão opcional para voltar. Preservar as sete eras, as rotas industriais atuais e os requisitos de Singularidades.
 
-### 1. Nacre Reefs · Recifes de Nácar
+## Recifes de Nácar
 
-**Primeiro protótipo.** O Reefling já existe. Uma bacia permite testar seu habitat, a contenção de água e a colheita antes de expandir o sistema de regiões.
+![Recorte simulado dos Recifes de Nácar com quatro bacias](pics/nacre-reefs.jpg)
 
-- Esculpir bacias peroladas de fundo contínuo sobre ilhas largas. Conectar canais de água real com um a três blocos de profundidade. Manter uma passarela seca entre grupos de coral e colônias. Se faltar fundo ou margem, descartar a bacia antes de inserir água.
-- Colher uma End Nacre por colônia madura, mantendo a base. Quebrar para transportar. Testar uma colônia e quatro nácares para produzir duas colônias. Reiniciar a maturação após a colheita manual ou pelo Verdant Cultivator. Comparar a produção com a meta de uma unidade por minuto.
-- Reservar o nácar para uma melhoria opcional do Cryo Reservoir. Evitar exigir visita ao Fim para a primeira construção de uma máquina da era do titânio.
-- Testar Reeflings em grupos de 2–4 sobre Nacre Stone a até seis blocos da água, peso 14 e limite de superfície 8. Confirmar se o filtro Bedrock distingue água próxima de matéria escura. Se necessário, restringir a superfície válida a um bloco de margem gerado junto dos canais.
-- **Aceite.** Carregar a bacia pelos quatro lados, inclusive na fronteira de chunks. Nenhum vazamento para o vazio. O Reefling consegue voltar à água e uma colônia isolada da água para de crescer. Entregar habitat, cultivo e uso no reservatório juntos.
+**Recorte de 96³.** A simulação cobre X 1680–1775, Y 40–135 e Z −48–47. Usa as três estruturas do pack com uma delas repetida em outra orientação. Sobre uma ilha sintética, as quatro bacias somam 36 colônias, 48 corais ramificados e 2.984 blocos de água. As cores da água e a iluminação são aproximações. Em um mundo real, a seed determina quantas bacias cabem na região.
+
+**Geração.** A [regra de superfície](../BP/feature_rules/nacre_banks_rule.json) cria faixas de Banco Perolado entre a Floresta e os Picos. A [regra das bacias](../BP/feature_rules/nacre_reefs_rule.json) testa quatro posições por região, ao redor de X = 768n + 192 e Z = 256m, além de 1.550 blocos da origem. Cada posição exige altura de 48 a 86 e oito amostras de apoio com até quatro blocos de desnível. Cada estrutura de 45 × 14 × 45 inclui fundo, margens e canais conectados de um a três blocos de profundidade. Os canais não dependem de uma estrutura vizinha para reter água.
+
+**Cultivo.** Colocar a Colônia de Nácar sobre Pedra de Nácar com água ao lado da pedra, na mesma altura. Dois estágios de 580 a 620 ticks levam cerca de um minuto com a área ativa. Interagir sem agachar com a colônia madura rende um Nácar do Fim. O Verdant Cultivator também colhe sem arrancar a base. Quebrar a colônia permite transportá-la. Combinar uma colônia com quatro nácares na bancada produz duas. O uso no Cryo Reservoir ainda é uma proposta.
+
+**Teste no Bedrock.** Entrar pelos quatro lados em chunks novos e observar as emendas após recarregar. Verificar a retenção da água e o retorno de grupos de dois a quatro Reeflings aos canais. O spawn natural exige Pedra de Nácar com água a até seis blocos na mesma altura. Retirar a água de uma colônia isolada e confirmar que a maturação para. Repetir com matéria escura e com o cultivador.
+
+## Próximos protótipos
 
 ### 2. Aetherium Fields · Campos de Aetherium
 

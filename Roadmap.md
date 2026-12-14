@@ -187,7 +187,7 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | **End Pig** | 🟢 Implemented | Natural End spawns. |
 | **Hushling** | 🟢 Implemented | Corrupted Forest. Freezes under a player's gaze and resumes moving when the player looks away. |
 | **Pitch Lizard** | 🟢 Implemented | Natural End spawns. Hunts players and Soul Goats. |
-| **Reefling** | 🟢 Implemented | Spawn egg only until Nacre Reefs have real water. Returns to water and retaliates when hurt. |
+| **Reefling** | 🟢 Implemented | Nacre Reefs near shallow water. Returns to water and retaliates when hurt. |
 | **Riftcaller** | 🟢 Implemented | Amber Cliffs terraces. Summons Rift Seals in combat. |
 | **Soul Goat** | 🟢 Implemented | Natural End spawns. Can be bred with wheat. |
 | **Stalker Enderman** | 🟢 Implemented | Natural End spawns. Approaches unseen and vanishes under a sustained gaze. |
@@ -209,11 +209,12 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | Hushling | Corrupted Grass | Monster | 5 | 1 | 2 | 24–48 |
 | Cragling | Amber Grass, Amber Shale, Banded Shale | Monster | 12 | 1–2 | 4 | Default |
 | Riftcaller | Amber Grass | Monster | 2 | 1 | 1 | 32–64 |
+| Reefling | Nacre Stone near water | Animal | 14 | 2–4 | 8 | Default |
 
-- The four rules use the End biome tag and surface blocks. Matching player-placed surfaces can also qualify. Hostile encounters require Easy or higher. Weights are relative selection values.
+- The five rules use the End biome tag and surface blocks. Matching player-placed surfaces can also qualify. Hostile encounters require Easy or higher. Weights are relative selection values.
 - Natural Riftcallers need footing around the spawn and at least two ways off the immediate platform. Check each spawn once. Preserve command and egg placement.
 - End Cows and End Pigs share the forest. Soul Goats occupy summits and Pitch Lizards hunt on frosted grass beside glaciers. Keep Stalker Endermen rare across the End.
-- Reserve natural Reefling groups for Nacre Reefs. Test groups of 2–4 on Nacre Stone within six blocks of water, with weight 14 and a surface cap of 8. Liquid Dark Matter cannot serve as the water source.
+- Natural Reeflings require water within six blocks at ground level. Test access to the channels after spawning. Liquid Dark Matter cannot serve as the water source.
 - Compare encounters in multiple seeds and at different simulation distances. Check Hushling visibility through trees, Cragling attacks on slopes and Riftcaller seal evasion near cliffs.
 
 ## Biomes
@@ -227,7 +228,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 | **Corrupted Forest** | 🟢 Implemented | Rooted violet trees, hanging vines and flowering clearings on Corrupted Grass and End Dirt over End Sand | Corrupted Fiber for grapples and filters |
 | **Soul Peaks** | 🟢 Implemented | Teal ridges, Dark Matter glaciers, Frostbells, deadwood and dense Niobium | Collect Liquid Dark Matter for industry |
 | **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
-| **Nacre Reefs** | ⚪ Proposed | Pearl and coral basins, shallow water channels and colonies | End Nacre for the Cryo Reservoir |
+| **[Nacre Reefs](docs/biomas-do-fim.md#recifes-de-nácar)** | 🟡 Prototype | Pearl shelves, shallow water channels and coral branches | Farm End Nacre and propagate colonies. Cryo Reservoir integration is planned. |
 | **Aetherium Fields** | ⚪ Proposed | Cyan clusters, shallow caves and geodes | Aetherium Budding Matrix for shard cultivation |
 | **Obsidian Barrens** | ⚪ Proposed | Black pillars and red fissures | Vitrified Slag for refractory structures |
 | **Pale Wastes** | ⚪ Proposed | Lilac ridges, pale mineral columns and cavities | Resonant Quartz for probe efficiency |
@@ -240,7 +241,7 @@ Keep the seven eras. Every environmental material must have a use and a route in
 - **Corrupted Forest** — Shear leaves for fiber or break normally for decoration. Four leaves make one sapling or four fibers in the Residue Processor. Grow saplings on Corrupted Grass and add explicit Genetic Seed Synthesizer support. Reserve fiber for the Grapple and Particle Condenser cartridges.
 - **Soul Peaks** — Tap liquid pockets beneath thick ice. Consume one liquid block per 1,000 mB collected into an existing capsule, up to 8,000 mB. Test against the renewable Void Essence route (100 mB plus a bottle and Crushed Endstone yields essence worth 500 mB). Consider optional Pitch Lizard drops. Keep Niobium available outside the peaks.
 - **Amber Cliffs** — Replace the current self-drop with one raw Sunamber per ore unless mined with Silk Touch. Press four into one Sunamber Lens in either press. Allow raw duplication after discovery. Use lenses in the Probe and future Aurora's Lance optics. Keep existing laser recipes intact.
-- **Nacre Reefs** — Harvest one Nacre from a mature colony without destroying its base. Move the base by breaking it. One colony and four Nacres produce two colonies. Grow on the correct substrate beside water. Target one Nacre per minute and reset age on Verdant Cultivator harvest. Deliver colonies, Reefling spawns and the Cryo Reservoir together.
+- **Nacre Reefs** — Harvest one Nacre from a mature colony without destroying its base. Move the base by breaking it. One colony and four Nacres produce two colonies. Grow on the correct substrate beside water. Target one Nacre per minute and reset age on Verdant Cultivator harvest. Validate colonies, Reefling spawns and the planned Cryo Reservoir together before release.
 - **Aetherium Fields** — Silk Touch recovers a Budding Matrix from a geode. Mature adjacent crystals yield shards. Test one matrix, four Aetherium Crystals and one Amethyst Block for two matrices. Keep passive production slower than industrial farms.
 - **Obsidian Barrens** — Process four Vitrified Slag into four Refractory Bricks in the Industrial Burner or Crucible. Test renewal from Obsidian and a verified mineral residue with heat and energy costs. Use bricks for high-temperature structures. Avoid global temperature tracking.
 - **Pale Wastes** — Combine four fragments into a Resonant Quartz crystal in the Workbench or Compactor. Duplicate raw fragments only. One crystal and one Niobium make the optional Probe adapter. Preserve ordinary Niobium deposits here and dense mining incentives in Soul Peaks.

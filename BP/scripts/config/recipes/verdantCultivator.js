@@ -162,4 +162,15 @@ for (const [seed, soil, produce] of [
     };
 }
 
+verdantCropDefinitions["utilitycraft:nacre_colony"] = {
+    cropBlockId: "utilitycraft:nacre_colony",
+    ageState: "utilitycraft:age",
+    maxAge: 2,
+    validSoils: ["utilitycraft:nacre_stone"],
+    bonusExclusions: ["utilitycraft:end_nacre"],
+    pickupItemIds: ["utilitycraft:end_nacre"],
+    biomeTokens: [],
+    biomeTitle: null,
+};
+
 registerVerdantCrops(verdantCropDefinitions);

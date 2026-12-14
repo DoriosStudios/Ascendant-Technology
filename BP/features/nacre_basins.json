@@ -1,0 +1,22 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:nacre_basins"
+        },
+        "features": [
+            [
+                "utilitycraft:nacre_lagoon",
+                1
+            ],
+            [
+                "utilitycraft:nacre_crescent",
+                1
+            ],
+            [
+                "utilitycraft:nacre_strait",
+                1
+            ]
+        ]
+    }
+}

@@ -119,13 +119,14 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 - Added **Corrupted Forest** with three large tree shapes, exposed roots and hanging vines. Corrupted Tufts, Corrupted Plumes, Dusk Lilies and Veil Orchids grow on Corrupted Grass and patches of End Dirt above End Sand.
 - Updated corrupted tree bark, leaves and Soul Tufts. Corrupted Grass now has six surface textures, Amber Grass has four and Soul Grass has three.
 - Added **End Niobium Ore** and **Dense End Niobium Ore** in the outer End.
+- Added **Nacre Reefs** with shallow water, branching corals and harvestable Nacre Colonies. Grow colonies on Nacre Stone next to water, harvest them by hand or with the Verdant Cultivator, and combine one colony with four End Nacres to make two colonies.
 - Added **Soul Peaks** with irregular ridges, Dark Matter Ice, Frostbells and deadwood groves. Pitch Lizards hunt on Frosted Soul Grass along glacier edges.
 - Tinted the distant horizon blue in **Soul Peaks** and copper in **Amber Cliffs**. Glowing fragments drift up from exposed Dark Matter Ice in the peaks.
 - Increased the **Aetherium Ore** placement chance from 1 in 48 to 1 in 36 across all three Overworld height bands.
 
 ## MOBS
 
-The **Bloomling**, **Cragling**, **Hushling**, **Reefling** and **Riftcaller** are available through Creative spawn eggs. They do not yet spawn naturally.
+The **Bloomling**, **Cragling**, **Hushling**, **Reefling** and **Riftcaller** are available through Creative spawn eggs. All five also have natural spawn rules in the End.
 
 - Each Creative spawn egg now shows a feature of its mob, from the Bloomling’s flower to the Hushling’s horns.
 - Added the **Bloomling**. Hold an Enderling Tear or Pure Enderling Tear to lure it closer and interact with it to open its flower.
@@ -133,7 +134,7 @@ The **Bloomling**, **Cragling**, **Hushling**, **Reefling** and **Riftcaller** a
 - Added **End Cows** with lilac patches and **End Pigs** with dark stripes. Cook the **Raw Void Steak** dropped by End Cows for a new food source.
 - Added the **Hushling**. It freezes when you look at it and moves again when you turn away.
 - Added the **Pitch Lizard**, a predator that hunts players and Soul Goats.
-- Added the **Reefling**. It seeks out water and fights back when attacked.
+- Added the **Reefling**. It spawns in groups of 2–4 on Nacre Stone near water and fights back when attacked.
 - Added the **Riftcaller**, which summons Rift Seals in combat.
 - Added the **Soul Goat**. Use wheat to lure and breed it.
 - Added the **Stalker Enderman**. It closes the distance when you look away. Hold its gaze to make it vanish before it gets close enough to attack.

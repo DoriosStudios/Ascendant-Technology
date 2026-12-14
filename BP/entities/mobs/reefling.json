@@ -6,6 +6,9 @@
       "is_spawnable": true,
       "is_summonable": true
     },
+    "events": {
+      "utilitycraft:reefling_natural_spawn": {}
+    },
     "components": {
       "minecraft:type_family": {
         "family": [

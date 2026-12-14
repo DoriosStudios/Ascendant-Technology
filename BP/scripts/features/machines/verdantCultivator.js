@@ -1,5 +1,6 @@
 // @ts-check
 
+import { COLONY, canGrowNacre, harvestNacre } from "../blocks/nacreColony.js";
 import { resourceCost } from "../../ATCore/machinery/upgradeEffects.js";
 
 import { BlockPermutation, ItemStack, system } from "@minecraft/server";
@@ -343,6 +344,10 @@ function evaluateCell(machine, cell) {
     const crop = getVerdantCropByBlock(block.typeId);
     if (crop) {
         const age = block.permutation.getState(crop.ageState);
+        // Colonies keep their own growth timer. The Cultivator only harvests them.
+        if (block.typeId === COLONY && (age !== crop.maxAge || !canGrowNacre(block))) {
+            return { kind: "monitor", spec: crop };
+        }
         if (typeof age === "number" && age >= crop.maxAge) return { kind: "harvest", spec: crop };
         if (typeof age === "number" && age < crop.maxAge) return { kind: "grow", spec: crop };
         return { kind: "monitor", spec: crop };
@@ -420,7 +425,7 @@ function buildOperation(machine, configuration, snapshot, biomeId) {
         )
         : 0;
     const harvestCount = snapshot.harvestTargets.length;
-    const plantCount = plantTargets.length + harvestCount;
+    const plantCount = plantTargets.length + snapshot.harvestTargets.filter(target => target.spec.cropBlockId !== COLONY).length;
     const ready = harvestCount > 0 || plantTargets.length > 0 || pulseCount > 0;
     const energyCost = ready
         ? 1200
@@ -491,11 +496,12 @@ function executeOperation(machine, operation, settings) {
     for (const target of operation.harvestTargets) {
         const block = machine.dimension.getBlock(target.position);
         if (!block || block.typeId !== target.spec.cropBlockId || !isMature(block, target.spec)) continue;
-        if (!destroyCrop(machine, target.position)) continue;
+        const persistent = block.typeId === COLONY;
+        if (persistent ? !harvestNacre(block) : !destroyCrop(machine, target.position)) continue;
         harvested++;
         harvestedPositions.push(target.position);
         harvestedSpecs.add(target.spec);
-        if (plantAt(machine, target.position, target.spec)) planted++;
+        if (!persistent && plantAt(machine, target.position, target.spec)) planted++;
     }
 
     for (const target of operation.plantTargets) {

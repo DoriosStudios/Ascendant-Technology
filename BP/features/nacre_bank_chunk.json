@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:nacre_bank_chunk"
+        },
+        "places_feature": "utilitycraft:nacre_bank_gate",
+        "distribution": {
+            "iterations": "v.at_nr_i = -1; return v.at_nr_active ? 256 : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": "v.at_nr_i = v.at_nr_i + 1; return math.mod(v.at_nr_i, 16);",
+            "z": "math.floor(v.at_nr_i / 16)",
+            "y": "v.at_nr_u = v.worldx - v.at_nr_cx; v.at_nr_v = v.worldz - v.at_nr_cz; v.at_nr_shape = v.at_nr_u * v.at_nr_u + v.at_nr_v * v.at_nr_v + 270 * math.sin(v.at_nr_u * 14 + v.at_nr_v * 6) + 310 * math.cos(v.at_nr_v * 11 - v.at_nr_u * 7); v.at_nr_top = v.at_nr_shape < 2400 ? q.heightmap(v.worldx, v.worldz) : 0; return math.max(0, v.at_nr_top - 1);"
+        }
+    }
+}

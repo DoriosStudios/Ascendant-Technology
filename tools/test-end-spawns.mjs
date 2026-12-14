@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
 
@@ -38,10 +38,36 @@ for (const [id, blocks, weight, max, cap, distance] of [
     });
 }
 
-test("Reefling has no natural spawn until Nacre Reefs", () => {
-    for (const file of readdirSync(resolve(bp, "spawn_rules"), { recursive: true })) {
-        if (file.endsWith(".json")) assert.doesNotMatch(read("spawn_rules/" + file), /utilitycraft:reefling/);
+test("Natural Reefling groups require a Nacre Stone shore within six blocks of water", () => {
+    const [c] = rule("reefling").conditions;
+    assert.equal(c["minecraft:biome_filter"].value, "the_end");
+    assert.deepEqual(c["minecraft:spawns_on_block_filter"], [uc("nacre_stone")]);
+    const event = uc("reefling_natural_spawn");
+    assert.deepEqual(c["minecraft:herd"], { min_size: 2, max_size: 4, event });
+    assert.equal(c["minecraft:weight"].default, 14);
+    assert.equal(c["minecraft:density_limit"].surface, 8);
+    assert.ok(json("entities/mobs/reefling.json")["minecraft:entity"].events[event]);
+    let handler;
+    const world = { afterEvents: { dataDrivenEntityTrigger: { subscribe(fn, options) {
+        assert.deepEqual([...options.eventTypes], [event]);
+        handler = fn;
+    } } } };
+    runInNewContext(read("scripts/features/mobs/reeflingSpawn.js").replace(/^import .*;/, ""), { world });
+    function accepts(dx, dz, fluid = "minecraft:water", floor = uc("nacre_stone")) {
+        let removed = false;
+        const dimension = { getBlock({ x, y, z }) {
+            assert.equal(y, 62);
+            return { typeId: x === dx && z === dz ? fluid : floor };
+        } };
+        handler({ entity: { dimension, isValid: true, typeId: uc("reefling"),
+            location: { x: 0.5, y: 63, z: 0.5 }, remove() { removed = true; } } });
+        return !removed;
     }
+    assert.ok(accepts(0, -6));
+    assert.ok(accepts(-4, 4));
+    assert.ok(!accepts(6, 1));
+    assert.ok(!accepts(1, 0, uc("dark_matter_liquid")));
+    assert.ok(!accepts(1, 0, "minecraft:water", uc("end_sand")));
 });
 
 test("only the natural Riftcaller event checks terrain and retains normal combat initialization", () => {

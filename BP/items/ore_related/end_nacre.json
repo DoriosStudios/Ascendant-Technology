@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:item": {
+        "description": {
+            "identifier": "utilitycraft:end_nacre",
+            "menu_category": {
+                "category": "items",
+                "group": "at:itemGroup.name.materials_resources"
+            }
+        },
+        "components": {
+            "minecraft:icon": "utilitycraft_end_nacre"
+        }
+    }
+}

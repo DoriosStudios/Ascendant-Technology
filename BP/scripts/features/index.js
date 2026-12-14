@@ -11,5 +11,6 @@ import "./drops/index.js";
 import "./overclock/index.js";
 import "./mobs/stalkerEnderman.js";
 import "./mobs/riftcallerSpawn.js";
+import "./mobs/reeflingSpawn.js";
 import "./tools/kyariumMining.js";
 import "./tools/kyariumCombat.js";

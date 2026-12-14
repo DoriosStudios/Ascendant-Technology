@@ -227,6 +227,33 @@
         "utilitycraft_corrupted_plume": {
             "textures": "textures/blocks/nature/corrupted_plume"
         },
+        "utilitycraft_nacre_stone": {
+            "textures": "textures/blocks/nature/nacre_stone"
+        },
+        "utilitycraft_pearl_shelf": {
+            "textures": "textures/blocks/nature/pearl_shelf"
+        },
+        "utilitycraft_dawn_coral": {
+            "textures": "textures/blocks/nature/dawn_coral"
+        },
+        "utilitycraft_rose_coral": {
+            "textures": "textures/blocks/nature/rose_coral"
+        },
+        "utilitycraft_pearl_bud": {
+            "textures": "textures/blocks/nature/pearl_bud"
+        },
+        "utilitycraft_nacre_fan": {
+            "textures": "textures/blocks/nature/nacre_fan"
+        },
+        "utilitycraft_nacre_colony_0": {
+            "textures": "textures/blocks/nature/nacre_colony_0"
+        },
+        "utilitycraft_nacre_colony_1": {
+            "textures": "textures/blocks/nature/nacre_colony_1"
+        },
+        "utilitycraft_nacre_colony_2": {
+            "textures": "textures/blocks/nature/nacre_colony_2"
+        },
         "utilitycraft_dusk_lily": {
             "textures": "textures/blocks/nature/dusk_lily"
         },

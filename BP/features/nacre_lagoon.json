@@ -1,0 +1,22 @@
+{
+    "format_version": "1.26.30",
+    "minecraft:structure_template_feature": {
+        "description": {
+            "identifier": "utilitycraft:nacre_lagoon"
+        },
+        "structure_name": "utilitycraft:nacre_lagoon",
+        "adjustment_radius": 0,
+        "facing_direction": "random",
+        "rotate_around_center": true,
+        "constraints": {
+            "block_intersection": {
+                "block_allowlist": [
+                    "minecraft:air",
+                    "minecraft:end_stone",
+                    "utilitycraft:pearl_shelf"
+                ],
+                "only_check_intersection_for_motion_blocking_blocks": false
+            }
+        }
+    }
+}

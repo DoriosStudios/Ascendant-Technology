@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:nacre_support"
+        },
+        "places_feature": "utilitycraft:nacre_basins",
+        "distribution": {
+            "iterations": "v.at_nr_y >= 48 && v.at_nr_y <= 86 ? (math.abs(q.heightmap(v.worldx + 26, v.worldz + 8) - v.at_nr_y) <= 4 && math.abs(q.heightmap(v.worldx - 10, v.worldz + 8) - v.at_nr_y) <= 4 && math.abs(q.heightmap(v.worldx + 8, v.worldz + 26) - v.at_nr_y) <= 4 && math.abs(q.heightmap(v.worldx + 8, v.worldz - 10) - v.at_nr_y) <= 4 && math.abs(q.heightmap(v.worldx + 21, v.worldz + 21) - v.at_nr_y) <= 4 && math.abs(q.heightmap(v.worldx + 21, v.worldz - 5) - v.at_nr_y) <= 4 && math.abs(q.heightmap(v.worldx - 5, v.worldz + 21) - v.at_nr_y) <= 4 && math.abs(q.heightmap(v.worldx - 5, v.worldz - 5) - v.at_nr_y) <= 4 ? 1 : 0) : 0",
+            "coordinate_eval_order": "xyz",
+            "x": -14,
+            "y": -5,
+            "z": -14
+        }
+    }
+}

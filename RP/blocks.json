@@ -569,6 +569,27 @@
     "utilitycraft:corrupted_plume": {
         "sound": "azalea_leaves"
     },
+    "utilitycraft:nacre_stone": {
+        "sound": "stone"
+    },
+    "utilitycraft:pearl_shelf": {
+        "sound": "stone"
+    },
+    "utilitycraft:dawn_coral": {
+        "sound": "stone"
+    },
+    "utilitycraft:rose_coral": {
+        "sound": "stone"
+    },
+    "utilitycraft:pearl_bud": {
+        "sound": "stone"
+    },
+    "utilitycraft:nacre_fan": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:nacre_colony": {
+        "sound": "azalea_leaves"
+    },
     "utilitycraft:dusk_lily": {
         "sound": "azalea_leaves"
     },

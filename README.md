@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="RP/minecraft_title.png" alt="UtilityCraft — Ascendant Technology" width="1000">
+</p>
+
 # Ascendant Technology
 An official expansion add-on for UtilityCraft, aiming to add more end-game content.
 ---

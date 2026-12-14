@@ -551,6 +551,9 @@
     "utilitycraft:sunbell": {
         "sound": "azalea_leaves"
     },
+    "utilitycraft:skybell": {
+        "sound": "azalea_leaves"
+    },
     "utilitycraft:soul_tuft": {
         "sound": "azalea_leaves"
     },

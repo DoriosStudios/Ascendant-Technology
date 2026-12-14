@@ -3935,6 +3935,7 @@ tile.utilitycraft:emberwood.name=Glutholzstamm
 tile.utilitycraft:emberwood_leaves.name=Glutholzlaub
 tile.utilitycraft:amber_tuft.name=Bernsteinbüschel
 tile.utilitycraft:sunbell.name=Sonnenglocke
+tile.utilitycraft:skybell.name=Himmelsglocke
 tile.utilitycraft:soul_grass.name=Seelengras
 tile.utilitycraft:soul_tuft.name=Seelenbüschel
 tile.utilitycraft:dark_matter_liquid.name=Flüssige Dunkle Materie

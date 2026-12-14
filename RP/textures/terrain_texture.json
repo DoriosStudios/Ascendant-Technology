@@ -184,6 +184,9 @@
         "utilitycraft_sunbell": {
             "textures": "textures/blocks/nature/sunbell"
         },
+        "utilitycraft_skybell": {
+            "textures": "textures/blocks/nature/skybell"
+        },
         "utilitycraft_soul_tuft": {
             "textures": "textures/blocks/nature/soul_tuft"
         },

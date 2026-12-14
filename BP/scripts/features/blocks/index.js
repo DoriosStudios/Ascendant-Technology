@@ -5,3 +5,4 @@ import "./resourceTanks.js";
 import "./mobMagnet.js";
 import "./mobSlasher.js";
 import "./darkMatterLiquid.js";
+import "./skybell.js";

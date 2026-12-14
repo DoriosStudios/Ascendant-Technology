@@ -70,6 +70,10 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ## ITEMS
 
+### Food
+
+- Updated the textures for **Raw Void Steak** and **Cooked Void Steak**.
+
 ### Materials
 
 - Added **Dark Matter Crystals**. Compress 1,024 crystals to make one **Dark Matter Crystal Singularity**.

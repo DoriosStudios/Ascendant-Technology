@@ -19,7 +19,9 @@ const NATURAL = "utilitycraft:stalker_natural";
 const GEOMETRY_TEST = "utilitycraft:stalker_geometry_test";
 const FOOTING = new Set([
     "minecraft:end_stone", "utilitycraft:end_sand", "utilitycraft:corrupted_grass",
-    "utilitycraft:soul_grass", "utilitycraft:soul_riverbank",
+    "utilitycraft:soul_grass", "utilitycraft:soul_riverbank", "utilitycraft:dark_matter_ice",
+    "utilitycraft:amber_grass", "utilitycraft:amber_shale", "utilitycraft:banded_shale",
+    "utilitycraft:end_dirt", "utilitycraft:nacre_stone",
 ]);
 
 const hunts = new Map();

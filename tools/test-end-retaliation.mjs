@@ -52,3 +52,46 @@ test("A Stalker redirects a pending strike to the aggressor, then resumes its pl
     tick(60); tick(68);
     assert.deepEqual(hits.at(-1), ["player", 12, "stalker"]);
 });
+
+test("Riftcaller spells include recent mob attackers without double-hitting players or bystanders", () => {
+    const caster = JSON.parse(read("entities/mobs/riftcaller.json"))["minecraft:entity"];
+    const seal = JSON.parse(read("entities/mobs/riftcaller_seal.json"))["minecraft:entity"];
+    const pulse = caster.component_groups["utilitycraft:pulse"]["minecraft:mob_effect"];
+    const attack = seal.component_groups["utilitycraft:pulse"]["minecraft:area_attack"];
+    const handlers = {};
+    const world = { afterEvents: new Proxy({}, { get: (_, name) => ({ subscribe(fn) { handlers[name] = fn; } }) }) };
+    const timers = new Map();
+    const system = {
+        runTimeout(fn) { timers.set(fn, fn); return fn; },
+        clearRun(id) { timers.delete(id); },
+    };
+    runInNewContext(read("scripts/features/mobs/riftcallerDefense.js").replace(/^import .*;/, ""),
+        { world, system, EntityDamageCause: { magic: "magic" } });
+    const effects = [];
+    const actor = (id, x) => ({
+        id, typeId: id, isValid: true, dimension: { id: "end" }, location: { x, y: 65, z: 4 },
+        getComponent: () => ({}), addEffect(name, ticks) { effects.push([id, name, ticks]); },
+        applyDamage(amount, cause) { effects.push([id, amount, cause.damagingEntity.id]); },
+    });
+    const mage = actor(caster.description.identifier, 0);
+    const target = actor("skeleton", pulse.effect_range);
+    const rune = actor(seal.description.identifier, target.location.x + attack.damage_range);
+    const hit = damagingEntity => handlers.entityHurt({ hurtEntity: mage, damageSource: { damagingEntity } });
+    const cast = () => {
+        handlers.dataDrivenEntityTrigger({ entity: mage, eventId: "utilitycraft:lift" });
+        handlers.dataDrivenEntityTrigger({ entity: rune, eventId: "utilitycraft:erupt" });
+    };
+    hit(actor("minecraft:player", 4));
+    hit(actor("distant", 8));
+    cast();
+    assert.deepEqual(effects, []);
+    hit(target);
+    hit(target);
+    assert.equal(timers.size, 2);
+    cast();
+    assert.deepEqual(effects, [["skeleton", "minecraft:levitation", pulse.effect_time * 20],
+        ["skeleton", attack.damage_per_tick, mage.id]]);
+    for (const timeout of timers.values()) timeout();
+    cast();
+    assert.equal(effects.length, 2);
+});

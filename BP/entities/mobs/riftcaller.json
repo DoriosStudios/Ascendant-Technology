@@ -85,7 +85,6 @@
               "cause": "entity_attack",
               "deals_damage": "yes",
               "on_damage": {
-                "filters": {"test": "is_family", "subject": "other", "value": "player"},
                 "event": "utilitycraft:invoke",
                 "target": "self"
               }

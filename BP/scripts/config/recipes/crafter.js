@@ -162,6 +162,9 @@ export const crafterRecipeAdditions = {
             output: "utilitycraft:arcane_enchanter",
             amount: 1,
         },
+    // BP/recipes/blocks/machinery/machines/kyarium_matrix.json
+    "aetherium_block,crafting_table,aetherium_block,absolute_chip,catalyst_weaver,absolute_chip,aetherium_block,reinforced_machine_case,aetherium_block":
+        { output: "utilitycraft:kyarium_matrix", amount: 1 },
     // BP/recipes/blocks/machinery/machines/singularity_fabricator.json
     "niobium,advanced_energy_core,niobium,advanced_containment_matrix,reinforced_machine_case,advanced_containment_matrix,resonant_casing,advanced_thermal_regulator,resonant_casing":
         { output: "utilitycraft:singularity_fabricator", amount: 1 },

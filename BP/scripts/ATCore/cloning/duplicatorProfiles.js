@@ -85,6 +85,7 @@ const CLONER_RARITY_DATA = {
             "utilitycraft:void_essence": "legendary",
             "utilitycraft:enderling_tear": "mythic",
             "utilitycraft:pure_enderling_tear": "transcendent",
+            "utilitycraft:kyarium": "transcendent",
         },
     },
     generators: {

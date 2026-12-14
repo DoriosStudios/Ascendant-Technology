@@ -41,6 +41,7 @@
         "ui/industrial_crucible.json",
         "ui/manual_implementation.json",
         "ui/network_center.json",
+        "ui/kyarium_matrix.json",
         "ui/singularity_fabricator.json",
         "ui/residue_processor.json",
         "ui/recipes/residue_processor.json",

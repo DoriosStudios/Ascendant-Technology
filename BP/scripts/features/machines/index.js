@@ -21,6 +21,7 @@ import "./cryoStabilizer.js";
 import "./cryoChamber.js";
 import "./cryoFreezer.js";
 import "./singularityFabricator.js";
+import "./kyariumMatrix.js";
 import "./duplicator.js";
 import "./geneticSeedSynthesizer.js";
 import "./verdantCultivator.js";

@@ -1426,6 +1426,9 @@
         "utilitycraft_liquifier_on_down": {
             "textures": "textures/blocks/machines/liquifier_on_down"
         },
+        "utilitycraft_kyarium_matrix": {
+            "textures": "textures/blocks/kyarium_matrix"
+        },
         "utilitycraft_network_center_off_north": {
             "textures": "textures/blocks/machines/network_center_off_north"
         },

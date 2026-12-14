@@ -1,0 +1,17 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": { "identifier": "utilitycraft:kyarium_matrix" },
+        "tags": ["utilitycraft_workbench"],
+        "pattern": ["ABA", "CDC", "AEA"],
+        "key": {
+            "A": { "item": "utilitycraft:aetherium_block" },
+            "B": { "item": "minecraft:crafting_table" },
+            "C": { "item": "utilitycraft:absolute_chip" },
+            "D": { "item": "utilitycraft:catalyst_weaver" },
+            "E": { "item": "utilitycraft:reinforced_machine_case" }
+        },
+        "result": { "item": "utilitycraft:kyarium_matrix", "count": 1 },
+        "unlock": [{ "item": "utilitycraft:aetherium_block" }]
+    }
+}

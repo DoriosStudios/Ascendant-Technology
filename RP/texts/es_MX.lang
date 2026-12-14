@@ -3958,6 +3958,7 @@ item.utilitycraft:incandescent_niobium=Niobio incandescente
 item.utilitycraft:divine_rod_blank=Vara divina sin pulir
 item.utilitycraft:divine_rod=Vara divina
 tile.utilitycraft:resonant_casing.name=Carcasa resonante
+ui.ascendant:kyarium_matrix.recipes=Recetas
 at:itemGroup.name.machine_casings=Carcasas de máquinas \n§u(Ascendant Technology)
 at:itemGroup.name.matrix_components=Componentes de la matriz \n§u(Ascendant Technology)
 item.utilitycraft:dark_matter_crystal=Cristal de materia oscura

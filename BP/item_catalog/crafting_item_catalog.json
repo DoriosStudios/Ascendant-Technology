@@ -86,6 +86,7 @@
                             "utilitycraft:energizer",
                             "utilitycraft:kyarium_matrix",
                             "utilitycraft:laser_barrier",
+                            "utilitycraft:laser_bridge",
                             "utilitycraft:liquifier",
                             "utilitycraft:mob_magnet",
                             "utilitycraft:network_center",
@@ -1310,6 +1311,7 @@
                             "name": "dorios:itemGroup.name.upgrades"
                         },
                         "items": [
+                            "utilitycraft:size_upgrade",
                             "utilitycraft:multi_processing_upgrade",
                             "utilitycraft:energy_capacity_upgrade",
                             "utilitycraft:liquid_capacity_upgrade",

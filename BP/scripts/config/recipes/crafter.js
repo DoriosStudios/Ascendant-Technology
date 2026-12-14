@@ -289,6 +289,12 @@ export const crafterRecipeAdditions = {
             output: "utilitycraft:laser_barrier",
             amount: 1,
         },
+    // BP/recipes/blocks/machinery/machines/laser_bridge.json
+    "ultimate_chip,light_blue_stained_glass,ultimate_chip,redstone_lamp,redstone_block,redstone_lamp,steel_block,machine_case,steel_block":
+        {
+            output: "utilitycraft:laser_bridge",
+            amount: 1,
+        },
     // BP/recipes/blocks/machinery/machines/liquifier.json
     "aetherium,absolute_chip,aetherium,absolute_chip,expert_fluid_tank,absolute_chip,steel_block,reinforced_machine_case,steel_block":
         {

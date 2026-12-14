@@ -2,7 +2,8 @@
 	"format_version": "1.20.80",
 	"minecraft:block": {
 		"description": {
-			"identifier": "utilitycraft:laser_barrier_field"
+			"identifier": "utilitycraft:laser_barrier_field",
+			"menu_category": { "category": "none" }
 		},
 		"components": {
 			"minecraft:collision_box": {

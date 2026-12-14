@@ -22,7 +22,7 @@
             "utilitycraft:laser_barrier": {
                 "entity": {
                     "type": "machine",
-                    "inventory_size": 6
+                    "inventory_size": 8
                 },
                 "machine": {
                     "energy_cap": 320000,
@@ -37,7 +37,9 @@
                     "type": "energy",
                     "slot": 5,
                     "max": 8
-                }
+                },
+                { "type": "damage", "slot": 6, "max": 8 },
+                { "type": "filter", "slot": 7, "max": 1 }
             ],
             "minecraft:geometry": "geometry.utilitycraft_laser_barrier",
             "minecraft:material_instances": {

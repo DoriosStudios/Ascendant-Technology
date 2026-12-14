@@ -1,0 +1,259 @@
+{
+    "namespace": "laser_upgrades",
+    "slot": {
+        "type": "collection_panel",
+        "collection_name": "container_items",
+        "$item_collection_name": "container_items",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+            18,
+            18
+        ],
+        "controls": [
+            {
+                "item@uc.upgrade_slot": {
+                    "collection_index": "$slot",
+                    "$show_slot_background": false,
+                    "layer": 1
+                }
+            },
+            {
+                "outline": {
+                    "type": "image",
+                    "texture": "textures/ui/slots/normal_slot",
+                    "size": [
+                        18,
+                        18
+                    ],
+                    "layer": 4
+                }
+            },
+            {
+                "icon": {
+                    "type": "image",
+                    "texture": "$icon",
+                    "size": [
+                        16,
+                        16
+                    ],
+                    "alpha": 0.45,
+                    "layer": 4
+                }
+            }
+        ]
+    },
+    "tab": {
+        "type": "collection_panel",
+        "anchor_from": "center",
+        "anchor_to": "center",
+        "size": [
+            162,
+            72
+        ],
+        "collection_name": "container_items",
+        "$item_collection_name": "container_items",
+        "$right_machine_tabs_name|default": "right_machine_tabs",
+        "$upgrade_toggle_control_name|default": "upgrade_toggle_button",
+        "$upgrade_toggle_offset|default": [
+            109,
+            -25
+        ],
+        "controls": [
+            {
+                "upgrade_toggle@uc.toggle_button": {
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "offset": "$upgrade_toggle_offset",
+                    "$toggle_name": "$right_machine_tabs_name",
+                    "$toggle_layer": -5,
+                    "$toggle_index": 1,
+                    "$toggle_group": true,
+                    "$toggle_default_state": false,
+                    "$toggle_hover_text": "ui.utilitycraft:upgrades_panel.name",
+                    "$toggle_checked_hover_text": "ui.utilitycraft:machine_view.close_upgrades",
+                    "$toggle_hover_text_localize": true,
+                    "$toggle_checked_hover_text_localize": true,
+                    "$toggle_control_name": "$upgrade_toggle_control_name",
+                    "$toggle_size": [
+                        16,
+                        16
+                    ],
+                    "$toggle_unchecked": "textures/ui/toggle_button/upgrade_unchecked",
+                    "$toggle_checked": "textures/ui/toggle_button/upgrade_checked",
+                    "$toggle_unchecked_hover": "textures/ui/toggle_button/upgrade_unchecked_hover",
+                    "$toggle_checked_hover": "textures/ui/toggle_button/upgrade_checked_hover",
+                    "$has_toggle_bg": true,
+                    "$toggle_bg_size": [
+                        24,
+                        24
+                    ],
+                    "$toggle_bg_texture": "textures/ui/toggle_button/right_bg",
+                    "$toggle_bg_offset": [
+                        0,
+                        0
+                    ]
+                }
+            },
+            {
+                "upgrade_toggle_close@uc.toggle_button": {
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "offset": "$upgrade_toggle_offset",
+                    "$toggle_name": "$right_machine_tabs_name",
+                    "$toggle_layer": -4,
+                    "$toggle_index": 0,
+                    "$toggle_group": true,
+                    "$toggle_default_state": false,
+                    "$toggle_hover_text": "ui.utilitycraft:machine_view.close_upgrades",
+                    "$toggle_checked_hover_text": "ui.utilitycraft:machine_view.close_upgrades",
+                    "$toggle_hover_text_localize": true,
+                    "$toggle_checked_hover_text_localize": true,
+                    "$toggle_control_name": "$upgrade_toggle_control_name",
+                    "$toggle_size": [
+                        16,
+                        16
+                    ],
+                    "$toggle_unchecked": "textures/ui/toggle_button/upgrade_checked",
+                    "$toggle_checked": "textures/ui/toggle_button/upgrade_checked",
+                    "$toggle_unchecked_hover": "textures/ui/toggle_button/upgrade_checked_hover",
+                    "$toggle_checked_hover": "textures/ui/toggle_button/upgrade_checked_hover",
+                    "$has_toggle_bg": true,
+                    "$toggle_bg_size": [
+                        24,
+                        24
+                    ],
+                    "$toggle_bg_texture": "textures/ui/toggle_button/right_bg",
+                    "$toggle_bg_offset": [
+                        0,
+                        0
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "$upgrade_toggle_control_name",
+                            "source_property_name": "#toggle_state",
+                            "target_property_name": "#visible",
+                            "resolve_sibling_scope": false
+                        }
+                    ]
+                }
+            },
+            {
+                "laser_upgrade_panel": {
+                    "type": "collection_panel",
+                    "collection_name": "container_items",
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        99,
+                        76
+                    ],
+                    "size": [
+                        60,
+                        83
+                    ],
+                    "layer": 30,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "$upgrade_toggle_control_name",
+                            "source_property_name": "#toggle_state",
+                            "target_property_name": "#visible",
+                            "resolve_sibling_scope": false
+                        }
+                    ],
+                    "controls": [
+                        {
+                            "background": {
+                                "type": "image",
+                                "texture": "textures/ui/background/background_panel",
+                                "size": [
+                                    "100%",
+                                    "100%"
+                                ],
+                                "layer": 0
+                            }
+                        },
+                        {
+                            "title": {
+                                "type": "label",
+                                "text": "ui.utilitycraft:upgrades_panel.name",
+                                "localize": true,
+                                "font_scale_factor": 0.8,
+                                "color": [
+                                    0.22,
+                                    0.22,
+                                    0.22
+                                ],
+                                "text_alignment": "center",
+                                "anchor_from": "top_middle",
+                                "anchor_to": "top_middle",
+                                "offset": [
+                                    0,
+                                    6
+                                ],
+                                "size": [
+                                    54,
+                                    10
+                                ],
+                                "layer": 3
+                            }
+                        },
+                        {
+                            "slot_3@laser_upgrades.slot": {
+                                "offset": [
+                                    10,
+                                    18
+                                ],
+                                "$slot": 3,
+                                "$icon": "textures/items/machinery/size_upgrade"
+                            }
+                        },
+                        {
+                            "slot_4@laser_upgrades.slot": {
+                                "offset": [
+                                    32,
+                                    18
+                                ],
+                                "$slot": 4,
+                                "$icon": "textures/items/machinery/size_upgrade"
+                            }
+                        },
+                        {
+                            "slot_5@laser_upgrades.slot": {
+                                "offset": [
+                                    10,
+                                    39
+                                ],
+                                "$slot": 5,
+                                "$icon": "textures/items/machinery/energy_upgrade"
+                            }
+                        },
+                        {
+                            "slot_6@laser_upgrades.slot": {
+                                "offset": [
+                                    32,
+                                    39
+                                ],
+                                "$slot": 6,
+                                "$icon": "textures/items/machinery/damage_upgrade"
+                            }
+                        },
+                        {
+                            "slot_7@laser_upgrades.slot": {
+                                "offset": [
+                                    21,
+                                    60
+                                ],
+                                "$slot": 7,
+                                "$icon": "textures/items/machinery/filter_upgrade"
+                            }
+                        }
+                    ],
+                    "$item_collection_name": "container_items"
+                }
+            }
+        ]
+    }
+}

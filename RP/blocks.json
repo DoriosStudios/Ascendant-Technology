@@ -255,7 +255,14 @@
     "utilitycraft:laser_barrier": {
         "sound": "metal"
     },
+    "utilitycraft:laser_bridge": {
+        "sound": "metal"
+    },
     "utilitycraft:laser_barrier_field": {
+        "sound": "glass",
+        "textures": "utilitycraft_laser_barrier_field"
+    },
+    "utilitycraft:laser_bridge_field": {
         "sound": "glass",
         "textures": "utilitycraft_laser_barrier_field"
     },

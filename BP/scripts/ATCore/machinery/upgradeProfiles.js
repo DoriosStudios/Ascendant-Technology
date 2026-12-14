@@ -166,6 +166,11 @@ export const UPGRADE_PROFILES = {
         energy_cap: 320000,
         resource_efficiency: false,
     },
+    "utilitycraft:laser_bridge": {
+        slots: [5],
+        energy_cap: 320000,
+        resource_efficiency: false,
+    },
     "utilitycraft:liquifier": {
         slots: [4, 5, 6, 7],
         energy_cap: 512000,

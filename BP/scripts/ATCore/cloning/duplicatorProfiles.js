@@ -16,6 +16,7 @@ const CLONER_RARITY_DATA = {
             "utilitycraft:vaporizer": "rare",
             "utilitycraft:network_center": "rare",
             "utilitycraft:laser_barrier": "rare",
+            "utilitycraft:laser_bridge": "rare",
             "utilitycraft:laser_barrier_field": "rare",
             "utilitycraft:mob_magnet": "rare",
             "utilitycraft:singularity_fabricator": "transcendent",

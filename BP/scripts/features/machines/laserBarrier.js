@@ -11,25 +11,29 @@ import {
     syncLaserBarrierField,
 } from "../../ATCore/security/index.js";
 
-const ID = "utilitycraft:laser_barrier";
+import { registerLaserInteractions, laserSettings, acceptsTarget } from "./laserFilter.js";
+
+const LASERS = ["utilitycraft:laser_barrier", "utilitycraft:laser_bridge"];
+registerLaserInteractions(LASERS);
 const MACHINE_ENTITY_ID = "utilitycraft:machine_entity";
 const SIZE_UPGRADE_ID = "utilitycraft:size_upgrade";
-const INVENTORY_SIZE = 6;
-const LEGACY_SLOT_LAYOUT = [0, 1, 2, 4, 5, 6];
+const INVENTORY_SIZE = 8;
+const LEGACY_SLOT_LAYOUT = {
+    6: [0, 1, 2, 3, 4, 5],
+    7: [0, 1, 2, 4, 5, 6],
+};
 
 const ENERGY_SLOT = 0;
 const LABEL_SLOT = 1;
 const POWER_BUTTON_SLOT = 2;
 const LENGTH_UPGRADE_SLOT = 3;
 const HEIGHT_UPGRADE_SLOT = 4;
-const ENERGY_UPGRADE_SLOT = 5;
 
 const BASE_LENGTH = 3;
 const BASE_HEIGHT = 3;
 const MAX_SIZE_LEVEL = 8;
 const TICK_INTERVAL = 10;
 const TICKS_PER_SECOND = 20;
-const CONTACT_DAMAGE = 2;
 
 const ENABLED_PROPERTY = "ascendant:laser_enabled";
 const ACTIVE_PROPERTY = "ascendant:laser_active";
@@ -39,145 +43,152 @@ const DIRECTION_PROPERTY = "ascendant:laser_direction";
 const LEGACY_LENGTH_PROPERTY = "laser:len";
 const LEGACY_HEIGHT_PROPERTY = "laser:hei";
 
-ButtonManager.registerMachineButton(ID, POWER_BUTTON_SLOT, ({ entity }) => {
-    setEnabled(entity, !isEnabled(entity));
-});
+for (const id of LASERS) registerLaser(id);
 
-registerATMachine(ID, {
-    beforeOnPlayerPlace(event, { params: settings }) {
-        Machine.spawnEntity(event, settings, () => {
+function registerLaser(ID) {
+    ButtonManager.registerMachineButton(ID, POWER_BUTTON_SLOT, ({ entity }) => {
+        setEnabled(entity, !isEnabled(entity));
+    });
+
+    registerATMachine(ID, {
+        beforeOnPlayerPlace(event, { params: settings }) {
+            Machine.spawnEntity(event, settings, () => {
+                const machine = new Machine(event.block, { ...settings, ignoreTick: true });
+                if (!machine.valid) return;
+
+                syncPowerButton(machine.entity);
+                setEnabled(machine.entity, true);
+                machine.entity.setDynamicProperty(ACTIVE_PROPERTY, false);
+                storeProjection(machine.entity, event.block, BASE_LENGTH, BASE_HEIGHT);
+                machine.setEnergyCost(settings.machine.energy_cost);
+                machine.energy.display(ENERGY_SLOT);
+            });
+        },
+
+        onTick(event, { params: settings }) {
+            if (!globalThis.worldLoaded) return;
+
             const machine = new Machine(event.block, { ...settings, ignoreTick: true });
             if (!machine.valid) return;
+            if (!machine.ensureInventoryLayout(INVENTORY_SIZE, LEGACY_SLOT_LAYOUT)) return;
 
-            syncPowerButton(machine.entity);
-            setEnabled(machine.entity, true);
-            machine.entity.setDynamicProperty(ACTIVE_PROPERTY, false);
-            storeProjection(machine.entity, event.block, BASE_LENGTH, BASE_HEIGHT);
-            machine.setEnergyCost(settings.machine.energy_cost);
-            machine.energy.display(ENERGY_SLOT);
-        });
-    },
+            if (machine.shouldUpdateUI) {
+                syncPowerButton(machine.entity);
+                ButtonManager.ensureWatching(machine.entity, ID);
+            } else {
+                ButtonManager.unwatchEntity(machine.entity);
+            }
 
-    onTick(event, { params: settings }) {
-        if (!globalThis.worldLoaded) return;
+            const lengthLevel = getSizeLevel(machine.container, LENGTH_UPGRADE_SLOT);
+            const heightLevel = getSizeLevel(machine.container, HEIGHT_UPGRADE_SLOT);
+            const length = BASE_LENGTH + lengthLevel;
+            const height = BASE_HEIGHT + heightLevel;
+            const cycleCost = Math.max(
+                1,
+                Math.ceil(
+                    settings.machine.energy_cost
+                    * (TICK_INTERVAL / TICKS_PER_SECOND)
+                    * (machine.boosts.consumption ?? 1),
+                ),
+            );
+            machine.setEnergyCost(cycleCost);
 
-        const machine = new Machine(event.block, { ...settings, ignoreTick: true });
-        if (!machine.valid) return;
-        if (!machine.ensureInventoryLayout(INVENTORY_SIZE, LEGACY_SLOT_LAYOUT)) return;
+            const stored = getStoredProjection(machine.entity, machine.block);
+            const currentDirection = getLaserBarrierDirection(machine.block);
+            const projectionChanged = stored.length !== length
+                || stored.height !== height
+                || stored.direction !== currentDirection;
 
-        if (machine.shouldUpdateUI) {
-            syncPowerButton(machine.entity);
-            ButtonManager.ensureWatching(machine.entity, ID);
-        } else {
-            ButtonManager.unwatchEntity(machine.entity);
-        }
+            if (stored.active && projectionChanged) {
+                removeLaserBarrierField(machine.entity, {
+                    dimension: machine.dimension,
+                    origin: machine.block.location,
+                    direction: stored.direction,
+                    length: stored.length,
+                    height: stored.height,
+                    bridge: stored.bridge,
+                });
+                machine.entity.setDynamicProperty(ACTIVE_PROPERTY, false);
+            }
 
-        const lengthLevel = getSizeLevel(machine.container, LENGTH_UPGRADE_SLOT);
-        const heightLevel = getSizeLevel(machine.container, HEIGHT_UPGRADE_SLOT);
-        const length = BASE_LENGTH + lengthLevel;
-        const height = BASE_HEIGHT + heightLevel;
-        const cycleCost = Math.max(
-            1,
-            Math.ceil(
-                settings.machine.energy_cost
-                * (TICK_INTERVAL / TICKS_PER_SECOND)
-                * (machine.boosts.consumption ?? 1),
-            ),
-        );
-        machine.setEnergyCost(cycleCost);
+            if (!isEnabled(machine.entity)) {
+                deactivate(machine, stored, "Disabled", length, height, cycleCost, lengthLevel, heightLevel);
+                return;
+            }
 
-        const stored = getStoredProjection(machine.entity, machine.block);
-        const currentDirection = getLaserBarrierDirection(machine.block);
-        const projectionChanged = stored.length !== length
-            || stored.height !== height
-            || stored.direction !== currentDirection;
+            if (!currentDirection) {
+                deactivate(machine, stored, "Invalid Direction", length, height, cycleCost, lengthLevel, heightLevel);
+                return;
+            }
 
-        if (stored.active && projectionChanged) {
-            removeLaserBarrierField(machine.entity, {
-                dimension: machine.dimension,
-                origin: machine.block.location,
-                direction: stored.direction,
-                length: stored.length,
-                height: stored.height,
-            });
-            machine.entity.setDynamicProperty(ACTIVE_PROPERTY, false);
-        }
+            if (!machine.energy.has(cycleCost)) {
+                deactivate(machine, stored, "No Energy", length, height, cycleCost, lengthLevel, heightLevel);
+                return;
+            }
 
-        if (!isEnabled(machine.entity)) {
-            deactivate(machine, stored, "Disabled", length, height, cycleCost, lengthLevel, heightLevel);
-            return;
-        }
+            const record = syncLaserBarrierField(machine.entity, machine.block, length, height);
+            storeProjection(machine.entity, machine.block, length, height, true);
 
-        if (!currentDirection) {
-            deactivate(machine, stored, "Invalid Direction", length, height, cycleCost, lengthLevel, heightLevel);
-            return;
-        }
+            if (!record || record.projected === 0) {
+                machine.off();
+                renderStatus(machine, {
+                    title: "Projection Blocked",
+                    enabled: true,
+                    active: false,
+                    length,
+                    height,
+                    lengthLevel,
+                    heightLevel,
+                    cycleCost,
+                    projected: 0,
+                    blocked: record?.blocked ?? length * height,
+                    total: record?.total ?? length * height,
+                });
+                return;
+            }
 
-        if (!machine.energy.has(cycleCost)) {
-            deactivate(machine, stored, "No Energy", length, height, cycleCost, lengthLevel, heightLevel);
-            return;
-        }
+            machine.energy.consume(cycleCost);
+            const { damage, filter } = laserSettings(machine.container, machine.entity, record.bridge);
+            damageLaserBarrierContacts(record, damage, target => acceptsTarget(filter, target));
+            machine.on();
 
-        const record = syncLaserBarrierField(machine.entity, machine.block, length, height);
-        storeProjection(machine.entity, machine.block, length, height, true);
-
-        if (!record || record.projected === 0) {
-            machine.off();
             renderStatus(machine, {
-                title: "Projection Blocked",
+                title: record.blocked > 0 ? "Partially Blocked" : record.bridge ? "Bridge Active" : "Barrier Active",
                 enabled: true,
-                active: false,
+                active: true,
                 length,
                 height,
                 lengthLevel,
                 heightLevel,
                 cycleCost,
-                projected: 0,
-                blocked: record?.blocked ?? length * height,
-                total: record?.total ?? length * height,
+                projected: record.projected,
+                blocked: record.blocked,
+                total: record.total,
             });
-            return;
-        }
+        },
 
-        machine.energy.consume(cycleCost);
-        damageLaserBarrierContacts(record, CONTACT_DAMAGE);
-        machine.on();
+        onPlayerBreak(event) {
+            const entity = event.dimension
+                .getEntitiesAtBlockLocation(event.block.location)
+                .find((candidate) => candidate.typeId === MACHINE_ENTITY_ID);
 
-        renderStatus(machine, {
-            title: record.blocked > 0 ? "Partially Blocked" : "Barrier Active",
-            enabled: true,
-            active: true,
-            length,
-            height,
-            lengthLevel,
-            heightLevel,
-            cycleCost,
-            projected: record.projected,
-            blocked: record.blocked,
-            total: record.total,
-        });
-    },
+            if (entity) {
+                ButtonManager.unwatchEntity(entity);
+                const stored = getStoredProjection(entity, event.block, event.brokenBlockPermutation);
+                removeLaserBarrierField(entity, {
+                    dimension: event.dimension,
+                    origin: event.block.location,
+                    direction: stored.direction,
+                    length: stored.length,
+                    height: stored.height,
+                    bridge: stored.bridge,
+                });
+            }
 
-    onPlayerBreak(event) {
-        const entity = event.dimension
-            .getEntitiesAtBlockLocation(event.block.location)
-            .find((candidate) => candidate.typeId === MACHINE_ENTITY_ID);
-
-        if (entity) {
-            ButtonManager.unwatchEntity(entity);
-            const stored = getStoredProjection(entity, event.block, event.brokenBlockPermutation);
-            removeLaserBarrierField(entity, {
-                dimension: event.dimension,
-                origin: event.block.location,
-                direction: stored.direction,
-                length: stored.length,
-                height: stored.height,
-            });
-        }
-
-        Machine.onDestroy(event);
-    },
-});
+            Machine.onDestroy(event);
+        },
+    });
+}
 
 function deactivate(machine, stored, title, length, height, cycleCost, lengthLevel, heightLevel) {
     if (stored.active) {
@@ -187,6 +198,7 @@ function deactivate(machine, stored, title, length, height, cycleCost, lengthLev
             direction: stored.direction,
             length: stored.length,
             height: stored.height,
+            bridge: stored.bridge,
         });
         machine.entity.setDynamicProperty(ACTIVE_PROPERTY, false);
     }
@@ -211,16 +223,17 @@ function renderStatus(machine, status) {
     if (!machine.shouldUpdateUI) return;
 
     machine.energy.display(ENERGY_SLOT);
+    const bridge = machine.block.typeId === "utilitycraft:laser_bridge";
+    const { damage, filter } = laserSettings(machine.container, machine.entity, bridge);
+    const mode = filter ? (filter.allow ? "Only" : "Except") + " " + (filter.types.length + filter.names.length) : "Off";
     machine.setLabel([
         `\u00A7r${status.active ? "\u00A7a" : "\u00A7e"}${status.title}`,
-        `\u00A7r\u00A77Power: \u00A7f${status.enabled ? "Enabled" : "Disabled"}`,
         `\u00A7r\u00A77Field: \u00A7f${status.length} x ${status.height}`,
         `\u00A7r\u00A77Projected: \u00A7f${status.projected}/${status.total}`,
-        status.blocked > 0
-            ? `\u00A7r\u00A77Blocked: \u00A7c${status.blocked}`
-            : `\u00A7r\u00A77Damage: \u00A7f${CONTACT_DAMAGE}`,
+        `\u00A7r\u00A77Damage: \u00A7f${damage}`,
         `\u00A7r\u00A77Upkeep: \u00A7f${EnergyStorage.formatEnergyToText(status.cycleCost)}/cycle`,
-        `\u00A7r\u00A77Size: \u00A7fL${status.lengthLevel} H${status.heightLevel}`,
+        `\u00A7r\u00A77Size: \u00A7fL${status.lengthLevel} ${bridge ? "W" : "H"}${status.heightLevel}`,
+        "§r§7Filter §f" + mode,
     ], LABEL_SLOT);
 }
 
@@ -274,6 +287,7 @@ function getStoredProjection(entity, block, permutation = block?.permutation) {
         ?? "north";
 
     return {
+        bridge: entity.nameTag === "entity.utilitycraft:laser_bridge.name" || permutation?.type?.id === "utilitycraft:laser_bridge" || block.typeId === "utilitycraft:laser_bridge",
         active: entity.getDynamicProperty(ACTIVE_PROPERTY) === true
             || (entity.getDynamicProperty(ACTIVE_PROPERTY) === undefined && isBlockOn(block)),
         direction,

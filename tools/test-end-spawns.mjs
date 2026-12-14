@@ -52,7 +52,7 @@ test("Natural Reefling groups require a Nacre Stone shore within six blocks of w
         assert.deepEqual([...options.eventTypes], [event]);
         handler = fn;
     } } } };
-    runInNewContext(read("scripts/features/mobs/reeflingSpawn.js").replace(/^import .*;/, ""), { world });
+    runInNewContext(read("scripts/features/mobs/reeflingSpawn.js").replace("export function", "function").replace(/^import .*;/, ""), { world });
     function accepts(dx, dz, fluid = "minecraft:water", floor = uc("nacre_stone")) {
         let removed = false;
         const dimension = { getBlock({ x, y, z }) {

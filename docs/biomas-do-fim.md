@@ -2,6 +2,23 @@
 
 O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Os Recifes de Nácar estão em prototipagem. Os quatro ambientes seguintes ainda são estudos conceituais. Os nomes em português são provisórios. Valores de frequência, receitas e dimensões aqui descritos são hipóteses de teste.
 
+## População residente
+
+Uma região pode manter um par de residentes além dos spawns naturais. As áreas de referência medem 768 × 256 blocos, com a mesma origem usada pela regra de cada bioma.
+
+| Bioma | Bloco | Residentes |
+| --- | --- | --- |
+| Floresta Corrompida | Grama Corrompida | Bloomlings |
+| Picos das Almas | Grama das Almas | Cabras das Almas entre Y 86 e 142 |
+| Escarpas de Âmbar | Grama de Âmbar | Craglings fora do Pacífico |
+| Recifes de Nácar | Pedra de Nácar | Reeflings até seis blocos da água |
+
+O estado `utilitycraft:habitat` vale 0 no terreno comum. A geração marca candidatos com 1 nas estruturas de Âmbar e Nácar e numa grade de 32 blocos sobre grama elegível nos outros biomas. O primeiro candidato carregado reserva a região e passa ao estado 2. Os demais voltam a 0 quando carregam. O terreno mantém o visual e o saque originais. Blocos colocados manualmente e áreas antigas não recebem candidatos automaticamente.
+
+Após dez ticks, o candidato tenta criar dois residentes. O [componente do bloco](../BP/scripts/features/blocks/endHabitat.js) usa uma tag por vaga e guarda o ID correspondente no mundo. Cada morte confirmada libera somente a vaga do indivíduo que morreu. A cada 600 ticks de simulação o bloco tenta preencher vagas num raio de até 24 blocos. Respeita a regra de geração de criaturas, o terreno e uma distância mínima de oito blocos dos jogadores. Para reposições, o local precisa ficar atrás da direção de visão de todos os jogadores a até 512 blocos. A câmera em terceira pessoa pode divergir dessa direção.
+
+Um chunk descarregado mantém a reserva. Remover uma entidade sem evento de morte também pode manter a vaga ocupada. Quebrar o bloco interrompe as checagens até que outro candidato da mesma região seja carregado. A disponibilidade de terreno adequado e a visibilidade podem adiar a formação do par.
+
 ## Dois recortes de referência anteriores à revisão dos Picos
 
 ![Floresta Corrompida e Picos das Almas, simulados em volumes de 96 blocos por eixo](pics/end-recortes.jpg)

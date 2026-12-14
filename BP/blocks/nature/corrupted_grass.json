@@ -5,6 +5,13 @@
             "identifier": "utilitycraft:corrupted_grass",
             "menu_category": {
                 "category": "nature"
+            },
+            "states": {
+                "utilitycraft:habitat": [
+                    0,
+                    1,
+                    2
+                ]
             }
         },
         "components": {
@@ -31,6 +38,34 @@
                 }
             },
             "tag:minecraft:is_shovel_item_destructible": {}
-        }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('utilitycraft:habitat') == 1",
+                "components": {
+                    "minecraft:tick": {
+                        "interval_range": [
+                            10,
+                            10
+                        ],
+                        "looping": true
+                    },
+                    "utilitycraft:end_habitat": {}
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:habitat') == 2",
+                "components": {
+                    "minecraft:tick": {
+                        "interval_range": [
+                            600,
+                            600
+                        ],
+                        "looping": true
+                    },
+                    "utilitycraft:end_habitat": {}
+                }
+            }
+        ]
     }
 }

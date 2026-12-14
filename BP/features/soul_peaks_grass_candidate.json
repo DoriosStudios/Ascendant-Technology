@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_grass_candidate"
+        },
+        "places_feature": "utilitycraft:soul_peaks_grass_habitat",
+        "distribution": {
+            "iterations": "(!v.at_sp_repair && v.worldy >= 86) && math.mod(math.abs(v.worldx), 32) == 8 && math.mod(math.abs(v.worldz), 32) == 8 ? 1 : 0",
+            "x": 0,
+            "y": 0,
+            "z": 0
+        }
+    }
+}

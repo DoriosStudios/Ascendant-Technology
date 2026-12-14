@@ -8,3 +8,4 @@ import "./darkMatterLiquid.js";
 import "./skybell.js";
 import "./nacreColony.js";
 import "./endWood.js";
+import "./endHabitat.js";

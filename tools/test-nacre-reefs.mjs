@@ -78,20 +78,24 @@ for (const [path] of feature("basins","weighted_random").features) {
             id("end_niobium_ore"), id("end_dense_niobium_ore")]) assert.ok(allowed.includes(block));
         const offset = buf.indexOf(Buffer.from("\x09\x0d\x00block_indices\x09")) + 17;
         assert.equal(buf.readInt32LE(offset+5),w*h*d);
-        const at = (x,y,z) => buf.readInt32LE(offset+9+4*((x*h+y)*d+z));
+        const index = (x,y,z) => buf.readInt32LE(offset+9+4*((x*h+y)*d+z));
+        // Palette entry 11 is Nacre Stone with the habitat candidate state.
+        const at = (x,y,z) => index(x,y,z) === 11 ? 2 : index(x,y,z);
+        assert.ok(buf.includes(id("habitat")));
         let cursor = offset;
         for (const name of ["minecraft:air","minecraft:water", ...["nacre_stone","pearl_shelf","dawn_coral",
-            "rose_coral","pearl_bud","nacre_fan","nacre_colony","nacre_colony","nacre_colony"].map(id)]) {
+            "rose_coral","pearl_bud","nacre_fan","nacre_colony","nacre_colony","nacre_colony","nacre_stone"].map(id)]) {
             cursor = buf.indexOf(name,cursor+1);
             assert.ok(cursor > 0);
         }
         const depths = new Set();
-        let colonies = 0;
+        let colonies = 0, candidates = 0;
         for (let x=0; x<w; x++) for (let z=0; z<d; z++) {
             const around = y => [at(x-1,y,z),at(x+1,y,z),at(x,y,z-1),at(x,y,z+1)];
             let depth = 0;
             for (let y=0; y<h; y++) {
                 const block = at(x,y,z);
+                if (index(x,y,z) === 11) candidates++;
                 if (block === 1) {
                     depth++;
                     assert.ok(x && z && y && x<w-1 && z<d-1);
@@ -107,6 +111,7 @@ for (const [path] of feature("basins","weighted_random").features) {
         }
         assert.deepEqual(depths,new Set([1,2,3]));
         assert.equal(colonies,9);
+        assert.equal(candidates,1);
     });
 }
 
@@ -161,7 +166,8 @@ test("Reef materials, growth stages and propagation recipe resolve in both packs
         assert.equal(block.description.identifier,id(name));
         assert.equal(json("BP/" + block.components["minecraft:loot"]).pools[0].entries[0].name,id(name));
         for (const {components} of [block,...(block.permutations ?? [])]) {
-            tile(atlas[components["minecraft:material_instances"]["*"].texture].textures);
+            const materials = components["minecraft:material_instances"] ?? block.components["minecraft:material_instances"];
+            tile(atlas[materials["*"].texture].textures);
         }
         for (const text of locales) assert.ok(text.includes("tile." + id(name) + ".name="));
     }

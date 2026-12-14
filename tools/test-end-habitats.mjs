@@ -1,0 +1,113 @@
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import test from "node:test";
+import assert from "node:assert/strict";
+
+const read = file => readFileSync("BP/" + file, "utf8");
+const source = read("scripts/features/blocks/endHabitat.js").replace(/^import .*;$/gm, "");
+
+function habitat() {
+    const properties = new Map(), mobs = [], players = [];
+    let hooks, death;
+    const world = {
+        gameRules: { doMobSpawning: true },
+        getDifficulty: () => "Normal",
+        afterEvents: { entityDie: { subscribe(fn) { death = fn; } } },
+        getDynamicProperty: key => properties.get(key),
+        setDynamicProperty: (key, value) => properties.set(key, value),
+        getEntity: id => mobs.find(e => e.id === id && e.loaded),
+    };
+    const dimension = {
+        id: "minecraft:the_end",
+        getPlayers: () => players,
+        getEntities: ({ location: p }) => mobs.filter(({location: q}) => Math.hypot(p.x-q.x,p.z-q.z) <= 1.5),
+        getTopmostBlock: () => ({ typeId: "utilitycraft:amber_grass", y: 90, above: () => ({ isAir: true }) }),
+        spawnEntity(typeId, location, options) {
+            assert.equal(options.initialPersistence, true);
+            const tags = new Set();
+            const entity = {
+                id: String(mobs.length + 1), location, typeId, loaded: true, isValid: true,
+                getTags: () => [...tags], hasTag: t => tags.has(t), addTag: t => tags.add(t),
+            };
+            mobs.push(entity);
+            return entity;
+        },
+    };
+    runInNewContext(source, {
+        world, Difficulty: { Peaceful: "Peaceful" },
+        DoriosLib: {registry: {blockComponent(id, callback) {
+            assert.equal(id, "utilitycraft:end_habitat");
+            hooks = callback;
+        }}},
+    });
+    function block(x) {
+        return {
+            typeId: "utilitycraft:amber_grass", x, y: 90, z: 120, dimension, state: 1,
+            get permutation() { return { getState: () => this.state, withState: (_, v) => v }; },
+            setPermutation(value) { this.state = value; },
+        };
+    }
+    return { world, players, mobs, block, hooks, tick: block => hooks.onTick({ block }), kill: deadEntity => death({ deadEntity }) };
+}
+
+test("Only one active block owns two independent persistent slots per region", () => {
+    const { tick, mobs, block, hooks } = habitat();
+    const first = block(-2300), other = block(-2260);
+    tick(first);
+    tick(other);
+    assert.deepEqual([first.state, other.state, mobs.length], [2, 0, 2]);
+    assert.notEqual(mobs[0].getTags()[0], mobs[1].getTags()[0]);
+    mobs[0].loaded = false;
+    tick(first);
+    hooks.onBreak({ block:first, brokenBlockPermutation: {type:{id:first.typeId}} });
+    const successor = block(-2240);
+    tick(successor);
+    assert.equal(successor.state, 2);
+    assert.equal(mobs.length, 2);
+    tick(block(-1530));
+    assert.equal(mobs.length, 4);
+});
+
+test("A confirmed death frees just its slot and every observer must look away", () => {
+    const { tick, kill, mobs, block, players } = habitat();
+    const home = block(2330);
+    tick(home);
+    const observer = x => ({
+        getHeadLocation: () => ({x: 2280, y: 92, z:120}),
+        getViewDirection: () => ({x, y:0, z:0}),
+    });
+    players.push(observer(-1),observer(1));
+    kill(mobs[0]);
+    tick(home);
+    assert.equal(mobs.length, 2);
+    players.pop();
+    tick(home);
+    assert.equal(mobs.length, 3);
+    assert.equal(mobs[0].getTags()[0], mobs[2].getTags()[0]);
+    kill(mobs[0]);
+    tick(home);
+    assert.equal(mobs.length, 3);
+});
+
+test("Difficulty, dimension and mob spawning rule prevent hostile launches", () => {
+    const { tick, mobs, block, world } = habitat();
+    const home = block(2330);
+    home.dimension.id = "minecraft:overworld";
+    tick(home);
+    home.dimension.id = "minecraft:the_end";
+    world.gameRules.doMobSpawning = false;
+    tick(home);
+    world.gameRules.doMobSpawning = true;
+    world.getDifficulty = () => "Peaceful";
+    tick(home);
+    assert.equal(mobs.length, 0);
+});
+
+test("Ordinary terrain does not tick and active sites check every 600 ticks", () => {
+    for (const name of ["amber_grass","corrupted_grass","soul_grass","nacre_stone"]) {
+        const b = JSON.parse(read("blocks/nature/" + name + ".json"))["minecraft:block"];
+        assert.equal(b.description.states["utilitycraft:habitat"][0], 0);
+        assert.equal(b.components["minecraft:tick"], undefined);
+        assert.deepEqual(b.permutations.map(p => p.components["minecraft:tick"].interval_range), [[10,10],[600,600]]);
+    }
+});

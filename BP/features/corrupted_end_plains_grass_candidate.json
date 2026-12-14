@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_grass_candidate"
+        },
+        "places_feature": "utilitycraft:corrupted_end_plains_grass_habitat",
+        "distribution": {
+            "iterations": "math.mod(math.abs(v.worldx), 32) == 8 && math.mod(math.abs(v.worldz), 32) == 8 ? 1 : 0",
+            "x": 0,
+            "y": 0,
+            "z": 0
+        }
+    }
+}

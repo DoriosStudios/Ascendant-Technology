@@ -1,7 +1,7 @@
 import { world } from "@minecraft/server";
 
 // Only the natural herd event checks for a shoreline. Eggs and summons remain unrestricted.
-function nearWater(entity) {
+export function nearWater(entity) {
     const { x, y, z } = entity.location;
     const ground = (dx, dz) => entity.dimension.getBlock({
         x: Math.floor(x) + dx, y: Math.floor(y) - 1, z: Math.floor(z) + dz,

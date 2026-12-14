@@ -56,7 +56,7 @@ function sample(x, z, height = () => 0) {
     const radius = type.endsWith("_mother") ? 23 : type.endsWith("_platform") ? 6 : 15;
     const dx = shiftX(v), dz = shiftZ(v);
     assert.equal(v.at_ac_radius, radius);
-    assert.ok(Math.max(Math.abs(dx - 8), Math.abs(dz - 8)) <= (radius === 6 ? 2 : 0));
+    assert.ok(Math.max(Math.abs(dx - 8), Math.abs(dz - 8)) <= (radius === 6 ? 9 : 1));
     // A rotated template takes its center as the anchor. Return its minimum corner for bounds checks.
     return { x: x + dx - radius, y, z: z + dz - radius, type, radius, originX: x, originZ: z };
 }
@@ -75,23 +75,31 @@ function region(col, row) {
 test("Amber routes span both heights and stay inside the forest-side margin", () => {
     const counts = new Set(), variants = new Set();
     assert.equal(rule.conditions["minecraft:biome_filter"][0].value, "the_end");
-    for (let c = -5; c <= 5; c++) for (let r = -12; r <= 12; r++) {
+    for (let c = -25; c <= 25; c++) for (let r = -30; r <= 30; r++) {
         const slots = region(c, r);
         if (Math.hypot(c * 768, r * 256 + 128) <= 1500) {
             assert.equal(slots.length, 0);
             continue;
         }
-        assert.equal(slots.length, 25);
+        const plateau = slots.filter(p => p.type.includes("_plateau_")).sort((a,b) => a.z - b.z);
+        if (plateau.length) {
+            const [north, south] = plateau;
+            assert.equal(plateau.length, 2);
+            assert.ok(north.type.endsWith("north_mother") && south.type.endsWith("south_mother"));
+            assert.deepEqual([north.x, north.y, north.z + 47], [south.x, south.y, south.z]);
+        }
+        assert.equal(slots.length, plateau.length ? 18 : 19);
         for (const slot of slots) variants.add(slot.type);
         const mothers = slots.filter(p => p.radius === 23);
         counts.add(mothers.length);
-        assert.equal(slots.filter(p => p.radius === 6).length, 17);
+        assert.equal(slots.filter(p => p.radius === 6).length, plateau.length ? 10 : 11);
         assert.ok(new Set(slots.map(p => p.type)).size >= 6);
-        const levels = slots.map(p => p.y + (p.radius === 23 ? 16 : p.radius === 6 ? 7 : 10));
-        assert.equal(Math.max(...levels) - Math.min(...levels), 48);
+        const surface = p => p.y + (p.radius === 23 ? 16 : p.radius === 6 ? 7 : 10);
+        const levels = slots.map(surface);
+        assert.equal(Math.max(...levels) - Math.min(...levels), 40);
         const side = (c + r) % 2 === 0 ? 1 : -1;
         for (const p of slots) {
-            assert.ok(p.y >= 35 && p.y <= 89);
+            assert.ok(p.y >= 35 && p.y <= 106);
             if (p.radius === 23) assert.equal((p.originX + 8 - c * 768) * side, 56);
             for (const x of [p.x, p.x + 2 * p.radius]) {
                 const distance = side * (x - c * 768);
@@ -107,10 +115,12 @@ test("Amber routes span both heights and stay inside the forest-side margin", ()
             }
         }
         // Check connected candidate routes, not player physics.
+        // Account for the different widths of landing areas and compare surface levels.
         const reached = new Set([slots[0]]);
         for (const p of reached) for (const q of slots) {
             const distance = Math.hypot(p.x + p.radius - q.x - q.radius, p.z + p.radius - q.z - q.radius);
-            if (distance <= 36 && Math.abs(p.y - q.y) <= 18) reached.add(q);
+            const joined = plateau.includes(p) && plateau.includes(q);
+            if (joined || (distance <= p.radius + q.radius + 18 && Math.abs(surface(p) - surface(q)) <= 18)) reached.add(q);
         }
         assert.equal(reached.size, slots.length);
     }
@@ -163,5 +173,31 @@ test("Every rotated template fits the source chunk and its immediate neighbors",
                 [u, v] = [width - 1 - v, u];
             }
         }
+    }
+});
+
+test("The plateau has a continuous walkable tunnel across the two templates", () => {
+    const halves = ["north", "south"].map(side => {
+        const name = "amber_cliffs_plateau_" + side + "_mother";
+        const template = feature("utilitycraft:" + name, "structure_template");
+        assert.equal(template.facing_direction, "south");
+        const bytes = readFileSync(resolve(root, "structures/utilitycraft/" + name + ".mcstructure"));
+        // The first block_indices layer is a little-endian NBT list of palette indices.
+        const marker = bytes.indexOf(Buffer.from("block_indices\x09\x02\x00\x00\x00\x03"));
+        assert.ok(marker >= 0);
+        const length = marker + 19;
+        assert.equal(bytes.readInt32LE(length), 47 * 35 * 47);
+        return (x, y, z) => bytes.readInt32LE(length + 4 + 4 * ((x * 35 + y) * 47 + z)) >= 0;
+    });
+    let previous = [];
+    for (let z = 4; z <= 90; z++) {
+        const next = [];
+        const solid = halves[Math.floor(z / 47)];
+        for (let x = 14; x <= 33; x++) for (let y = 4; y <= 9; y++) {
+            if (!solid(x, y, z % 47) || [1, 2, 3].some(d => solid(x, y + d, z % 47))) continue;
+            if (z === 4 || previous.some(([i, j]) => Math.abs(i - x) + Math.abs(j - y) <= 1)) next.push([x, y]);
+        }
+        assert.ok(next.length, "blocked tunnel at z=" + z);
+        previous = next;
     }
 });

@@ -27,7 +27,7 @@
         "distribution": {
             "scatter_chance": {
                 "numerator": 1,
-                "denominator": 48
+                "denominator": 36
             },
             "iterations": 8,
             "coordinate_eval_order": "zyx",

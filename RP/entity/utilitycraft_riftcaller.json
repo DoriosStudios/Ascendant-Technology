@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:riftcaller",
+      "materials": { "default": "entity_alphatest" },
+      "textures": {
+        "default": "textures/entity/mobs/riftcaller",
+        "cast": "textures/entity/mobs/riftcaller_cast",
+        "edict": "textures/entity/mobs/riftcaller_edict"
+      },
+      "geometry": { "default": "geometry.utilitycraft_riftcaller" },
+      "animations": {
+        "action": "controller.animation.utilitycraft_riftcaller.action",
+        "idle": "animation.utilitycraft_riftcaller.idle",
+        "glide": "animation.utilitycraft_riftcaller.glide",
+        "blink": "animation.utilitycraft_riftcaller.blink",
+        "aura": "animation.utilitycraft_riftcaller.aura",
+        "cast": "animation.utilitycraft_riftcaller.cast",
+        "edict": "animation.utilitycraft_riftcaller.edict",
+        "strike": "animation.utilitycraft_riftcaller.strike"
+      },
+      "scripts": {
+        "animate": ["action", "aura", { "blink": "!query.property('utilitycraft:edict') && !query.is_casting && !query.is_delayed_attacking" }]
+      },
+      "render_controllers": ["controller.render.utilitycraft_riftcaller"],
+      "spawn_egg": { "base_color": "#0E0D14", "overlay_color": "#C84EFD" }
+    }
+  }
+}

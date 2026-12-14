@@ -1,0 +1,18 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:riftcaller_seal",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/mobs/riftcaller_seal" },
+      "geometry": { "default": "geometry.utilitycraft_riftcaller_seal" },
+      "animations": {
+        "phase": "controller.animation.utilitycraft_riftcaller.seal",
+        "warning": "animation.utilitycraft_riftcaller_seal.warning",
+        "burst": "animation.utilitycraft_riftcaller_seal.burst"
+      },
+      "scripts": { "animate": ["phase"] },
+      "render_controllers": ["controller.render.default"]
+    }
+  }
+}

@@ -3043,6 +3043,9 @@ tile.utilitycraft:alchemical_station.tooltip=§r§7Поддерживаемые 
 ## Localization parity (0.9.4)
 at:itemGroup.name.modules=Модули Ascane \n§u( Ascendant Technology )
 at:itemGroup.name.superior_machines=Превосходные машины \n§u( Ascendant Technology )\n§6Экспериментальный контент, может быть несбалансированным или содержать ошибки.
+entity.utilitycraft:riftcaller.name=Вестник разлома
+item.spawn_egg.entity.utilitycraft:riftcaller.name=Яйцо призыва вестника разлома
+entity.utilitycraft:riftcaller_seal.name=Печать разлома
 entity.utilitycraft:ascane_engine.name=§fСтанция Зачарования
 entity.utilitycraft:compactor.name=Уплотнитель
 entity.utilitycraft:cryofluid_synthesizer.name=Синтезатор криожидкости

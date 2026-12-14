@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.utilitycraft_riftcaller.action": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": ["idle"],
+          "transitions": [
+            { "edict": "query.property('utilitycraft:edict')" },
+            { "casting": "query.is_casting" },
+            { "striking": "query.is_delayed_attacking" },
+            { "moving": "query.ground_speed > 0.08" }
+          ],
+          "blend_transition": 0.12
+        },
+        "moving": {
+          "animations": ["glide"],
+          "transitions": [
+            { "edict": "query.property('utilitycraft:edict')" },
+            { "casting": "query.is_casting" },
+            { "striking": "query.is_delayed_attacking" },
+            { "idle": "query.ground_speed < 0.04" }
+          ],
+          "blend_transition": 0.12
+        },
+        "casting": {
+          "animations": ["cast"],
+          "transitions": [
+            { "edict": "query.property('utilitycraft:edict')" },
+            { "striking": "!query.is_casting && query.is_delayed_attacking" },
+            { "moving": "!query.is_casting && query.ground_speed > 0.08" },
+            { "idle": "!query.is_casting" }
+          ],
+          "blend_transition": 0.12
+        },
+        "edict": {
+          "animations": ["edict"],
+          "transitions": [
+            { "casting": "!query.property('utilitycraft:edict') && query.is_casting" },
+            { "striking": "!query.property('utilitycraft:edict') && query.is_delayed_attacking" },
+            { "moving": "!query.property('utilitycraft:edict') && query.ground_speed > 0.08" },
+            { "idle": "!query.property('utilitycraft:edict')" }
+          ],
+          "blend_transition": 0.1
+        },
+        "striking": {
+          "animations": ["strike"],
+          "transitions": [
+            { "edict": "query.property('utilitycraft:edict')" },
+            { "casting": "query.is_casting" },
+            { "moving": "!query.is_delayed_attacking && query.ground_speed > 0.08" },
+            { "idle": "!query.is_delayed_attacking" }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.utilitycraft_riftcaller.seal": {
+      "initial_state": "warning",
+      "states": {
+        "warning": {
+          "animations": ["warning"],
+          "transitions": [{ "burst": "query.property('utilitycraft:erupting')" }]
+        },
+        "burst": { "animations": ["burst"] }
+      }
+    }
+  }
+}

@@ -3043,6 +3043,9 @@ tile.utilitycraft:alchemical_station.tooltip=§r§7支持的升级：\n  §a�
 ## Localization parity (0.9.4)
 at:itemGroup.name.modules=Ascane 模块 \n§u( Ascendant Technology )
 at:itemGroup.name.superior_machines=优质机器 \n§u( Ascendant Technology )\n§6实验内容，可能不平衡或有错误。
+entity.utilitycraft:riftcaller.name=裂隙使者
+item.spawn_egg.entity.utilitycraft:riftcaller.name=裂隙使者刷怪蛋
+entity.utilitycraft:riftcaller_seal.name=裂隙印记
 entity.utilitycraft:ascane_engine.name=§f附魔站
 entity.utilitycraft:compactor.name=压缩机
 entity.utilitycraft:cryofluid_synthesizer.name=低温液合成器

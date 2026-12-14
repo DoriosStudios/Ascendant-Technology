@@ -1,0 +1,168 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "utilitycraft:riftcaller",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "utilitycraft:edict": {"type": "bool", "default": false, "client_sync": true}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": ["riftcaller", "enderling", "elite", "monster", "mob"]
+      },
+      "minecraft:health": {"value": 80, "max": 80},
+      "minecraft:collision_box": {"width": 1.1, "height": 2.65},
+      "minecraft:nameable": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": {"is_pushable": true, "is_pushable_by_piston": true},
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {"avoid_water": true, "can_path_over_water": false},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:behavior.float": {"priority": 0},
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "must_see_forget_duration": 2,
+        "within_radius": 24,
+        "entity_types": [
+          {
+            "filters": {"test": "is_family", "subject": "other", "value": "player"},
+            "max_dist": 24
+          }
+        ]
+      },
+      "minecraft:attack": {"damage": 12},
+      "minecraft:behavior.random_look_around": {"priority": 4}
+    },
+    "component_groups": {
+      "utilitycraft:combat": {
+        "minecraft:movement": {"value": 0.24},
+        "minecraft:behavior.summon_entity": {
+          "priority": 2,
+          "summon_choices": [
+            {
+              "weight": 1,
+              "min_activation_range": 3,
+              "max_activation_range": 18,
+              "do_casting": true,
+              "particle_color": "#FF66F4DC",
+              "cast_duration": 2.4,
+              "cooldown_time": 5,
+              "sequence": [
+                {
+                  "base_delay": 0.8,
+                  "entity_type": "utilitycraft:riftcaller_seal",
+                  "target": "other",
+                  "shape": "circle",
+                  "size": 0,
+                  "num_entities_spawned": 1
+                }
+              ]
+            }
+          ]
+        },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 3,
+          "track_target": true,
+          "reach_multiplier": 1.3,
+          "speed_multiplier": 1,
+          "attack_duration": 1.2,
+          "hit_delay_pct": 0.5
+        }
+      },
+      "utilitycraft:ready": {
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "entity_attack",
+              "deals_damage": "yes",
+              "on_damage": {
+                "filters": {"test": "is_family", "subject": "other", "value": "player"},
+                "event": "utilitycraft:invoke",
+                "target": "self"
+              }
+            }
+          ]
+        }
+      },
+      "utilitycraft:raising": {
+        "minecraft:movement": {"value": 0},
+        "minecraft:timer": {
+          "time": 0.9,
+          "looping": false,
+          "time_down_event": {"event": "utilitycraft:lift", "target": "self"}
+        }
+      },
+      "utilitycraft:pulse": {
+        "minecraft:movement": {"value": 0},
+        "minecraft:mob_effect": {
+          "mob_effect": "levitation",
+          "effect_range": 4,
+          "effect_time": 2,
+          "cooldown_time": 3,
+          "entity_filter": {"test": "is_family", "subject": "other", "value": "player"}
+        },
+        "minecraft:timer": {
+          "time": 0.4,
+          "looping": false,
+          "time_down_event": {"event": "utilitycraft:recover", "target": "self"}
+        }
+      },
+      "utilitycraft:cooldown": {
+        "minecraft:timer": {
+          "time": 8,
+          "looping": false,
+          "time_down_event": {"event": "utilitycraft:rearm", "target": "self"}
+        }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": ["utilitycraft:combat", "utilitycraft:ready"]
+        }
+      },
+      "utilitycraft:invoke": {
+        "remove": {
+          "component_groups": ["utilitycraft:combat", "utilitycraft:ready"]
+        },
+        "add": {
+          "component_groups": ["utilitycraft:raising"]
+        },
+        "set_property": {"utilitycraft:edict": true}
+      },
+      "utilitycraft:lift": {
+        "remove": {
+          "component_groups": ["utilitycraft:raising"]
+        },
+        "add": {
+          "component_groups": ["utilitycraft:pulse"]
+        }
+      },
+      "utilitycraft:recover": {
+        "remove": {
+          "component_groups": ["utilitycraft:pulse"]
+        },
+        "add": {
+          "component_groups": ["utilitycraft:combat", "utilitycraft:cooldown"]
+        },
+        "set_property": {"utilitycraft:edict": false}
+      },
+      "utilitycraft:rearm": {
+        "remove": {
+          "component_groups": ["utilitycraft:cooldown"]
+        },
+        "add": {
+          "component_groups": ["utilitycraft:ready"]
+        }
+      }
+    }
+  }
+}

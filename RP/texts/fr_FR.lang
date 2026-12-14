@@ -3044,6 +3044,9 @@ tile.utilitycraft:alchemical_station.tooltip=§r§7Accepte les améliorations :\
 ## Localization parity (0.9.4)
 at:itemGroup.name.modules=Modules Ascane \n§u( Ascendant Technology )
 at:itemGroup.name.superior_machines=Machines supérieures \n§u( Ascendant Technology )\n§6Le contenu expérimental peut être déséquilibré ou comporter des bugs.
+entity.utilitycraft:riftcaller.name=Héraut de la faille
+item.spawn_egg.entity.utilitycraft:riftcaller.name=Œuf d’apparition de Héraut de la faille
+entity.utilitycraft:riftcaller_seal.name=Sceau de la faille
 entity.utilitycraft:ascane_engine.name=§fStation d'Enchantement
 entity.utilitycraft:compactor.name=Compacteur
 entity.utilitycraft:cryofluid_synthesizer.name=Synthétiseur de cryofluide

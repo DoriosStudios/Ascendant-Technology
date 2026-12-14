@@ -5,7 +5,8 @@ Feature status legend for machines, items, mobs and biomes
 - 🟢 Implemented in the development pack
 - 🟣 Needs Design (Done, but missing assets)
 - 🔵 In Development (actively being built)
-- 🟡 Planned (Confirmed for future implementation)
+- 🟡 Planned (confirmed for future implementation)
+- ⚪ Proposed (design under review, including provisional costs and names)
 - 🟠 Not Confirmed (doesn't have a defined plan)
 - 🟥 On Hold / Cut (marked **Paused** or **Cancelled** where the distinction matters)
 
@@ -49,7 +50,7 @@ The 1.0 roster incorporates the [earlier machine progression map](extras/progres
 - **Aetherium Crystals** covers Enchantment Station, Refining Table, Alchemical Station, Essence Collector, Mob Chamber, and Catalyst Weaver.
 - **Aetherium Metal** covers Absolute Container, Liquifier, Fluid Crystallizer, Energizer, Residue Processor, Laser Barrier, Laser Bridge, and Network Center. It also covers the Absolute generator/storage line, Overclock Tower, Overclock Relay, Reinforced Cable, Universal Cable, Universal Importer, Universal Exporter, and Power Beacons.
   - The stage's generator/storage roster includes Absolute Furnator, Absolute Magmator, Absolute Thermo Generator, Absolute Solar Panel, and Absolute Battery.
-- **Niobium** introduces the main Decay Generator power route alongside Climate Controller, Duplicator, and Aurora's Lance. Quantum Reactor remains a candidate for an optional generator. Item Phaser, Liquid Phaser, and Gas Phaser join the transport line. Energy Core, Thermal Regulator, Containment Cell, Resonant Casing, Way Device, and Pearl Aligner belong to this stage.
+- **Niobium** introduces the main Decay Generator power route alongside Climate Controller, Duplicator, and Aurora's Lance. Quantum Reactor remains a candidate for an optional generator. Item Phaser, Liquid Phaser, and Gas Phaser join the transport line. Energy Core, Thermal Regulator, Containment Cell, Resonant Casing, Way Device, Resonance Probe and Niobium Grapple belong to this stage.
 - **Singularities** use the Singularity Fabricator for compression and the powered Kyarium Matrix for assembly. Build the Matrix first to craft the components needed by the Fabricator.
 - **Kyarium** unlocks the Kyarium Decay Generator, armor and tools. Other generator families, Particle Condenser and Universal Phaser remain planned.
 
@@ -64,7 +65,7 @@ The 1.0 roster incorporates the [earlier machine progression map](extras/progres
 - **Current recipe baseline:** Workbench and Assembler already use the same pre-Aetherium ingredients for Cryo Chamber, the three cryogenic specialists, and Catalyst Weaver. Each specialist is crafted from Cryo Chamber. Both Cryo Chamber and Cryofluid Synthesizer can supply the Cryofluid required for the first Aetherium Ingot.
 - **Construction decision:** Determine whether Catalyst Weaver construction should itself require a cryogenic component. Its current recipe uses Infuser, Superior Machine Case, Expert Fluid Tank, Ultimate Chips, and Steel Blocks. The synthesis recipe already requires Cryofluid.
 - **Confirmed material:** Keep the existing **Aetherium Shard** (`utilitycraft:aetherium_shard`) in the synthesis recipes.
-- Use the following planned synthesis inputs.
+- The Catalyst Weaver accepts the following synthesis inputs.
 
 | Input | Amount |
 |---|---:|
@@ -75,9 +76,9 @@ The 1.0 roster incorporates the [earlier machine progression map](extras/progres
 | Ender Pearl Dust | 8 |
 | Cryofluid | 1,600 mB |
 
-- Add **Titanium & Tungsten Dust**, with the subtitle **Mixed** and identifier `tingstanium_dust`. Combining one Titanium Dust with one Tungsten Dust produces two Mixed Dust.
+- Use **Titanium & Tungsten Dust**, with the subtitle **Mixed** and identifier `tingstanium_dust`. Combining one Titanium Dust with one Tungsten Dust produces two Mixed Dust.
 - Keep the two automation recipes that consume 16 Mixed Dust in place of the eight Titanium Dust and eight Tungsten Dust. Both the shard and crystal recipes also remain available with separate metal powders.
-- **Initial Overworld balance:** Increase the ordinary-vein placement chance from `1/48` to `1/36` in each of the three existing height bands. Validate the resulting ore availability in newly generated chunks before settling the final rate.
+- **Initial Overworld balance:** The ordinary-vein placement chance increased from `1/48` to `1/36` in each of the three existing height bands. Validate the resulting ore availability in newly generated chunks before settling the final rate.
 - **First playtest:** Craft the entry machines in Survival, produce Cryofluid before the first Aetherium Ingot, and compare ore counts in equivalent newly generated Overworld samples from the baseline and the adjusted build. Count ordinary veins and dense deposits separately.
 
 ## Niobium and replication
@@ -155,7 +156,7 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
 | Items, Gear & Materials | Infrastructure & Systems |
 |---|---|
 | 🟢 **Aetherium Shard** | 🟢 **Kyarium Matrix (9×9 crafting)** |
-| 🟡 **Aetherium synthesis rework** | 🟡 **Cryo Reservoir** |
+| 🟢 **Aetherium synthesis rework** | 🟡 **Cryo Reservoir** |
 | 🟡 **Ascendant Omni-Tool** | 🟡 **Item Phaser / Liquid Phaser / Gas Phaser** |
 | 🟢 **Containment Cell** | 🟢 **Network Center** |
 | 🔵 **Dark Matter Crystal** | 🟢 **Overclock Boost Network** |
@@ -164,48 +165,97 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
 | 🟢 **Kyarium** | 🟢 **Power Beacons** |
 | 🟢 **Kyarium armor and tool sets** | 🟢 **Reinforced Cable** |
 | 🟢 **Niobium** | 🟡 **Reinforced Machine Case recipe rework** |
-| 🟡 **Pearl Aligner** | 🟢 **Resonant Casing** |
+| ⚪ **Resonance Probe** | 🟢 **Resonant Casing** |
 | 🟡 **Portable Power Cell** | 🟠 **Rift Anchor** |
 | 🟢 **Singularities** | 🟢 **Thermal Regulator** |
-| 🟡 **Titanium & Tungsten Dust (Mixed)** | 🟢 **Universal Cable Network** |
+| 🟢 **Titanium & Tungsten Dust (Mixed)** | 🟢 **Universal Cable Network** |
 | 🟢 **Tungsten** | 🟡 **Universal Phaser** |
 | 🟡 **Way Device** | — |
 | 🟢 **Incandescent Niobium** | — |
+| ⚪ **Niobium Grapple** | ⚪ **Gravitic Anchor** |
 | 🟢 **Divine Rod Blank and Divine Rod** | — |
 
 ## Mobs
 
-The status tracks the mob itself. The last column records how it currently enters a world. Spawn eggs are available for testing before natural spawning is configured.
+Implementation status refers to pack content. Natural spawning still needs in-game sampling. The mob-free build must keep every essential material obtainable.
 
 | Mob | Status | Encounter or next step |
 |---|---|---|
-| **Bloomling** | 🟢 Implemented | Spawn egg. Interact with an Enderling Tear or Pure Enderling Tear to open its flower. |
-| **Cragling** | 🟢 Implemented | Spawn egg. Attacks players and seeks shade in daylight. |
+| **Bloomling** | 🟢 Implemented | Corrupted End Plains. Interact with an Enderling Tear or Pure Enderling Tear to open its flower. |
+| **Cragling** | 🟢 Implemented | Amber Cliffs. Attacks players and seeks shade in daylight. |
 | **End Cow** | 🟢 Implemented | Natural End spawns. Drops Raw Void Steak. |
 | **End Pig** | 🟢 Implemented | Natural End spawns. |
-| **Hushling** | 🟢 Implemented | Spawn egg. Freezes under a player's gaze and resumes moving when the player looks away. |
+| **Hushling** | 🟢 Implemented | Corrupted End Plains. Freezes under a player's gaze and resumes moving when the player looks away. |
 | **Pitch Lizard** | 🟢 Implemented | Natural End spawns. Hunts players and Soul Goats. |
-| **Reefling** | 🟢 Implemented | Spawn egg. Returns to water and retaliates when hurt. |
-| **Riftcaller** | 🟢 Implemented | Spawn egg. Summons Rift Seals in combat. |
+| **Reefling** | 🟢 Implemented | Spawn egg only until Nacre Reefs have real water. Returns to water and retaliates when hurt. |
+| **Riftcaller** | 🟢 Implemented | Amber Cliffs terraces. Summons Rift Seals in combat. |
 | **Soul Goat** | 🟢 Implemented | Natural End spawns. Can be bred with wheat. |
 | **Stalker Enderman** | 🟢 Implemented | Natural End spawns. Approaches unseen and vanishes under a sustained gaze. |
+| **Shardling** | ⚪ Proposed | Aetherium Fields. Seeks crystal clusters and retracts when threatened. Leave growing crystals intact. |
+| **Cinderback** | ⚪ Proposed | Obsidian Barrens. A visible heat buildup warns of a short straight charge. |
+| **Pallid Skitter** | ⚪ Proposed | Pale Wastes. Hides among outcrops, then flees in bursts when approached. |
+| **Drift Ray** | ⚪ Proposed | Fractured Expanse. Glides between islands and flees attacks. No riding in the first design. |
 | Amber Cliffs herd animal | 🟠 Not confirmed | Test a small herbivore on the ledges. |
 | Amber Cliffs predator | 🟠 Not confirmed | Test territorial pursuit from higher ground. |
 | **Blastling** | 🟥 Paused | No implementation scheduled. |
 | **Snareling** | 🟥 Paused | No implementation scheduled. |
 | **Watchling** | 🟥 Paused | No implementation scheduled. |
 
+### Natural spawning in the End
+
+| Mob | Surface | Population | Weight | Group | Surface cap | Player distance |
+|---|---|---|---:|---:|---:|---|
+| Bloomling | Corrupted Grass | Animal | 7 | 1–3 | 5 | Default |
+| Hushling | Corrupted Grass | Monster | 5 | 1 | 2 | 24–48 |
+| Cragling | Amber Grass, Amber Shale, Banded Shale | Monster | 12 | 1–2 | 4 | Default |
+| Riftcaller | Amber Grass | Monster | 2 | 1 | 1 | 32–64 |
+
+- The four rules use the End biome tag and surface blocks. Matching player-placed surfaces can also qualify. Hostile encounters require Easy or higher. Weights are relative selection values.
+- Natural Riftcallers need footing around the spawn and at least two ways off the immediate platform. Check each spawn once. Preserve command and egg placement.
+- End Cows and End Pigs share the plains. Soul Goats occupy summits and Pitch Lizards hunt along riverbanks. Keep Stalker Endermen rare across the End.
+- Reserve natural Reefling groups for Nacre Reefs. Test groups of 2–4 on Nacre Stone within six blocks of water, with weight 14 and a surface cap of 8. Liquid Dark Matter cannot serve as the water source.
+- Compare encounters in multiple seeds and at different simulation distances. Check Hushling visibility through trees, Cragling attacks on slopes and Riftcaller seal evasion near cliffs.
+
 ## Biomes
 
-These End regions use terrain features and placement rules. The table tracks the terrain separately from proposed wildlife.
+Eight environments share the existing End. Use localized features, surfaces and structures. Avoid continuous chunk scans. The status covers terrain, while the resource uses in the next section are proposals.
 
-| Biome | Status | Current scope |
-|---|---|---|
-| **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Outer End terraces and arches, Amber Grass, Amber Shale, Amber Tufts and Sunamber Ore. Check spacing around islands and End Cities. |
-| **Corrupted End Plains** | 🟢 Implemented | End sand, Corrupted Grass, shrubs and trees with Corrupted Logs and Leaves. |
-| **Soul Peaks** | 🟢 Implemented | Raised summits, Soul Grass, Soul Tufts, deadwood trees, Niobium deposits and Liquid Dark Matter rivers. |
+| Biome | Status | Terrain | Resource and use |
+|---|---|---|---|
+| **Corrupted End Plains** | 🟢 Implemented | Violet groves, Corrupted Grass and End sand clearings | Corrupted Fiber for grapples and filters |
+| **Soul Peaks** | 🟢 Implemented | Teal summits, deadwood, rivers and dense Niobium | Collect Liquid Dark Matter for industry |
+| **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Ochre terraces, arches, Emberwood, Sunbells and exposed shale | Sunamber optics |
+| **Nacre Reefs** | ⚪ Proposed | Pearl and coral basins, shallow water channels and colonies | End Nacre for the Cryo Reservoir |
+| **Aetherium Fields** | ⚪ Proposed | Cyan clusters, shallow caves and geodes | Aetherium Budding Matrix for shard cultivation |
+| **Obsidian Barrens** | ⚪ Proposed | Black pillars and red fissures | Vitrified Slag for refractory structures |
+| **Pale Wastes** | ⚪ Proposed | Lilac ridges, pale mineral columns and cavities | Resonant Quartz for probe efficiency |
+| **Fractured Expanse** | ⚪ Proposed | Indigo islands, broken bridges and suspended fragments | Gravitic Shards for grapple range |
 
-No mob or biome is currently marked **Cancelled**. The two Amber Cliffs wildlife ideas are awaiting confirmation.
+### Proposed exploration and industry links
+
+Keep the seven eras. Every environmental material must have a use and a route independent of combat. Visiting all eight regions stays optional. No new mandatory Singularities. Test these numbers before adopting them.
+
+- **Corrupted End Plains** — Shear leaves for fiber or break normally for decoration. Four leaves make one sapling or four fibers in the Residue Processor. Grow saplings on Corrupted Grass and add explicit Genetic Seed Synthesizer support. Reserve fiber for the Grapple and Particle Condenser cartridges.
+- **Soul Peaks** — Consume one world block per 1,000 mB collected into an existing capsule, up to 8,000 mB. Test against the renewable Void Essence route (100 mB plus a bottle and Crushed Endstone yields essence worth 500 mB). Consider optional Pitch Lizard drops. Keep Niobium available outside the peaks.
+- **Amber Cliffs** — Replace the current self-drop with one raw Sunamber per ore unless mined with Silk Touch. Press four into one Sunamber Lens in either press. Allow raw duplication after discovery. Use lenses in the Probe and future Aurora's Lance optics. Keep existing laser recipes intact.
+- **Nacre Reefs** — Harvest one Nacre from a mature colony without destroying its base. Move the base by breaking it. One colony and four Nacres produce two colonies. Grow on the correct substrate beside water. Target one Nacre per minute and reset age on Verdant Cultivator harvest. Deliver colonies, Reefling spawns and the Cryo Reservoir together.
+- **Aetherium Fields** — Silk Touch recovers a Budding Matrix from a geode. Mature adjacent crystals yield shards. Test one matrix, four Aetherium Crystals and one Amethyst Block for two matrices. Keep passive production slower than industrial farms.
+- **Obsidian Barrens** — Process four Vitrified Slag into four Refractory Bricks in the Industrial Burner or Crucible. Test renewal from Obsidian and a verified mineral residue with heat and energy costs. Use bricks for high-temperature structures. Avoid global temperature tracking.
+- **Pale Wastes** — Combine four fragments into a Resonant Quartz crystal in the Workbench or Compactor. Duplicate raw fragments only. One crystal and one Niobium make the optional Probe adapter. Preserve ordinary Niobium deposits here and dense mining incentives in Soul Peaks.
+- **Fractured Expanse** — Mine floating cores with an Aetherium Pickaxe from reachable platforms. Evaluate raw duplication after discovery. Four shards, two Niobium and a Basic Containment Cell make the Gravitic Anchor. Verify first access with ordinary bridges before adding mobility bonuses.
+
+### Proposed machine integrations
+
+- Audit the Cryo Chamber, Freezer and Synthesizer for missing Ice, Packed Ice, Blue Ice and Snow Block recipes. Set thermal inputs and output targets for the Cold Fusion Reactor separately.
+- Keep the Catalyst Weaver and Liquifier routes for Aetherium, Niobium and Void Essence. Connect environmental Dark Matter to existing capsules. Expand the Fluid Crystallizer only when a crystal has a defined use.
+- Test residue recovery only where the material balance is known. Give the Genetic Seed Synthesizer and Verdant Cultivator explicit rules for saplings and colonies. Keep the Particle Condenser as the single environmental collector.
+
+### Proposed building sets and structures
+
+- Expand Corrupted Wood, Emberwood and Soul Deadwood into stripped logs, wood, planks, stairs, slabs, fences, gates, trapdoors and doors. Propagate the first two, evaluate Deadwood duplication and include Emberwood in Wood Singularity equivalents.
+- Extend Duskstone, Amber and Banded Shale, Nacre Stone, Crystalstone, Vitrified Stone, Pale Stone and Fractured Stone with polished, brick, chiseled, stair, slab and wall variants. Use pillars and tiles selectively.
+- Reuse existing casings, glass, ports and panels. Consider Tungsten refractories, Niobium panels and Kyarium lighting.
+- Place an Abandoned Research Facility in Aetherium Fields or Corrupted End Plains, a Broken Containment Vault and Extinct Creature Remains in Soul Peaks, and Solar Obelisks in Amber Cliffs. Reward exploration with materials, damaged components and clues about Aetherium. Keep advanced machines craftable through normal progression.
 
 ---
 
@@ -283,7 +333,7 @@ No mob or biome is currently marked **Cancelled**. The two Amber Cliffs wildlife
   - **Purpose:** Late-game replication with high energy and fluid costs.
   - **Operating Mode:** Template-driven, continuous energy draw.
   - Planned 1.0 construction requires Niobium. Liquified Aetherium remains an operational resource supplied by Liquifier.
-  - Kyarium uses the Transcendent tier. Duplication eligibility for Niobium intermediates remains to be defined.
+  - Kyarium uses the Transcendent tier. Proposed Niobium rule: allow Raw Niobium after discovery, then require industrial treatment for intermediate and refined forms.
 
 - 🟢 **Enchantment Station**
   - **Purpose:** High-tier repair + enchant + reinforcement hub.
@@ -590,12 +640,12 @@ Unless explicitly stated otherwise, Superior Machines use a **single operating p
 - 🟢 **Aetherium Shard**
   - Eight shards can replace two Aetherium Crystals in the Catalyst Weaver synthesis recipes.
 
-- 🟡 **Aetherium synthesis rework**
+- 🟢 **Aetherium synthesis rework**
   - Requires the pre-Aetherium cryogenic chain and Catalyst Weaver.
   - Uses the quantities and shard or crystal alternatives listed in the [Aetherium synthesis plan](#aetherium-synthesis), including the Mixed Dust automation alternatives.
   - Includes an initial Overworld ore-rate increase that still needs a world-generation playtest.
 
-- 🟡 **Titanium & Tungsten Dust** *(Mixed)*
+- 🟢 **Titanium & Tungsten Dust** *(Mixed)*
   - Uses the identifier `tingstanium_dust`.
   - One Titanium Dust and one Tungsten Dust produce two Mixed Dust.
   - Sixteen Mixed Dust replace the two eight-dust metal inputs in either the shard or the crystal recipe. The separate-powder recipes remain available.
@@ -668,7 +718,7 @@ Unless explicitly stated otherwise, Superior Machines use a **single operating p
 - 🟢 **Tungsten**
   - **Purpose:** Late-game Nether material for dense, heat-resistant tools, machine parts, and superior-machine progression.
   - **Identity:** Built for durability and sustained industrial use rather than raw damage inflation.
-  - **Acquisition:** Obtained from a dedicated Nether ore and intentionally excluded from sieving.
+  - **Acquisition:** Mine Nether ore or sieve the supported crushed materials for Tungsten.
   - **Processing:** Pulverize ore into Tungsten dust, then smelt it in a Blast Furnace or Incinerator to produce Tungsten ingots.
   - **Integration:** Used for late-game machine components and other heat-resistant industrial recipes.
   - **Vanilla Variants:** Adds Tungsten-built variants of selected vanilla items, including Flint and Steel.
@@ -680,9 +730,20 @@ Unless explicitly stated otherwise, Superior Machines use a **single operating p
   - **Operation:** Allows teleportation to a synchronized Waypoint regardless of the player's current location.
   - **Range Upgrades:** Supports distance upgrades ranging from `1,000` to `16,000` blocks.
 
-- 🟡 **Pearl Aligner**
-  - Included in the Niobium-stage item roster for 1.0.
-  - Its operating purpose, acquisition, and relationship to other progression systems remain undefined.
+### Proposed Niobium field equipment
+
+Keep Niobium focused on instruments, mobility and storage. Do not add a conventional Niobium gear set.
+
+| Device | Initial recipe | Storage | Use |
+|---|---|---:|---|
+| ⚪ **Resonance Probe** | 4 Niobium, 2 Aetherium Plates, Basic Energy Core, Sunamber Lens, Compass | 8 MDE | 500 kDE per scan, 16 scans |
+| ⚪ **Niobium Grapple** | 4 Niobium, 2 Tungsten, Basic Energy Core, 2 Corrupted Fibers | 8 MDE | 300 kDE per anchor, 26 full pulls |
+| 🟡 **Portable Power Cell** | Matrix recipe using Energy Cores, Niobium and containment components, quantities open | 32 or 128 MDE | Manual transfer to the selected instrument |
+
+- Sneak-use the Probe to select a sample without consuming it. Scan 9×9×17 blocks from a solid face and indicate the nearest matching deposit sector with a pulse. Include dense Niobium. Limit shared work per tick and skip unloaded chunks. Resonant Quartz reduces cost to 400 kDE for 20 scans at the same range.
+- Anchor the Grapple to visible solid terrain within 24 blocks. Draw a cable and pull for up to six seconds. Use again, jump or change items to cancel. Allow one anchor per player. Invalid targets cost nothing. Valid anchors consume charge even if cancelled. The Gravitic Anchor extends reach to 32 blocks at 400 kDE. Keep flight, bridges and Way Device recall distinct.
+- Craft empty devices. The Energizer recharges the original item and preserves its settings. The Item Energizer Pad retains its temporary enhancement role. Keep costs compatible with 100 kDE per durability point. Check Mending, repairs, reinforcement, duplication, automated crafting, swaps, death and multiplayer transfer for free charge.
+- Keep the Gravitational Manipulator and Personal Containment Field unconfirmed pending distinct functions and StatsCore support. Reserve emergency recall for the Way Device.
 
 ## Kyarium equipment traits
 
@@ -713,8 +774,8 @@ The relationship between the Kyarium AIOT and Ascendant Omni-Tool is open. One o
 - 🟡 **Cryo Reservoir**
   - A Titanium-stage machine for mass Cryofluid generation.
   - Uses a modular interface and processes inputs gradually over time at mass-production scale.
-  - Requires an extra ingredient in addition to the Cryofluid production inputs. Its identity, quantity, and acquisition remain open.
-  - Exact processing rates, energy costs, capacity, and interface modules remain to be specified.
+  - Proposed Nacre Reefs recipe per line: 8 Titanium Dust, 64 Lapis Lazuli, 8,000 mB water and 1 End Nacre produce 8,000 mB Cryofluid for 48,000 DE in four seconds.
+  - Test up to four lines with shared tanks and power. Each consumes 15 Nacres per minute. Benchmark 18–20 colonies per line against upgraded Synthesizers. Keep first Cryofluid available from the Chamber or Synthesizer.
 
 - 🟢 **Kyarium Matrix** *(formerly Interdimensional Infuser)*
   - The powered 9×9 grid supports shaped component and equipment recipes and a shapeless first ingot. The recipe book highlights missing ingredients.
@@ -796,32 +857,46 @@ Based on current behavior from both packs (machine templates, wrench patterns, u
 
 # Proposed version 1.0 implementation order
 
-1. Verify the pre-Aetherium route in Survival, settle Catalyst Weaver's construction requirements, and measure the first Overworld ore-rate adjustment. Test both Cryofluid suppliers and all four synthesis variants.
-2. Verify End Niobium mining and sieving, then run raw material through the Energizer, Catalyst Weaver and Stabilizer.
-3. Assemble the Matrix and craft all six tiers of each component family and the Resonant Casing.
-4. Move Duplicator construction to Niobium and update the Reinforced Machine Case recipe. Benchmark the Fabricator with the Pure Decay Generator and available power transfer options.
-5. Craft the first Kyarium Ingot in Survival with and without optional material packs. Verify the equipment and Kyarium Decay Generator recipes.
-6. Test new End terrain in fresh chunks. Review natural spawn rules for the five spawn-egg-only mobs before assigning habitats.
-7. Complete the remaining confirmed 1.0 machines, devices, and environmental systems at their assigned progression stages.
+The consolidated plan is a design proposal. New recipes, rates and post-Kyarium targets below require Survival testing.
+
+| Phase | Scope | Acceptance check |
+|---|---|---|
+| A — Industrial progression | Recipes, Duplicator, compression, Matrix and power | Craft the first ingot without cycles or free matter. |
+| B — Existing End | Corrupted End Plains, Soul Peaks and Amber Cliffs | Each expedition yields something useful with or without mobs. |
+| C — Field equipment | Probe, Grapple, Power Cell and recharge | Test persistence, collisions, fall risk, multiplayer, controller, keyboard and touch. |
+| D — New environments | Nacre Reefs first, then Fields, Barrens, Wastes and Expanse | Validate terrain, wildlife, resource renewal and industrial applications together. |
+| E — Post-Kyarium | Replication, generators, Condenser and Phasers | Measure the production gain after the first ingot. |
+| F — Polish | Block families, structures, compatibility, guides and interfaces | Verify new and existing worlds with and without mobs. |
+
+### Progression and balance checks
+
+- Keep Titanium and Tungsten linked through the Cryo Chamber. Verify all four Aetherium recipes and both initial Cryofluid sources. Preserve horizontal Superior Machine specialization and standalone Alchemical Station and Conveyor scope.
+- Test direct mining and rare Aetherium Mesh sieving. Move the Duplicator recipe to stable Niobium and verify the Reinforced Machine Case change without introducing a Matrix dependency cycle.
+- Exclude reagent preservation from reversible Compactor and Decompactor conversions. Keep speed and energy benefits. Test storage blocks, powders, compressed equivalents, pickup, reload and cloning.
+- Verify active families in each pack stack. Budget at least 49,152 Netherite Scrap equivalents across Ancient Debris, Netherite and Aetherium Metal under the proposed accounting. One Dark Matter Crystal Singularity requires 4,096,000 mB for its crystals (65,536 Obsidian or 8,192 Void Essence before modifiers and final compression).
+- Benchmark the current Pure Decay ceiling of 128 kDE/t against a proposed 100 MDE/t network. Size generators, transfer, buffers and consumption together. At 2.56 MDE/t a 1 TDE compression takes roughly 5 h 26 min at 20 TPS before acceleration.
+- Evaluate a separate 1 TDE first-ingot synthesis cost **in addition to** current 400 DE/s upkeep. A hypothetical 30 Singularities plus synthesis at 100 MDE/t would take at least 4 h 18 min from energy alone. Measure real bottlenecks and parallel lines in simulated chunks.
+- Test Transcendent Kyarium replication after the first sample. Target 8–15 minutes with Pure infrastructure and 1–3 minutes with Kyarium infrastructure. Review the proposed 128× generator targets against actual transfer limits.
+- Keep specialized Phasers within a dimension and the Universal Phaser cross-dimensional. Use Particle Condenser cartridges, region, altitude and sample requirements for environmental resources. Preserve exploration before automation.
+- Sample fresh chunks across seeds. Check structure overlap, End City clearance, transitions, renewable resources and performance. Validate guide entries, automation, mob-free builds and optional pack compatibility.
 
 ## Art production planning
 
 - [x] Added art for the Niobium chain, 46 Singularities, three six-tier component families and Resonant Casing.
 - [x] Added seven Decay Generator variants, eight Kyarium tools and four armor pieces with equipped models.
 - [ ] Review the Kyarium chip, mesh, fishing net, Mixed Dust, Mob Slasher and Mob Chamber artwork.
-- [ ] Scope art for the Filter Cartridge, Portable Power Cell, Way Device, Pearl Aligner, remaining generators and Ascendant Omni-Tool.
+- [ ] Scope art for the Filter Cartridge, Portable Power Cell, Way Device, remaining generators and Ascendant Omni-Tool.
 - [ ] Check Amber Cliffs terrain seams and vegetation density across chunk boundaries.
 - [ ] Establish the art direction by asset family and agree on the division of work between Kauê and Ice after scope review.
 
 ## Open 1.0 decisions
 
 - Measure sustained **Decay Generator** output under Fabricator load while keeping the Matrix powered.
-- Define **Cryo Reservoir**'s extra ingredient, modular interface, processing rate, energy use, and capacity.
+- Validate the **Cryo Reservoir** Nacre recipe, module count, tank capacity and throughput.
 - Playtest **Fluid Crystallizer** throughput and the Dark Matter Crystal Singularity cost before release. Decide which containment components should use the new crystal and whether compression should retain a liquid Dark Matter cost.
 - Define **Climate Controller** weather catalysts, energy costs, activation rules, and multiblock structure.
 - Decide whether **Quantum Reactor** ships in 1.0 as an optional generator. If it does, define its structure, fuels, resource roles, and thermal behavior.
 - Define **Cold Fusion Reactor** construction requirements, thermal sources, coolant, energy output, temperature behavior, and its exact unlock point within the Titanium technology line.
-- Recover or define the purpose of **Pearl Aligner**.
 - Define **Item Phaser**, **Liquid Phaser**, and **Gas Phaser** linking, range, transfer limits, and energy consumption for same-dimension transport. Specify **Universal Phaser** resource channels and cross-dimensional operation.
 - Resolve the older **Rift Anchor** concept in relation to the confirmed Phaser line.
 - Specify **Particle Condenser** output tables, filter recipes, production rates, and energy costs for its Kyarium-stage environmental processing.

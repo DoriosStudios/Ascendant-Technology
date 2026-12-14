@@ -276,6 +276,13 @@ export const catalystWeaverRecipeDefinitions = {
         output: { id: "utilitycraft:refined_aetherium_crystal", amount: 1 },
         speed: 1,
     },
+    "utilitycraft:conditioned_niobium": {
+        input: { id: "utilitycraft:unstable_niobium", amount: 1 },
+        fluid: { type: "liquified_aetherium", amount: 1000 },
+        output: { id: "utilitycraft:conditioned_niobium", amount: 1 },
+        cost: 48000,
+        speed: 1,
+    },
     "at:easter_egg": {
         input: { id: "minecraft:redstone_block", amount: 1 },
         catalysts: [

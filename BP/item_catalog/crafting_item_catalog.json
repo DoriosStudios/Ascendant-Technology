@@ -172,6 +172,20 @@
                 ]
             },
             {
+                "category_name": "nature",
+                "groups": [
+                    {
+                        "group_identifier": {
+                            "name": "minecraft:itemGroup.name.ore"
+                        },
+                        "items": [
+                            "utilitycraft:end_niobium_ore",
+                            "utilitycraft:end_dense_niobium_ore"
+                        ]
+                    }
+                ]
+            },
+            {
                 "category_name": "equipment",
                 "groups": [
                     {
@@ -1126,6 +1140,14 @@
                             "utilitycraft:tungsten_chunk",
                             "utilitycraft:deepslate_tungsten_chunk",
                             "utilitycraft:nether_tungsten_chunk",
+                            "utilitycraft:niobium_block",
+                            "utilitycraft:raw_niobium_block",
+                            "utilitycraft:raw_niobium_dust",
+                            "utilitycraft:raw_niobium",
+                            "utilitycraft:unstable_niobium",
+                            "utilitycraft:conditioned_niobium",
+                            "utilitycraft:niobium",
+                            "utilitycraft:incandescent_niobium",
                             "utilitycraft:runic_core",
                             "utilitycraft:advanced_runic_core",
                             "utilitycraft:pure_enderling_tear",

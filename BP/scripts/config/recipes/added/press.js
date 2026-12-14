@@ -2,6 +2,10 @@ import * as DoriosLib from "DoriosLib/index.js";
 
 /** @type {Record<string, { output: string, required: number }>} */
 export const pressRecipeAdditions = {
+    "utilitycraft:raw_niobium": {
+        output: "utilitycraft:raw_niobium_block",
+        required: 9,
+    },
     "utilitycraft:aetherium_shard": {
         output: "utilitycraft:aetherium_crystal",
         required: 4,

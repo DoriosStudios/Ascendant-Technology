@@ -2,6 +2,12 @@ import * as DoriosLib from "DoriosLib/index.js";
 
 /** @type {Record<string, { output: string, required?: number, amount: number, cost: number, tier: number }>} */
 export const crusherRecipeAdditions = {
+    "utilitycraft:raw_niobium_block": {
+        output: "utilitycraft:raw_niobium_dust",
+        amount: 18,
+        cost: 21600,
+        tier: 6,
+    },
     "utilitycraft:tungsten": {
         output: "utilitycraft:tungsten_dust",
         amount: 1,

@@ -2530,5 +2530,15 @@ tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- Matéria escura — 
 tile.utilitycraft:creative_cryofluid_tank.name=Tanque criativo de Cryofluid
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- Cryofluid — Infinito\n§o§9@UC: Ascendant Technology
 ui.utilitycraft:info.industrial_burner=Processa três receitas de fornalha em paralelo, cada uma com uma entrada e dois espaços de saída. O combustível líquido permite até uma produção extra por produção base. Cada produção extra usa 250 mB de lava a 1,5x de velocidade, 400 mB de petróleo bruto a 1,25x, 200 mB de petróleo a 1,5x ou 100 mB de gasóleo a 1,75x. Configure uma saída de líquidos para recuperar combustível armazenado. Os modos de entrada e saída de itens selecionam cada linha ou todas elas.
+
+tile.utilitycraft:end_niobium_ore.name=Minério de Nióbio do End
+tile.utilitycraft:end_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:end_dense_niobium_ore.name=Minério Denso de Nióbio do End
+tile.utilitycraft:end_dense_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:raw_niobium_block.name=Bloco de Nióbio Bruto
+tile.utilitycraft:raw_niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium_dust=Pó de Nióbio Bruto
+item.utilitycraft:raw_niobium_dust.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium=Nióbio Bruto
 tile.utilitycraft:distribution_pad.name=Placa de Distribuição
 tile.utilitycraft:distribution_pad.tooltip=§r§7Agacha-te na placa para guardar itens iguais.

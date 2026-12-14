@@ -2,6 +2,24 @@
     "resource_pack_name": "UtilityCraft Expanded",
     "texture_name": "atlas.items",
     "texture_data": {
+        "utilitycraft_raw_niobium_dust": {
+            "textures": "textures/items/ores/raw_niobium_dust"
+        },
+        "utilitycraft_raw_niobium": {
+            "textures": "textures/items/ores/raw_niobium"
+        },
+        "utilitycraft_unstable_niobium": {
+            "textures": "textures/items/ores/unst_niobium_ingot"
+        },
+        "utilitycraft_conditioned_niobium": {
+            "textures": "textures/items/ores/cond_niobium_ingot"
+        },
+        "utilitycraft_incandescent_niobium": {
+            "textures": "textures/items/ores/incandescent_niobium"
+        },
+        "utilitycraft_niobium": {
+            "textures": "textures/items/ores/niobium_ingot"
+        },
         "utilitycraft_contaminated_hide": {
             "textures": "textures/items/misc/contaminated_hide"
         },

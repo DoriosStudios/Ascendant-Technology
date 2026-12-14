@@ -1,0 +1,23 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:niobium_block",
+            "menu_category": {
+                "category": "items",
+                "group": "at:itemGroup.name.materials_resources"
+            }
+        },
+        "components": {
+            "minecraft:destructible_by_mining": { "seconds_to_destroy": 5 },
+            "minecraft:destructible_by_explosion": { "explosion_resistance": 7 },
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:material_instances": {
+                "*": { "texture": "utilitycraft_niobium_block", "render_method": "opaque" }
+            },
+            "minecraft:loot": "loot_tables/blocks/niobium_block.json",
+            "tag:minecraft:is_pickaxe_item_destructible": {},
+            "tag:utilitycraft:aetherium_tier_destructible": {}
+        }
+    }
+}

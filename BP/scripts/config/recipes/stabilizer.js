@@ -12,6 +12,13 @@ const recipesByInput = new Map();
 const recipesById = new Map();
 
 export const stabilizerRecipeDefinitions = {
+    "utilitycraft:niobium": {
+        input: { id: "utilitycraft:conditioned_niobium", amount: 1 },
+        output: { id: "utilitycraft:niobium", amount: 1 },
+        cryofluid: 1600,
+        cost: 24000,
+        ticks: 160,
+    },
     "utilitycraft:stabilize_darloonite_crystal": {
         input: { id: "utilitycraft:charged_darloonite_crystal", amount: 1 },
         output: { id: "utilitycraft:darloonite_crystal", amount: 1 },

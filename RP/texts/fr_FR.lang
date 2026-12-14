@@ -3886,5 +3886,17 @@ tile.utilitycraft:creative_dark_matter_tank.name=Réservoir créatif : Matière 
 tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- Matière noire — Infini\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:creative_cryofluid_tank.name=Réservoir créatif : Cryofluide
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- Cryofluide — Infini\n§o§9@UC: Ascendant Technology
+
+tile.utilitycraft:end_niobium_ore.name=Minerai de niobium de l’End
+tile.utilitycraft:end_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:end_dense_niobium_ore.name=Minerai dense de niobium de l’End
+tile.utilitycraft:end_dense_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:raw_niobium_block.name=Bloc de niobium brut
+tile.utilitycraft:raw_niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium_dust=Poussière de niobium brut
+item.utilitycraft:raw_niobium_dust.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium=Niobium brut
+tile.utilitycraft:niobium_block.name=Bloc de niobium
+tile.utilitycraft:niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:distribution_pad.name=Plaque de distribution
 tile.utilitycraft:distribution_pad.tooltip=§r§7Accroupissez-vous sur la plaque pour ranger les objets identiques.

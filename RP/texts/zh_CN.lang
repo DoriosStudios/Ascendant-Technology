@@ -3885,5 +3885,17 @@ tile.utilitycraft:creative_dark_matter_tank.name=创造储罐（暗物质）
 tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- 暗物质 — 无限\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:creative_cryofluid_tank.name=创造储罐（低温流体）
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- 低温流体 — 无限\n§o§9@UC: Ascendant Technology
+
+tile.utilitycraft:end_niobium_ore.name=末地铌矿石
+tile.utilitycraft:end_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:end_dense_niobium_ore.name=致密末地铌矿石
+tile.utilitycraft:end_dense_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:raw_niobium_block.name=粗铌块
+tile.utilitycraft:raw_niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium_dust=粗铌粉
+item.utilitycraft:raw_niobium_dust.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium=粗铌
+tile.utilitycraft:niobium_block.name=铌块
+tile.utilitycraft:niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:distribution_pad.name=分发踏板
 tile.utilitycraft:distribution_pad.tooltip=§r§7在踏板上潜行即可存放同类物品。

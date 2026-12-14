@@ -283,6 +283,12 @@
     "utilitycraft:titanium_block": {
         "sound": "metal"
     },
+    "utilitycraft:raw_niobium_block": {
+        "sound": "stone"
+    },
+    "utilitycraft:niobium_block": {
+        "sound": "metal"
+    },
     "utilitycraft:aetherium_crystal_block": {
         "sound": "amethyst_block"
     },

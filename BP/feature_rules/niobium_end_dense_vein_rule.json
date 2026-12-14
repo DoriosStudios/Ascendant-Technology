@@ -1,0 +1,21 @@
+{
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "utilitycraft:niobium_end_dense_vein_rule",
+            "places_feature": "utilitycraft:niobium_end_dense_vein"
+        },
+        "conditions": {
+            "placement_pass": "after_surface_pass",
+            "minecraft:biome_filter": [{ "test": "has_biome_tag", "operator": "==", "value": "the_end" }]
+        },
+        "distribution": {
+            "iterations": 1,
+            "scatter_chance": { "numerator": 1, "denominator": 8 },
+            "coordinate_eval_order": "xzy",
+            "x": { "distribution": "uniform", "extent": [0, 15] },
+            "y": "q.heightmap(v.worldx, v.worldz)",
+            "z": { "distribution": "uniform", "extent": [0, 15] }
+        }
+    }
+}

@@ -607,11 +607,23 @@
         "utilitycraft_nether_tungsten_ore": {
             "textures": "textures/blocks/ores/nether_tungsten_ore"
         },
+        "utilitycraft_end_niobium_ore": {
+            "textures": "textures/blocks/ores/end_niobium_ore"
+        },
+        "utilitycraft_end_dense_niobium_ore": {
+            "textures": "textures/blocks/ores/end_dense_niobium_ore"
+        },
         "utilitycraft_end_aetherium_ore": {
             "textures": "textures/blocks/ores/end_aetherium_ore"
         },
         "utilitycraft_titanium_block": {
             "textures": "textures/blocks/ores/titanium_block"
+        },
+        "utilitycraft_raw_niobium_block": {
+            "textures": "textures/blocks/ores/raw_niobium_block"
+        },
+        "utilitycraft_niobium_block": {
+            "textures": "textures/blocks/ores/niobium_block"
         },
         "utilitycraft_aetherium_block": {
             "textures": "textures/blocks/ores/aetherium_block"

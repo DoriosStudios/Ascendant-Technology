@@ -11,7 +11,20 @@ const recipesByInput = new Map();
 /** @type {Map<string, any>} */
 const recipesById = new Map();
 
+const energizerNiobiumRecipe = {
+    input: { id: "utilitycraft:raw_niobium", amount: 1 },
+    output: { id: "utilitycraft:unstable_niobium", amount: 1 },
+    cost: 24000,
+    ticks: 120,
+    preferredChannel: "primary",
+};
+
 export const energizerRecipeDefinitions = {
+    "utilitycraft:unstable_niobium": energizerNiobiumRecipe,
+    "utilitycraft:unstable_niobium_from_dust": {
+        ...energizerNiobiumRecipe,
+        input: { id: "utilitycraft:raw_niobium_dust", amount: 1 },
+    },
     "utilitycraft:energized_iron_ingot": {
         input: { id: "minecraft:iron_ingot", amount: 1 },
         output: { id: "utilitycraft:energized_iron_ingot", amount: 1 },

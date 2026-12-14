@@ -3885,5 +3885,17 @@ tile.utilitycraft:creative_dark_matter_tank.name=クリエイティブタンク�
 tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- ダークマター — 無限\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:creative_cryofluid_tank.name=クリエイティブタンク（冷却液）
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- 冷却液 — 無限\n§o§9@UC: Ascendant Technology
+
+tile.utilitycraft:end_niobium_ore.name=エンドのニオブ鉱石
+tile.utilitycraft:end_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:end_dense_niobium_ore.name=高密度エンドニオブ鉱石
+tile.utilitycraft:end_dense_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:raw_niobium_block.name=ニオブの原石ブロック
+tile.utilitycraft:raw_niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium_dust=ニオブの原石の粉
+item.utilitycraft:raw_niobium_dust.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium=ニオブの原石
+tile.utilitycraft:niobium_block.name=ニオブブロック
+tile.utilitycraft:niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:distribution_pad.name=仕分けプレート
 tile.utilitycraft:distribution_pad.tooltip=§r§7プレートの上でスニークすると同じアイテムを収納。

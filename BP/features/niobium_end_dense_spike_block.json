@@ -1,0 +1,21 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:single_block_feature": {
+        "description": { "identifier": "utilitycraft:niobium_end_dense_spike_block" },
+        "places_block": "utilitycraft:end_dense_niobium_ore",
+        "enforce_placement_rules": false,
+        "enforce_survivability_rules": false,
+        "may_replace": ["minecraft:air"],
+        "may_attach_to": {
+            "min_sides_must_attach": 1,
+            "bottom": [
+                "minecraft:end_stone",
+                "utilitycraft:end_sand",
+                "utilitycraft:corrupted_grass",
+                "utilitycraft:soul_grass",
+                "utilitycraft:end_niobium_ore",
+                "utilitycraft:end_dense_niobium_ore"
+            ]
+        }
+    }
+}

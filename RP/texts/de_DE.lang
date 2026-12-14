@@ -3885,5 +3885,17 @@ tile.utilitycraft:creative_dark_matter_tank.name=Kreativtank: Dunkle Materie
 tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- Dunkle Materie — Unendlich\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:creative_cryofluid_tank.name=Kreativtank: Kryoflüssigkeit
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- Kryoflüssigkeit — Unendlich\n§o§9@UC: Ascendant Technology
+
+tile.utilitycraft:end_niobium_ore.name=End-Nioberz
+tile.utilitycraft:end_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:end_dense_niobium_ore.name=Dichtes End-Nioberz
+tile.utilitycraft:end_dense_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:raw_niobium_block.name=Rohniobblock
+tile.utilitycraft:raw_niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium_dust=Rohniobstaub
+item.utilitycraft:raw_niobium_dust.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium=Rohniob
+tile.utilitycraft:niobium_block.name=Niobblock
+tile.utilitycraft:niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:distribution_pad.name=Verteilerplatte
 tile.utilitycraft:distribution_pad.tooltip=§r§7Zum Einlagern gleicher Items auf der Platte schleichen.

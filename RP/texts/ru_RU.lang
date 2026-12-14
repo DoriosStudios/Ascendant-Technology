@@ -3885,5 +3885,17 @@ tile.utilitycraft:creative_dark_matter_tank.name=Творческий резер
 tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- Тёмная материя — Бесконечно\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:creative_cryofluid_tank.name=Творческий резервуар: Криожидкость
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- Криожидкость — Бесконечно\n§o§9@UC: Ascendant Technology
+
+tile.utilitycraft:end_niobium_ore.name=Ниобиевая руда Края
+tile.utilitycraft:end_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:end_dense_niobium_ore.name=Плотная ниобиевая руда Края
+tile.utilitycraft:end_dense_niobium_ore.tooltip=§r§o§9@UC: Ascendant Technology
+tile.utilitycraft:raw_niobium_block.name=Блок необработанного ниобия
+tile.utilitycraft:raw_niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium_dust=Пыль необработанного ниобия
+item.utilitycraft:raw_niobium_dust.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:raw_niobium=Необработанный ниобий
+tile.utilitycraft:niobium_block.name=Ниобиевый блок
+tile.utilitycraft:niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:distribution_pad.name=Распределительная плита
 tile.utilitycraft:distribution_pad.tooltip=§r§7Присядьте на плите, чтобы сложить одинаковые предметы.

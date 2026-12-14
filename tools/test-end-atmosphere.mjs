@@ -1,0 +1,136 @@
+import { readFileSync, existsSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import test from "node:test";
+import assert from "node:assert/strict";
+
+const read = file => readFileSync(file, "utf8");
+const code = read("BP/scripts/features/environment/endAtmosphere.js").replace(/^import .*;$/m, "");
+const stack = "utilitycraft_at_end_atmosphere";
+const remove = "fog @s remove " + stack;
+const peaks = "fog @s push utilitycraft:soul_peaks " + stack;
+const cliffs = "fog @s push utilitycraft:amber_cliffs " + stack;
+
+function visitor(id, surface) {
+    const properties = new Map();
+    const player = {
+        id, surface, commands: [], particles: [], probes: 0,
+        location: { x: 42, y: 88, z: 20 }, isOnGround: true,
+        dimension: {
+            id: "minecraft:the_end",
+            getTopmostBlock({ x, z }) {
+                player.probes++;
+                const typeId = typeof player.surface === "function" ? player.surface(x, z) : player.surface;
+                if (typeId) return { typeId, y: 87 };
+            },
+        },
+        getDynamicProperty: key => properties.get(key),
+        setDynamicProperty: (key, value) => properties.set(key, value),
+        runCommand(command) {
+            player.commands.push(command);
+            return { successCount: 1 };
+        },
+        spawnParticle(name, pos) { player.particles.push({ name, pos }); },
+    };
+    return player;
+}
+
+function start(...players) {
+    const events = {};
+    let run, interval;
+    const system = { currentTick: 0, runInterval(fn, ticks) { run = fn; interval = ticks; } };
+    const world = { getAllPlayers: () => players, afterEvents: {} };
+    for (const key of ["playerLeave", "playerSpawn", "playerDimensionChange"]) {
+        world.afterEvents[key] = { subscribe(fn) { events[key] = fn; } };
+    }
+    runInNewContext(code, { system, world, console });
+    return { events, advance(ticks = interval) {
+        for (let i = 0; i < ticks; i += interval) {
+            system.currentTick += interval;
+            run();
+        }
+    } };
+}
+
+test("Each player sees their own terrain without a repeated push or shared particles", () => {
+    const a = visitor("cold", "utilitycraft:dark_matter_ice");
+    const b = visitor("warm", "utilitycraft:amber_grass");
+    const c = visitor("plain", "utilitycraft:corrupted_grass");
+    const sim = start(a, b, c);
+    sim.advance(100);
+    assert.deepEqual(a.commands, [peaks]);
+    assert.deepEqual(b.commands, [cliffs]);
+    assert.deepEqual(c.commands, []);
+    assert.equal(a.probes, 50);
+    assert.equal(a.particles.length, 10);
+    assert.ok(a.particles.every(({ name, pos }) => name === "utilitycraft:glacier_wisp" && pos.y === 88.05));
+    assert.equal(b.particles.length + c.particles.length, 0);
+    a.surface = "utilitycraft:soul_grass";
+    sim.advance();
+    assert.equal(a.particles.length, 10);
+    a.surface = "utilitycraft:amber_shale";
+    sim.advance();
+    assert.deepEqual(a.commands, [peaks, remove, cliffs]);
+});
+
+test("An isolated block or shared material cannot tint the End", () => {
+    const p = visitor("edge", (x, z) => x === 42 && z === 20 ? "utilitycraft:dark_matter_ice" : "utilitycraft:duskstone");
+    const sim = start(p);
+    sim.advance(80);
+    assert.deepEqual(p.commands, []);
+    assert.deepEqual(p.particles, []);
+    p.surface = () => { throw Error("Unloaded"); };
+    sim.advance();
+    assert.deepEqual(p.commands, []);
+});
+
+test("Skybell travel keeps the haze across a gap, with bounded time and distance", () => {
+    const p = visitor("flight", "utilitycraft:amber_grass");
+    const sim = start(p);
+    sim.advance();
+    p.isOnGround = false;
+    p.surface = undefined;
+    sim.advance(190);
+    assert.deepEqual(p.commands, [cliffs]);
+    sim.advance();
+    assert.deepEqual(p.commands, [cliffs, remove]);
+    p.surface = "utilitycraft:amber_grass";
+    sim.advance();
+    p.location.x += 100;
+    p.surface = undefined;
+    sim.advance();
+    assert.deepEqual(p.commands, [cliffs, remove, cliffs, remove]);
+});
+
+test("Rejoin, script reload and dimension changes remove only AT fog", () => {
+    const p = visitor("return", "utilitycraft:soul_riverbank");
+    const sim = start(p);
+    sim.advance();
+    sim.events.playerLeave({ playerId: p.id });
+    sim.events.playerSpawn({ player: p });
+    assert.deepEqual(p.commands, [peaks, remove, peaks]);
+    const reload = start(p);
+    reload.advance();
+    assert.deepEqual(p.commands, [peaks, remove, peaks, remove, peaks]);
+    p.dimension.id = "minecraft:overworld";
+    const probes = p.probes;
+    reload.events.playerDimensionChange({ player: p });
+    reload.advance(100);
+    assert.equal(p.probes, probes);
+    assert.equal(p.commands.at(-1), remove);
+    assert.equal(p.commands.length, 6);
+});
+
+test("Fog presets affect air only and particle art resolves", () => {
+    for (const name of ["soul_peaks", "amber_cliffs"]) {
+        const fog = JSON.parse(read("RP/fogs/" + name + ".json"))["minecraft:fog_settings"];
+        assert.equal(fog.description.identifier, "utilitycraft:" + name);
+        assert.deepEqual(Object.keys(fog.distance), ["air"]);
+        const air = fog.distance.air;
+        assert.equal(air.render_distance_type, "fixed");
+        assert.ok(air.fog_start < air.fog_end);
+        if (name === "amber_cliffs") assert.ok(air.fog_start >= 30);
+    }
+    const particle = JSON.parse(read("RP/particles/glacier_wisp.json")).particle_effect;
+    assert.equal(particle.description.identifier, "utilitycraft:glacier_wisp");
+    assert.ok(existsSync("RP/" + particle.description.basic_render_parameters.texture + ".png"));
+});

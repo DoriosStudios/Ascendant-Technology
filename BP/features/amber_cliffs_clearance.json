@@ -8,9 +8,9 @@
         "distribution": {
             "iterations": "v.at_ac_kind > 0 ? (q.heightmap(v.worldx + 8 - v.at_ac_radius, v.worldz + 8 - v.at_ac_radius) < 1 && q.heightmap(v.worldx + 8 - v.at_ac_radius, v.worldz + 8) < 1 && q.heightmap(v.worldx + 8 - v.at_ac_radius, v.worldz + 8 + v.at_ac_radius) < 1 && q.heightmap(v.worldx + 8, v.worldz + 8 - v.at_ac_radius) < 1 && q.heightmap(v.worldx + 8, v.worldz + 8) < 1 && q.heightmap(v.worldx + 8, v.worldz + 8 + v.at_ac_radius) < 1 && q.heightmap(v.worldx + 8 + v.at_ac_radius, v.worldz + 8 - v.at_ac_radius) < 1 && q.heightmap(v.worldx + 8 + v.at_ac_radius, v.worldz + 8) < 1 && q.heightmap(v.worldx + 8 + v.at_ac_radius, v.worldz + 8 + v.at_ac_radius) < 1 ? 1 : 0) : 0",
             "coordinate_eval_order": "xyz",
-            "x": "8 - v.at_ac_radius",
+            "x": 8,
             "y": 0,
-            "z": "8 - v.at_ac_radius"
+            "z": 8
         }
     }
 }

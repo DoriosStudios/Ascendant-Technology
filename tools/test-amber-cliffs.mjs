@@ -54,9 +54,10 @@ function sample(x, z, height = () => 0) {
     const type = selected[0].name;
     const radius = type.endsWith("_mother") ? 23 : type.endsWith("_platform") ? 6 : 15;
     const dx = shiftX(v), dz = shiftZ(v);
-    assert.equal(dx, 8 - radius);
+    assert.equal(dx, 8);
     assert.equal(dz, dx);
-    return { x: x + dx, y, z: z + dz, type, radius, originX: x, originZ: z };
+    // A rotated template takes its center as the anchor. Return its minimum corner for bounds checks.
+    return { x: x + dx - radius, y, z: z + dz - radius, type, radius, originX: x, originZ: z };
 }
 
 function region(col, row) {

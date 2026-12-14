@@ -18,7 +18,9 @@ Em espaço livre, são 17 formações numa área de 95 × 223 blocos. A posiçã
 | 6 | `mother` | 1 ou 2 | Ilhas-mãe de 47 × 35 × 47, com bosques, patamares e Sunamber |
 | 7 | `platform` | 9 | Plataformas de 13 × 9 × 13 com uma flor central |
 
-As dimensões indicam a caixa de cada modelo, incluindo o ar. Os tipos 1 a 5 usam 31 × 29 × 31. O tipo zero pula a posição. O centro local (8, 8) mantém a ilha-mãe entre −15 e 31 nos dois eixos em relação à origem do chunk. Isso permite girar o modelo dentro dos três chunks disponíveis em cada direção. Cada candidato consulta nove amostras de altura ajustadas ao próprio raio e exige apenas ar na colocação. Terreno existente pode suprimir uma ilha ou interromper a rota. A verificação não garante distância mínima das Cidades do Fim.
+As dimensões indicam a caixa de cada modelo, incluindo o ar. Os tipos 1 a 5 usam 31 × 29 × 31. O tipo zero pula a posição. Com `rotate_around_center`, o Bedrock recebe o centro da estrutura. O deslocamento (8, 8) mantém a ilha-mãe entre −15 e 31 nos dois eixos em relação à origem do chunk. Isso permite girar o modelo dentro dos três chunks disponíveis em cada direção. Cada candidato consulta nove amostras de altura ajustadas ao próprio raio e exige apenas ar na colocação. Terreno existente pode suprimir uma ilha ou interromper a rota. A verificação não garante distância mínima das Cidades do Fim.
+
+No Bedrock Dedicated Server 1.26.70.3, o teste isolou uma ilha-mãe em Y 130 no chunk de origem X 3072, Z 576. Usar o canto como âncora gerou 5.102 blocos. Com a âncora central, os 16.763 blocos do modelo apareceram dentro do limite.
 
 ## Travessia
 

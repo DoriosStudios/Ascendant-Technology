@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:amber_cliffs_arch_gate"
+        },
+        "places_feature": "utilitycraft:amber_cliffs_arch",
+        "distribution": {
+            "iterations": "v.at_ac_candidate ? (q.heightmap(v.worldx + 0, v.worldz + 0) < 1 && q.heightmap(v.worldx + 0, v.worldz + 15) < 1 && q.heightmap(v.worldx + 0, v.worldz + 30) < 1 && q.heightmap(v.worldx + 15, v.worldz + 0) < 1 && q.heightmap(v.worldx + 15, v.worldz + 15) < 1 && q.heightmap(v.worldx + 15, v.worldz + 30) < 1 && q.heightmap(v.worldx + 30, v.worldz + 0) < 1 && q.heightmap(v.worldx + 30, v.worldz + 15) < 1 && q.heightmap(v.worldx + 30, v.worldz + 30) < 1 ? 1 : 0) : 0",
+            "coordinate_eval_order": "xyz",
+            "x": 0,
+            "y": 0,
+            "z": 0
+        }
+    }
+}

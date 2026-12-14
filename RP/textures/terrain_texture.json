@@ -151,6 +151,39 @@
         "utilitycraft_soul_grass_side": {
             "textures": "textures/blocks/nature/soul_grass_side"
         },
+        "utilitycraft_amber_grass_side": {
+            "textures": "textures/blocks/nature/amber_grass_side"
+        },
+        "utilitycraft_amber_grass_top": {
+            "textures": "textures/blocks/nature/amber_grass_top"
+        },
+        "utilitycraft_amber_shale": {
+            "textures": "textures/blocks/nature/amber_shale"
+        },
+        "utilitycraft_amber_tuft": {
+            "textures": "textures/blocks/nature/amber_tuft"
+        },
+        "utilitycraft_banded_shale": {
+            "textures": "textures/blocks/nature/banded_shale"
+        },
+        "utilitycraft_duskstone": {
+            "textures": "textures/blocks/nature/duskstone"
+        },
+        "utilitycraft_emberwood_end": {
+            "textures": "textures/blocks/nature/emberwood_end"
+        },
+        "utilitycraft_emberwood_leaves": {
+            "textures": "textures/blocks/nature/emberwood_leaves"
+        },
+        "utilitycraft_emberwood_side": {
+            "textures": "textures/blocks/nature/emberwood_side"
+        },
+        "utilitycraft_sunamber_ore": {
+            "textures": "textures/blocks/ores/sunamber_ore"
+        },
+        "utilitycraft_sunbell": {
+            "textures": "textures/blocks/nature/sunbell"
+        },
         "utilitycraft_soul_tuft": {
             "textures": "textures/blocks/nature/soul_tuft"
         },

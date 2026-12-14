@@ -1,0 +1,14 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "utilitycraft:sunamber_ore",
+                    "weight": 1
+                }
+            ]
+        }
+    ]
+}

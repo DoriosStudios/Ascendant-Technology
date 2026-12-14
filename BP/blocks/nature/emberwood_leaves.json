@@ -1,0 +1,34 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:emberwood_leaves",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0.2
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 0.2
+            },
+            "minecraft:loot": "loot_tables/blocks/emberwood_leaves.json",
+            "minecraft:light_dampening": 1,
+            "minecraft:geometry": {
+                "identifier": "geometry.utilitycraft_emberwood_leaves",
+                "culling": "utilitycraft:emberwood_leaves"
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "utilitycraft_emberwood_leaves",
+                    "render_method": "alpha_test_to_opaque",
+                    "ambient_occlusion": true,
+                    "face_dimming": true
+                }
+            },
+            "tag:minecraft:is_shears_item_destructible": {}
+        }
+    }
+}

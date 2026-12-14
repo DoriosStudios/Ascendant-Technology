@@ -524,6 +524,33 @@
     "utilitycraft:soul_grass": {
         "sound": "grass"
     },
+    "utilitycraft:amber_grass": {
+        "sound": "grass"
+    },
+    "utilitycraft:amber_shale": {
+        "sound": "stone"
+    },
+    "utilitycraft:banded_shale": {
+        "sound": "stone"
+    },
+    "utilitycraft:duskstone": {
+        "sound": "stone"
+    },
+    "utilitycraft:sunamber_ore": {
+        "sound": "stone"
+    },
+    "utilitycraft:emberwood": {
+        "sound": "stem"
+    },
+    "utilitycraft:emberwood_leaves": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:amber_tuft": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:sunbell": {
+        "sound": "azalea_leaves"
+    },
     "utilitycraft:soul_tuft": {
         "sound": "azalea_leaves"
     },

@@ -15,6 +15,7 @@
         "idle": "animation.utilitycraft_hushling.idle",
         "blink": "animation.utilitycraft_hushling.blink",
         "stalk": "animation.utilitycraft_hushling.stalk",
+        "covered": "animation.utilitycraft_hushling.covered",
         "veil": "animation.utilitycraft_hushling.veil",
         "strike": "animation.utilitycraft_hushling.strike"
       },

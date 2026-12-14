@@ -1122,7 +1122,21 @@
           }
         }
       },
-      "loop": "hold_on_last_frame"
+      "loop": false
+    },
+    "animation.utilitycraft_hushling.covered": {
+      "loop": true,
+      "bones": {
+        "left_arm": { "rotation": [-58, 0, 6] },
+        "left_fore": { "rotation": [-104.6, 21, -13.9] },
+        "left_hand": { "rotation": [-9.5, -3.2, -16.7] },
+        "left_mantle": { "rotation": [0, 0, 0] },
+        "right_arm": { "rotation": [-58, 0, -6] },
+        "right_fore": { "rotation": [-104.6, -21, 13.9] },
+        "right_hand": { "rotation": [-9.5, 3.2, 16.7] },
+        "right_mantle": { "rotation": [0, 0, 0] },
+        "head": { "rotation": [0, 0, 0] }
+      }
     },
     "animation.utilitycraft_hushling.strike": {
       "animation_length": 1.2,

@@ -35,6 +35,14 @@
           "animations": ["veil"],
           "transitions": [
             { "stalking": "!query.property('utilitycraft:watched') && query.ground_speed > 0.08" },
+            { "idle": "!query.property('utilitycraft:watched')" },
+            { "covered": "query.any_animation_finished" }
+          ]
+        },
+        "covered": {
+          "animations": ["covered"],
+          "transitions": [
+            { "stalking": "!query.property('utilitycraft:watched') && query.ground_speed > 0.08" },
             { "idle": "!query.property('utilitycraft:watched')" }
           ],
           "blend_transition": 0.22

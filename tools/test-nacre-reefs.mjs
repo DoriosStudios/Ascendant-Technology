@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const read = file => readFileSync(file, "utf8");
@@ -28,13 +28,34 @@ test("Four separate reef candidates per outer region require island support", ()
         assert.equal(hits.length,4);
         for (const [u,h,v] of hits) {
             assert.equal(h,59);
-            assert.equal(Math.abs(u+22-x),24);
-            assert.equal(Math.abs(v+22-z),24);
+            assert.equal(Math.abs(u-x),24);
+            assert.equal(Math.abs(v-z),24);
         }
     }
     assert.equal(place(160,-32), null);
     assert.equal(place(1696,16,() => 0), null);
     assert.equal(place(1696,16,(x,z) => x === 1722 && z === 24 ? 0 : 64), null);
+});
+
+test("Nacre banks follow successful basins within the same three chunks per axis", () => {
+    assert.equal(existsSync("BP/feature_rules/nacre_banks_rule.json"), false);
+    const support = feature("support", "scatter");
+    assert.equal(support.places_feature, id("nacre_reef"));
+    assert.deepEqual(feature("reef", "sequence").features, [id("nacre_basins"), id("nacre_bank_chunk")]);
+    const bank = feature("bank_chunk", "scatter").distribution;
+    const count = new Function("v", bank.iterations);
+    const dx = new Function("v", "math", bank.x);
+    const dz = new Function("v", "math", "return " + bank.z);
+    const v = { worldy: 59 }, math = { floor: Math.floor, mod: (a,b) => a % b };
+    const positions = new Set();
+    const total = count(v);
+    for (let i = 0; i < total; i++) {
+        const x = support.distribution.x + dx(v, math);
+        const z = support.distribution.z + dz(v, math);
+        assert.ok(x >= -16 && x < 32 && z >= -16 && z < 32);
+        positions.add(x + "," + z);
+    }
+    assert.equal(positions.size, 48 * 48);
 });
 
 // Read the first little-endian block layer and check the palette order used by the templates.
@@ -46,6 +67,15 @@ for (const [path] of feature("basins","weighted_random").features) {
         const size = buf.indexOf(Buffer.from("\x09\x04\x00size\x03")) + 8;
         const [w,h,d] = [4,8,12].map(i => buf.readInt32LE(size+i));
         assert.deepEqual([w,h,d],[45,14,45]);
+        assert.equal(template.rotate_around_center, true);
+        const anchor = feature("support", "scatter").distribution;
+        for (const [center, size] of [[anchor.x, w], [anchor.z, d]]) {
+            const radius = Math.floor(size / 2);
+            assert.deepEqual([center - radius, center + radius], [-14, 30]);
+        }
+        const allowed = template.constraints.block_intersection.block_allowlist;
+        for (const block of ["minecraft:chorus_plant", "minecraft:chorus_flower", id("end_aetherium_ore"),
+            id("end_niobium_ore"), id("end_dense_niobium_ore")]) assert.ok(allowed.includes(block));
         const offset = buf.indexOf(Buffer.from("\x09\x0d\x00block_indices\x09")) + 17;
         assert.equal(buf.readInt32LE(offset+5),w*h*d);
         const at = (x,y,z) => buf.readInt32LE(offset+9+4*((x*h+y)*d+z));

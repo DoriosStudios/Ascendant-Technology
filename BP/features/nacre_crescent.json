@@ -13,7 +13,12 @@
                 "block_allowlist": [
                     "minecraft:air",
                     "minecraft:end_stone",
-                    "utilitycraft:pearl_shelf"
+                    "utilitycraft:pearl_shelf",
+                    "minecraft:chorus_plant",
+                    "minecraft:chorus_flower",
+                    "utilitycraft:end_aetherium_ore",
+                    "utilitycraft:end_niobium_ore",
+                    "utilitycraft:end_dense_niobium_ore"
                 ],
                 "only_check_intersection_for_motion_blocking_blocks": false
             }

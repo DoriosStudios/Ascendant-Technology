@@ -120,6 +120,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 - Updated corrupted tree bark, leaves and Soul Tufts. Corrupted Grass now has six surface textures, Amber Grass has four and Soul Grass has three.
 - Added **End Niobium Ore** and **Dense End Niobium Ore** in the outer End.
 - Centered **Amber Cliffs** formations within the generation area to prevent clipped mother islands.
+- Fixed clipped **Nacre Reefs** and empty stretches of Pearl Shelf. Banks now form around successfully placed basins.
 - Added **Nacre Reefs** with shallow water, branching corals and harvestable Nacre Colonies. Grow colonies on Nacre Stone next to water, harvest them by hand or with the Verdant Cultivator, and combine one colony with four End Nacres to make two colonies.
 - Fixed **Soul Peaks** stopping below their summits, leaving exposed sand in place of glacial ridges, grass and deadwood groves.
 - Added **Soul Peaks** as islands with gradual slopes, Dark Matter Ice, Frostbells and deadwood groves. The ridges extend across gaps in the End terrain. Pitch Lizards hunt on Frosted Soul Grass along glacier edges.

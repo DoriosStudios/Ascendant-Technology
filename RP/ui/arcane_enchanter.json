@@ -1,5 +1,33 @@
 {
     "namespace": "arcane_enchanter",
+    "module_flipbook": {
+        "anim_type": "flip_book",
+        "frame_count": 5,
+        "frame_step": 0,
+        "fps": 1,
+        "easing": "linear",
+        "initial_uv": [0, 0]
+    },
+    "input_hint@uc.function_panel": {
+        "type": "panel",
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "size": [16, 16],
+        "controls": [
+            {
+                "hint": {
+                    "type": "image",
+                    "texture": "$hint_texture",
+                    "uv_size": [16, 16],
+                    "uv": "$hint_uv",
+                    "size": [14, 14],
+                    "layer": 4,
+                    "alpha": 0.45
+                }
+            }
+        ],
+        "$hint_uv|default": [0, 0]
+    },
     "arcane_enchanter_top": {
         "type": "collection_panel",
         "anchor_from": "center",
@@ -22,36 +50,15 @@
                 }
             },
             {
-                "side_panel@at_common.info_panel": {
+                "side_panel@at_common.scrollable_info_panel": {
                     "anchor_from": "top_left",
                     "anchor_to": "top_left",
-                    "$has_text": false,
-                    "$text_borders": [88, 150],
+                    "$label_index": 1,
+                    "$text_scale": 0.55,
+                    "$text_color": [0.9, 0.9, 0.9],
                     "$bg_size": [104, 166],
                     "$info_size": [96, 158],
                     "offset": [-101, -7]
-                }
-            },
-            {
-                "item_label@at_core.collection_text": {
-                    "collection_index": 1,
-                    "anchor_from": "top_left",
-                    "anchor_to": "top_left",
-                    "layer": 3,
-                    "size": [
-                        88,
-                        148
-                    ],
-                    "$text_scale": 0.55,
-                    "offset": [
-                        -93,
-                        1
-                    ],
-                    "$text_color": [
-                        0.9,
-                        0.9,
-                        0.9
-                    ]
                 }
             },
             {
@@ -105,6 +112,28 @@
                     "anchor_to": "top_middle",
                     "offset": [18, 42],
                     "collection_index": 6
+                }
+            },
+            {
+                "lapis_hint@arcane_enchanter.input_hint": {
+                    "collection_index": 4,
+                    "offset": [-18, 43],
+                    "$hint_texture": "textures/items/dye_powder_blue"
+                }
+            },
+            {
+                "enchantability_hint@arcane_enchanter.input_hint": {
+                    "collection_index": 5,
+                    "offset": [0, 43],
+                    "$hint_texture": "textures/static/arcane_enchantability_flipbook",
+                    "$hint_uv": "@arcane_enchanter.module_flipbook"
+                }
+            },
+            {
+                "protection_hint@arcane_enchanter.input_hint": {
+                    "collection_index": 6,
+                    "offset": [18, 43],
+                    "$hint_texture": "textures/items/machinery/modules/curs_prot_mod_2"
                 }
             },
             {

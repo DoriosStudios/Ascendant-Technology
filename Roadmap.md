@@ -1,13 +1,13 @@
 ## Roadmap
 The overall roadmap for Ascendant Technology. This is the source of truth for planned features, implementation status, and development priorities.
 
-Machine status legend:
-- 🟢 Implemented (in-game)
+Feature status legend for machines, items, mobs and biomes
+- 🟢 Implemented in the development pack
 - 🟣 Needs Design (Done, but missing assets)
 - 🔵 In Development (actively being built)
 - 🟡 Planned (Confirmed for future implementation)
 - 🟠 Not Confirmed (doesn't have a defined plan)
-- 🟥 On Hold / Cut (Paused or no longer planned)
+- 🟥 On Hold / Cut (marked **Paused** or **Cancelled** where the distinction matters)
 
 ---
 
@@ -50,13 +50,13 @@ The 1.0 roster incorporates the [earlier machine progression map](extras/progres
 - **Aetherium Metal** covers Absolute Container, Liquifier, Fluid Crystallizer, Energizer, Residue Processor, Laser Barrier, Laser Bridge, and Network Center. It also covers the Absolute generator/storage line, Overclock Tower, Overclock Relay, Reinforced Cable, Universal Cable, Universal Importer, Universal Exporter, and Power Beacons.
   - The stage's generator/storage roster includes Absolute Furnator, Absolute Magmator, Absolute Thermo Generator, Absolute Solar Panel, and Absolute Battery.
 - **Niobium** introduces the main Decay Generator power route alongside Climate Controller, Duplicator, and Aurora's Lance. Quantum Reactor remains a candidate for an optional generator. Item Phaser, Liquid Phaser, and Gas Phaser join the transport line. Energy Core, Thermal Regulator, Containment Cell, Resonant Casing, Way Device, and Pearl Aligner belong to this stage.
-- **Singularities** introduces the Singularity Fabricator compression rework and Kyarium Matrix, which is the 9×9 crafting station. The Matrix's exact unlock requirements remain open.
-- **Kyarium** unlocks Kyarium Furnator, Kyarium Magmator, Kyarium Property Generator, Kyarium Solar Panel, Kyarium Thermo Generator, Kyarium Wind Turbine, Particle Condenser, Universal Phaser, and the final armor and tool sets.
+- **Singularities** use the Singularity Fabricator for compression and the powered Kyarium Matrix for assembly. Build the Matrix first to craft the components needed by the Fabricator.
+- **Kyarium** unlocks the Kyarium Decay Generator, armor and tools. Other generator families, Particle Condenser and Universal Phaser remain planned.
 
 ### Proposed production priorities
 
 - **Main progression** uses the Decay Generator for power, the reworked Singularity Fabricator for compression, and the 9×9 Kyarium Matrix for final assembly. The development recipe includes the Dark Matter Crystal Singularity when its Fluid Crystallizer route is available. Quantum Reactor remains a separate design candidate.
-- **Functional expansion candidates** include Cryo Reservoir, Cold Fusion Reactor, Essence Collector, Mob Chamber, Laser Bridge, Climate Controller, Aurora's Lance, the three specialized Phasers, Particle Condenser, and Universal Phaser. Their era placement is recorded above. Their production priority remains open.
+- **Functional expansion candidates** include Cryo Reservoir, Cold Fusion Reactor, Essence Collector, Mob Chamber, Climate Controller, Aurora's Lance, the three specialized Phasers, Particle Condenser, and Universal Phaser. Their era placement is recorded above. Their production priority remains open.
 - Keep the UtilityCraft 3.7/3.8 redstone update in its own planning scope.
 
 ## Aetherium synthesis
@@ -89,28 +89,26 @@ The 1.0 roster incorporates the [earlier machine progression map](extras/progres
   3. Condition the unstable Niobium in Catalyst Weaver using Liquified Aetherium.
   4. Stabilize the conditioned Niobium through cryogenic processing to obtain its usable form.
 - Move Duplicator construction to the Niobium stage. Liquifier and Liquified Aetherium remain part of its operating chain.
-- Introduce Thermal Regulators, Energy Cores, and Containment Matrices alongside the existing Chips and Machine Cases. Containment Matrices serve specialized matter-containment applications.
+- The Matrix crafts Thermal Regulators, Energy Cores and Containment Cells in six tiers from Basic through Pure.
 - Keep **Reinforced Machine Case** as the Singularity Fabricator chassis. Change that case's recipe to use Aetherium Blocks in place of ingots, and give the Fabricator a Niobium dependency through its advanced components.
-- Rename the final case concept **Resonant Casing**, above Reinforced Machine Case.
+- **Resonant Casing** upgrades the Reinforced Machine Case in the 9×9 Matrix.
 - Explore dedicated Niobium utilities for powered equipment, mobility, and resource handling. The Portable Power Cell is a candidate power source. A conventional Niobium armor and tool set remains outside this proposal.
 
 ## Singularities and Kyarium
 
-- Rework **Singularity Fabricator** into extreme material compression. Each eligible ore, alloy, or gem family produces its own Singularity. Use larger costs for bulk materials and lower costs for scarce or highly processed resources.
-- Credit blocks and compressed forms proportionally to their verified material content. Eligible materials, per-family costs, and conversion rules still need a complete definition.
-- Include Vanilla, UtilityCraft, Ascendant Technology, and compatible expansion materials in the initial catalog. Activate expansion recipes after verifying the corresponding add-on and its Survival supply routes.
-- Combine 9×9 crafting and the former Interdimensional Infuser concept into **Kyarium Matrix**. The same station assembles end-game components and produces the first Kyarium Ingot from one Singularity per family obtainable in Survival before Kyarium with the active pack stack.
-- Target approximately **1 TDE per Kyarium craft**, supplied through continuous high-power input. Required input power, crafting duration, buffer size, and interruption behavior still need to be specified.
-- Make the first Kyarium craft achievable with pre-Kyarium generation and transfer infrastructure.
-- Add Kyarium armor and tools, including the planned Ascendant Omni-Tool, and generators targeting **128×** their corresponding predecessors. Exact equipment statistics and generator baselines remain open.
+- The [Singularity catalog](docs/singularity-catalog.md) covers 46 families, including Cobblestone, Deepslate and Wood. Supported blocks and compressed forms count toward their material totals.
+- The **Singularity Fabricator** spends **1 TDE per Singularity** and 240 mB of Dark Matter at base efficiency. Its 128 GDE buffer needs continuous replenishment during compression.
+- The **Kyarium Matrix** draws **400 DE/s** while loaded, even with its screen closed. It holds 1,024,000 DE. The first ingot takes one Singularity from each active pre-Kyarium family, in any order.
+- The recipe book and craft check use the same active set. Optional add-ons can supply extra families. Uranium requires a sieve route and Dark Matter Crystal requires the crystallization chain.
+- The first ingot unlocks four armor pieces, eight tools and the last Decay Generator tier. The Ascendant Omni-Tool and other planned Kyarium generators remain separate projects.
 
 ### Singularity balance proposal
 
 The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each family a canonical unit and a proposed cost based on acquisition, processing, automation, and shared inputs. Ascendant Technology ships every Singularity in the catalog. The Matrix recipe adapts to the materials obtainable with the active packs. The Nuclear expansion is outside this scope. Measure sustained output in Survival, especially where several required families share a bottleneck like Echo Shards, Netherite, or Cryofluid.
 - Credit each form by its verified conversion ratio. For example, an Iron Block contributes 9 Iron and a Quartz Block contributes 4 Quartz. Author compressed-form equivalents explicitly where supported.
-- Persist the selected recipe and credited units across reloads. Pause on full output, retain any surplus against the same material, and prevent surplus from carrying over to a different recipe. Define the recovery behavior when a charged Fabricator is broken before shipping the rework.
-- The current Fabricator replicates special items and consumes liquid Dark Matter. Decide which replication recipes belong in Duplicator and whether the reworked Fabricator uses liquid Dark Matter for the final compression step. Define that fluid cost per Singularity so it can be balanced independently of raw material throughput.
-- Size the Matrix and its transfer path together. For example, a continuous **100 MDE/t** supply delivers **1 TDE** in **10,000 ticks** (8m 20s at 20 TPS). This is a sizing example for the combined pre-Kyarium network.
+- The Fabricator keeps surplus material within one family and preserves stored material on pickup. Verify withdrawal, pickup and replacement with a partially paid cycle.
+- The Duplicator excludes finished Singularities and Dark Matter Crystals. Test other conversion systems for shortcuts.
+- Measure sustained generation and transfer during compression with speed upgrades and overclock enabled.
 
 ---
 
@@ -120,7 +118,7 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
 
 | New Machines | Superior Machines |
 |---|---|
-| — | 🟢 **Abyssal Fisher** |
+| 🟢 **Distribution Pad** | 🟢 **Abyssal Fisher** |
 | 🟢 **Absolute Container** | 🟢 **Arc-Press Forge** |
 | 🟢 **Alchemical Station** | 🟢 **Arcane Enchanter** |
 | 🟠 **Atmospheric Synchronizer** | 🟢 **Centrifugal Siever** |
@@ -138,40 +136,76 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
 | 🟡 **Essence Collector** | 🟢 **Pulverizer** |
 | 🔵 **Fluid Crystallizer** | 🟢 **Reinforcement Anvil** |
 | 🟡 **Kyarium Generators** | 🟢 **Seismic Breaker** |
-| 🟡 **Kyarium Matrix** | 🟢 **Verdant Cultivator** |
+| 🟢 **Kyarium Matrix** | 🟢 **Verdant Cultivator** |
 | 🟢 **Laser Barrier** | — |
 | 🔵 **Laser Bridge** | — |
 | 🟢 **Liquifier** | — |
-| 🟡 **Decay Generator** *(working name)* | — |
+| 🟢 **Decay Generator** | — |
 | 🟡 **Mob Chamber** | — |
 | 🟥 **Orbital Command Terminal** | — |
 | 🟡 **Particle Condenser** | — |
 | 🟡 **Quantum Reactor** | — |
 | 🟢 **Refining Table** | — |
 | 🟢 **Residue Processor** | — |
-| 🟢 **Singularity Fabricator** *(1.0 rework planned)* | — |
+| 🟢 **Singularity Fabricator** | — |
 | 🟢 **Steam Boiler / Vaporizer** | — |
 
 ## Items, gear, materials, and systems
 
 | Items, Gear & Materials | Infrastructure & Systems |
 |---|---|
-| 🟢 **Aetherium Shard** | 🟡 **Kyarium Matrix (9×9 crafting)** |
+| 🟢 **Aetherium Shard** | 🟢 **Kyarium Matrix (9×9 crafting)** |
 | 🟡 **Aetherium synthesis rework** | 🟡 **Cryo Reservoir** |
 | 🟡 **Ascendant Omni-Tool** | 🟡 **Item Phaser / Liquid Phaser / Gas Phaser** |
-| 🟡 **Containment Cell** | 🟢 **Network Center** |
+| 🟢 **Containment Cell** | 🟢 **Network Center** |
 | 🔵 **Dark Matter Crystal** | 🟢 **Overclock Boost Network** |
-| 🟡 **Energy Core** | 🟢 **Overclock Relay** |
+| 🟢 **Energy Core** | 🟢 **Overclock Relay** |
 | 🟡 **Item Energizer Pad** | 🟢 **Overclock Tower** |
-| 🟡 **Kyarium** | 🟢 **Power Beacons** |
-| 🟡 **Kyarium armor and tool sets** | 🟢 **Reinforced Cable** |
-| 🟡 **Niobium** | 🟡 **Reinforced Machine Case recipe rework** |
-| 🟡 **Pearl Aligner** | 🟡 **Resonant Casing** |
+| 🟢 **Kyarium** | 🟢 **Power Beacons** |
+| 🟢 **Kyarium armor and tool sets** | 🟢 **Reinforced Cable** |
+| 🟢 **Niobium** | 🟡 **Reinforced Machine Case recipe rework** |
+| 🟡 **Pearl Aligner** | 🟢 **Resonant Casing** |
 | 🟡 **Portable Power Cell** | 🟠 **Rift Anchor** |
-| 🟡 **Singularities** | 🟡 **Thermal Regulator** |
+| 🟢 **Singularities** | 🟢 **Thermal Regulator** |
 | 🟡 **Titanium & Tungsten Dust (Mixed)** | 🟢 **Universal Cable Network** |
 | 🟢 **Tungsten** | 🟡 **Universal Phaser** |
 | 🟡 **Way Device** | — |
+| 🟢 **Incandescent Niobium** | — |
+| 🟢 **Divine Rod Blank and Divine Rod** | — |
+
+## Mobs
+
+The status tracks the mob itself. The last column records how it currently enters a world. Spawn eggs are available for testing before natural spawning is configured.
+
+| Mob | Status | Encounter or next step |
+|---|---|---|
+| **Bloomling** | 🟢 Implemented | Spawn egg. Interact with an Enderling Tear or Pure Enderling Tear to open its flower. |
+| **Cragling** | 🟢 Implemented | Spawn egg. Attacks players and seeks shade in daylight. |
+| **End Cow** | 🟢 Implemented | Natural End spawns. Drops Raw Void Steak. |
+| **End Pig** | 🟢 Implemented | Natural End spawns. |
+| **Hushling** | 🟢 Implemented | Spawn egg. Freezes under a player's gaze and resumes moving when the player looks away. |
+| **Pitch Lizard** | 🟢 Implemented | Natural End spawns. Hunts players and Soul Goats. |
+| **Reefling** | 🟢 Implemented | Spawn egg. Returns to water and retaliates when hurt. |
+| **Riftcaller** | 🟢 Implemented | Spawn egg. Summons Rift Seals in combat. |
+| **Soul Goat** | 🟢 Implemented | Natural End spawns. Can be bred with wheat. |
+| **Stalker Enderman** | 🟢 Implemented | Natural End spawns. Approaches unseen and vanishes under a sustained gaze. |
+| Amber Cliffs herd animal | 🟠 Not confirmed | Test a small herbivore on the ledges. |
+| Amber Cliffs predator | 🟠 Not confirmed | Test territorial pursuit from higher ground. |
+| **Blastling** | 🟥 Paused | No implementation scheduled. |
+| **Snareling** | 🟥 Paused | No implementation scheduled. |
+| **Watchling** | 🟥 Paused | No implementation scheduled. |
+
+## Biomes
+
+These End regions use terrain features and placement rules. The table tracks the terrain separately from proposed wildlife.
+
+| Biome | Status | Current scope |
+|---|---|---|
+| **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Outer End terraces and arches, Amber Grass, Amber Shale, Amber Tufts and Sunamber Ore. Check spacing around islands and End Cities. |
+| **Corrupted End Plains** | 🟢 Implemented | End sand, Corrupted Grass, shrubs and trees with Corrupted Logs and Leaves. |
+| **Soul Peaks** | 🟢 Implemented | Raised summits, Soul Grass, Soul Tufts, deadwood trees, Niobium deposits and Liquid Dark Matter rivers. |
+
+No mob or biome is currently marked **Cancelled**. The two Amber Cliffs wildlife ideas are awaiting confirmation.
 
 ---
 
@@ -259,6 +293,10 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
   - **Purpose:** Convert base resources into energized line variants.
   - **Operating Mode:** Input + optional auxiliary path to output conversion.
 
+- 🟢 **Distribution Pad**
+  - Sneak on the pad to deposit matching stacks within 15 blocks horizontally and five vertically. The hotbar and protected items stay with the player.
+  - Supports vanilla storage and Better Containers, including drawers. Dorios' Insight can display deposit feedback.
+
 - 🔵 **Fluid Crystallizer**
   - [Aetherium Metal multiblock](docs/machines/fluid-crystallizer.md) with a variable-size rectangular shell, 128,000 mB per tank per Fluid Cell and two independent outputs. The controller uses the existing Aetherium panel art.
   - Additional crystallization recipes may use Vanilla and AT resources.
@@ -268,7 +306,7 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
   - **Purpose:** End-game DE generators built around Kyarium technology.
   - **Operating Mode:** Generates massive amounts of DE and supports dedicated modifiers and Overclock.
   - Planned 1.0 performance targets 128× the corresponding predecessor. Generation, storage, transfer limits, and the predecessor used for each comparison still need explicit values.
-  - The planned roster includes Kyarium Furnator, Kyarium Magmator, Kyarium Property Generator, Kyarium Solar Panel, Kyarium Thermo Generator, and Kyarium Wind Turbine.
+  - The remaining roster includes Kyarium Furnator, Kyarium Magmator, Kyarium Solar Panel, Kyarium Thermo Generator and Kyarium Wind Turbine. The former Property Generator concept is covered by the Kyarium Decay Generator.
   - **Modifiers:**
     - **Flux Amplifier:** Increases generation rate.
     - **Efficiency Matrix:** Reduces resource consumption.
@@ -296,8 +334,8 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
   - The source block is retained during passive generation.
   - Its progression is Basic → Advanced → Expert → Ultimate → Absolute → Pure → Kyarium.
   - Pure is exclusive to Niobium technology and occupies the intermediate "6.5" step between Absolute and Kyarium. It extracts the energy properties of the chosen source more efficiently.
-  - Redstone Blocks work at every tier. Energized Iron Blocks unlock at Advanced and double the tier's base output. Aetherium Blocks unlock at Absolute and triple it. Niobium and compatible Uranium Blocks unlock at Pure and quadruple it.
-  - Pure delivers up to 100 MDE/t from Niobium and holds 32 GDE. Kyarium raises the same source to 12.8 GDE/t and holds 512 GDE. These are initial rates before in-world throughput testing.
+  - Redstone works at every tier. Energized Iron unlocks at Advanced (2×), Aetherium at Absolute (3×), and Uranium (2.5×) and Niobium (4×) at Pure.
+  - With Niobium, Pure generates up to 128,000 DE/t and holds 655,360,000 DE. Kyarium generates up to 512,000 DE/t and holds 2,621,440,000 DE.
   - Recipes use all three component families and advance from the previous generator. The final version uses Pure components and one Kyarium. The dedicated screen reports source, generation, export and the energy buffer.
 
 - 🟢 **Network Center**
@@ -320,10 +358,10 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
 - 🟢 **Residue Processor**
   - **Purpose:** Turn production residues into recovered outputs or neutral waste.
 
-- 🟢 **Singularity Fabricator** *(1.0 rework planned)*
-  - The existing machine performs specialized replication. The planned 1.0 rework converts eligible materials into their corresponding Singularities.
+- 🟢 **Singularity Fabricator**
+  - Compresses one material family at a time. The reserve holds up to one billion equivalent units and supports manual withdrawal.
   - Each Singularity requires extreme quantities of one supported material and contributes to Kyarium production.
-  - Planned 1.0 construction uses Reinforced Machine Case and Niobium-dependent components. The case recipe will use Aetherium Blocks.
+  - Construction uses a Reinforced Machine Case, Niobium and advanced components. The separate case recipe rework remains planned.
   - Material accounting covers verified ingot, block, and compressed equivalents. Costs vary by the practical difficulty of obtaining and processing each material.
   - See the [material and expansion catalog](docs/singularity-catalog.md) for starting costs and supply routes.
 
@@ -567,23 +605,22 @@ Unless explicitly stated otherwise, Superior Machines use a **single operating p
   - Start balancing at **4,000 mB of Dark Matter per crystal**. The current Liquifier recipes would require 64 Obsidian or 8 Void Essence for that amount.
   - The Fabricator compresses 1,024 crystals into one Singularity. In development, the Matrix includes this family when the production chain is present. Additional uses in containment equipment remain open.
 
-- 🟠 **Incandescent Niobium** *(working name)*
-  - Candidate for the pale metal represented by the white handles of Kyarium tools.
-  - Start design with a thermally altered form of existing Niobium. Its production method and quantities remain open. If it is used only in tool handles, it can stay outside the recipe for the first Kyarium gem.
+- 🟢 **Incandescent Niobium**
+  - The Matrix produces four per craft. It feeds the Divine Rod chain, the Pure and Kyarium Decay Generators and its own Singularity.
 
-- 🟡 **Kyarium**
-  - **Type:** Gem.
-  - **Purpose:** Supreme material of Ascendant Technology and the endpoint of its material progression.
-  - Produced from Singularities in Kyarium Matrix, with an approximately 1 TDE energy target per craft and continuous high-power supply.
-  - Unlocks final generators, a complete armor set, and a complete tool set. Exact statistics and recipes remain open.
-  - Represents the Perfect Gem and the final material of the standard progression. Subsequent content develops lateral challenges, convenience, and rewards.
+- 🟢 **Divine Rod Blank and Divine Rod**
+  - Shape blanks in the Matrix, then finish them into the ivory handles used by Kyarium tools.
 
-- 🟡 **Kyarium armor and tool sets**
-  - Final-stage equipment crafted through the Kyarium progression, alongside Ascendant Omni-Tool.
+- 🟢 **Kyarium**
+  - The **Kyarium Ingot** is the final material of the standard progression. Assemble the active set of Singularities in the powered Matrix.
+  - The first ingot unlocks Kyarium equipment and the Kyarium Decay Generator.
+
+- 🟢 **Kyarium armor and tool sets**
+  - The Ascendant Omni-Tool is a separate proposal. The current set includes the Kyarium AIOT.
   - See [Kyarium equipment traits](#kyarium-equipment-traits) for the tool abilities. Eight tools and four armor pieces are crafted in the 9×9 Matrix.
-  - Native armor protection is 10 for boots, 12 for helmet, 18 for leggings, and 20 for chestplate.
+  - Helmet, chestplate, leggings and boots provide 12, 20, 18 and 10 armor points with 11,275, 16,400, 15,375 and 13,325 durability respectively. Each piece has 30 enchantability.
 
-- 🟡 **Niobium**
+- 🟢 **Niobium**
   - **Purpose:** High-tier technical metal used in pre-Kyarium machinery and advanced energy-handling components.
   - Its identity centers on purity, exceptional conductivity, precision, confinement, and operation of highly sensitive systems.
   - **Integration:** Primary material for Thermal Regulators, Energy Cores, and other late-game machine components.
@@ -592,41 +629,41 @@ Unless explicitly stated otherwise, Superior Machines use a **single operating p
   - Activate Raw Niobium in the Energizer, condition the result in the Catalyst Weaver with 1,000 mB of Liquified Aetherium, then stabilize it in the Cryo Chamber with 1,600 mB of Cryofluid.
   - Unlocks Duplicator construction and advanced components used by Singularity Fabricator.
 
-- 🟡 **Thermal Regulator**
+- 🟢 **Thermal Regulator**
   - **Purpose:** Advanced machine component responsible for cooling, thermal control, and sustained operation under extreme loads.
   - **Integration:** Used by high-output machines, Overclock-capable systems, cryogenic machinery, and other heat-intensive equipment.
   - **Progression Role:** One of the primary component families for pre-Kyarium machines.
   - **Crafting:** Six Kyarium Matrix recipes from Basic through Pure. Packed Ice supplies the first three tiers and Cryofluid Capsules supply the last three.
 
-- 🟡 **Energy Core**
+- 🟢 **Energy Core**
   - **Purpose:** High-capacity energy component designed to absorb, buffer, and release sudden DE loads.
   - **Integration:** Used by machines with extreme power demand, high transfer rates, or large instantaneous energy requirements.
   - **Progression Role:** One of the primary component families for pre-Kyarium machines.
   - **Crafting:** Six Kyarium Matrix recipes from Basic through Pure. The first core uses an Absolute Chip. Redstone Blocks power the initial tiers, with Energized Iron Blocks used from Ultimate onward.
 
-- 🟡 **Containment Cell**
+- 🟢 **Containment Cell**
   - **Purpose:** Specialized component for safely containing highly compressed matter, unstable materials, and extreme energy phenomena.
   - **Integration:** Reserved for machines involving Singularities, matter manipulation, teleportation, replication, or similar end-game processes.
   - **Progression Role:** Rare specialized component rather than a standard requirement for every advanced machine.
-  - **Crafting:** Six Kyarium Matrix recipes from Basic through Pure. The first matrix uses a Refined Aetherium Crystal, and Reinforced Titanium Glass provides confinement throughout.
+  - **Crafting:** Six Kyarium Matrix recipes from Basic through Pure. The first cell uses a Refined Aetherium Crystal, and Reinforced Titanium Glass provides confinement throughout.
 
 - 🟡 **Reinforced Machine Case recipe rework**
   - Replace Aetherium Ingots with Aetherium Blocks in the planned 1.0 recipe.
   - Remains the chassis required by Singularity Fabricator.
 
-- 🟡 **Resonant Casing** *(formerly Absolute Machine Case)*
+- 🟢 **Resonant Casing** *(formerly Absolute Machine Case)*
   - **Purpose:** Final structural machine casing tier above the Reinforced Machine Case.
   - **Integration:** Used as the primary chassis for the most advanced pre-Kyarium and end-game machinery.
   - **Progression Role:** Structural foundation for machines that exceed the operating limits of Reinforced machinery.
   - One 9×9 Matrix recipe upgrades a Reinforced Machine Case with Niobium, Aetherium, Energy Cores and Thermal Regulators.
   - The first Kyarium Matrix is assembled before Resonant Casing and can produce it for later machines.
 
-- 🟡 **Singularities**
+- 🟢 **Singularities**
   - **Purpose:** Extreme-compression items representing massive quantities of supported materials.
   - **Production:** Created in the Singularity Fabricator from eligible materials.
   - **Progression Role:** Used as core ingredients for Kyarium.
   - Costs range from millions of base units for bulk inputs to smaller amounts for rare or heavily processed materials. Blocks and compressed forms contribute proportionally to verified material content.
-  - The [catalog](docs/singularity-catalog.md) includes base and expansion families. The Matrix requires every family with a pre-Kyarium Survival route in the active pack stack. Alternate input forms and duplication restrictions remain open.
+  - The [catalog](docs/singularity-catalog.md) covers material equivalences and optional routes. Check availability and cost in Survival before release.
 
 - 🟢 **Tungsten**
   - **Purpose:** Late-game Nether material for dense, heat-resistant tools, machine parts, and superior-machine progression.
@@ -661,7 +698,7 @@ The tool recipes are available in the Kyarium Matrix book.
 | **Hammer** | Mines a **3×3** area and integrates with material processing. Each level of **Fortune** adds 33 percentage points to the chance of doubling processed drops. |
 | **Paxel** | Combines mining, felling, stripping and digging. Felling and vein mining are capped at 12 connected blocks beyond the first, and digging covers 3×3. |
 | **AIOT (All-In-One Tool)** | Combines the Paxel's functions with 3×3 tilling and harvesting and can serve as a sword. |
-| **Armor** | Each piece grants immunity to a specific type of non-physical damage. The damage type assigned to each piece remains open. |
+| **Armor** | The four pieces provide native armor protection. Individual non-physical damage immunities remain a proposal. |
 
 The ivory handles use the **Divine Rod**. The Matrix first makes Incandescent Niobium, then shapes Divine Rod Blanks and polishes them into Divine Rods.
 
@@ -679,13 +716,10 @@ The relationship between the Kyarium AIOT and Ascendant Omni-Tool is open. One o
   - Requires an extra ingredient in addition to the Cryofluid production inputs. Its identity, quantity, and acquisition remain open.
   - Exact processing rates, energy costs, capacity, and interface modules remain to be specified.
 
-- 🟡 **Kyarium Matrix** *(formerly Interdimensional Infuser)*
-  - The 81-slot crafting station for end-game recipes. It also produces Kyarium from the required set of Singularities.
-  - The development implementation uses the existing Matrix texture, a 9×9 grid, a manual craft action and a 400 DE/s upkeep while powered. The initial assembly recipe packs 81 Aetherium Ingots into nine Aetherium Blocks at the usual ratio.
-  - Three provisional alloy recipes use the center 3×3 to produce a single Aetherium Ingot from other ingots. Their costs remain open for 1.0 balance.
-  - Targets approximately 1 TDE per craft and requires continuous high-power supply.
-  - Its first operation must be supportable by pre-Kyarium generators and transfer infrastructure.
-  - Exact power input, operation duration, buffer capacity, interruption behavior, additional fluid requirements, and the final recipe remain open.
+- 🟢 **Kyarium Matrix** *(formerly Interdimensional Infuser)*
+  - The powered 9×9 grid supports shaped component and equipment recipes and a shapeless first ingot. The recipe book highlights missing ingredients.
+  - Upkeep is 80 DE every four ticks (400 DE/s at 20 TPS), including when the interface is closed. Crafting requires power.
+  - Build the Matrix before the Fabricator. Its component recipes supply the Fabricator assembly recipe. Kyarium’s own Singularity is excluded from the first ingot.
   - Require one of every active Singularity family. Optional packs contribute families or unlock a supply route, such as Heavy Machinery's Uranium sieve drop. Kyarium's own Singularity belongs to recipes unlocked after the first ingot.
 
 - 🟡 **Item Energizer Pad**
@@ -763,25 +797,25 @@ Based on current behavior from both packs (machine templates, wrench patterns, u
 # Proposed version 1.0 implementation order
 
 1. Verify the pre-Aetherium route in Survival, settle Catalyst Weaver's construction requirements, and measure the first Overworld ore-rate adjustment. Test both Cryofluid suppliers and all four synthesis variants.
-2. Add End Niobium acquisition and its processing chain. Assemble the Kyarium Matrix to craft the three six-tier Niobium component families and the Resonant Casing.
-3. Size the Pure Decay Generator and its transfer path for the first Kyarium craft. Scope the specialized Phasers and optional Quantum Reactor separately.
-4. Move Duplicator to Niobium and rework Reinforced Machine Case and Singularity Fabricator for large-scale compression. Benchmark the catalog costs and implement the verified material-equivalence tables.
-5. Set the sustained-power requirement for Kyarium synthesis in the existing 9×9 Matrix.
-6. Add Kyarium, its generator progression, armor, tools, Particle Condenser, and Universal Phaser.
+2. Verify End Niobium mining and sieving, then run raw material through the Energizer, Catalyst Weaver and Stabilizer.
+3. Assemble the Matrix and craft all six tiers of each component family and the Resonant Casing.
+4. Move Duplicator construction to Niobium and update the Reinforced Machine Case recipe. Benchmark the Fabricator with the Pure Decay Generator and available power transfer options.
+5. Craft the first Kyarium Ingot in Survival with and without optional material packs. Verify the equipment and Kyarium Decay Generator recipes.
+6. Test new End terrain in fresh chunks. Review natural spawn rules for the five spawn-egg-only mobs before assigning habitats.
 7. Complete the remaining confirmed 1.0 machines, devices, and environmental systems at their assigned progression stages.
 
 ## Art production planning
 
-- [ ] Review the existing Kyarium material, eight tool textures, chip, mesh, fishing-net asset, and initial Kyarium Matrix texture. Review the Niobium material and multiblock component textures, Mixed Dust, Mob Slasher, and Mob Chamber assets.
-- [ ] Check whether Dual Siever, Catalyst Weaver, and Singularity Fabricator need new art for their 1.0 roles.
-- [ ] Scope new art for both Niobium intermediates, Thermal Regulator, Energy Core, Containment Matrix, Resonant Casing, the Singularity families, Filter Cartridge, Portable Power Cell, and Way Device. Define the functions of Dark Matter Crystal and Pearl Aligner before scheduling their art. Review the white Kyarium tool handles alongside the Incandescent Niobium concept.
-- [ ] Scope art for the machine roster after confirming production priorities. Count Kyarium Property Generator within the Decay Generator family and confirm the provisional seven-variant target before estimating the work.
-- [ ] Plan the four Kyarium armor pieces, their equipped appearance, and the Ascendant Omni-Tool. Choose between texture layers and a dedicated equipped model once the visual direction is set.
+- [x] Added art for the Niobium chain, 46 Singularities, three six-tier component families and Resonant Casing.
+- [x] Added seven Decay Generator variants, eight Kyarium tools and four armor pieces with equipped models.
+- [ ] Review the Kyarium chip, mesh, fishing net, Mixed Dust, Mob Slasher and Mob Chamber artwork.
+- [ ] Scope art for the Filter Cartridge, Portable Power Cell, Way Device, Pearl Aligner, remaining generators and Ascendant Omni-Tool.
+- [ ] Check Amber Cliffs terrain seams and vegetation density across chunk boundaries.
 - [ ] Establish the art direction by asset family and agree on the division of work between Kauê and Ice after scope review.
 
 ## Open 1.0 decisions
 
-- Measure sustained **Decay Generator** output, including the Pure tier connected to the Singularity Fabricator and the Kyarium Matrix's future per-craft energy draw.
+- Measure sustained **Decay Generator** output under Fabricator load while keeping the Matrix powered.
 - Define **Cryo Reservoir**'s extra ingredient, modular interface, processing rate, energy use, and capacity.
 - Playtest **Fluid Crystallizer** throughput and the Dark Matter Crystal Singularity cost before release. Decide which containment components should use the new crystal and whether compression should retain a liquid Dark Matter cost.
 - Define **Climate Controller** weather catalysts, energy costs, activation rules, and multiblock structure.
@@ -792,10 +826,9 @@ Based on current behavior from both packs (machine templates, wrench patterns, u
 - Resolve the older **Rift Anchor** concept in relation to the confirmed Phaser line.
 - Specify **Particle Condenser** output tables, filter recipes, production rates, and energy costs for its Kyarium-stage environmental processing.
 - Balance the Kyarium Matrix's construction recipe and unlock point in Survival. Its construction precedes the components it produces.
-- Validate the proposed Singularity costs and per-pack Survival supply routes. Resolve the same active families for Matrix recipe display and validation. Define material equivalences, excess-material handling, and duplication rules.
-- Specify Kyarium Matrix's required power, duration, buffer, and behavior during supply interruptions.
-- Specify Kyarium equipment statistics and the generator predecessor used for each 128× comparison.
-- Define the exclusive traits of the Kyarium Paxel and AIOT and assign a non-physical damage immunity to each armor piece.
+- Validate Singularity costs and per-pack Survival supply routes against the recipe book, including excess material recovery.
+- Test Matrix power loss and restoration, then review equipment durability and the planned generator multipliers.
+- Decide whether to add distinct Paxel and AIOT traits and a non-physical damage immunity to each armor piece.
 - Evaluate Kyarium Battery only if existing storage cannot keep up with end-stage generation and transfer. Keep automated 9×9 crafting, gravity-based utilities, and wireless charging for player equipment as proposals for discussion.
 
 ---

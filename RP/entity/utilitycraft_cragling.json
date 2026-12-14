@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:cragling",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_cragling"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/cragling",
+        "strike": "textures/entity/mobs/cragling_strike"
+      },
+      "animations": {
+        "idle": "animation.utilitycraft_cragling.idle",
+        "blink": "animation.utilitycraft_cragling.blink",
+        "walk": "animation.utilitycraft_cragling.walk",
+        "strike": "animation.utilitycraft_cragling.strike",
+        "action": "controller.animation.utilitycraft_cragling.action"
+      },
+      "scripts": {
+        "animate": [
+          "action",
+          {
+            "blink": "!query.is_delayed_attacking"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.utilitycraft_cragling"
+      ],
+      "spawn_egg": {
+        "base_color": "#222037",
+        "overlay_color": "#C874EF"
+      }
+    }
+  }
+}

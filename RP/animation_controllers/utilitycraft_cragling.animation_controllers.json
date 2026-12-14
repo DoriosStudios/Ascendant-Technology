@@ -1,0 +1,52 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.utilitycraft_cragling.action": {
+      "initial_state": "idle",
+      "states": {
+        "strike": {
+          "animations": [
+            "strike"
+          ],
+          "transitions": [
+            {
+              "walk": "!query.is_delayed_attacking && query.ground_speed > 0.08"
+            },
+            {
+              "idle": "!query.is_delayed_attacking && query.ground_speed <= 0.08"
+            }
+          ],
+          "blend_transition": 0.09
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "strike": "query.is_delayed_attacking"
+            },
+            {
+              "idle": "query.ground_speed < 0.04"
+            }
+          ],
+          "blend_transition": 0.14
+        },
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "strike": "query.is_delayed_attacking"
+            },
+            {
+              "walk": "query.ground_speed > 0.08"
+            }
+          ],
+          "blend_transition": 0.14
+        }
+      }
+    }
+  }
+}

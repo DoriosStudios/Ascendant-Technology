@@ -88,7 +88,7 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | **Pitch Lizard** | 🟢 Implemented | Natural End spawns. Hunts players and Soul Goats. |
 | **Reefling** | 🟢 Implemented | Nacre Reefs near shallow water. Returns to water and retaliates when hurt. |
 | **Riftcaller** | 🟢 Implemented | Amber Cliffs terraces. Summons Rift Seals in combat. |
-| **Rime Colossus** | 🟢 Implemented | Soul Peaks elite. Attacks players and Wardens. At half health it fractures and its blows leave a delayed impact. |
+| **Rime Colossus** | 🟢 Implemented | Soul Peaks elite. Hunts players and Wardens, guards against melee hits and marks ice fissures under ranged attackers. At half health it strikes faster, adds a delayed echo and branches the fissures. |
 | **Soul Goat** | 🟢 Implemented | Natural End spawns. Can be bred with wheat. |
 | **Stalker Enderman** | 🟢 Implemented | Natural End spawns. Approaches unseen and vanishes under a sustained gaze. |
 | **Shardling** | ⚪ Proposed | Aetherium Fields. Seeks crystal clusters and retracts when threatened. Leave growing crystals intact. |

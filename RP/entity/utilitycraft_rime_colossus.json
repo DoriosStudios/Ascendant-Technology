@@ -3,8 +3,12 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "utilitycraft:rime_colossus",
-      "materials": { "default": "entity_alphatest" },
-      "geometry": { "default": "geometry.utilitycraft_rime_colossus" },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_rime_colossus"
+      },
       "textures": {
         "default": "textures/entity/mobs/rime_colossus",
         "fractured": "textures/entity/mobs/rime_colossus_fractured"
@@ -14,11 +18,26 @@
         "idle": "animation.utilitycraft_rime_colossus.idle",
         "walk": "animation.utilitycraft_rime_colossus.walk",
         "slam": "animation.utilitycraft_rime_colossus.slam",
-        "fracture": "animation.utilitycraft_rime_colossus.fracture"
+        "fracture": "animation.utilitycraft_rime_colossus.fracture",
+        "rage": "animation.utilitycraft_rime_colossus.rage",
+        "rush": "animation.utilitycraft_rime_colossus.rush",
+        "guard": "animation.utilitycraft_rime_colossus.guard",
+        "sweep": "animation.utilitycraft_rime_colossus.sweep",
+        "rift": "animation.utilitycraft_rime_colossus.rift",
+        "crush": "animation.utilitycraft_rime_colossus.crush"
       },
-      "scripts": { "animate": ["action"] },
-      "render_controllers": ["controller.render.utilitycraft_rime_colossus"],
-      "spawn_egg": { "texture": "utilitycraft:rime_colossus", "texture_index": 0 }
+      "scripts": {
+        "animate": [
+          "action"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.utilitycraft_rime_colossus"
+      ],
+      "spawn_egg": {
+        "texture": "utilitycraft:rime_colossus",
+        "texture_index": 0
+      }
     }
   }
 }

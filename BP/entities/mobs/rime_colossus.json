@@ -7,6 +7,7 @@
       "is_summonable": true,
       "properties": {
         "utilitycraft:fractured": { "type": "bool", "default": false, "client_sync": true },
+        "utilitycraft:technique": { "type": "int", "range": [0, 3], "default": 0, "client_sync": true },
         "utilitycraft:awakening": { "type": "bool", "default": false, "client_sync": true }
       }
     },
@@ -16,7 +17,18 @@
       "minecraft:collision_box": { "width": 2.6, "height": 4.6 },
       "minecraft:knockback_resistance": { "value": 1 },
       "minecraft:damage_sensor": {
-        "triggers": [{ "cause": "entity_attack", "damage_multiplier": 0.75 }]
+        "triggers": [
+          {
+            "cause": "entity_attack",
+            "on_damage": { "filters": { "test": "int_property", "domain": "utilitycraft:technique", "value": 1 } },
+            "damage_multiplier": 0.25
+          },
+          {
+            "cause": "entity_attack",
+            "on_damage": { "filters": { "test": "int_property", "domain": "utilitycraft:technique", "operator": "!=", "value": 1 } },
+            "damage_multiplier": 0.75
+          }
+        ]
       },
       "minecraft:physics": {},
       "minecraft:nameable": {},
@@ -40,12 +52,12 @@
           { "filters": { "test": "is_family", "subject": "other", "value": "warden" }, "max_dist": 28 },
           { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 18 }
         ]
-      },
-      "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 0.55 },
-      "minecraft:behavior.random_look_around": { "priority": 7 }
+      }
     },
     "component_groups": {
       "utilitycraft:combat": {
+        "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 0.55 },
+        "minecraft:behavior.random_look_around": { "priority": 7 },
         "minecraft:behavior.delayed_attack": {
           "priority": 3,
           "attack_duration": 1.5,
@@ -53,6 +65,39 @@
           "track_target": true,
           "reach_multiplier": 1.05,
           "speed_multiplier": 1
+        }
+      },
+      "utilitycraft:frenzy": {
+        "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 0.55 },
+        "minecraft:behavior.random_look_around": { "priority": 7 },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 3,
+          "attack_duration": 1.2,
+          "hit_delay_pct": 0.625,
+          "track_target": true,
+          "reach_multiplier": 1.05,
+          "speed_multiplier": 1
+        }
+      },
+      "utilitycraft:guard": {
+        "minecraft:timer": {
+          "time": 1.75,
+          "looping": false,
+          "time_down_event": { "event": "utilitycraft:recover", "target": "self" }
+        }
+      },
+      "utilitycraft:sweep": {
+        "minecraft:timer": {
+          "time": 1.45,
+          "looping": false,
+          "time_down_event": { "event": "utilitycraft:recover", "target": "self" }
+        }
+      },
+      "utilitycraft:rift": {
+        "minecraft:timer": {
+          "time": 1.8,
+          "looping": false,
+          "time_down_event": { "event": "utilitycraft:recover", "target": "self" }
         }
       },
       "utilitycraft:armored": {
@@ -84,14 +129,46 @@
       "minecraft:entity_spawned": {
         "add": { "component_groups": ["utilitycraft:combat", "utilitycraft:armored"] }
       },
+      "utilitycraft:guard": {
+        "remove": { "component_groups": ["utilitycraft:combat", "utilitycraft:frenzy"] },
+        "add": { "component_groups": ["utilitycraft:guard"] },
+        "set_property": { "utilitycraft:technique": 1 }
+      },
+      "utilitycraft:sweep": {
+        "remove": { "component_groups": ["utilitycraft:combat", "utilitycraft:frenzy"] },
+        "add": { "component_groups": ["utilitycraft:sweep"] },
+        "set_property": { "utilitycraft:technique": 2 }
+      },
+      "utilitycraft:rift": {
+        "remove": { "component_groups": ["utilitycraft:combat", "utilitycraft:frenzy"] },
+        "add": { "component_groups": ["utilitycraft:rift"] },
+        "set_property": { "utilitycraft:technique": 3 }
+      },
+      "utilitycraft:recover": {
+        "filters": { "test": "bool_property", "domain": "utilitycraft:awakening", "value": false },
+        "sequence": [
+          {
+            "remove": { "component_groups": ["utilitycraft:guard", "utilitycraft:sweep", "utilitycraft:rift"] },
+            "set_property": { "utilitycraft:technique": 0 }
+          },
+          {
+            "filters": { "test": "bool_property", "domain": "utilitycraft:fractured", "value": false },
+            "add": { "component_groups": ["utilitycraft:combat"] }
+          },
+          {
+            "filters": { "test": "bool_property", "domain": "utilitycraft:fractured", "value": true },
+            "add": { "component_groups": ["utilitycraft:frenzy"] }
+          }
+        ]
+      },
       "utilitycraft:fracture": {
-        "remove": { "component_groups": ["utilitycraft:combat", "utilitycraft:armored"] },
+        "remove": { "component_groups": ["utilitycraft:combat", "utilitycraft:armored", "utilitycraft:guard", "utilitycraft:sweep", "utilitycraft:rift"] },
         "add": { "component_groups": ["utilitycraft:breaking"] },
-        "set_property": { "utilitycraft:fractured": true, "utilitycraft:awakening": true }
+        "set_property": { "utilitycraft:fractured": true, "utilitycraft:awakening": true, "utilitycraft:technique": 0 }
       },
       "utilitycraft:awaken": {
         "remove": { "component_groups": ["utilitycraft:breaking"] },
-        "add": { "component_groups": ["utilitycraft:combat", "utilitycraft:unbound"] },
+        "add": { "component_groups": ["utilitycraft:frenzy", "utilitycraft:unbound"] },
         "set_property": { "utilitycraft:awakening": false }
       }
     }

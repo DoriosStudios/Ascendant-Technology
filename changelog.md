@@ -140,6 +140,7 @@ The **Bloomling**, **Cragling**, **Hushling**, **Reefling**, **Riftcaller** and 
 - Added the **Pitch Lizard**, a predator that hunts players and Soul Goats.
 - Added the **Reefling**. It spawns in groups of 2–4 on Nacre Stone near water and fights back when attacked.
 - Added the **Riftcaller**, which summons Rift Seals in combat.
+- Reworked the **Rime Colossus** with heavier armor, narrower eyes and ten animations. Back away from its guarding stance, step behind its sweeping fist or sidestep the marked ice fissures. After fracture it strikes faster and the fissures form a cross.
 - Added the **Rime Colossus**, a rare Soul Peaks elite that fights players and Wardens. At half health its ice turns violet. Leave the ring within 0.9 seconds to dodge the second impact. It drops Frozen Dark Matter Shards and Enderling Tears.
 - Fixed Reeflings, Hushlings, Craglings, Riftcallers and Stalker Endermen ignoring attacks from other mobs. Stalkers resume their original hunt once the threat passes.
 - Added the **Soul Goat**. Use wheat to lure and breed it.

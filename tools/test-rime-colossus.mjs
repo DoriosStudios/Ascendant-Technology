@@ -34,7 +34,10 @@ test("Fracture interrupts combat once at half health and restores a stronger att
     const props = {};
     function trigger(id) {
         const event = bp.events[id];
-        for (const g of event.remove?.component_groups ?? []) assert.ok(active.delete(g), g);
+        for (const g of event.remove?.component_groups ?? []) {
+            assert.ok(groups[g], g);
+            active.delete(g); // Fracture clears all mutually exclusive wind-ups.
+        }
         for (const g of event.add.component_groups) {
             assert.ok(groups[g], g);
             active.add(g);
@@ -47,6 +50,7 @@ test("Fracture interrupts combat once at half health and restores a stronger att
     assert.deepEqual(sensor.filters, { test: "actor_health", subject: "self", operator: "<=",
         value: bp.components["minecraft:health"].max / 2 });
     const transition = trigger(sensor.event);
+    assert.deepEqual([...active], ["utilitycraft:breaking"]);
     assert.equal(transition["minecraft:movement"].value, 0);
     assert.ok(!transition["minecraft:behavior.delayed_attack"]);
     assert.ok(props["utilitycraft:awakening"] && props["utilitycraft:fractured"]);
@@ -56,10 +60,15 @@ test("Fracture interrupts combat once at half health and restores a stronger att
     assert.ok(!props["utilitycraft:awakening"] && props["utilitycraft:fractured"]);
     assert.ok(!last["minecraft:environment_sensor"]);
     assert.ok(last["minecraft:attack"].damage > first["minecraft:attack"].damage);
-    const slam = last["minecraft:behavior.delayed_attack"];
-    assert.equal(slam.attack_duration, clips[rp.animations.slam].animation_length);
-    const impact = (slam.attack_duration * slam.hit_delay_pct).toFixed(1);
-    assert.ok(clips[rp.animations.slam].bones.chest.rotation[impact]);
+    const attack = "minecraft:behavior.delayed_attack";
+    assert.ok(last[attack].attack_duration < first[attack].attack_duration);
+    for (const [phase, alias] of [[first, "slam"], [last, "crush"]]) {
+        const clip = clips[rp.animations[alias]];
+        const hit = phase[attack];
+        assert.equal(hit.attack_duration, clip.animation_length);
+        const impact = hit.attack_duration * hit.hit_delay_pct;
+        assert.ok(Object.keys(clip.bones.chest.rotation).some(t => Math.abs(Number(t) - impact) < 0.001));
+    }
 });
 
 test("Both skins, the rig and each action controller state resolve", () => {
@@ -86,7 +95,11 @@ test("Both skins, the rig and each action controller state resolve", () => {
 
 test("The echo warns only after fracture, misses dodges and stops on death or dimension changes", () => {
     let hit;
-    const system = { runTimeout(fn, ticks) { system.fire = fn; system.ticks = ticks; } };
+    const system = { runTimeout(fn, ticks) {
+        if (ticks === 12) return; // The combo follow-up has a separate test.
+        system.fire = fn;
+        system.ticks = ticks;
+    } };
     const world = { afterEvents: { entityHurt: { subscribe(fn) { hit = fn; } } } };
     runInNewContext(read("BP/scripts/features/mobs/rimeColossus.js").replace(/^import .*;/, ""),
         { world, system, EntityDamageCause: { entityAttack: "melee", magic: "magic" } });
@@ -125,5 +138,154 @@ test("The echo warns only after fracture, misses dodges and stops on death or di
         if (scenario === "changed") target.dimension = { id: "nether" };
         system.fire();
         assert.equal(damage, scenario === "inside" ? 10 : 0, scenario);
+    }
+});
+
+function arena(range, fractured = false) {
+    const queue = [], marks = [], damage = [], effects = [], pushes = [], events = [];
+    let hit, blocked = false, missing = false;
+    const world = { afterEvents: { entityHurt: { subscribe(fn) { hit = fn; } } } };
+    const system = { runTimeout(fn, ticks) { queue.push({ fn, ticks }); } };
+    runInNewContext(read("BP/scripts/features/mobs/rimeColossus.js").replace(/^import .*;/, ""),
+        { world, system, EntityDamageCause: { entityAttack: "melee", magic: "magic" } });
+    const dimension = {
+        id: "end", getBlockFromRay() { return blocked; },
+        spawnParticle(id, p) { if (missing) throw Error("unloaded"); marks.push({ id, p }); },
+    };
+    function actor(id, z) {
+        const props = { "utilitycraft:fractured": fractured, "utilitycraft:technique": 0 };
+        return {
+            id, dimension, typeId: id, isValid: true, location: { x: 0, y: 70, z }, props,
+            getHeadLocation() { return this.location; },
+            getProperty: k => props[k], getDynamicProperty: k => props[k],
+            setDynamicProperty(k, v) { props[k] = v; },
+            getComponent: () => ({ currentValue: 100 }),
+            setRotation(v) { this.yaw = v.y; },
+            triggerEvent(id) {
+                events.push(id);
+                const event = bp.events[id];
+                for (const step of event.sequence ?? [event]) Object.assign(props, step.set_property);
+            },
+            applyDamage(amount, options) {
+                assert.equal(options.damagingEntity, boss);
+                assert.equal(options.cause, "magic");
+                damage.push(amount);
+                return true;
+            },
+            applyKnockback(force, y) { pushes.push([force, y]); },
+            addEffect(type, duration) { effects.push([type, duration]); },
+        };
+    }
+    const boss = actor(rp.identifier, 0), opponent = actor("minecraft:warden", range);
+    return {
+        boss, opponent, queue, marks, damage, effects, pushes, events,
+        strike(source = opponent) {
+            hit({ hurtEntity: source === boss ? opponent : boss, damageSource: { damagingEntity: source, cause: "melee" } });
+        },
+        tick(ticks) {
+            const index = queue.findIndex(task => task.ticks === ticks);
+            assert.notEqual(index, -1, "expected a callback at " + ticks);
+            queue.splice(index, 1)[0].fn();
+        },
+        wall() { blocked = true; }, unload() { missing = true; },
+    };
+}
+
+test("Special attacks warn until contact, stop melee, recover and yield to fracture", () => {
+    const ctrl = json("RP/animation_controllers/utilitycraft_rime_colossus.animation_controllers.json")
+        .animation_controllers[rp.animations.action];
+    const expected = ["idle", "walk", "rage", "rush", "slam", "crush", "fracture", "guard", "sweep", "rift"];
+    assert.deepEqual(new Set(Object.keys(ctrl.states)), new Set(expected));
+    const technique = "utilitycraft:technique";
+    assert.equal(bp.description.properties[technique].client_sync, true);
+    for (const [name, range, time] of [["guard", 2, 1.1], ["sweep", 2, 0.75], ["rift", 12, 1]]) {
+        const a = arena(range);
+        if (name === "sweep") a.boss.setDynamicProperty("utilitycraft:last_guard", true);
+        a.strike();
+        a.strike();
+        assert.deepEqual(a.events, ["utilitycraft:" + name]);
+        const event = bp.events[a.events[0]];
+        assert.deepEqual(event.remove.component_groups, ["utilitycraft:combat", "utilitycraft:frenzy"]);
+        const timer = groups[event.add.component_groups[0]]["minecraft:timer"];
+        assert.equal(timer.time, clips[rp.animations[name]].animation_length);
+        assert.ok(Object.keys(clips[rp.animations[name]].bones.chest.rotation).map(Number).includes(time));
+        assert.ok(ctrl.states.walk.transitions.some(t => t[name]?.endsWith("== " + event.set_property[technique])));
+        const particle = json("RP/particles/rime_" + name + ".particle.json")["particle_effect"];
+        assert.ok(a.marks.length && a.marks.every(m => m.id === particle.description.identifier));
+        assert.equal(particle.components["minecraft:particle_lifetime_expression"].max_lifetime, time);
+        assert.deepEqual(a.damage, []);
+        a.tick(time * 20);
+        assert.equal(a.damage.length, 1);
+        const recovery = bp.events[timer.time_down_event.event];
+        const [reset, armored, unbound] = recovery.sequence;
+        assert.ok(reset.remove.component_groups.includes(a.events[0]));
+        assert.equal(reset.set_property[technique], 0);
+        for (const [step, fractured, group] of [[armored, false, "combat"], [unbound, true, "frenzy"]]) {
+            assert.equal(step.filters.domain, "utilitycraft:fractured");
+            assert.equal(step.filters.value, fractured);
+            assert.deepEqual(step.add.component_groups, ["utilitycraft:" + group]);
+        }
+        assert.ok(bp.events["utilitycraft:fracture"].remove.component_groups.includes(a.events[0]));
+        assert.equal(bp.events["utilitycraft:fracture"].set_property[technique], 0);
+    }
+});
+
+test("Guard slows attackers, alternates with a frontal sweep and respects cooldown", () => {
+    const a = arena(3);
+    a.strike();
+    a.tick(22);
+    assert.deepEqual(a.effects, [["minecraft:slowness", 30]]);
+    a.boss.triggerEvent("utilitycraft:recover");
+    a.strike();
+    assert.equal(a.events.length, 2);
+    a.tick(120);
+    a.strike();
+    assert.equal(a.events.at(-1), "utilitycraft:sweep");
+    a.tick(15);
+    assert.equal(a.pushes.length, 1);
+    assert.ok(a.pushes[0][0].z > 0);
+    for (const dodge of [false, true]) {
+        const b = arena(3);
+        b.strike(b.boss);
+        assert.equal(b.events.length, 0);
+        b.tick(12);
+        if (dodge) b.opponent.location.z = -2;
+        b.tick(15);
+        assert.equal(b.pushes.length, dodge ? 0 : 1);
+    }
+});
+
+test("The rift locks its aim, branches after fracture and cannot stack damage", () => {
+    for (const fractured of [false, true]) {
+        for (const x of [0, 2.75, 6]) {
+            const a = arena(15, fractured);
+            a.strike();
+            assert.equal(a.marks.length, fractured ? 5 : 3);
+            assert.ok(a.queue.some(task => task.ticks === (fractured ? 80 : 120)));
+            a.opponent.location = { x, y: 70, z: 15 };
+            a.tick(20);
+            const landed = !x || (fractured && x === 2.75);
+            assert.deepEqual(a.damage, landed ? [16] : []);
+            assert.deepEqual(a.effects, landed ? [["minecraft:slowness", 50]] : []);
+        }
+    }
+});
+
+test("Dodge, cover, interruption, lost targets and missing warnings cancel a counter", () => {
+    for (const scenario of ["dodge", "cover", "break", "lost", "away", "unloaded", "too far"]) {
+        const a = arena(scenario === "too far" ? 26 : 3);
+        if (scenario === "unloaded") a.unload();
+        a.strike();
+        if (scenario === "unloaded" || scenario === "too far") {
+            assert.deepEqual(a.events, []);
+            continue;
+        }
+        if (scenario === "dodge") a.opponent.location.z = 5;
+        if (scenario === "cover") a.wall();
+        if (scenario === "break") a.boss.triggerEvent("utilitycraft:fracture");
+        if (scenario === "lost") a.boss.isValid = false;
+        if (scenario === "away") a.opponent.dimension = { id: "overworld" };
+        a.tick(22);
+        assert.deepEqual(a.damage, [], scenario);
     }
 });

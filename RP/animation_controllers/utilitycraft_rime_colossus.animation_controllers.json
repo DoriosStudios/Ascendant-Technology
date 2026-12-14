@@ -5,37 +5,229 @@
       "initial_state": "idle",
       "states": {
         "idle": {
-          "animations": ["idle"],
+          "animations": [
+            "idle"
+          ],
           "transitions": [
-            { "fracture": "query.property('utilitycraft:awakening')" },
-            { "slam": "query.is_delayed_attacking" },
-            { "walk": "query.ground_speed > 0.08" }
+            {
+              "fracture": "query.property('utilitycraft:awakening')"
+            },
+            {
+              "guard": "query.property('utilitycraft:technique') == 1"
+            },
+            {
+              "sweep": "query.property('utilitycraft:technique') == 2"
+            },
+            {
+              "rift": "query.property('utilitycraft:technique') == 3"
+            },
+            {
+              "crush": "query.property('utilitycraft:fractured') && query.is_delayed_attacking"
+            },
+            {
+              "slam": "query.is_delayed_attacking"
+            },
+            {
+              "rush": "query.property('utilitycraft:fractured') && query.ground_speed > 0.08"
+            },
+            {
+              "rage": "query.property('utilitycraft:fractured') && !(query.ground_speed > 0.08)"
+            },
+            {
+              "walk": "query.ground_speed > 0.08"
+            }
           ],
           "blend_transition": 0.12
         },
         "walk": {
-          "animations": ["walk"],
+          "animations": [
+            "walk"
+          ],
           "transitions": [
-            { "fracture": "query.property('utilitycraft:awakening')" },
-            { "slam": "query.is_delayed_attacking" },
-            { "idle": "query.ground_speed < 0.04" }
+            {
+              "fracture": "query.property('utilitycraft:awakening')"
+            },
+            {
+              "guard": "query.property('utilitycraft:technique') == 1"
+            },
+            {
+              "sweep": "query.property('utilitycraft:technique') == 2"
+            },
+            {
+              "rift": "query.property('utilitycraft:technique') == 3"
+            },
+            {
+              "crush": "query.property('utilitycraft:fractured') && query.is_delayed_attacking"
+            },
+            {
+              "slam": "query.is_delayed_attacking"
+            },
+            {
+              "rush": "query.property('utilitycraft:fractured') && query.ground_speed > 0.04"
+            },
+            {
+              "rage": "query.property('utilitycraft:fractured') && !(query.ground_speed > 0.04)"
+            },
+            {
+              "idle": "!(query.ground_speed > 0.04)"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "rage": {
+          "animations": [
+            "rage"
+          ],
+          "transitions": [
+            {
+              "fracture": "query.property('utilitycraft:awakening')"
+            },
+            {
+              "guard": "query.property('utilitycraft:technique') == 1"
+            },
+            {
+              "sweep": "query.property('utilitycraft:technique') == 2"
+            },
+            {
+              "rift": "query.property('utilitycraft:technique') == 3"
+            },
+            {
+              "crush": "query.property('utilitycraft:fractured') && query.is_delayed_attacking"
+            },
+            {
+              "slam": "query.is_delayed_attacking"
+            },
+            {
+              "rush": "query.property('utilitycraft:fractured') && query.ground_speed > 0.08"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "rush": {
+          "animations": [
+            "rush"
+          ],
+          "transitions": [
+            {
+              "fracture": "query.property('utilitycraft:awakening')"
+            },
+            {
+              "guard": "query.property('utilitycraft:technique') == 1"
+            },
+            {
+              "sweep": "query.property('utilitycraft:technique') == 2"
+            },
+            {
+              "rift": "query.property('utilitycraft:technique') == 3"
+            },
+            {
+              "crush": "query.property('utilitycraft:fractured') && query.is_delayed_attacking"
+            },
+            {
+              "slam": "query.is_delayed_attacking"
+            },
+            {
+              "rage": "query.property('utilitycraft:fractured') && !(query.ground_speed > 0.04)"
+            }
           ],
           "blend_transition": 0.12
         },
         "slam": {
-          "animations": ["slam"],
+          "animations": [
+            "slam"
+          ],
           "transitions": [
-            { "fracture": "query.property('utilitycraft:awakening')" },
-            { "walk": "!query.is_delayed_attacking && query.ground_speed > 0.08" },
-            { "idle": "!query.is_delayed_attacking || query.any_animation_finished" }
+            {
+              "fracture": "query.property('utilitycraft:awakening')"
+            },
+            {
+              "guard": "query.property('utilitycraft:technique') == 1"
+            },
+            {
+              "sweep": "query.property('utilitycraft:technique') == 2"
+            },
+            {
+              "rift": "query.property('utilitycraft:technique') == 3"
+            },
+            {
+              "idle": "!query.is_delayed_attacking || query.any_animation_finished"
+            }
+          ],
+          "blend_transition": 0.08
+        },
+        "crush": {
+          "animations": [
+            "crush"
+          ],
+          "transitions": [
+            {
+              "fracture": "query.property('utilitycraft:awakening')"
+            },
+            {
+              "guard": "query.property('utilitycraft:technique') == 1"
+            },
+            {
+              "sweep": "query.property('utilitycraft:technique') == 2"
+            },
+            {
+              "rift": "query.property('utilitycraft:technique') == 3"
+            },
+            {
+              "idle": "!query.is_delayed_attacking || query.any_animation_finished"
+            }
           ],
           "blend_transition": 0.08
         },
         "fracture": {
-          "animations": ["fracture"],
+          "animations": [
+            "fracture"
+          ],
           "transitions": [
-            { "slam": "!query.property('utilitycraft:awakening') && query.is_delayed_attacking" },
-            { "idle": "!query.property('utilitycraft:awakening')" }
+            {
+              "rage": "!query.property('utilitycraft:awakening')"
+            }
+          ],
+          "blend_transition": 0.08
+        },
+        "guard": {
+          "animations": [
+            "guard"
+          ],
+          "transitions": [
+            {
+              "fracture": "query.property('utilitycraft:awakening')"
+            },
+            {
+              "idle": "query.property('utilitycraft:technique') == 0"
+            }
+          ],
+          "blend_transition": 0.08
+        },
+        "sweep": {
+          "animations": [
+            "sweep"
+          ],
+          "transitions": [
+            {
+              "fracture": "query.property('utilitycraft:awakening')"
+            },
+            {
+              "idle": "query.property('utilitycraft:technique') == 0"
+            }
+          ],
+          "blend_transition": 0.08
+        },
+        "rift": {
+          "animations": [
+            "rift"
+          ],
+          "transitions": [
+            {
+              "fracture": "query.property('utilitycraft:awakening')"
+            },
+            {
+              "idle": "query.property('utilitycraft:technique') == 0"
+            }
           ],
           "blend_transition": 0.08
         }

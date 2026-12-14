@@ -20,7 +20,7 @@
             },
             "minecraft:max_stack_size": 1,
             "minecraft:durability": {
-                "max_durability": 495
+                "max_durability": 525
             },
             "minecraft:repairable": {
                 "repair_items": [

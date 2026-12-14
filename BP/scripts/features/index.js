@@ -10,5 +10,6 @@ import "./transportation/index.js";
 import "./drops/index.js";
 import "./overclock/index.js";
 import "./mobs/stalkerEnderman.js";
+import "./mobs/riftcallerSpawn.js";
 import "./tools/kyariumMining.js";
 import "./tools/kyariumCombat.js";

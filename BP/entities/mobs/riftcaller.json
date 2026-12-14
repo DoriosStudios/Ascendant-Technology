@@ -124,6 +124,9 @@
       }
     },
     "events": {
+      "utilitycraft:riftcaller_natural_spawn": {
+        "trigger": "minecraft:entity_spawned"
+      },
       "minecraft:entity_spawned": {
         "add": {
           "component_groups": ["utilitycraft:combat", "utilitycraft:ready"]

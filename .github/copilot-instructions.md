@@ -34,6 +34,7 @@ Where to find it:
 - GitHUb: Dorios-Studios/UtilityCraft - https://github.com/doriosstudios/utilitycraft
 ## Mob spawn eggs
 
-- Give each spawnable mob a unique, transparent 16×16 PNG in `RP/textures/items/mobs/<mob>.png`. Use a rounded vanilla-style egg silhouette, the mob's palette and a recognizable feature such as its eyes, horns or crest. Check readability at native inventory size on light and dark backgrounds.
+- Give each spawnable mob a unique, transparent 16×16 PNG in `RP/textures/items/mobs/<mob>.png`. Use a rounded, shaded vanilla-style shell with the mob's colors and strongest markings or silhouette details, such as horns, a crest, a snout or a flower. Omit eyes by default and avoid turning the egg into a miniature face. Check readability at native inventory size on light and dark backgrounds.
+- Keep the standard egg size for ordinary mobs. For exceptionally small or large mobs, scale the shell silhouette to reflect their size within the same 16×16 canvas.
 - Register `textures/items/mobs/<mob>` under the full entity identifier in `RP/textures/item_texture.json`. In the client description set `"spawn_egg": { "texture": "utilitycraft:<mob>", "texture_index": 0 }`. Keep spawn egg names localized. Leave non-spawnable helper entities without eggs.
 - Run `node --test tools/test-spawn-eggs.mjs` from the repository root when adding or changing mobs.

@@ -2,7 +2,7 @@
 
 O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Os Recifes de Nácar estão em prototipagem. Os quatro ambientes seguintes ainda são estudos conceituais. Os nomes em português são provisórios. Valores de frequência, receitas e dimensões aqui descritos são hipóteses de teste.
 
-## Dois recortes da geração atual
+## Dois recortes de referência anteriores à revisão dos Picos
 
 ![Floresta Corrompida e Picos das Almas, simulados em volumes de 96 blocos por eixo](pics/end-recortes.jpg)
 
@@ -23,9 +23,15 @@ Conferir em chunks novos se as raízes acompanham as encostas, se as clareiras a
 
 ### Picos das Almas
 
-![Ilha completa dos Picos das Almas simulada sobre o vazio](pics/soul-peaks.jpg)
+![Comparação dos Picos das Almas em planta e em corte na mesma escala](pics/soul-peaks-profiles.png)
 
-A [regra regional](../BP/feature_rules/soul_peaks_rule.json) reserva uma janela de 480 × 224 blocos nas células alternadas com a Floresta cujo centro fica a mais de 1.500 blocos da origem. A [silhueta da ilha](../BP/features/soul_peaks_gate.json) e o [perfil das encostas](../BP/features/soul_peaks_prepare.json) dependem das coordenadas. Assim, a montanha atravessa o vazio e as bordas de ilhas vanilla sem reiniciar a subida. O preenchimento com End Sand preserva blocos sólidos existentes. O mapa de alturas serve apenas para limpar plantas de coro acima do novo topo.
+Na simulação sobre o vazio em X 4224, Z 128, a ilha passou de 450 × 168 para 362 × 200 blocos. Três massas de cantos arredondados se unem e as reentrâncias variam por região. A borda começa em Y 58 e as cristas inferiores descem até Y 4 neste exemplo. O corte acompanha Z 128. Chunks já gerados conservam o relevo anterior. A recuperação manual de lacunas antigas continua usando o perfil original.
+
+A [regra regional](../BP/feature_rules/soul_peaks_rule.json) reserva uma janela de 480 × 224 blocos nas células alternadas com a Floresta cujo centro fica a mais de 1.500 blocos da origem. A [silhueta da ilha](../BP/features/soul_peaks_gate.json) e o [perfil das encostas](../BP/features/soul_peaks_prepare.json) dependem das coordenadas. Assim, a montanha atravessa o vazio e as bordas de ilhas vanilla sem reiniciar a subida. O preenchimento com End Sand preserva blocos sólidos existentes. O mapa de alturas também eleva a borda sobre terreno existente até Y 68. Pequenas manchas de End Stone podem aparecer no encontro com ilhas vanilla.
+
+#### Histórico da geração anterior
+
+![Ilha original dos Picos das Almas simulada sobre o vazio](pics/soul-peaks.jpg)
 
 ![Picos das Almas antes e depois da correção, com o relevo isolado da End Stone](pics/soul-peaks-bedrock.jpg)
 

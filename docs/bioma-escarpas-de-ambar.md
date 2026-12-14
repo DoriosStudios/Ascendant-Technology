@@ -26,7 +26,7 @@ No Bedrock Dedicated Server 1.26.70.3, o teste isolou uma ilha-mãe em Y 130 no 
 
 Pise no Sino Celeste (`utilitycraft:skybell`) ou interaja com ele e direcione o movimento para o destino. Agache-se para não ativá-lo. A flor pode ser recolhida e plantada sobre Amber Grass, Amber Shale, Banded Shale ou End Sand.
 
-O efeito de levitação XIII dura 40 ticks. A proteção de queda lenta começa junto com o impulso e dura 200 ticks, deixando 160 ticks após a subida. Uma levitação em curso impede novo lançamento. O efeito de queda lenta é renovado se o tempo restante for insuficiente. Cada formação maior possui quatro flores em posições abertas para a volta.
+O efeito de levitação XII dura 60 ticks. A proteção de queda lenta começa junto com o impulso e dura 260 ticks, deixando 200 ticks após a subida. Uma levitação em curso impede novo lançamento. O efeito de queda lenta é renovado se o tempo restante for insuficiente. Cada formação maior possui quatro flores em posições abertas para a volta.
 
 ## Minérios
 

@@ -22,14 +22,15 @@ function player() {
     };
 }
 
-test("Skybell protects both ascent and eight seconds of descent", () => {
+test("Skybell protects both ascent and ten seconds of descent", () => {
     assert.ok(block.components["minecraft:collision_box"].size[1] > 0);
     const entity = player();
     hooks.onStepOn({ entity });
     const lift = entity.getEffect("minecraft:levitation");
-    assert.deepEqual(lift, { duration: 40, amplifier: 12 });
-    assert.equal(entity.getEffect("minecraft:slow_falling").duration - lift.duration, 160);
+    assert.deepEqual(lift, { duration: 60, amplifier: 11 });
+    assert.equal(entity.getEffect("minecraft:slow_falling").duration - lift.duration, 200);
     lift.duration = 12;
+    hooks.onStepOn({ entity });
     hooks.onPlayerInteract({ player: entity });
     assert.equal(entity.getEffect("minecraft:levitation").duration, 12);
 });
@@ -41,6 +42,6 @@ test("Skybell respects sneaking, existing protection and non-player visitors", (
     assert.equal(p.getEffect("minecraft:levitation"), undefined);
     p.addEffect("minecraft:slow_falling", 400, { amplifier: 1 });
     hooks.onPlayerInteract({ player: p });
-    assert.equal(p.getEffect("minecraft:levitation").duration, 40);
+    assert.equal(p.getEffect("minecraft:levitation").duration, 60);
     assert.equal(p.getEffect("minecraft:slow_falling").duration, 400);
 });

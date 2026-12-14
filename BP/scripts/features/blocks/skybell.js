@@ -1,7 +1,7 @@
 import * as DoriosLib from "DoriosLib/index.js";
 
-const LIFT_TICKS = 2 * 20;
-const GLIDE_TICKS = 8 * 20;
+const LIFT_TICKS = 3 * 20;
+const GLIDE_TICKS = 10 * 20;
 
 function launch(player) {
     if (!player?.isValid || player.typeId !== "minecraft:player" || player.isSneaking) return;
@@ -16,7 +16,7 @@ function launch(player) {
             showParticles: false,
         });
     }
-    player.addEffect("minecraft:levitation", LIFT_TICKS, { amplifier: 12 });
+    player.addEffect("minecraft:levitation", LIFT_TICKS, { amplifier: 11 });
 }
 
 DoriosLib.registry.blockComponent("utilitycraft:skybell_launch", {

@@ -3,10 +3,7 @@
     "minecraft:client_entity": {
         "description": {
             "identifier": "utilitycraft:pitch_lizard",
-            "spawn_egg": {
-                "base_color": "#1d1729",
-                "overlay_color": "#65b3ab"
-            },
+            "spawn_egg": { "texture": "utilitycraft:pitch_lizard", "texture_index": 0 },
             "materials": {
                 "default": "entity_alphatest"
             },

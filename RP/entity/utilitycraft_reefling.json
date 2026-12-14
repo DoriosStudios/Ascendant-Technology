@@ -34,10 +34,7 @@
       "render_controllers": [
         "controller.render.utilitycraft_reefling"
       ],
-      "spawn_egg": {
-        "base_color": "#10364A",
-        "overlay_color": "#EF6580"
-      }
+      "spawn_egg": { "texture": "utilitycraft:reefling", "texture_index": 0 }
     }
   }
 }

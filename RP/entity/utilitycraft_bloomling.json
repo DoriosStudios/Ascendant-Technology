@@ -28,7 +28,7 @@
         ]
       },
       "render_controllers": ["controller.render.utilitycraft_bloomling"],
-      "spawn_egg": { "base_color": "#201D37", "overlay_color": "#F58FEE" }
+      "spawn_egg": { "texture": "utilitycraft:bloomling", "texture_index": 0 }
     }
   }
 }

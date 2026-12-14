@@ -476,6 +476,36 @@
         "utilitycraft:endersent": {
             "textures": "textures/items/mobs/endersent"
         },
+        "utilitycraft:stalker_enderman": {
+            "textures": "textures/items/mobs/stalker_enderman"
+        },
+        "utilitycraft:end_pig": {
+            "textures": "textures/items/mobs/end_pig"
+        },
+        "utilitycraft:hushling": {
+            "textures": "textures/items/mobs/hushling"
+        },
+        "utilitycraft:end_cow": {
+            "textures": "textures/items/mobs/end_cow"
+        },
+        "utilitycraft:riftcaller": {
+            "textures": "textures/items/mobs/riftcaller"
+        },
+        "utilitycraft:pitch_lizard": {
+            "textures": "textures/items/mobs/pitch_lizard"
+        },
+        "utilitycraft:soul_goat": {
+            "textures": "textures/items/mobs/soul_goat"
+        },
+        "utilitycraft:reefling": {
+            "textures": "textures/items/mobs/reefling"
+        },
+        "utilitycraft:cragling": {
+            "textures": "textures/items/mobs/cragling"
+        },
+        "utilitycraft:bloomling": {
+            "textures": "textures/items/mobs/bloomling"
+        },
         "utilitycraft_size_upgrade": {
             "textures": "textures/items/machinery/size_upgrade"
         },

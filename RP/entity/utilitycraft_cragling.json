@@ -31,10 +31,7 @@
       "render_controllers": [
         "controller.render.utilitycraft_cragling"
       ],
-      "spawn_egg": {
-        "base_color": "#222037",
-        "overlay_color": "#C874EF"
-      }
+      "spawn_egg": { "texture": "utilitycraft:cragling", "texture_index": 0 }
     }
   }
 }

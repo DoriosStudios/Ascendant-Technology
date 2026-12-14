@@ -119,6 +119,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 The **Bloomling**, **Cragling**, **Hushling**, **Reefling** and **Riftcaller** are available through Creative spawn eggs. They do not yet spawn naturally.
 
+- Each Creative spawn egg now shows a feature of its mob, from the Bloomling’s flower to the Hushling’s eye.
 - Added the **Bloomling**. Hold an Enderling Tear or Pure Enderling Tear to lure it closer and interact with it to open its flower.
 - Added the **Cragling**, a hostile creature that seeks shelter from sunlight.
 - Added **End Cows** with lilac patches and **End Pigs** with dark stripes. Cook the **Raw Void Steak** dropped by End Cows for a new food source.

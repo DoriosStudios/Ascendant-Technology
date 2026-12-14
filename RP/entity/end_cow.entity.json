@@ -29,10 +29,7 @@
             "render_controllers": [
                 "controller.render.default"
             ],
-            "spawn_egg": {
-                "base_color": "#352340",
-                "overlay_color": "#bd8ed9"
-            }
+            "spawn_egg": { "texture": "utilitycraft:end_cow", "texture_index": 0 }
         }
     }
 }

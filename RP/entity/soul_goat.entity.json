@@ -3,10 +3,7 @@
     "minecraft:client_entity": {
         "description": {
             "identifier": "utilitycraft:soul_goat",
-            "spawn_egg": {
-                "base_color": "#253d4d",
-                "overlay_color": "#aad9d6"
-            },
+            "spawn_egg": { "texture": "utilitycraft:soul_goat", "texture_index": 0 },
             "materials": {
                 "default": "entity_alphatest"
             },

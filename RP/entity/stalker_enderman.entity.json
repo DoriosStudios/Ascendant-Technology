@@ -3,10 +3,7 @@
     "minecraft:client_entity": {
         "description": {
             "identifier": "utilitycraft:stalker_enderman",
-            "spawn_egg": {
-                "base_color": "#14181a",
-                "overlay_color": "#78e94b"
-            },
+            "spawn_egg": { "texture": "utilitycraft:stalker_enderman", "texture_index": 0 },
             "materials": {
                 "default": "enderman",
                 "invisible": "enderman_invisible"

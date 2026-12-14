@@ -26,7 +26,7 @@
         ]
       },
       "render_controllers": ["controller.render.utilitycraft_hushling"],
-      "spawn_egg": { "base_color": "#231B36", "overlay_color": "#FF884C" }
+      "spawn_egg": { "texture": "utilitycraft:hushling", "texture_index": 0 }
     }
   }
 }

@@ -24,7 +24,7 @@
         "animate": ["action", "aura", { "blink": "!query.property('utilitycraft:edict') && !query.is_casting && !query.is_delayed_attacking" }]
       },
       "render_controllers": ["controller.render.utilitycraft_riftcaller"],
-      "spawn_egg": { "base_color": "#0E0D14", "overlay_color": "#C84EFD" }
+      "spawn_egg": { "texture": "utilitycraft:riftcaller", "texture_index": 0 }
     }
   }
 }

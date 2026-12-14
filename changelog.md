@@ -121,7 +121,7 @@ The **Bloomling**, **Cragling**, **Hushling**, **Reefling** and **Riftcaller** a
 
 - Added the **Bloomling**. Hold an Enderling Tear or Pure Enderling Tear to lure it closer and interact with it to open its flower.
 - Added the **Cragling**, a hostile creature that seeks shelter from sunlight.
-- Added **End Cows** and **End Pigs**. Cook the **Raw Void Steak** dropped by End Cows for a new food source.
+- Added **End Cows** with lilac patches and **End Pigs** with dark stripes. Cook the **Raw Void Steak** dropped by End Cows for a new food source.
 - Added the **Hushling**. It freezes when you look at it and moves again when you turn away.
 - Added the **Pitch Lizard**, a predator that hunts players and Soul Goats.
 - Added the **Reefling**. It seeks out water and fights back when attacked.

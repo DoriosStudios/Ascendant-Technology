@@ -1,18 +1,151 @@
-This hotfix restores access to Power Beacons that could become unresponsive immediately after placement.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DoriosStudios/Ascendant-Technology/b1c7dc6e06ba2ec99998b053d00cf18fcb2c9504/RP/minecraft_title.png" alt="UtilityCraft — Ascendant Technology" width="1000">
+</p>
 
-<!-- Release: v0.9.4c-beta. -->
-<!-- Previous release: extras/past_changelogs/changelog_v0.9.4b.md -->
+The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium**, turn a warehouse full of materials into **Singularities**, then bring them together in the **Kyarium Matrix**.
+
+<!-- Release: 1.0 draft. -->
+<!-- Previous release: extras/past_changelogs/changelog_v0.9.4d.md -->
 
 > [!NOTE]
-> If a Power Beacon placed before this update still will not open, break it and place it again.
+> This is a work in progress. These notes cover the current 1.0 development build. Recipes and balance may change before release.
+
+## HIGHLIGHTS
+
+- Generate power around the clock with seven tiers of **Decay Generator**.
+- Explore the **End** for new terrain, five new mobs and two kinds of Niobium ore.
+- Build a **Fluid Crystallizer** to grow two types of crystals at once.
+- Craft **Kyarium** in a 9×9 grid that adapts to the add-ons in your world.
+- Cross gaps with a **Laser Bridge** and choose who takes damage from either laser field.
+
+## BLOCKS
+
+### Generators
+
+- Added the **Decay Generator** in Basic, Advanced, Expert, Ultimate, Absolute, Pure and Kyarium tiers.
+    - Place a source block directly underneath the generator. It supplies power continuously and stays in place.
+    - Start with a **Block of Redstone** at 1× output. Advanced unlocks **Energized Iron** at 2× and Absolute unlocks **Aetherium** at 3×.
+    - Pure and Kyarium also accept **Uranium** at 2.5× and **Niobium** at 4×.
+
+### Machines
+
+- Added the **Fluid Crystallizer**.
+    - Turn **Liquified Aetherium** and **Dark Matter** into crystals in the same machine. You can process both liquids at once.
+    - Build a rectangular Aetherium shell around an **Energy Cell**, a **Fluid Cell** and a **Processing Module**. Fit the controller into the shell and activate it with a wrench.
+    - Choose the dimensions to fit your base. Add more cells for storage or extra modules to speed up production and reduce energy use.
+- Added the **Kyarium Matrix**.
+    - Craft your first **Kyarium Ingot**, machine components and equipment on a 9×9 grid.
+    - The Matrix needs power to craft and draws **400 DE/s** even when the crafting screen is closed.
+    - The recipe book shows which Singularities you still need for your first ingot.
+- Added the **Laser Bridge**.
+    - Place the controller level with the walking surface to project a 3×3 floor. Fully upgrading both size slots extends it to 11×11.
+    - The bridge starts with zero damage. Damage Upgrades affect entities on its surface, leaving anyone passing underneath unharmed.
+    - Keep the controller powered while crossing. The floor disappears if the controller loses power or switches off.
+- **Laser Barrier** and **Laser Bridge**.
+    - Both fields clear snow and replaceable plants while leaving solid obstacles in place.
+    - Each Damage Upgrade adds 2 damage per pulse, up to eight levels.
+    - Install a Filter Upgrade, then sneak and interact with an empty hand. Include or exclude entity types and individual players by name. The filter controls damage only.
+- **Duplicator** — Finished Singularities and Dark Matter Crystals cannot be duplicated.
+- **Overclock Tower**.
+    - Added **Niobium** and **Unstable Niobium** as fuels. Eight slots of Unstable Niobium bring a powered tower to its maximum overclock level of 100.
+    - Blocks of Titanium, Copper, Energized Iron and Niobium last nine times as long as a single ingot.
+- **Singularity Fabricator**.
+    - Combine loose materials, storage blocks and compressed blocks of the same material to make a **Singularity**.
+    - The Fabricator holds up to a billion units of one material. You can withdraw the surplus or move the machine with its contents.
+    - Increased energy storage from 1 GDE to 128 GDE. Each Singularity takes 1 TDE and 240 mB of Dark Matter at base efficiency.
+    - Speed upgrades and overclocking shorten crafting time but draw more power while the machine runs.
+
+### Automation
+
+- Added the **Distribution Pad**.
+    - Sneak on the pad to deposit matching stacks into nearby storage. It searches up to 15 blocks horizontally and 5 vertically.
+    - Your hotbar, locked items, non-stackable items and items kept on death stay with you.
+    - Supports chests, trapped chests, barrels, shulker boxes and compatible **Better Containers** storage, including drawers.
+
+### Storage
+
+- Added **Aetherium Casings**, plated blocks, bricks, hazard blocks, tempered and reinforced glass, vent panels and ports for energy, fluids and items.
+- Added **Niobium Blocks** and **Raw Niobium Blocks** for compact storage.
+- Added the **Resonant Casing** and recipes to recover it from older tiered casings.
+
+## ITEMS
+
+### Materials
+
+- Added **Dark Matter Crystals**. Compress 1,024 crystals to make one **Dark Matter Crystal Singularity**.
+- Added **Divine Rod Blanks** and **Divine Rods** for Kyarium equipment.
+- Added **Energy Cores**, **Thermal Regulators** and **Containment Cells** in six tiers from Basic through Pure.
+- Added **Niobium** in raw, powdered, unstable, conditioned, refined and incandescent forms.
+- Added 46 **Singularities**, including Cobblestone, Deepslate and Wood. Both regular and cobbled Deepslate count. Wood accepts logs, wood blocks, Nether stems, hyphae, bamboo blocks and their stripped variants.
+
+### Armor
+
+- Added a complete **Kyarium Armor** set with custom models for all four pieces.
+- **Aetherium Armor** and **Titanium Armor** now have more durable leggings and boots. Both helmets wear out sooner.
+
+| Armor | Helmet | Chestplate | Leggings | Boots |
+| --- | ---: | ---: | ---: | ---: |
+| **Aetherium** | 1,276 → 1,034 | 1,387 → 1,504 | 1,316 → 1,410 | 1,125 → 1,222 |
+| **Titanium** | 429 → 385 | 561 → 560 | 495 → 525 | 363 → 455 |
+
+### Tools
+
+- Added **Kyarium Tools**.
+    - The **Axe** fells trees and strips connected logs. The **Pickaxe** follows ore veins. Both can reach up to 48 blocks per use.
+    - The **Shovel** digs a wide area, the **Hammer** processes eligible blocks as it mines and the **Hoe** tills a 5×5 area, doubles eligible harvests and pulls struck targets closer.
+    - The **Paxel** and **AIOT** combine several gathering abilities. The AIOT can also till soil.
+    - The **Sword** sweeps nearby targets, applies Blessing to undead enemies and gains reach against mobs with Sharpness.
+- Updated mining compatibility for **Titanium** and **Aetherium** pickaxes, hammers, paxels and AIOTs. The Aetherium versions can harvest Niobium.
+
+## WORLD GENERATION
+
+- Added **Corrupted End Plains** with patches of Corrupted Grass, shrubs and trees over End sand.
+- Added **End Niobium Ore** and **Dense End Niobium Ore** in the outer End.
+- Added **Soul Peaks** with raised summits, Dark Matter rivers, Soul Riverbanks, Soul Grass, Soul Tufts and twisted deadwood trees.
+- Increased the **Aetherium Ore** placement chance from 1 in 48 to 1 in 36 across all three Overworld height bands.
+
+## MOBS
+
+- Added **End Cows** and **End Pigs**. Cook the **Raw Void Steak** dropped by End Cows for a new food source.
+- Added the **Pitch Lizard**, a predator that hunts players and Soul Goats.
+- Added the **Soul Goat**. Use wheat to lure and breed it.
+- Added the **Stalker Enderman**. It closes the distance when you look away. Hold its gaze to make it vanish before it gets close enough to attack.
+
+## FLUIDS
+
+- Added rivers of **Liquid Dark Matter** to the End. Wading through them slows you down.
+
+## RECIPES
+
+### Niobium
+
+- Mine **Raw Niobium** or sieve Crushed End Stone with an Aetherium Mesh for a rare alternative source.
+- Press nine raw pieces into a block. A **Crusher** can turn that block into 18 **Raw Niobium Dust**.
+- Charge raw pieces or dust in the **Energizer** to make **Unstable Niobium**.
+- Weave each piece with 1,000 mB of Liquified Aetherium in the **Catalyst Weaver**. Finish the **Conditioned Niobium** in a **Stabilizer** with 1,600 mB of Cryofluid.
+
+### Fluid Crystallizer
+
+- Grow one **Aetherium Crystal** from 100 mB of Liquified Aetherium for 16 kDE in 4 seconds at base speed.
+- Grow one **Dark Matter Crystal** from 4,000 mB of Dark Matter for 160 kDE in 10 seconds at base speed.
+
+### Kyarium Matrix
+
+- For the first **Kyarium Ingot**, place one of each required Singularity anywhere in the grid. The required Singularities depend on which add-ons you play with.
+- For example, the **Uranium Singularity** only appears in the recipe if your world supports obtaining Uranium through sieving.
+- Use shaped recipes for **Incandescent Niobium**, Divine Rods, Resonant Casings, tiered components and Kyarium equipment.
+
+## UI/UX
+
+- **Arcane Enchanter** — Added input hints for lapis lazuli, enchantability modules and curse protection modules.
+- **Fluid gauges** — Updated all fill levels for Cryofluid, Dark Matter and Liquified Aetherium.
+- **Laser controls** — Moved the five upgrade slots to a side panel beside the inventory.
+- **Recipe books** — Added 3D previews of vanilla and custom blocks with the updated UtilityCraft resource pack.
+- **Residue Processor** — Updated its active and idle textures, grouped possible drops below each recipe input and arranged the four output slots in a 2×2 grid.
 
 ## BUG FIXES
 
-- Fixed **Power Beacons** sometimes losing their inventory access immediately after placement.
+- Fixed several effects disappearing when you rejoin a world or return to an area. This includes **Marked**, **Blessing**, **Curse**, **Berserk**, **Adaptive Resilience** and **Soul Collector**.
+- Fixed laser controls opening menus while the player holds an item.
 
 Contributors: @Kauziin
-
-## Unreleased
-
-- Recipe books show 3D previews for vanilla and custom blocks when loaded with the updated UtilityCraft resource pack.
-- The Residue Processor groups drops below the recipe input and packs its output slots into a 2×2 grid.

@@ -9,7 +9,9 @@
             "utilitycraft:amber_cliffs_terraces_gate",
             "utilitycraft:amber_cliffs_grove_gate",
             "utilitycraft:amber_cliffs_spires_gate",
-            "utilitycraft:amber_cliffs_steps_gate"
+            "utilitycraft:amber_cliffs_steps_gate",
+            "utilitycraft:amber_cliffs_mother_gate",
+            "utilitycraft:amber_cliffs_platform_gate"
         ],
         "early_out": "none"
     }

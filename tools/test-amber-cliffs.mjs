@@ -38,6 +38,8 @@ const gates = group.features.map(id => {
 const setup = expression(rule.distribution.y);
 const inside = expression(layout.distribution.iterations);
 const choose = expression(layout.distribution.y);
+const shiftX = expression(clearance.distribution.x);
+const shiftZ = expression(clearance.distribution.z);
 const clear = expression(clearance.distribution.iterations);
 
 function sample(x, z, height = () => 0) {
@@ -48,7 +50,12 @@ function sample(x, z, height = () => 0) {
     if (!clear(v, height)) return;
     const selected = gates.filter(g => g.active(v));
     assert.equal(selected.length, 1);
-    return { x, y, z, type: selected[0].name };
+    const type = selected[0].name;
+    const radius = type.endsWith("_mother") ? 23 : type.endsWith("_platform") ? 6 : 15;
+    const dx = shiftX(v), dz = shiftZ(v);
+    assert.equal(dx, 15 - radius);
+    assert.equal(dz, dx);
+    return { x: x + dx, y, z: z + dz, type, radius, originX: x, originZ: z };
 }
 
 function region(col, row) {
@@ -62,7 +69,8 @@ function region(col, row) {
     return slots;
 }
 
-test("End regions occupy the plains-side margin on both sides of zero", () => {
+test("Amber routes span both heights and stay inside the plains-side margin", () => {
+    const counts = new Set();
     assert.equal(rule.conditions["minecraft:biome_filter"][0].value, "the_end");
     for (let c = -5; c <= 5; c++) for (let r = -12; r <= 12; r++) {
         const slots = region(c, r);
@@ -70,33 +78,48 @@ test("End regions occupy the plains-side margin on both sides of zero", () => {
             assert.equal(slots.length, 0);
             continue;
         }
-        assert.equal(slots.length, 9);
-        assert.equal(slots.filter(p => p.type === "amber_cliffs_arch").length, 1);
-        assert.equal(new Set(slots.map(p => p.type)).size, 5);
+        assert.equal(slots.length, 17);
+        const mothers = slots.filter(p => p.radius === 23);
+        counts.add(mothers.length);
+        assert.equal(slots.filter(p => p.radius === 6).length, 9);
+        assert.equal(new Set(slots.map(p => p.type)).size, 7);
+        const levels = slots.map(p => p.y + (p.radius === 23 ? 16 : p.radius === 6 ? 7 : 10));
+        assert.equal(Math.max(...levels) - Math.min(...levels), 48);
+        const side = (c + r) % 2 === 0 ? 1 : -1;
         for (const p of slots) {
-            assert.ok(p.y >= 43 && p.y <= 55);
-            const side = (c + r) % 2 === 0 ? 1 : -1;
-            for (const x of [p.x, p.x + 30]) {
+            assert.ok(p.y >= 35 && p.y <= 89);
+            if (p.radius === 23) assert.equal((p.originX + 16 - c * 768) * side, 48);
+            for (const x of [p.x, p.x + 2 * p.radius]) {
                 const distance = side * (x - c * 768);
                 assert.ok(distance >= 0 && distance < 104);
-                for (const z of [p.z, p.z + 30]) assert.ok(Math.hypot(x, z) > 1400);
+                for (const z of [p.z, p.z + 2 * p.radius]) {
+                    assert.ok(Math.hypot(x, z) > 1400);
+                    assert.equal(Math.floor(z / 256), r);
+                }
             }
-            assert.equal(Math.floor(p.z / 256), r);
-            assert.equal(Math.floor((p.z + 30) / 256), r);
-            assert.ok(slots.some(q => p !== q && Math.hypot(p.x-q.x, p.z-q.z) <= 36));
             for (const q of slots) if (p !== q) {
-                assert.ok(Math.max(Math.abs(p.x-q.x), Math.abs(p.z-q.z)) >= 32);
+                const gap = Math.max(Math.abs(p.originX - q.originX), Math.abs(p.originZ - q.originZ));
+                assert.ok(gap > p.radius + q.radius);
             }
         }
+        // Check connected candidate routes, not player physics.
+        const reached = new Set([slots[0]]);
+        for (const p of reached) for (const q of slots) {
+            const distance = Math.hypot(p.originX - q.originX, p.originZ - q.originZ);
+            if (distance <= 36 && Math.abs(p.y - q.y) <= 18) reached.add(q);
+        }
+        assert.equal(reached.size, slots.length);
     }
+    assert.deepEqual(counts, new Set([1, 2]));
 });
 
-test("An occupied probe skips only its own formation, regardless of chunk order", () => {
+test("Each footprint rejects occupied probes independently of chunk order", () => {
     const slots = region(-3, 2);
     for (const p of slots) {
-        for (const dx of [0, 15, 30]) for (const dz of [0, 15, 30]) {
+        const offsets = [0, p.radius, 2 * p.radius];
+        for (const dx of offsets) for (const dz of offsets) {
             const height = (x, z) => x === p.x + dx && z === p.z + dz ? 64 : 0;
-            const result = [...slots].reverse().map(q => sample(q.x, q.z, height)).filter(Boolean);
+            const result = [...slots].reverse().map(q => sample(q.originX, q.originZ, height)).filter(Boolean);
             assert.deepEqual(result.reverse(), slots.filter(q => q !== p));
         }
     }

@@ -113,7 +113,8 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ## WORLD GENERATION
 
-- Added **Amber Cliffs** to the outer End. Look for clusters of up to nine formations, including arches, terraces, groves, spires and stepping stones.
+- Added **Amber Cliffs** to the outer End. Look for one or two large central islands and nine smaller launch platforms among up to 17 formations.
+- Step on a **Skybell** or interact with it for two seconds of Levitation XIII followed by eight seconds of Slow Falling. Sneak to avoid launching.
 - Added **Corrupted End Plains** with patches of Corrupted Grass, shrubs and trees over End sand.
 - Updated Corrupted Grass, corrupted tree bark and leaves, Soul Grass and Soul Tufts. Both grass blocks blend into End Sand.
 - Added **End Niobium Ore** and **Dense End Niobium Ore** in the outer End.

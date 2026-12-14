@@ -226,7 +226,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 |---|---|---|---|
 | **Corrupted End Plains** | 🟢 Implemented | Violet groves, Corrupted Grass and End sand clearings | Corrupted Fiber for grapples and filters |
 | **Soul Peaks** | 🟢 Implemented | Teal summits, deadwood, rivers and dense Niobium | Collect Liquid Dark Matter for industry |
-| **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Ochre terraces, arches, Emberwood, Sunbells and exposed shale | Sunamber optics |
+| **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
 | **Nacre Reefs** | ⚪ Proposed | Pearl and coral basins, shallow water channels and colonies | End Nacre for the Cryo Reservoir |
 | **Aetherium Fields** | ⚪ Proposed | Cyan clusters, shallow caves and geodes | Aetherium Budding Matrix for shard cultivation |
 | **Obsidian Barrens** | ⚪ Proposed | Black pillars and red fissures | Vitrified Slag for refractory structures |

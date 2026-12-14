@@ -108,7 +108,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ## WORLD GENERATION
 
-- Added **Amber Cliffs** to the outer End. Look for terraces and stone arches covered in Amber Grass and Amber Tufts.
+- Added **Amber Cliffs** to the outer End. Look for clusters of up to nine formations, including arches, terraces, groves, spires and stepping stones.
 - Added **Corrupted End Plains** with patches of Corrupted Grass, shrubs and trees over End sand.
 - Added **End Niobium Ore** and **Dense End Niobium Ore** in the outer End.
 - Added **Soul Peaks** with raised summits, Dark Matter rivers, Soul Riverbanks, Soul Grass, Soul Tufts and twisted deadwood trees.

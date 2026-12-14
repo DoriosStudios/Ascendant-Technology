@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:amber_cliffs_steps_gate"
+        },
+        "places_feature": "utilitycraft:amber_cliffs_steps",
+        "distribution": {
+            "iterations": "v.at_ac_kind == 5 ? 1 : 0",
+            "coordinate_eval_order": "xyz",
+            "x": 0,
+            "y": 0,
+            "z": 0
+        }
+    }
+}

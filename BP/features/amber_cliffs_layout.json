@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:amber_cliffs_layout"
+        },
+        "places_feature": "utilitycraft:amber_cliffs_clearance",
+        "distribution": {
+            "iterations": "v.at_ac_inside ? 1 : 0",
+            "coordinate_eval_order": "xyz",
+            "x": 0,
+            "y": "v.at_ac_seed = math.abs(13 * v.at_ac_col + 7 * v.at_ac_row + 5); v.at_ac_flip = math.mod(v.at_ac_seed, 4) < 2 ? 1 : -1; v.at_ac_u = (v.at_ac_x - 48) / 32; v.at_ac_v = (v.at_ac_z / 16 - math.mod(v.at_ac_seed, 3) + 1) * v.at_ac_flip; v.at_ac_core = math.abs(v.at_ac_v); v.at_ac_side = v.at_ac_u * v.at_ac_v; v.at_ac_middle = v.at_ac_core == 0 ? 1 : 0; v.at_ac_middle = v.at_ac_core == 2 ? (v.at_ac_v > 0 ? 2 : 3) : v.at_ac_middle; v.at_ac_middle = v.at_ac_core == 4 ? 5 : v.at_ac_middle; v.at_ac_edge = v.at_ac_side == 3 ? 4 : 0; v.at_ac_edge = v.at_ac_side == -1 ? (v.at_ac_u > 0 ? 3 : 2) : v.at_ac_edge; v.at_ac_kind = v.at_ac_u == 0 ? v.at_ac_middle : v.at_ac_edge; return 49 + math.mod(v.at_ac_seed, 5) - v.at_ac_core + 2 * v.at_ac_u;",
+            "z": 0
+        }
+    }
+}

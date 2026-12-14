@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:amber_cliffs_formations"
+        },
+        "features": [
+            "utilitycraft:amber_cliffs_arch_gate",
+            "utilitycraft:amber_cliffs_terraces_gate",
+            "utilitycraft:amber_cliffs_grove_gate",
+            "utilitycraft:amber_cliffs_spires_gate",
+            "utilitycraft:amber_cliffs_steps_gate"
+        ],
+        "early_out": "none"
+    }
+}

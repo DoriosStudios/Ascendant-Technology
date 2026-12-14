@@ -1,0 +1,20 @@
+{
+    "format_version": "1.26.30",
+    "minecraft:structure_template_feature": {
+        "description": {
+            "identifier": "utilitycraft:amber_cliffs_spires"
+        },
+        "structure_name": "utilitycraft:amber_cliffs_spires",
+        "adjustment_radius": 0,
+        "facing_direction": "random",
+        "rotate_around_center": true,
+        "constraints": {
+            "block_intersection": {
+                "block_allowlist": [
+                    "minecraft:air"
+                ],
+                "only_check_intersection_for_motion_blocking_blocks": false
+            }
+        }
+    }
+}

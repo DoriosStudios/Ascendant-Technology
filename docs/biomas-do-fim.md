@@ -23,7 +23,11 @@ Conferir em chunks novos se as raízes acompanham as encostas, se as clareiras a
 
 ### Picos das Almas
 
-![Relevo atual dos Picos das Almas em duas vistas](pics/soul-peaks-diamonds.jpg)
+![Transição das encostas para os espinhos antes e depois](pics/soul-peaks-slope.jpg)
+
+A base afina gradualmente nos 27 blocos mais próximos da borda. No interior, o perfil original dos espinhos continua intacto. A comparação usa a mesma seed e posição da captura abaixo.
+
+![Relevo anterior dos Picos das Almas em duas vistas](pics/soul-peaks-diamonds.jpg)
 
 Três losangos de tamanhos e posições variáveis formam a ilha. A subida é mais acentuada nos primeiros 14 blocos de distância da borda e perde inclinação no interior. Na parte inferior, os espinhos descem até Y 2. A imagem usa blocos extraídos do Bedrock Dedicated Server 1.26.70.3 na seed 87013. O recorte isola o maciço do terreno ao redor, com iluminação e textura de End Stone aproximadas. A varredura encontrou terreno nas 44.511 colunas previstas.
 

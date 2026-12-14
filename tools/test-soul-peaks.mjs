@@ -41,7 +41,7 @@ test("Soul Peaks route every column to one surface and keep liquid below solid i
             if (!inside(v)) continue;
             profile(v);
             assert.ok(v.at_sp_target >= 58 && v.at_sp_target <= 130);
-            assert.ok(v.at_sp_target - v.at_sp_base >= 7);
+            assert.ok(v.at_sp_target - v.at_sp_base >= 3);
             assert.ok(mantle(v) <= 4);
             assert.equal(gates.filter(gate => gate(v)).length, 1);
             if (v.at_sp_ice) {
@@ -129,12 +129,14 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
             assert.ok(chunk.at_sp_active);
             profile(v);
             const { at_sp_base: base, at_sp_target: y } = v;
-            assert.ok(base + 1 <= 43);
+            if (v.at_sp_shore >= 27) assert.ok(base + 1 <= 43);
+            if (v.at_sp_shore < 1) assert.ok(y - base <= 10);
             if (base + 1 < 10) tips++;
             const raised = { ...v };
             profile(raised, x < 0 ? 68 : 0);
             assert.equal(raised.at_sp_target, x < 0 ? Math.max(68, y) : y);
-            assert.equal(raised.at_sp_base, base);
+            if (v.at_sp_shore >= 27) assert.equal(raised.at_sp_base, base);
+            assert.ok(raised.at_sp_base >= base && raised.at_sp_base <= raised.at_sp_target - 3);
             assert.ok(base > 0 && base < y);
             v.worldy = start(v);
             const steps = raise(v);

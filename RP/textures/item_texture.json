@@ -8,6 +8,51 @@
         "utilitycraft_void_steak": {
             "textures": "textures/items/food/void_steak"
         },
+        "utilitycraft_advanced_thermal_regulator": {
+            "textures": "textures/items/machinery/advanced_thermal_regulator"
+        },
+        "utilitycraft_expert_thermal_regulator": {
+            "textures": "textures/items/machinery/expert_thermal_regulator"
+        },
+        "utilitycraft_ultimate_thermal_regulator": {
+            "textures": "textures/items/machinery/ultimate_thermal_regulator"
+        },
+        "utilitycraft_absolute_thermal_regulator": {
+            "textures": "textures/items/machinery/absolute_thermal_regulator"
+        },
+        "utilitycraft_pure_thermal_regulator": {
+            "textures": "textures/items/machinery/pure_thermal_regulator"
+        },
+        "utilitycraft_advanced_energy_core": {
+            "textures": "textures/items/machinery/advanced_energy_core"
+        },
+        "utilitycraft_expert_energy_core": {
+            "textures": "textures/items/machinery/expert_energy_core"
+        },
+        "utilitycraft_ultimate_energy_core": {
+            "textures": "textures/items/machinery/ultimate_energy_core"
+        },
+        "utilitycraft_absolute_energy_core": {
+            "textures": "textures/items/machinery/absolute_energy_core"
+        },
+        "utilitycraft_pure_energy_core": {
+            "textures": "textures/items/machinery/pure_energy_core"
+        },
+        "utilitycraft_advanced_containment_matrix": {
+            "textures": "textures/items/machinery/advanced_containment_matrix"
+        },
+        "utilitycraft_expert_containment_matrix": {
+            "textures": "textures/items/machinery/expert_containment_matrix"
+        },
+        "utilitycraft_ultimate_containment_matrix": {
+            "textures": "textures/items/machinery/ultimate_containment_matrix"
+        },
+        "utilitycraft_absolute_containment_matrix": {
+            "textures": "textures/items/machinery/absolute_containment_matrix"
+        },
+        "utilitycraft_pure_containment_matrix": {
+            "textures": "textures/items/machinery/pure_containment_matrix"
+        },
         "utilitycraft_raw_niobium_dust": {
             "textures": "textures/items/ores/raw_niobium_dust"
         },
@@ -25,6 +70,15 @@
         },
         "utilitycraft_niobium": {
             "textures": "textures/items/ores/niobium_ingot"
+        },
+        "utilitycraft_thermal_regulator": {
+            "textures": "textures/items/machinery/thermal_regulator"
+        },
+        "utilitycraft_energy_core": {
+            "textures": "textures/items/machinery/energy_core"
+        },
+        "utilitycraft_containment_matrix": {
+            "textures": "textures/items/machinery/containment_matrix"
         },
         "utilitycraft_contaminated_hide": {
             "textures": "textures/items/misc/contaminated_hide"

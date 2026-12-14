@@ -1169,6 +1169,32 @@
                     },
                     {
                         "group_identifier": {
+                            "icon": "utilitycraft:energy_core",
+                            "name": "at:itemGroup.name.matrix_components"
+                        },
+                        "items": [
+                            "utilitycraft:thermal_regulator",
+                            "utilitycraft:advanced_thermal_regulator",
+                            "utilitycraft:expert_thermal_regulator",
+                            "utilitycraft:ultimate_thermal_regulator",
+                            "utilitycraft:absolute_thermal_regulator",
+                            "utilitycraft:pure_thermal_regulator",
+                            "utilitycraft:energy_core",
+                            "utilitycraft:advanced_energy_core",
+                            "utilitycraft:expert_energy_core",
+                            "utilitycraft:ultimate_energy_core",
+                            "utilitycraft:absolute_energy_core",
+                            "utilitycraft:pure_energy_core",
+                            "utilitycraft:containment_matrix",
+                            "utilitycraft:advanced_containment_matrix",
+                            "utilitycraft:expert_containment_matrix",
+                            "utilitycraft:ultimate_containment_matrix",
+                            "utilitycraft:absolute_containment_matrix",
+                            "utilitycraft:pure_containment_matrix"
+                        ]
+                    },
+                    {
+                        "group_identifier": {
                             "icon": "utilitycraft:enchantability_module_5",
                             "name": "at:itemGroup.name.modules"
                         },

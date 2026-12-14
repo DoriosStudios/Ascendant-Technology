@@ -96,7 +96,7 @@ test("Both skins, the rig and each action controller state resolve", () => {
 test("The echo warns only after fracture, misses dodges and stops on death or dimension changes", () => {
     let hit;
     const system = { runTimeout(fn, ticks) {
-        if (ticks === 12) return; // The combo follow-up has a separate test.
+        if (ticks === 12 || ticks === 14) return; // The combo follow-up has a separate test.
         system.fire = fn;
         system.ticks = ticks;
     } };
@@ -137,7 +137,7 @@ test("The echo warns only after fracture, misses dodges and stops on death or di
         if (scenario === "unloaded") target.isValid = false;
         if (scenario === "changed") target.dimension = { id: "nether" };
         system.fire();
-        assert.equal(damage, scenario === "inside" ? 10 : 0, scenario);
+        assert.equal(damage, scenario === "inside" ? 12 : 0, scenario);
     }
 });
 
@@ -265,7 +265,7 @@ test("The rift locks its aim, branches after fracture and cannot stack damage", 
             a.opponent.location = { x, y: 70, z: 15 };
             a.tick(20);
             const landed = !x || (fractured && x === 2.75);
-            assert.deepEqual(a.damage, landed ? [16] : []);
+            assert.deepEqual(a.damage, landed ? [fractured ? 19 : 16] : []);
             assert.deepEqual(a.effects, landed ? [["minecraft:slowness", 50]] : []);
         }
     }
@@ -287,5 +287,21 @@ test("Dodge, cover, interruption, lost targets and missing warnings cancel a cou
         if (scenario === "away") a.opponent.dimension = { id: "overworld" };
         a.tick(22);
         assert.deepEqual(a.damage, [], scenario);
+    }
+});
+
+test("Fury opens the arms before changing skins and reduces incoming damage after recovery", () => {
+    const fracture = clips[rp.animations.fracture];
+    assert.ok(fracture.bones.left_arm.rotation["0.6"] && fracture.bones.left_arm.rotation["0.77"]);
+    assert.deepEqual(fracture.timeline["0.7"], ["variable.rime_open = 1;"]);
+    const renderer = json("RP/render_controllers/utilitycraft_rime_colossus.render_controllers.json");
+    const [texture] = renderer.render_controllers[rp.render_controllers[0]].textures;
+    assert.match(texture, /fractured'\) && \(!query.property\('utilitycraft:awakening'\) \|\| variable.rime_open\)/);
+    const rage = groups["utilitycraft:unbound"];
+    assert.equal(rage["minecraft:attack"].damage, 54);
+    const defense = rage["minecraft:damage_sensor"].triggers;
+    for (const [i, t] of defense.entries()) {
+        assert.equal(t.cause, "all");
+        assert.ok(t.damage_multiplier < bp.components["minecraft:damage_sensor"].triggers[i].damage_multiplier);
     }
 });

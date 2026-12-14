@@ -38,7 +38,7 @@ function echo(source, victim) {
     if (!warn(dimension, "echo", [center])) return;
     system.runTimeout(() => {
         if (alive(source, dimension) && alive(victim, dimension) && inDisc(victim.location, center, ECHO_RADIUS)) {
-            victim.applyDamage(10, { cause: EntityDamageCause.magic, damagingEntity: source });
+            victim.applyDamage(12, { cause: EntityDamageCause.magic, damagingEntity: source });
         }
     }, 18);
 }
@@ -109,7 +109,7 @@ function counter(source, target, followUp) {
         warn(dimension, "burst", move === RIFT ? zone.marks : [origin]);
         // Only the opponent who provoked the response can be hit.
         if (!alive(target, dimension) || !zone.contains(target.location) || !visible(source, target)) return;
-        if (!target.applyDamage(move.damage, { cause: EntityDamageCause.magic, damagingEntity: source }) ||
+        if (!target.applyDamage(fractured ? Math.round(move.damage * 1.2) : move.damage, { cause: EntityDamageCause.magic, damagingEntity: source }) ||
             !alive(target, dimension)) return;
         if (move === SWEEP) target.applyKnockback({ x: -Math.sin(yaw) * 1.25, z: Math.cos(yaw) * 1.25 }, 0.32);
         else target.addEffect("minecraft:slowness", move === RIFT ? 50 : 30, { amplifier: 1 });
@@ -123,6 +123,6 @@ world.afterEvents.entityHurt.subscribe(({ damageSource, hurtEntity: victim }) =>
     if (source.typeId !== COLOSSUS || damageSource.cause !== EntityDamageCause.entityAttack ||
         !alive(victim, source.dimension)) return;
     if (source.getProperty(FRACTURED)) echo(source, victim);
-    // Give both native attacks time to recover before chaining a sweep.
-    if (!cooling.has(source.id)) system.runTimeout(() => counter(source, victim, true), 12);
+    // Leave eleven ticks between the echo and sweep to clear damage immunity.
+    if (!cooling.has(source.id)) system.runTimeout(() => counter(source, victim, true), source.getProperty(FRACTURED) ? 14 : 12);
 });

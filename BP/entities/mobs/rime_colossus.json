@@ -122,7 +122,21 @@
       },
       "utilitycraft:unbound": {
         "minecraft:movement": { "value": 0.31 },
-        "minecraft:attack": { "damage": 46 }
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "cause": "all",
+              "on_damage": { "filters": { "test": "int_property", "domain": "utilitycraft:technique", "value": 1 } },
+              "damage_multiplier": 0.2
+            },
+            {
+              "cause": "all",
+              "on_damage": { "filters": { "test": "int_property", "domain": "utilitycraft:technique", "operator": "!=", "value": 1 } },
+              "damage_multiplier": 0.55
+            }
+          ]
+        },
+        "minecraft:attack": { "damage": 54 }
       }
     },
     "events": {

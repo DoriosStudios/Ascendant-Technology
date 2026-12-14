@@ -27,6 +27,7 @@
         "crush": "animation.utilitycraft_rime_colossus.crush"
       },
       "scripts": {
+        "initialize": ["variable.rime_open = 0;"],
         "animate": [
           "action"
         ]

@@ -4,7 +4,7 @@
     "controller.render.utilitycraft_rime_colossus": {
       "geometry": "Geometry.default",
       "materials": [{ "*": "Material.default" }],
-      "textures": ["query.property('utilitycraft:fractured') ? Texture.fractured : Texture.default"]
+      "textures": ["query.property('utilitycraft:fractured') && (!query.property('utilitycraft:awakening') || variable.rime_open) ? Texture.fractured : Texture.default"]
     }
   }
 }

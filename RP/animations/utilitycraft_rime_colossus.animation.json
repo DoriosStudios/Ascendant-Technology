@@ -4064,6 +4064,7 @@
     },
     "animation.utilitycraft_rime_colossus.fracture": {
       "animation_length": 1.45,
+      "timeline": { "0.7": ["variable.rime_open = 1;"] },
       "bones": {
         "chest": {
           "rotation": {

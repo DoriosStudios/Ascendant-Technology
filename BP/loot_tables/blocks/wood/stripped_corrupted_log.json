@@ -1,0 +1,10 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {"type": "item", "name": "utilitycraft:stripped_corrupted_log", "weight": 1}
+            ]
+        }
+    ]
+}

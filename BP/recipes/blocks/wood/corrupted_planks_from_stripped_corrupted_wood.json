@@ -1,0 +1,14 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shapeless": {
+        "description": {"identifier": "utilitycraft:corrupted_planks_from_stripped_corrupted_wood"},
+        "tags": ["crafting_table"],
+        "ingredients": [
+            {"item": "utilitycraft:stripped_corrupted_wood"}
+        ],
+        "unlock": [
+            {"item": "utilitycraft:stripped_corrupted_wood"}
+        ],
+        "result": {"item": "utilitycraft:corrupted_planks", "count": 4}
+    }
+}

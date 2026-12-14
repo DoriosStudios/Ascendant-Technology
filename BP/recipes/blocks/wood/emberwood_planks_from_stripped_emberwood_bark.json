@@ -1,0 +1,14 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shapeless": {
+        "description": {"identifier": "utilitycraft:emberwood_planks_from_stripped_emberwood_bark"},
+        "tags": ["crafting_table"],
+        "ingredients": [
+            {"item": "utilitycraft:stripped_emberwood_bark"}
+        ],
+        "unlock": [
+            {"item": "utilitycraft:stripped_emberwood_bark"}
+        ],
+        "result": {"item": "utilitycraft:emberwood_planks", "count": 4}
+    }
+}

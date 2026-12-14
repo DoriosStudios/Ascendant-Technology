@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shaped": {
+        "description": {"identifier": "utilitycraft:soul_deadwood_bark"},
+        "tags": ["crafting_table"],
+        "pattern": ["##", "##"],
+        "key": {
+            "#": {"item": "utilitycraft:soul_deadwood"}
+        },
+        "unlock": [
+            {"item": "utilitycraft:soul_deadwood"}
+        ],
+        "result": {"item": "utilitycraft:soul_deadwood_bark", "count": 3}
+    }
+}

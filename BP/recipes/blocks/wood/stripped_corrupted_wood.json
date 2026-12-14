@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shaped": {
+        "description": {"identifier": "utilitycraft:stripped_corrupted_wood"},
+        "tags": ["crafting_table"],
+        "pattern": ["##", "##"],
+        "key": {
+            "#": {"item": "utilitycraft:stripped_corrupted_log"}
+        },
+        "unlock": [
+            {"item": "utilitycraft:stripped_corrupted_log"}
+        ],
+        "result": {"item": "utilitycraft:stripped_corrupted_wood", "count": 3}
+    }
+}

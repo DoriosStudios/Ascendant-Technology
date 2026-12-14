@@ -1,0 +1,89 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:emberwood_stairs",
+            "menu_category": {"category": "construction"},
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": ["minecraft:vertical_half"]
+                },
+                "minecraft:placement_direction": {
+                    "enabled_states": ["minecraft:cardinal_direction"]
+                }
+            }
+        },
+        "components": {
+            "minecraft:destructible_by_mining": {"seconds_to_destroy": 2},
+            "minecraft:destructible_by_explosion": {"explosion_resistance": 3},
+            "minecraft:loot": "loot_tables/blocks/wood/emberwood_stairs.json",
+            "minecraft:geometry": "geometry.utilitycraft_end_stairs",
+            "minecraft:material_instances": {
+                "*": {"texture": "utilitycraft_emberwood_planks", "render_method": "opaque"}
+            },
+            "tag:minecraft:is_axe_item_destructible": {},
+            "tag:wood": {},
+            "minecraft:light_dampening": 0,
+            "minecraft:collision_box": [
+                {
+                    "min": [0, 0, 0],
+                    "max": [16, 8, 16]
+                },
+                {
+                    "min": [0, 8, 0],
+                    "max": [16, 16, 8]
+                }
+            ]
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 180, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, -90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:vertical_half') == 'top'",
+                "components": {
+                    "minecraft:geometry": "geometry.utilitycraft_end_stairs_top",
+                    "minecraft:collision_box": [
+                        {
+                            "min": [0, 8, 0],
+                            "max": [16, 16, 16]
+                        },
+                        {
+                            "min": [0, 0, 0],
+                            "max": [16, 8, 8]
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

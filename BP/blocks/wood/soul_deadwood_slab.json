@@ -1,0 +1,58 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:soul_deadwood_slab",
+            "menu_category": {"category": "construction"},
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": ["minecraft:vertical_half"]
+                }
+            },
+            "states": {
+                "utilitycraft:double": [false, true]
+            }
+        },
+        "components": {
+            "minecraft:destructible_by_mining": {"seconds_to_destroy": 2},
+            "minecraft:destructible_by_explosion": {"explosion_resistance": 3},
+            "minecraft:loot": "loot_tables/blocks/wood/soul_deadwood_slab.json",
+            "minecraft:geometry": "geometry.utilitycraft_end_slab",
+            "minecraft:material_instances": {
+                "*": {"texture": "utilitycraft_soul_deadwood_planks", "render_method": "opaque"}
+            },
+            "tag:minecraft:is_axe_item_destructible": {},
+            "tag:wood": {},
+            "minecraft:light_dampening": 0,
+            "utilitycraft:stack_slab": {},
+            "minecraft:selection_box": {
+                "origin": [-8, 0, -8],
+                "size": [16, 8, 16]
+            },
+            "minecraft:collision_box": {
+                "origin": [-8, 0, -8],
+                "size": [16, 8, 16]
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:vertical_half') == 'top' && !q.block_state('utilitycraft:double')",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 180]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:double')",
+                "components": {
+                    "minecraft:geometry": "minecraft:geometry.full_block",
+                    "minecraft:selection_box": true,
+                    "minecraft:collision_box": true,
+                    "minecraft:loot": "loot_tables/blocks/wood/soul_deadwood_slab_double.json",
+                    "minecraft:light_dampening": 15
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shaped": {
+        "description": {"identifier": "utilitycraft:soul_deadwood_slab"},
+        "tags": ["crafting_table"],
+        "pattern": ["###"],
+        "key": {
+            "#": {"item": "utilitycraft:soul_deadwood_planks"}
+        },
+        "unlock": [
+            {"item": "utilitycraft:soul_deadwood_planks"}
+        ],
+        "result": {"item": "utilitycraft:soul_deadwood_slab", "count": 6}
+    }
+}

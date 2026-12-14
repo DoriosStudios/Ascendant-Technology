@@ -1,0 +1,116 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:soul_deadwood_door",
+            "menu_category": {"category": "construction"},
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": ["minecraft:cardinal_direction"]
+                }
+            },
+            "states": {
+                "utilitycraft:open": [false, true],
+                "utilitycraft:powered": [false, true],
+                "utilitycraft:upper": [false, true]
+            }
+        },
+        "components": {
+            "minecraft:destructible_by_mining": {"seconds_to_destroy": 2},
+            "minecraft:destructible_by_explosion": {"explosion_resistance": 3},
+            "minecraft:loot": "loot_tables/blocks/wood/soul_deadwood_door.json",
+            "minecraft:geometry": "geometry.utilitycraft_end_door",
+            "minecraft:material_instances": {
+                "*": {"texture": "utilitycraft_soul_deadwood_door_bottom", "render_method": "alpha_test"}
+            },
+            "tag:minecraft:is_axe_item_destructible": {},
+            "tag:wood": {},
+            "minecraft:light_dampening": 0,
+            "minecraft:redstone_consumer": {"min_power": 0, "propagates_power": false},
+            "utilitycraft:wood_hinge": {"tall": true},
+            "minecraft:selection_box": {
+                "origin": [-8, 0, -8],
+                "size": [16, 16, 3]
+            },
+            "minecraft:collision_box": {
+                "origin": [-8, 0, -8],
+                "size": [16, 16, 3]
+            },
+            "minecraft:movable": {"movement_type": "immovable"}
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('utilitycraft:upper')",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {"texture": "utilitycraft_soul_deadwood_door_top", "render_method": "alpha_test"}
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && !q.block_state('utilitycraft:open')",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('utilitycraft:open')",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west' && !q.block_state('utilitycraft:open')",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('utilitycraft:open')",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 180, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south' && !q.block_state('utilitycraft:open')",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 180, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('utilitycraft:open')",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, -90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east' && !q.block_state('utilitycraft:open')",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, -90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('utilitycraft:open')",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 0]
+                    }
+                }
+            }
+        ]
+    }
+}

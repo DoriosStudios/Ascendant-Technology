@@ -122,6 +122,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 - Centered **Amber Cliffs** formations within the generation area to prevent clipped mother islands.
 - Added **Nacre Reefs** with shallow water, branching corals and harvestable Nacre Colonies. Grow colonies on Nacre Stone next to water, harvest them by hand or with the Verdant Cultivator, and combine one colony with four End Nacres to make two colonies.
 - Added **Soul Peaks** as islands with gradual slopes, Dark Matter Ice, Frostbells and deadwood groves. The ridges extend across gaps in the End terrain. Pitch Lizards hunt on Frosted Soul Grass along glacier edges.
+- Added stripped logs, all-bark wood, stripped wood, planks, slabs, stairs, doors and trapdoors for Corrupted, Emberwood and Soul Deadwood trees. Use an axe to strip bark. Doors and trapdoors also respond to redstone.
 - Tinted the distant horizon blue in **Soul Peaks** and copper in **Amber Cliffs**. Glowing fragments drift up from exposed Dark Matter Ice in the peaks.
 - Increased the **Aetherium Ore** placement chance from 1 in 48 to 1 in 36 across all three Overworld height bands.
 

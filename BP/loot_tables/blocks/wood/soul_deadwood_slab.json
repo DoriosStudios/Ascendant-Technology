@@ -1,0 +1,10 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {"type": "item", "name": "utilitycraft:soul_deadwood_slab", "weight": 1}
+            ]
+        }
+    ]
+}

@@ -39,7 +39,10 @@
             },
             "tag:minecraft:is_axe_item_destructible": {},
             "tag:log": {},
-            "tag:wood": {}
+            "tag:wood": {},
+            "utilitycraft:strip_log": {
+                "result": "utilitycraft:stripped_soul_deadwood"
+            }
         },
         "permutations": [
             {

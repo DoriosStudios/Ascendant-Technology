@@ -616,5 +616,77 @@
     },
     "utilitycraft:creative_cryofluid_tank": {
         "sound": "metal"
+    },
+    "utilitycraft:stripped_corrupted_log": {
+        "sound": "wood"
+    },
+    "utilitycraft:corrupted_wood": {
+        "sound": "wood"
+    },
+    "utilitycraft:stripped_corrupted_wood": {
+        "sound": "wood"
+    },
+    "utilitycraft:corrupted_planks": {
+        "sound": "wood"
+    },
+    "utilitycraft:corrupted_slab": {
+        "sound": "wood"
+    },
+    "utilitycraft:corrupted_stairs": {
+        "sound": "wood"
+    },
+    "utilitycraft:corrupted_door": {
+        "sound": "wood"
+    },
+    "utilitycraft:corrupted_trapdoor": {
+        "sound": "wood"
+    },
+    "utilitycraft:stripped_emberwood": {
+        "sound": "wood"
+    },
+    "utilitycraft:emberwood_bark": {
+        "sound": "wood"
+    },
+    "utilitycraft:stripped_emberwood_bark": {
+        "sound": "wood"
+    },
+    "utilitycraft:emberwood_planks": {
+        "sound": "wood"
+    },
+    "utilitycraft:emberwood_slab": {
+        "sound": "wood"
+    },
+    "utilitycraft:emberwood_stairs": {
+        "sound": "wood"
+    },
+    "utilitycraft:emberwood_door": {
+        "sound": "wood"
+    },
+    "utilitycraft:emberwood_trapdoor": {
+        "sound": "wood"
+    },
+    "utilitycraft:stripped_soul_deadwood": {
+        "sound": "wood"
+    },
+    "utilitycraft:soul_deadwood_bark": {
+        "sound": "wood"
+    },
+    "utilitycraft:stripped_soul_deadwood_bark": {
+        "sound": "wood"
+    },
+    "utilitycraft:soul_deadwood_planks": {
+        "sound": "wood"
+    },
+    "utilitycraft:soul_deadwood_slab": {
+        "sound": "wood"
+    },
+    "utilitycraft:soul_deadwood_stairs": {
+        "sound": "wood"
+    },
+    "utilitycraft:soul_deadwood_door": {
+        "sound": "wood"
+    },
+    "utilitycraft:soul_deadwood_trapdoor": {
+        "sound": "wood"
     }
 }

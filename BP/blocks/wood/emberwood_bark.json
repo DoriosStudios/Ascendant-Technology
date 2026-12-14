@@ -1,0 +1,45 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:emberwood_bark",
+            "menu_category": {"category": "construction"},
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": ["minecraft:block_face"]
+                }
+            }
+        },
+        "components": {
+            "minecraft:destructible_by_mining": {"seconds_to_destroy": 2},
+            "minecraft:destructible_by_explosion": {"explosion_resistance": 3},
+            "minecraft:loot": "loot_tables/blocks/wood/emberwood_bark.json",
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:material_instances": {
+                "*": {"texture": "utilitycraft_emberwood_side", "render_method": "opaque"}
+            },
+            "tag:minecraft:is_axe_item_destructible": {},
+            "tag:wood": {},
+            "tag:log": {},
+            "utilitycraft:strip_log": {"result": "utilitycraft:stripped_emberwood_bark"}
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'north' || q.block_state('minecraft:block_face') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [90, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'east' || q.block_state('minecraft:block_face') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 90]
+                    }
+                }
+            }
+        ]
+    }
+}

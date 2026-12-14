@@ -5,6 +5,13 @@
             "identifier": "utilitycraft:corrupted_log",
             "menu_category": {
                 "category": "nature"
+            },
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": [
+                        "minecraft:block_face"
+                    ]
+                }
             }
         },
         "components": {
@@ -32,7 +39,36 @@
             },
             "tag:minecraft:is_axe_item_destructible": {},
             "tag:log": {},
-            "tag:wood": {}
-        }
+            "tag:wood": {},
+            "utilitycraft:strip_log": {
+                "result": "utilitycraft:stripped_corrupted_log"
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'north' || q.block_state('minecraft:block_face') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            90,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'east' || q.block_state('minecraft:block_face') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            0,
+                            90
+                        ]
+                    }
+                }
+            }
+        ]
     }
 }

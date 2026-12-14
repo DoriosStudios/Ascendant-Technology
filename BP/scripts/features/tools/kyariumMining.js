@@ -3,7 +3,7 @@ import { crusherRecipes } from "../../ATCore/processing/recipeTables.js";
 
 const blockTag = "minecraft:is_pickaxe_item_destructible";
 const ores = /(?:_ore|:ancient_debris)$/;
-const logs = /(?:_log|_wood|_stem|_hyphae|:bamboo_block)$/;
+const logs = /(?:_log|_wood|_stem|_hyphae|:bamboo_block|^utilitycraft:(?:stripped_)?(?:emberwood|soul_deadwood)(?:_bark)?)$/;
 const tillable = new Set(["minecraft:grass_block", "minecraft:dirt", "minecraft:dirt_path"]);
 const growth = new Map([
     ["minecraft:wheat", 7], ["minecraft:carrots", 7], ["minecraft:potatoes", 7], ["minecraft:beetroot", 7],
@@ -237,8 +237,9 @@ world.afterEvents.playerBreakBlock.subscribe(({ block, brokenBlockPermutation, i
 });
 
 function strip(block, strippedType) {
-    const axis = block.permutation.getState("pillar_axis");
-    block.setPermutation(BlockPermutation.resolve(strippedType, axis ? { pillar_axis: axis } : undefined));
+    const states = block.permutation.getAllStates();
+    const axis = states["minecraft:block_face"] !== undefined ? "minecraft:block_face" : "pillar_axis";
+    block.setPermutation(BlockPermutation.resolve(strippedType, states[axis] ? { [axis]: states[axis] } : undefined));
     return true;
 }
 

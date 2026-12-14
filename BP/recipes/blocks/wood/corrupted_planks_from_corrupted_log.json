@@ -1,0 +1,14 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shapeless": {
+        "description": {"identifier": "utilitycraft:corrupted_planks_from_corrupted_log"},
+        "tags": ["crafting_table"],
+        "ingredients": [
+            {"item": "utilitycraft:corrupted_log"}
+        ],
+        "unlock": [
+            {"item": "utilitycraft:corrupted_log"}
+        ],
+        "result": {"item": "utilitycraft:corrupted_planks", "count": 4}
+    }
+}

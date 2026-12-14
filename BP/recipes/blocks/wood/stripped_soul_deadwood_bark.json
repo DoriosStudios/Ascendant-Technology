@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shaped": {
+        "description": {"identifier": "utilitycraft:stripped_soul_deadwood_bark"},
+        "tags": ["crafting_table"],
+        "pattern": ["##", "##"],
+        "key": {
+            "#": {"item": "utilitycraft:stripped_soul_deadwood"}
+        },
+        "unlock": [
+            {"item": "utilitycraft:stripped_soul_deadwood"}
+        ],
+        "result": {"item": "utilitycraft:stripped_soul_deadwood_bark", "count": 3}
+    }
+}

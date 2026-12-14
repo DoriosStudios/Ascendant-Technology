@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shaped": {
+        "description": {"identifier": "utilitycraft:emberwood_stairs"},
+        "tags": ["crafting_table"],
+        "pattern": ["#  ", "## ", "###"],
+        "key": {
+            "#": {"item": "utilitycraft:emberwood_planks"}
+        },
+        "unlock": [
+            {"item": "utilitycraft:emberwood_planks"}
+        ],
+        "result": {"item": "utilitycraft:emberwood_stairs", "count": 4}
+    }
+}

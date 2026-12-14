@@ -1,0 +1,99 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_trapdoor",
+            "menu_category": {"category": "construction"},
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": ["minecraft:vertical_half"]
+                },
+                "minecraft:placement_direction": {
+                    "enabled_states": ["minecraft:cardinal_direction"]
+                }
+            },
+            "states": {
+                "utilitycraft:open": [false, true],
+                "utilitycraft:powered": [false, true]
+            }
+        },
+        "components": {
+            "minecraft:destructible_by_mining": {"seconds_to_destroy": 2},
+            "minecraft:destructible_by_explosion": {"explosion_resistance": 3},
+            "minecraft:loot": "loot_tables/blocks/wood/corrupted_trapdoor.json",
+            "minecraft:geometry": "geometry.utilitycraft_end_trapdoor",
+            "minecraft:material_instances": {
+                "*": {"texture": "utilitycraft_corrupted_trapdoor", "render_method": "alpha_test"}
+            },
+            "tag:minecraft:is_axe_item_destructible": {},
+            "tag:wood": {},
+            "minecraft:light_dampening": 0,
+            "minecraft:redstone_consumer": {"min_power": 0, "propagates_power": false},
+            "utilitycraft:wood_hinge": {"tall": false},
+            "minecraft:selection_box": {
+                "origin": [-8, 0, -8],
+                "size": [16, 3, 16]
+            },
+            "minecraft:collision_box": {
+                "origin": [-8, 0, -8],
+                "size": [16, 3, 16]
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('utilitycraft:open')",
+                "components": {
+                    "minecraft:geometry": "geometry.utilitycraft_end_door",
+                    "minecraft:selection_box": {
+                        "origin": [-8, 0, -8],
+                        "size": [16, 16, 3]
+                    },
+                    "minecraft:collision_box": {
+                        "origin": [-8, 0, -8],
+                        "size": [16, 16, 3]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'north' && !(q.block_state('minecraft:vertical_half') == 'top' && !q.block_state('utilitycraft:open'))",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west' && !(q.block_state('minecraft:vertical_half') == 'top' && !q.block_state('utilitycraft:open'))",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south' && !(q.block_state('minecraft:vertical_half') == 'top' && !q.block_state('utilitycraft:open'))",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 180, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east' && !(q.block_state('minecraft:vertical_half') == 'top' && !q.block_state('utilitycraft:open'))",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, -90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:vertical_half') == 'top' && !q.block_state('utilitycraft:open')",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 180]
+                    }
+                }
+            }
+        ]
+    }
+}

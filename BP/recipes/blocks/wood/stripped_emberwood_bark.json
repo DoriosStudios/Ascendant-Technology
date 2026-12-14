@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shaped": {
+        "description": {"identifier": "utilitycraft:stripped_emberwood_bark"},
+        "tags": ["crafting_table"],
+        "pattern": ["##", "##"],
+        "key": {
+            "#": {"item": "utilitycraft:stripped_emberwood"}
+        },
+        "unlock": [
+            {"item": "utilitycraft:stripped_emberwood"}
+        ],
+        "result": {"item": "utilitycraft:stripped_emberwood_bark", "count": 3}
+    }
+}

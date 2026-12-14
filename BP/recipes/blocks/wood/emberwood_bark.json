@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shaped": {
+        "description": {"identifier": "utilitycraft:emberwood_bark"},
+        "tags": ["crafting_table"],
+        "pattern": ["##", "##"],
+        "key": {
+            "#": {"item": "utilitycraft:emberwood"}
+        },
+        "unlock": [
+            {"item": "utilitycraft:emberwood"}
+        ],
+        "result": {"item": "utilitycraft:emberwood_bark", "count": 3}
+    }
+}

@@ -2134,6 +2134,60 @@
         },
         "ascendant_tank_cryofluid": {
             "textures": "textures/entity/cryofluid"
+        },
+        "utilitycraft_corrupted_stripped": {
+            "textures": "textures/blocks/wood/corrupted_stripped"
+        },
+        "utilitycraft_corrupted_stripped_end": {
+            "textures": "textures/blocks/wood/corrupted_stripped_end"
+        },
+        "utilitycraft_corrupted_planks": {
+            "textures": "textures/blocks/wood/corrupted_planks"
+        },
+        "utilitycraft_corrupted_door_top": {
+            "textures": "textures/blocks/wood/corrupted_door_top"
+        },
+        "utilitycraft_corrupted_door_bottom": {
+            "textures": "textures/blocks/wood/corrupted_door_bottom"
+        },
+        "utilitycraft_corrupted_trapdoor": {
+            "textures": "textures/blocks/wood/corrupted_trapdoor"
+        },
+        "utilitycraft_emberwood_stripped": {
+            "textures": "textures/blocks/wood/emberwood_stripped"
+        },
+        "utilitycraft_emberwood_stripped_end": {
+            "textures": "textures/blocks/wood/emberwood_stripped_end"
+        },
+        "utilitycraft_emberwood_planks": {
+            "textures": "textures/blocks/wood/emberwood_planks"
+        },
+        "utilitycraft_emberwood_door_top": {
+            "textures": "textures/blocks/wood/emberwood_door_top"
+        },
+        "utilitycraft_emberwood_door_bottom": {
+            "textures": "textures/blocks/wood/emberwood_door_bottom"
+        },
+        "utilitycraft_emberwood_trapdoor": {
+            "textures": "textures/blocks/wood/emberwood_trapdoor"
+        },
+        "utilitycraft_soul_deadwood_stripped": {
+            "textures": "textures/blocks/wood/soul_deadwood_stripped"
+        },
+        "utilitycraft_soul_deadwood_stripped_end": {
+            "textures": "textures/blocks/wood/soul_deadwood_stripped_end"
+        },
+        "utilitycraft_soul_deadwood_planks": {
+            "textures": "textures/blocks/wood/soul_deadwood_planks"
+        },
+        "utilitycraft_soul_deadwood_door_top": {
+            "textures": "textures/blocks/wood/soul_deadwood_door_top"
+        },
+        "utilitycraft_soul_deadwood_door_bottom": {
+            "textures": "textures/blocks/wood/soul_deadwood_door_bottom"
+        },
+        "utilitycraft_soul_deadwood_trapdoor": {
+            "textures": "textures/blocks/wood/soul_deadwood_trapdoor"
         }
     }
 }

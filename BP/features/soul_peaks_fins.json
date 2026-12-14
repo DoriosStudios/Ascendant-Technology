@@ -6,7 +6,7 @@
         },
         "places_feature": "utilitycraft:soul_peaks_ice_tip_variants",
         "distribution": {
-            "iterations": "v.at_sp_tip = 0; return v.at_sp_core && v.at_sp_detail > 0.38 ? 1 + math.floor(4 * (v.at_sp_detail - 0.38)) : 0;",
+            "iterations": "v.at_sp_tip = 0; return v.at_sp_core && v.at_sp_detail > 0.5 ? 1 + math.floor(3 * (v.at_sp_detail - 0.5)) : 0;",
             "coordinate_eval_order": "xyz",
             "x": 0,
             "y": "v.at_sp_tip = v.at_sp_tip + 1; return v.at_sp_target + v.at_sp_tip - v.worldy;",

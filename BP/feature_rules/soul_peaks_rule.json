@@ -20,7 +20,7 @@
             "coordinate_eval_order": "xzy",
             "x": 0,
             "z": 0,
-            "y": "v.at_end_cell_x = math.floor(v.worldx / 768); v.at_end_cell_z = math.floor(v.worldz / 256); v.at_end_x = v.worldx - v.at_end_cell_x * 768 - 384; v.at_end_peaks = math.mod(math.abs(v.at_end_cell_x + v.at_end_cell_z), 2) == 1; v.at_sp_active = v.worldx * v.worldx + v.worldz * v.worldz > 1440000 && v.at_end_peaks && math.abs(v.at_end_x) <= 368; return 0;"
+            "y": "v.at_end_cell_x = math.floor(v.worldx / 768); v.at_end_cell_z = math.floor(v.worldz / 256); v.at_sp_cx = v.at_end_cell_x * 768 + 384; v.at_sp_cz = v.at_end_cell_z * 256 + 128; v.at_end_peaks = math.mod(math.abs(v.at_end_cell_x + v.at_end_cell_z), 2) == 1; v.at_sp_active = v.at_end_peaks && v.at_sp_cx * v.at_sp_cx + v.at_sp_cz * v.at_sp_cz > 2250000 && math.abs(v.worldx + 8 - v.at_sp_cx) < 240 && math.abs(v.worldz + 8 - v.at_sp_cz) < 112; return 0;"
         }
     }
 }

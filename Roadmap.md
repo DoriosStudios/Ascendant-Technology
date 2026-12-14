@@ -125,7 +125,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 | Biome | Status | Terrain | Resource and use |
 |---|---|---|---|
 | **Corrupted Forest** | 🟢 Implemented | Rooted violet trees, hanging vines and flowering clearings on Corrupted Grass and End Dirt over End Sand | Corrupted Fiber for grapples and filters |
-| **Soul Peaks** | 🟢 Implemented | Teal ridges, Dark Matter glaciers, Frostbells, deadwood and dense Niobium | Collect Liquid Dark Matter for industry |
+| **Soul Peaks** | 🟢 Implemented | Independent islands with gentle teal slopes, Dark Matter glaciers, Frostbells, deadwood and dense Niobium | Collect Liquid Dark Matter for industry |
 | **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
 | **[Nacre Reefs](docs/biomas-do-fim.md#recifes-de-nácar)** | 🟡 Prototype | Pearl shelves, shallow water channels and coral branches | Farm End Nacre and propagate colonies. Cryo Reservoir integration is planned. |
 | **Aetherium Fields** | ⚪ Proposed | Cyan clusters, shallow caves and geodes | Aetherium Budding Matrix for shard cultivation |

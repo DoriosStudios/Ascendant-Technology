@@ -11,12 +11,6 @@
             "minecraft:air",
             "minecraft:chorus_plant",
             "minecraft:chorus_flower"
-        ],
-        "may_attach_to": {
-            "min_sides_must_attach": 1,
-            "bottom": [
-                "utilitycraft:end_sand"
-            ]
-        }
+        ]
     }
 }

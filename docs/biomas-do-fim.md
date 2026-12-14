@@ -6,12 +6,12 @@ O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Os Recifes de Nácar es
 
 ![Floresta Corrompida e Picos das Almas, simulados em volumes de 96 blocos por eixo](pics/end-recortes.jpg)
 
-Cada volume contém 96 × 96 × 96 posições, incluindo o ar. A base de End Stone é sintética. As coordenadas abaixo alimentam as fórmulas de geração do AT. Uma seed real pode ter vazio ou outra ilha na mesma posição. A simulação usa as texturas do AT, exceto pela representação da End Stone, e aproxima o sorteio de vegetação, a distribuição de minério e a iluminação. Não inclui criaturas, construções vanilla nem atualizações de fluidos.
+Cada volume contém 96 × 96 × 96 posições, incluindo o ar. A Floresta usa uma base sintética de End Stone. Os Picos começam sobre o vazio. As coordenadas abaixo alimentam as fórmulas de geração do AT. O terreno vanilla varia conforme a seed. A simulação usa as texturas do AT, exceto pela representação da End Stone, e aproxima o sorteio de vegetação, a distribuição de minério e a iluminação. Não inclui criaturas, construções vanilla nem atualizações de fluidos.
 
 | Recorte | Limites inclusivos | O que observar |
 | --- | --- | --- |
 | Corrupted Forest | X 1872–1967, Y 42–137, Z 96–191 | A máscara cobre 9.012 das 9.216 colunas. A simulação posicionou 23 árvores, 894 tufos e plumas, 154 lírios e 68 orquídeas. |
-| Soul Peaks | X 4176–4271, Y 54–149, Z 80–175 | Há 1.784 colunas com gelo, 969 de grama com geada, 28 árvores secas, 774 tufos e 129 Sinos de Geada. |
+| Soul Peaks | X 4176–4271, Y 54–149, Z 80–175 | Há 2.380 colunas com gelo, 1.315 de grama com geada, 750 tufos e 158 Sinos de Geada. |
 
 **Floresta.** A [regra de superfície](../BP/features/corrupted_end_plains_column.json) alterna Grama Corrompida e manchas de Terra do Fim sobre três a sete camadas de End Sand. A borda clara do recorte é End Stone. Tufos, plumas, Lírios do Crepúsculo e Orquídeas do Véu nascem nos dois tipos de superfície. Também é possível plantá-los em End Sand.
 
@@ -21,7 +21,15 @@ Os [três modelos](../BP/features/corrupted_end_plains_crowns.json) têm tronco 
 
 Conferir em chunks novos se as raízes acompanham as encostas, se as clareiras ainda permitem o surgimento dos animais e se as trepadeiras perdem o suporte ao quebrar a folha. Árvores existentes permanecem como foram geradas.
 
-**Picos.** A [preparação do relevo](../BP/features/soul_peaks_prepare.json) combina dobras, depressões e patamares com o apoio da ilha. O recorte pressupõe apoio contínuo nas quatro direções. A base continua sendo End Sand. Entre a areia e a grama há até quatro camadas de Duskstone. As árvores secas se concentram em bosques, com clareiras entre eles.
+### Picos das Almas
+
+![Ilha completa dos Picos das Almas simulada sobre o vazio](pics/soul-peaks.jpg)
+
+A [regra regional](../BP/feature_rules/soul_peaks_rule.json) reserva uma janela de 480 × 224 blocos nas células alternadas com a Floresta cujo centro fica a mais de 1.500 blocos da origem. A [silhueta da ilha](../BP/features/soul_peaks_chunk.json) e o [perfil das encostas](../BP/features/soul_peaks_prepare.json) dependem das coordenadas. Assim, a montanha atravessa o vazio e as bordas de ilhas vanilla sem reiniciar a subida. O preenchimento com End Sand preserva blocos sólidos existentes. O mapa de alturas serve apenas para limpar plantas de coro acima do novo topo.
+
+Na simulação centrada em X 4224, Z 128, as 53.780 colunas formam uma ilha contínua de Y 72 a 128 na superfície. Entre colunas vizinhas nos eixos X e Z, o terreno varia em até um bloco. Incluindo as pontas de gelo, 0,043% das passagens excedem esse desnível. A medição exclui vegetação, minérios salientes e estruturas externas.
+
+Entre a areia e a grama há até quatro camadas de Duskstone. As árvores secas se concentram em bosques, com clareiras entre eles.
 
 O gelo acompanha as encostas a partir de Y 88. Uma borda azulada de duas camadas envolve faixas escuras de até quatro blocos. Nos núcleos mais frios, a partir de Y 113, há bolsas de matéria escura líquida sob três blocos de gelo. A Grama das Almas Gelada conserva o identificador `utilitycraft:soul_riverbank` para manter o habitat do Pitch Lizard, inclusive em chunks antigos. Os Sinos de Geada são mais frequentes nessa faixa. A mudança de geração afeta chunks novos.
 

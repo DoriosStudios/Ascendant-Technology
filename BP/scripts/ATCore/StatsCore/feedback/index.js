@@ -500,6 +500,47 @@ export function showLevelUp(player, stack, result) {
     system.runTimeout(() => flushLevelUps(playerKey), 3);
 }
 
+function getValidParticleAnchor(...entities) {
+    for (const entity of entities) {
+        try {
+            if (entity?.isValid === false || !entity?.dimension || !entity?.location) continue;
+            return entity;
+        } catch { }
+    }
+
+    return null;
+}
+
+export function showSoulCollectorActivation(attacker, impact, charges) {
+    const entity = getValidParticleAnchor(impact, attacker);
+    if (!entity) return;
+
+    const location = {
+        x: Number(entity.location.x ?? 0),
+        y: Number(entity.location.y ?? 0) + 0.8,
+        z: Number(entity.location.z ?? 0),
+    };
+    // Do not treat a successful API call as proof that a custom particle was
+    // rendered: Bedrock can silently discard an unavailable identifier. The
+    // two vanilla emitters therefore always accompany the custom soul burst.
+    for (const particleId of [
+        "ascendant:soul_harvester",
+        "ascendant:soul_harvester_blast",
+        "minecraft:totem_particle",
+        "minecraft:critical_hit_emitter",
+    ]) {
+        try {
+            entity.dimension.spawnParticle?.(particleId, location);
+        } catch { }
+    }
+
+    try {
+        playActivationSound(attacker, "ascendant.statscore.soul_explosion", { volume: 0.85, pitch: 1 });
+    } catch { }
+
+    showAbilityFeedback(attacker, `Soul Collector x${charges}`, STATSCORE_ICONS.soul);
+}
+
 export function showAbilityFeedback(player, label, emoji = "") {
     if (!player || !label) return;
     if (getStatsCoreFeedbackStyle(player) === "minimal" && !isMinimalAbility(player, label)) return;

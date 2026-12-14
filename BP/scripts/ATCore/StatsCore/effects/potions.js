@@ -31,9 +31,15 @@ export function applyStatsCorePotionEffect(target, id, durationTicks, level = 1)
     } else if (id === "berserk") {
         applyEffectById(target, "strength", ticks, level - 1, true);
     }
+    if (id === "soul_collector") {
+        const maxCharges = 5 + 2 * (level - 1);
+        return upsertStatsCoreEffect(target, {
+            id, source: SOURCE, level, durationTicks: ticks,
+            displayMode: "charges_and_duration", maxCharges, currentCharges: maxCharges,
+        });
+    }
     return upsertStatsCoreEffect(target, { id, source: SOURCE, level, durationTicks: ticks,
-        displayMode: id === "soul_collector" ? "charges" : "duration",
-        ...(id === "soul_collector" ? { maxCharges: 5, currentCharges: previous?.currentCharges ?? 0 } : {}),
+        displayMode: "duration",
         data: { damageType: previous?.data?.damageType, stacks: previous?.data?.stacks ?? 0 },
     });
 }
@@ -67,22 +73,14 @@ export function applyStatsCorePotionOffense(event, attacker, target) {
     soul.currentCharges = 0;
     system.run(() => {
         try {
-            // A lethal charged hit may already have collected a new soul. Keep
-            // that charge while completing the heal earned by the original hit.
+            // Rearm only the same active dose. Do not revive an expired effect
+            // or overwrite a new dose applied before this callback.
             if (getStatsCoreEffect(attacker, "soul_collector", SOURCE) === soul) {
-                upsertStatsCoreEffect(attacker, { ...soul, source: SOURCE });
+                upsertStatsCoreEffect(attacker, { ...soul, currentCharges: soul.maxCharges });
             }
             const health = attacker.getComponent?.("minecraft:health");
             if (health) health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + (0.35 + 0.2 * soul.level) * charges));
         } catch { /* An entity may die or unload before the deferred heal. */ }
     });
-}
-
-/** Like the equipment ability, kills fill five souls and the next hit spends them. */
-export function collectStatsCorePotionSoul(attacker, gainedCharges = 1) {
-    const state = getStatsCoreEffect(attacker, "soul_collector", SOURCE);
-    if (!state) return;
-    upsertStatsCoreEffect(attacker, { ...state, source: SOURCE,
-        currentCharges: Math.min(state.maxCharges, state.currentCharges + gainedCharges),
-    });
+    return charges;
 }

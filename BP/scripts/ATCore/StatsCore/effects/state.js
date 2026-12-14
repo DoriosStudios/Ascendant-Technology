@@ -13,10 +13,21 @@ import {
 const CLEANUP_INTERVAL_TICKS = EFFECT_STATE_VALUES.cleanupIntervalTicks;
 const INSIGHT_RESYNC_INTERVAL_TICKS = EFFECT_STATE_VALUES.insightResyncIntervalTicks;
 const MAX_EFFECT_LEVEL = EFFECT_STATE_VALUES.maxEffectLevel;
+const SAVED_EFFECTS_PROPERTY = "ascendant:statscore_timed_effects_v1";
+const SAVED_EFFECTS_TAG = "ascendant:statscore_timed_effects";
+const RESTORABLE_EFFECT_IDS = new Set([
+    "marked",
+    "blessed",
+    "cursed",
+    "berserk",
+    "adaptive_resilience",
+    "soul_collector",
+]);
 
 const statesByEntity = new Map();
 let sequence = 0;
 let initialized = false;
+let loadedEffectsRestored = false;
 
 function entityKey(entity) {
     return String(entity?.id ?? "");
@@ -48,17 +59,22 @@ function sanitizeText(value, maxLength = 48) {
 function ensureEntityState(entity) {
     const key = entityKey(entity);
     if (!key) return undefined;
-    if (!statesByEntity.has(key)) {
-        statesByEntity.set(key, {
-            entity,
-            effects: new Map(),
-            dirty: true,
-            lastInsightSyncTick: -Infinity,
-        });
-    }
-    const state = statesByEntity.get(key);
-    state.entity = entity;
+    const restored = restoreEntityState(entity);
+    if (restored) return restored;
+    const state = createState(entity);
+    statesByEntity.set(key, state);
     return state;
+}
+
+function createState(entity, savedEffects) {
+    return {
+        entity,
+        effects: new Map(),
+        dirty: true,
+        lastInsightSyncTick: -Infinity,
+        savedEffects,
+        saveQueued: false,
+    };
 }
 
 function resolveExpiresAt(effect) {
@@ -113,10 +129,10 @@ function normalizeEffect(effect, source, existing) {
             ?? definition.maxCharges
             ?? 0,
     ) || 0));
-    const displayMode = requestedDisplayMode === "charges" && maxCharges > 0
-        ? "charges"
-        : "duration";
-    const currentCharges = displayMode === "charges"
+    const showsCharges = maxCharges > 0 &&
+        (requestedDisplayMode === "charges" || requestedDisplayMode === "charges_and_duration");
+    const displayMode = showsCharges ? requestedDisplayMode : "duration";
+    const currentCharges = showsCharges
         ? Math.min(maxCharges, Math.max(0, Math.floor(Number(
             effect.currentCharges
                 ?? effect.charges
@@ -147,12 +163,72 @@ function normalizeEffect(effect, source, existing) {
         expiresAtTick,
         displayMode,
         currentCharges,
-        maxCharges: displayMode === "charges" ? maxCharges : 0,
+        maxCharges: showsCharges ? maxCharges : 0,
         data: effect.data ?? existing?.data,
         appliedAtTick: existing?.appliedAtTick ?? system.currentTick,
         lastParticleTick: existing?.lastParticleTick ?? -Infinity,
         sequence: existing?.sequence ?? sequence++,
     };
+}
+
+function canRestoreEffect(effect) {
+    // Bleeding and offensive Blessing depend on separate combat processors.
+    // Their display entries would outlive their gameplay if restored here.
+    return RESTORABLE_EFFECT_IDS.has(effect.id) &&
+        Number.isFinite(effect.expiresAtTick) &&
+        (effect.id !== "blessed" || effect.polarity === "buff");
+}
+
+function queueEffectSave(state) {
+    if (state.saveQueued) return;
+    state.saveQueued = true;
+    // Some mutations originate in before-events, where entity writes are restricted.
+    system.run(() => {
+        state.saveQueued = false;
+        try {
+            const effects = [...state.effects.values()]
+                .filter(canRestoreEffect)
+                .map(({ key, appliedAtTick, lastParticleTick, sequence, ...effect }) => effect);
+            const savedEffects = effects.length ? JSON.stringify(effects) : undefined;
+            if (savedEffects === state.savedEffects || state.entity.isValid === false) return;
+            state.entity.setDynamicProperty(SAVED_EFFECTS_PROPERTY, savedEffects);
+            if (savedEffects) state.entity.addTag(SAVED_EFFECTS_TAG);
+            else state.entity.removeTag(SAVED_EFFECTS_TAG);
+            state.savedEffects = savedEffects;
+        } catch {
+            // The entity may have died or unloaded before the write.
+        }
+    });
+}
+
+function restoreEntityState(entity) {
+    const key = entityKey(entity);
+    if (!key || entity.isValid === false) return undefined;
+    const existing = statesByEntity.get(key);
+    if (existing) {
+        existing.entity = entity;
+        return existing;
+    }
+
+    let savedEffects;
+    let effects;
+    try {
+        if (!entity.hasTag(SAVED_EFFECTS_TAG)) return undefined;
+        savedEffects = entity.getDynamicProperty(SAVED_EFFECTS_PROPERTY);
+        effects = JSON.parse(savedEffects ?? "null");
+    } catch {
+        // Ignore an unavailable entity or a malformed snapshot.
+    }
+    if (typeof savedEffects !== "string") return undefined;
+
+    const state = createState(entity, savedEffects);
+    for (const effect of Array.isArray(effects) ? effects : []) {
+        const normalized = normalizeEffect(effect, normalizeEffectSource(effect?.source));
+        if (normalized && canRestoreEffect(normalized)) state.effects.set(normalized.key, normalized);
+    }
+    statesByEntity.set(key, state);
+    queueEffectSave(state);
+    return state;
 }
 
 function activeEffects(state) {
@@ -161,6 +237,7 @@ function activeEffects(state) {
         if (Number.isFinite(effect.expiresAtTick) && effect.expiresAtTick <= now) {
             state.effects.delete(id);
             state.dirty = true;
+            queueEffectSave(state);
         }
     }
     return [...state.effects.values()].sort((left, right) =>
@@ -202,6 +279,12 @@ function collapseEffectsForDisplay(effects) {
             continue;
         }
 
+        // The timed potion replaces the HUD row while active; equipment
+        // charges keep their own state and are shown again after it expires.
+        if ((effect.displayMode === "charges_and_duration") !== (existing.displayMode === "charges_and_duration")) {
+            if (effect.displayMode === "charges_and_duration") byId.set(effect.id, { ...effect });
+            continue;
+        }
         const existingExpiry = Number.isFinite(existing.expiresAtTick)
             ? existing.expiresAtTick
             : Infinity;
@@ -255,6 +338,7 @@ export function upsertStatsCoreEffect(entity, effect) {
     if (!normalized) {
         if (key && state.effects.delete(key)) {
             state.dirty = true;
+            queueEffectSave(state);
             syncState(state, true);
         }
         return false;
@@ -262,6 +346,7 @@ export function upsertStatsCoreEffect(entity, effect) {
 
     state.effects.set(normalized.key, normalized);
     state.dirty = true;
+    if (canRestoreEffect(normalized) || state.savedEffects) queueEffectSave(state);
     syncState(state, true);
     return true;
 }
@@ -302,6 +387,7 @@ export function removeStatsCoreEffect(
     const removed = state.effects.delete(effectKey(effectId, source));
     if (removed) {
         state.dirty = true;
+        queueEffectSave(state);
         syncState(state, true);
     }
     return removed;
@@ -309,13 +395,13 @@ export function removeStatsCoreEffect(
 
 export function clearStatsCoreEffects(entity) {
     const key = entityKey(entity);
-    const state = statesByEntity.get(key);
+    const state = statesByEntity.get(key) ?? restoreEntityState(entity);
     if (state) {
         state.entity = entity;
         state.effects.clear();
         state.dirty = true;
+        queueEffectSave(state);
         syncState(state, true);
-        if (!state.dirty) statesByEntity.delete(key);
     }
     return true;
 }
@@ -323,7 +409,7 @@ export function clearStatsCoreEffects(entity) {
 function cleanupStates() {
     for (const [key, state] of statesByEntity) {
         const effects = syncState(state);
-        if (!effects.length && !state.dirty) statesByEntity.delete(key);
+        if (!effects.length && !state.dirty && !state.saveQueued) statesByEntity.delete(key);
     }
 }
 
@@ -331,7 +417,7 @@ function emitPersistentEffectParticles() {
     const now = system.currentTick;
     for (const state of statesByEntity.values()) {
         const entity = state?.entity;
-        if (!entity || entity.typeId === "minecraft:player") continue;
+        if (!entity || entity.isValid === false || entity.typeId === "minecraft:player") continue;
 
         for (const effect of activeEffects(state)) {
             if (effect.id !== "marked") continue;
@@ -353,6 +439,24 @@ function emitPersistentEffectParticles() {
     }
 }
 
+function publishRestoredEffects(entity) {
+    const state = restoreEntityState(entity);
+    if (state) syncState(state, true);
+}
+
+function restoreLoadedEffects() {
+    if (loadedEffectsRestored) return;
+    try {
+        for (const id of ["overworld", "nether", "the_end"]) {
+            const entities = world.getDimension(id).getEntities({ tags: [SAVED_EFFECTS_TAG] });
+            for (const entity of entities) publishRestoredEffects(entity);
+        }
+        loadedEffectsRestored = true;
+    } catch {
+        // Startup can reach this callback before world access is available.
+    }
+}
+
 export function initializeStatsCoreEffects() {
     if (initialized) return;
     initialized = true;
@@ -361,14 +465,17 @@ export function initializeStatsCoreEffects() {
     system.runInterval(cleanupStates, CLEANUP_INTERVAL_TICKS);
     system.runInterval(emitPersistentEffectParticles, 2);
 
+    world.afterEvents.worldLoad.subscribe(restoreLoadedEffects);
+    system.run(restoreLoadedEffects);
+    world.afterEvents.entityLoad.subscribe(({ entity }) => publishRestoredEffects(entity));
     world.afterEvents.entityDie.subscribe((event) => {
         clearStatsCoreEffects(event.deadEntity);
     });
     world.afterEvents.playerLeave.subscribe((event) => {
         statesByEntity.delete(event.playerId);
     });
-    world.afterEvents.playerSpawn.subscribe((event) => {
-        if (!event.initialSpawn) return;
-        system.run(() => clearStatsCoreEffects(event.player));
+    world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
+        if (initialSpawn) publishRestoredEffects(player);
+        else clearStatsCoreEffects(player);
     });
 }

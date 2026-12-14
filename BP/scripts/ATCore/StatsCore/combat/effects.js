@@ -74,7 +74,7 @@ function isColdTarget(entity) {
     return hasEntityToken(entity, COLD_ENTITY_TOKENS);
 }
 
-function isUndeadTarget(entity) {
+export function isUndeadTarget(entity) {
     try {
         if (entity?.matches?.({ families: ["undead"] }) === true) return true;
     } catch { }

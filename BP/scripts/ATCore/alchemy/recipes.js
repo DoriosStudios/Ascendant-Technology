@@ -13,7 +13,8 @@ export function resolvePotionUpgrade(p, operation) {
     }
     if (operation !== "extend" || f.instant || p.extent === "maximum") return null;
     const extent = p.extent === "normal" ? "long" : "maximum";
-    return { ...p, extent, duration: (p.longDuration ?? f.long) * (extent === "maximum" ? 4 : 1) };
+    const longDuration = p.longDuration ?? f.long;
+    return { ...p, extent, duration: extent === "maximum" ? f.maximum ?? longDuration * 4 : longDuration };
 }
 
 export function resolveBrew(p, ingredient) {

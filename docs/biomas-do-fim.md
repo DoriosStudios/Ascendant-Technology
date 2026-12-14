@@ -1,0 +1,71 @@
+# Biomas do Fim · estudos para a 1.0
+
+O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Este plano propõe uma ordem de prototipagem para os cinco novos. Os nomes em português são provisórios. Valores de frequência, receitas e dimensões aqui descritos são hipóteses de teste.
+
+## Dois recortes da geração atual
+
+![Planícies Corrompidas e Picos das Almas, simulados em volumes de 96 blocos por eixo](pics/end-recortes.jpg)
+
+Cada volume contém 96 × 96 × 96 posições, incluindo o ar. A base de End Stone é sintética. As coordenadas abaixo alimentam as fórmulas da versão `7bf3006`. Uma seed real pode ter vazio ou outra ilha na mesma posição. A simulação usa as texturas do AT, exceto pela representação da End Stone, e aproxima o sorteio de vegetação, o formato das copas, a distribuição de minério e a iluminação. Não inclui criaturas, construções vanilla nem atualizações de fluidos.
+
+| Recorte | Limites inclusivos | O que observar |
+| --- | --- | --- |
+| Corrupted End Plains | X 1872–1967, Y 42–137, Z 96–191 | A máscara cobre 9.012 das 9.216 colunas. A simulação posicionou 43 árvores e 96 arbustos. |
+| Soul Peaks | X 4176–4271, Y 54–149, Z 80–175 | O rio se bifurca em Y 76. Há 1.422 colunas de líquido, 1.299 de margem, cinco árvores secas e 503 tufos. |
+
+**Planícies.** A [regra de superfície](../BP/features/corrupted_end_plains_column.json) cobre a End Stone com Corrupted Grass e tenta substituir de três a sete camadas inferiores por End Sand. Neste trecho a borda clara é End Stone. Para produzir as clareiras de areia descritas no Roadmap, testar pequenas áreas de End Sand exposta dentro da máscara. Medir quanto espaço sobra para árvores e arbustos, que exigem Corrupted Grass.
+
+**Picos.** A [preparação do relevo](../BP/features/soul_peaks_prepare.json) considera apoio, distância à borda e ao rio. Este recorte pressupõe apoio contínuo nas quatro direções. As paredes claras são End Sand entre degraus de Soul Grass. Soul Riverbank compartilha a textura dessa grama. Antes de alterar a inclinação, testar a subida a pé, o espaço disponível para árvores e a leitura da margem ao nível do jogador.
+
+As [Escarpas de Âmbar](bioma-escarpas-de-ambar.md) já contam com uma referência regional própria. Usar suas verificações de espaço livre como ponto de partida para ilhas suspensas.
+
+## Cinco propostas
+
+![Estudos de relevo e cor para os cinco biomas propostos](pics/end-propostas.jpg)
+
+Os estudos usam volumes de 96³ com materiais provisórios. O recorte define o tamanho da amostra. Uma região pode atravessar várias amostras. Cada ambiente deve oferecer uma maneira de colher seu recurso sem combate e uma razão opcional para voltar. Preservar as sete eras, as rotas industriais atuais e os requisitos de Singularidades.
+
+### 1. Nacre Reefs · Recifes de Nácar
+
+**Primeiro protótipo.** O Reefling já existe. Uma bacia permite testar seu habitat, a contenção de água e a colheita antes de expandir o sistema de regiões.
+
+- Esculpir bacias peroladas de fundo contínuo sobre ilhas largas. Conectar canais de água real com um a três blocos de profundidade. Manter uma passarela seca entre grupos de coral e colônias. Se faltar fundo ou margem, descartar a bacia antes de inserir água.
+- Colher uma End Nacre por colônia madura, mantendo a base. Quebrar para transportar. Testar uma colônia e quatro nácares para produzir duas colônias. Reiniciar a maturação após a colheita manual ou pelo Verdant Cultivator. Comparar a produção com a meta de uma unidade por minuto.
+- Reservar o nácar para uma melhoria opcional do Cryo Reservoir. Evitar exigir visita ao Fim para a primeira construção de uma máquina da era do titânio.
+- Testar Reeflings em grupos de 2–4 sobre Nacre Stone a até seis blocos da água, peso 14 e limite de superfície 8. Confirmar se o filtro Bedrock distingue água próxima de matéria escura. Se necessário, restringir a superfície válida a um bloco de margem gerado junto dos canais.
+- **Aceite.** Carregar a bacia pelos quatro lados, inclusive na fronteira de chunks. Nenhum vazamento para o vazio. O Reefling consegue voltar à água e uma colônia isolada da água para de crescer. Entregar habitat, cultivo e uso no reservatório juntos.
+
+### 2. Aetherium Fields · Campos de Aetherium
+
+- Distribuir cristais cianos sobre Crystalstone azul-acinzentada. Usar grupos inclinados como pistas de uma geoda parcialmente aberta. Manter espaço livre junto à matriz para crescimento e acesso por uma caverna rasa.
+- Permitir recuperar a Budding Matrix com Toque Suave. Fragmentos vêm do cristal maduro. Testar uma matriz, quatro Aetherium Crystals e um bloco de ametista para produzir duas matrizes. Manter as rotas do Catalyst Weaver e do Liquifier.
+- O Shardling busca aglomerados e se retrai ao sentir perigo. Preservar os cristais ao mover-se.
+- **Aceite.** Alcançar a primeira matriz a pé e colher sem quebrá-la. Comparar a produção por hora com as máquinas. A fazenda passiva deve render menos. Testar a instalação de pesquisa abandonada depois de validar a área livre.
+
+### 3. Obsidian Barrens · Ermos de Obsidiana
+
+- Agrupar pilares negros de alturas variadas, intercalando corredores e fissuras vermelhas. Usar blocos sólidos nas fendas. Concentrar Vitrified Slag nas bordas acessíveis.
+- Testar quatro escórias para quatro tijolos refratários no Industrial Burner ou Crucible. Usar os tijolos em estruturas de alta temperatura. Só propor renovação com obsidiana após verificar o resíduo mineral disponível e o custo de energia.
+- O Cinderback acumula calor visível antes de uma investida curta em linha reta. Pilares oferecem cobertura. Evitar monitoramento global de temperatura.
+- **Aceite.** Identificar uma rota de desvio antes da investida, chegar à escória sem derrotar o mob e verificar que reciclar tijolos não multiplica os insumos.
+
+### 4. Pale Wastes · Desertos Pálidos
+
+- Orientar cristas de Pale Stone em faixas lilases. Abrir cavidades transversais que permitam cruzar as elevações. Usar colunas claras perto das entradas para guiar o jogador.
+- Coletar fragmentos de Resonant Quartz em cavidades. Testar quatro por cristal na bancada ou no Compactor. Duplicar apenas o fragmento bruto. Um cristal e um nióbio formariam um adaptador opcional de eficiência para a Resonance Probe.
+- O Pallid Skitter se esconde entre colunas e foge em arrancadas. Manter nióbio comum aqui e a vantagem de mineração densa nos Picos.
+- **Aceite.** Localizar uma entrada sem a sonda, sair por outra abertura e comparar energia por varredura com e sem adaptador usando a mesma área.
+
+### 5. Fractured Expanse · Expansão Fraturada
+
+- Posicionar ilhas índigo no vazio, com alturas desencontradas e pares de pontas de pontes orientadas entre si. Manter núcleos suspensos ao alcance de plataformas sólidas. Reservar as caixas das formações antes de detalhar os fragmentos.
+- Extrair Gravitic Shards com picareta de Aetherium. Testar quatro fragmentos, dois nióbios e uma Basic Containment Cell para a Gravitic Anchor, melhoria de alcance do Niobium Grapple. Avaliar duplicação bruta após a descoberta.
+- A Drift Ray plana entre ilhas e foge quando atacada. O primeiro percurso precisa funcionar sem montaria, gancho ou élitros.
+- **Aceite.** Chegar e voltar com blocos comuns. Testar a rota novamente com uma ilha intermediária ausente. Descartar trechos de ponte que apontariam para uma formação suprimida.
+
+## Geração e validação comuns
+
+1. Mapear as células de 768 × 256 das Planícies e dos Picos e as faixas de Âmbar. Preservar as máscaras atuais no primeiro teste. Procurar áreas restantes com suporte para os quatro primeiros ambientes e espaço vazio para o último. Medir a frequência real antes de fixar pesos.
+2. Escolher candidatos por coordenadas com ordenação determinística. Resolver sobreposição entre vizinhos antes de colocar estruturas. Limitar os testes de chão e espaço aos candidatos. Evitar varreduras contínuas por script.
+3. Se as áreas livres forem insuficientes, comparar a cobertura com uma variante que redistribua células inteiras em chunks novos. Medir distância ao primeiro recurso, áreas cortadas e continuidade com chunks antigos antes de adotar a alteração.
+4. Validar em pelo menos três seeds, nos dois sinais de X e Z e entrando por lados opostos. Registrar tempo de geração, vazamento de fluidos, superfícies de spawn e acesso sem combate. Conferir separadamente as superfícies colocadas pelo jogador.

@@ -220,6 +220,8 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 
 Eight environments share the existing End. Use localized features, surfaces and structures. Avoid continuous chunk scans. The status covers terrain, while the resource uses in the next section are proposals.
 
+[View the 96³ terrain studies and proposed prototype order](docs/biomas-do-fim.md) (Portuguese).
+
 | Biome | Status | Terrain | Resource and use |
 |---|---|---|---|
 | **Corrupted End Plains** | 🟢 Implemented | Violet groves, Corrupted Grass and End sand clearings | Corrupted Fiber for grapples and filters |

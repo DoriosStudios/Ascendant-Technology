@@ -20,7 +20,7 @@
             "coordinate_eval_order": "xzy",
             "x": 0,
             "z": 0,
-            "y": "v.at_ac_col = math.floor((v.worldx + 392) / 768); v.at_ac_row = math.floor(v.worldz / 256); v.at_ac_dir = math.mod(math.abs(v.at_ac_col + v.at_ac_row), 2) == 0 ? 1 : -1; v.at_ac_x = (v.worldx + 8 - 768 * v.at_ac_col) * v.at_ac_dir - 8; v.at_ac_z = v.worldz - 256 * v.at_ac_row - 112; v.at_ac_inside = v.at_ac_x >= 16 && v.at_ac_x <= 80 && math.mod(v.at_ac_x, 32) == 16 && math.abs(v.at_ac_z) <= 112 && ((v.at_ac_col * 768) * (v.at_ac_col * 768) + (v.at_ac_row * 256 + 128) * (v.at_ac_row * 256 + 128)) > 2250000; return 0;"
+            "y": "v.at_ac_col = math.floor((v.worldx + 392) / 768); v.at_ac_row = math.floor(v.worldz / 256); v.at_ac_dir = math.mod(math.abs(v.at_ac_col + v.at_ac_row), 2) == 0 ? 1 : -1; v.at_ac_x = (v.worldx + 8 - 768 * v.at_ac_col) * v.at_ac_dir - 8; v.at_ac_z = v.worldz - 256 * v.at_ac_row - 112; v.at_ac_inside = v.at_ac_x >= 16 && v.at_ac_x <= 80 && (math.mod(v.at_ac_x, 32) == 16 || v.at_ac_z == 0 || v.at_ac_z == 16) && math.abs(v.at_ac_z) <= 112 && ((v.at_ac_col * 768) * (v.at_ac_col * 768) + (v.at_ac_row * 256 + 128) * (v.at_ac_row * 256 + 128)) > 2250000; return 0;"
         }
     }
 }

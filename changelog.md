@@ -114,7 +114,8 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ## WORLD GENERATION
 
-- Added **Amber Cliffs** to the outer End. Look for one or two large central islands and nine smaller launch platforms among up to 17 formations.
+- Added **Amber Cliffs** to the outer End. Look for one or two large central islands and 17 smaller launch platforms among up to 25 formations.
+- Added two mother islands with natural arches and terraced spires. Skybell platforms now bridge more gaps, including above low End terrain.
 - Added eight **Amber Cliffs** island variants and small shifts in the position and height of Skybell platforms.
 - Step on a **Skybell** or interact with it for three seconds of Levitation XII followed by ten seconds of Slow Falling. Sneak to avoid launching.
 - Added **Corrupted Forest** with three large tree shapes, exposed roots and hanging vines. Corrupted Tufts, Corrupted Plumes, Dusk Lilies and Veil Orchids grow on Corrupted Grass and patches of End Dirt above End Sand.

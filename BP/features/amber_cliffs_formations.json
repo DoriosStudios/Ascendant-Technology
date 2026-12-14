@@ -19,7 +19,9 @@
             "utilitycraft:amber_cliffs_hoodoos_gate",
             "utilitycraft:amber_cliffs_kite_platform_gate",
             "utilitycraft:amber_cliffs_saddle_platform_gate",
-            "utilitycraft:amber_cliffs_hook_platform_gate"
+            "utilitycraft:amber_cliffs_hook_platform_gate",
+            "utilitycraft:amber_cliffs_vault_mother_gate",
+            "utilitycraft:amber_cliffs_crown_mother_gate"
         ],
         "early_out": "none"
     }

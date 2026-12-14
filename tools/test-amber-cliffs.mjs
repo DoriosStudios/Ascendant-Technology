@@ -17,7 +17,7 @@ function expression(source) {
     const code = String(source);
     assert.match(code, /^[\d .;,()?:+*/%<>=!&|_a-z-]+$/);
     for (const token of code.match(/[a-z_][a-z_0-9.]*/g) ?? []) {
-        assert.match(token, /^(return|math\.(floor|mod|abs)|q\.heightmap|v\.(world[xz]|at_ac_[a-z_]+))$/);
+        assert.match(token, /^(return|math\.(floor|mod|abs)|q\.heightmap|v\.(world[xyz]|at_ac_[a-z_]+))$/);
     }
     const fn = Function("v", "math", "q", '"use strict"; ' + (code.includes("return") ? code : "return " + code));
     const math = { floor: Math.floor, abs: Math.abs, mod: (x, y) => x % y };
@@ -48,6 +48,7 @@ function sample(x, z, height = () => 0) {
     const base = setup(v);
     if (!inside(v)) return;
     const y = base + choose(v);
+    v.worldy = y;
     if (!clear(v, height)) return;
     const selected = gates.filter(g => g.active(v));
     assert.equal(selected.length, 1);
@@ -80,11 +81,11 @@ test("Amber routes span both heights and stay inside the forest-side margin", ()
             assert.equal(slots.length, 0);
             continue;
         }
-        assert.equal(slots.length, 17);
+        assert.equal(slots.length, 25);
         for (const slot of slots) variants.add(slot.type);
         const mothers = slots.filter(p => p.radius === 23);
         counts.add(mothers.length);
-        assert.equal(slots.filter(p => p.radius === 6).length, 9);
+        assert.equal(slots.filter(p => p.radius === 6).length, 17);
         assert.ok(new Set(slots.map(p => p.type)).size >= 6);
         const levels = slots.map(p => p.y + (p.radius === 23 ? 16 : p.radius === 6 ? 7 : 10));
         assert.equal(Math.max(...levels) - Math.min(...levels), 48);
@@ -117,12 +118,19 @@ test("Amber routes span both heights and stay inside the forest-side margin", ()
     assert.deepEqual(variants, new Set(gates.map(gate => gate.name)));
 });
 
+test("Low terrain leaves room under islands while close terrain blocks placement", () => {
+    for (const p of region(5, 0)) {
+        assert.deepEqual(sample(p.originX, p.originZ, () => p.y - 6), p);
+        assert.equal(sample(p.originX, p.originZ, () => p.y - 5), undefined);
+    }
+});
+
 test("Each footprint rejects occupied probes independently of chunk order", () => {
     const slots = region(-3, 2);
     for (const p of slots) {
         const offsets = [0, p.radius, 2 * p.radius];
         for (const dx of offsets) for (const dz of offsets) {
-            const height = (x, z) => x === p.x + dx && z === p.z + dz ? 64 : 0;
+            const height = (x, z) => x === p.x + dx && z === p.z + dz ? p.y : 0;
             const result = [...slots].reverse().map(q => sample(q.originX, q.originZ, height)).filter(Boolean);
             assert.deepEqual(result.reverse(), slots.filter(q => q !== p));
         }

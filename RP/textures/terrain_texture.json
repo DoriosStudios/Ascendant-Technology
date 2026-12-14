@@ -4,6 +4,9 @@
     "resource_pack_name": "UtilityCraft Expanded",
     "texture_name": "atlas.terrain",
     "texture_data": {
+        "utilitycraft_distribution_pad": {
+            "textures": "textures/blocks/transportation/distribution_pad"
+        },
         "utilitycraft_mob_chamber_controller_preview": {
             "textures": "textures/blocks/multiblock/titanium_case"
         },

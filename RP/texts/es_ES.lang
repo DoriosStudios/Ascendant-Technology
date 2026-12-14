@@ -2496,3 +2496,5 @@ tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- Materia oscura — I
 tile.utilitycraft:creative_cryofluid_tank.name=Tanque creativo de Criofluido
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- Criofluido — Infinito\n§o§9@UC: Ascendant Technology
 ui.utilitycraft:info.industrial_burner=Procesa tres recetas de horno en paralelo, cada una con una entrada y dos ranuras de salida. El combustible líquido permite hasta una producción adicional por producción base. Cada producción adicional consume 250 mB de lava a velocidad 1,5x, 400 mB de petróleo crudo a 1,25x, 200 mB de petróleo a 1,5x o 100 mB de diésel a 1,75x. Configura una salida de líquidos para recuperar combustible. Los modos de objetos seleccionan una línea o todas.
+tile.utilitycraft:distribution_pad.name=Plataforma de distribución
+tile.utilitycraft:distribution_pad.tooltip=§r§7Agáchate sobre la placa para guardar objetos iguales.

@@ -3910,3 +3910,5 @@ tile.utilitycraft:creative_dark_matter_tank.name=Tanque criativo de Matéria esc
 tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- Matéria escura — Infinito\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:creative_cryofluid_tank.name=Tanque criativo de Cryofluid
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- Cryofluid — Infinito\n§o§9@UC: Ascendant Technology
+tile.utilitycraft:distribution_pad.name=Placa de Distribuição
+tile.utilitycraft:distribution_pad.tooltip=§r§7Agache na placa para guardar itens iguais.

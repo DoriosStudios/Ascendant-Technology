@@ -3885,3 +3885,5 @@ tile.utilitycraft:creative_dark_matter_tank.name=Kreativtank: Dunkle Materie
 tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- Dunkle Materie — Unendlich\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:creative_cryofluid_tank.name=Kreativtank: Kryoflüssigkeit
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- Kryoflüssigkeit — Unendlich\n§o§9@UC: Ascendant Technology
+tile.utilitycraft:distribution_pad.name=Verteilerplatte
+tile.utilitycraft:distribution_pad.tooltip=§r§7Zum Einlagern gleicher Items auf der Platte schleichen.

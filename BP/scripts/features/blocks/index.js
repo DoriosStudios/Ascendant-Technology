@@ -1,5 +1,6 @@
 // Rebuilt standalone blocks register here.
 import "./absoluteContainer.js";
+import "./distributionPad.js";
 import "./resourceTanks.js";
 import "./mobMagnet.js";
 import "./mobSlasher.js";

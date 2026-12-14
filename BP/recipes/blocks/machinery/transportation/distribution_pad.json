@@ -1,0 +1,17 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": { "identifier": "utilitycraft:distribution_pad" },
+        "tags": ["crafting_table"],
+        "pattern": ["CTC", "TET", "RBR"],
+        "key": {
+            "C": { "item": "minecraft:copper_ingot" },
+            "T": { "item": "utilitycraft:titanium_plate" },
+            "E": { "item": "minecraft:ender_pearl" },
+            "R": { "item": "minecraft:redstone" },
+            "B": { "item": "minecraft:barrel" }
+        },
+        "result": { "item": "utilitycraft:distribution_pad", "count": 1 },
+        "unlock": [{ "item": "utilitycraft:titanium_plate" }]
+    }
+}

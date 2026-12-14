@@ -1,6 +1,12 @@
 {
 	"format_version": "1.20.0",
 	"sound_definitions": {
+		"utilitycraft.distribution_pad.portal_spawn": {
+			"category": "player",
+			"sounds": [
+				{ "name": "sounds/block/end_portal/endportal", "is3D": false }
+			]
+		},
 		"mob.utilitycraft_snareling.say": {
 			"category": "neutral",
 			"sounds": [

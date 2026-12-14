@@ -1,0 +1,27 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:distribution_pad",
+            "menu_category": {
+                "category": "construction",
+                "group": "at:itemGroup.name.conveyors"
+            }
+        },
+        "components": {
+            "utilitycraft:distribution_pad": {},
+            "minecraft:geometry": "geometry.utilitycraft_distribution_pad",
+            "minecraft:material_instances": {
+                "*": { "texture": "utilitycraft_distribution_pad", "render_method": "opaque" }
+            },
+            "minecraft:collision_box": { "origin": [-8, 0, -8], "size": [16, 3, 16] },
+            "minecraft:selection_box": { "origin": [-8, 0, -8], "size": [16, 3, 16] },
+            "minecraft:destruction_particles": { "texture": "utilitycraft_distribution_pad" },
+            "minecraft:destructible_by_mining": { "seconds_to_destroy": 1.2 },
+            "minecraft:destructible_by_explosion": { "explosion_resistance": 6 },
+            "minecraft:light_dampening": 0,
+            "minecraft:map_color": "#575771",
+            "tag:minecraft:is_pickaxe_item_destructible": {}
+        }
+    }
+}

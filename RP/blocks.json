@@ -1,4 +1,7 @@
 {
+    "utilitycraft:distribution_pad": {
+        "sound": "metal"
+    },
     "utilitycraft:mob_chamber_controller": {
         "sound": "metal"
     },

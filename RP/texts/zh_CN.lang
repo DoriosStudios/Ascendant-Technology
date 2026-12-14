@@ -3885,3 +3885,5 @@ tile.utilitycraft:creative_dark_matter_tank.name=创造储罐（暗物质）
 tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- 暗物质 — 无限\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:creative_cryofluid_tank.name=创造储罐（低温流体）
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- 低温流体 — 无限\n§o§9@UC: Ascendant Technology
+tile.utilitycraft:distribution_pad.name=分发踏板
+tile.utilitycraft:distribution_pad.tooltip=§r§7在踏板上潜行即可存放同类物品。

@@ -3885,3 +3885,5 @@ tile.utilitycraft:creative_dark_matter_tank.name=クリエイティブタンク�
 tile.utilitycraft:creative_dark_matter_tank.tooltip=§r§7- ダークマター — 無限\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:creative_cryofluid_tank.name=クリエイティブタンク（冷却液）
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- 冷却液 — 無限\n§o§9@UC: Ascendant Technology
+tile.utilitycraft:distribution_pad.name=仕分けプレート
+tile.utilitycraft:distribution_pad.tooltip=§r§7プレートの上でスニークすると同じアイテムを収納。

@@ -13,7 +13,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 ## HIGHLIGHTS
 
 - Generate power around the clock with seven tiers of **Decay Generator**.
-- Explore the **End** for new terrain, five new mobs and two kinds of Niobium ore.
+- Explore the **End** for new terrain, five naturally spawning mobs and two kinds of Niobium ore.
 - Build a **Fluid Crystallizer** to grow two types of crystals at once.
 - Craft **Kyarium** in a 9×9 grid that adapts to the add-ons in your world.
 - Cross gaps with a **Laser Bridge** and choose who takes damage from either laser field.
@@ -80,13 +80,22 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ### Armor
 
-- Added a complete **Kyarium Armor** set with custom models for all four pieces.
-- **Aetherium Armor** and **Titanium Armor** now have more durable leggings and boots. Both helmets wear out sooner.
-
-| Armor | Helmet | Chestplate | Leggings | Boots |
-| --- | ---: | ---: | ---: | ---: |
-| **Aetherium** | 1,276 → 1,034 | 1,387 → 1,504 | 1,316 → 1,410 | 1,125 → 1,222 |
-| **Titanium** | 429 → 385 | 561 → 560 | 495 → 525 | 363 → 455 |
+- Added the **Kyarium Armor Set**.
+    - All four pieces have custom models and an enchantability of 30.
+    - **Kyarium Boots** — 10 armor points and 13,325 durability.
+    - **Kyarium Chestplate** — 20 armor points and 16,400 durability.
+    - **Kyarium Helmet** — 12 armor points and 11,275 durability.
+    - **Kyarium Leggings** — 18 armor points and 15,375 durability.
+- **Aetherium Armor Set**
+    - **Aetherium Boots** — Increased durability from 1,125 to 1,222.
+    - **Aetherium Chestplate** — Increased durability from 1,387 to 1,504.
+    - **Aetherium Helmet** — Decreased durability from 1,276 to 1,034.
+    - **Aetherium Leggings** — Increased durability from 1,316 to 1,410.
+- **Titanium Armor Set**
+    - **Titanium Boots** — Increased durability from 363 to 455.
+    - **Titanium Chestplate** — Decreased durability from 561 to 560.
+    - **Titanium Helmet** — Decreased durability from 429 to 385.
+    - **Titanium Leggings** — Increased durability from 495 to 525.
 
 ### Tools
 
@@ -99,6 +108,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ## WORLD GENERATION
 
+- Added **Amber Cliffs** to the outer End. Look for terraces and stone arches covered in Amber Grass and Amber Tufts.
 - Added **Corrupted End Plains** with patches of Corrupted Grass, shrubs and trees over End sand.
 - Added **End Niobium Ore** and **Dense End Niobium Ore** in the outer End.
 - Added **Soul Peaks** with raised summits, Dark Matter rivers, Soul Riverbanks, Soul Grass, Soul Tufts and twisted deadwood trees.
@@ -106,8 +116,15 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ## MOBS
 
+The **Bloomling**, **Cragling**, **Hushling**, **Reefling** and **Riftcaller** are available through Creative spawn eggs. They do not yet spawn naturally.
+
+- Added the **Bloomling**. Hold an Enderling Tear or Pure Enderling Tear to lure it closer and interact with it to open its flower.
+- Added the **Cragling**, a hostile creature that seeks shelter from sunlight.
 - Added **End Cows** and **End Pigs**. Cook the **Raw Void Steak** dropped by End Cows for a new food source.
+- Added the **Hushling**. It freezes when you look at it and moves again when you turn away.
 - Added the **Pitch Lizard**, a predator that hunts players and Soul Goats.
+- Added the **Reefling**. It seeks out water and fights back when attacked.
+- Added the **Riftcaller**, which summons Rift Seals in combat.
 - Added the **Soul Goat**. Use wheat to lure and breed it.
 - Added the **Stalker Enderman**. It closes the distance when you look away. Hold its gaze to make it vanish before it gets close enough to attack.
 

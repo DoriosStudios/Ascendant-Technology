@@ -55,7 +55,7 @@ The 1.0 roster incorporates the [earlier machine progression map](extras/progres
 
 ### Proposed production priorities
 
-- **Main progression** uses the Decay Generator for power, the reworked Singularity Fabricator for compression, and the 9×9 Kyarium Matrix for final assembly. Evaluate Fluid Crystallizer as a prerequisite if Dark Matter Crystal becomes a required ingredient. Quantum Reactor remains a separate design candidate.
+- **Main progression** uses the Decay Generator for power, the reworked Singularity Fabricator for compression, and the 9×9 Kyarium Matrix for final assembly. The development recipe includes the Dark Matter Crystal Singularity when its Fluid Crystallizer route is available. Quantum Reactor remains a separate design candidate.
 - **Functional expansion candidates** include Cryo Reservoir, Cold Fusion Reactor, Essence Collector, Mob Chamber, Laser Bridge, Climate Controller, Aurora's Lance, the three specialized Phasers, Particle Condenser, and Universal Phaser. Their era placement is recorded above. Their production priority remains open.
 - Keep the UtilityCraft 3.7/3.8 redstone update in its own planning scope.
 
@@ -136,11 +136,11 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
 | 🟢 **Enchantment Station** | 🟢 **Mob Slasher** |
 | 🟢 **Energizer** | 🟢 **Pattern Placer** |
 | 🟡 **Essence Collector** | 🟢 **Pulverizer** |
-| 🟡 **Fluid Crystallizer** | 🟢 **Reinforcement Anvil** |
+| 🔵 **Fluid Crystallizer** | 🟢 **Reinforcement Anvil** |
 | 🟡 **Kyarium Generators** | 🟢 **Seismic Breaker** |
 | 🟡 **Kyarium Matrix** | 🟢 **Verdant Cultivator** |
 | 🟢 **Laser Barrier** | — |
-| 🟡 **Laser Bridge** | — |
+| 🔵 **Laser Bridge** | — |
 | 🟢 **Liquifier** | — |
 | 🟡 **Decay Generator** *(working name)* | — |
 | 🟡 **Mob Chamber** | — |
@@ -160,7 +160,7 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
 | 🟡 **Aetherium synthesis rework** | 🟡 **Cryo Reservoir** |
 | 🟡 **Ascendant Omni-Tool** | 🟡 **Item Phaser / Liquid Phaser / Gas Phaser** |
 | 🟡 **Containment Cell** | 🟢 **Network Center** |
-| 🟡 **Dark Matter Crystal** | 🟢 **Overclock Boost Network** |
+| 🔵 **Dark Matter Crystal** | 🟢 **Overclock Boost Network** |
 | 🟡 **Energy Core** | 🟢 **Overclock Relay** |
 | 🟡 **Item Energizer Pad** | 🟢 **Overclock Tower** |
 | 🟡 **Kyarium** | 🟢 **Power Beacons** |
@@ -259,10 +259,10 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
   - **Purpose:** Convert base resources into energized line variants.
   - **Operating Mode:** Input + optional auxiliary path to output conversion.
 
-- 🟡 **Fluid Crystallizer**
-  - Planned for the Aetherium Metal stage, producing Aetherium Crystals and the new Dark Matter Crystals.
+- 🔵 **Fluid Crystallizer**
+  - [Aetherium Metal multiblock](docs/machines/fluid-crystallizer.md) with a variable-size rectangular shell, 128,000 mB per tank per Fluid Cell and two independent outputs. The controller uses the existing Aetherium panel art.
   - Additional crystallization recipes may use Vanilla and AT resources.
-  - Exact liquid inputs, catalysts, yields, energy costs, and the additional recipe roster remain open.
+  - Base rates are one Aetherium Crystal per 100 mB of Liquified Aetherium, 16,000 DE and 4 seconds, or one Dark Matter Crystal per 4,000 mB of Dark Matter, 160,000 DE and 10 seconds. Both lines can operate simultaneously. Native Survival verification is pending.
 
 - 🟡 **Kyarium Generators**
   - **Purpose:** End-game DE generators built around Kyarium technology.
@@ -279,11 +279,11 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
 
 - 🟢 **Laser Barrier**
   - **Purpose:** Defensive projected energy field.
-  - **Operating Mode:** Continuous DE drain + dimension upgrades.
+  - The 3×3 wall accepts two Size Upgrades, Energy, Damage and Filter. Each Damage level adds 2 contact damage to the base 2. Sneak and interact with the controller to edit its damage filter.
 
-- 🟡 **Laser Bridge**
+- 🔵 **Laser Bridge**
   - **Purpose:** Horizontal counterpart to the Laser Barrier that creates walkable energy bridges.
-  - **Operating Mode:** Projects a horizontal energy surface while continuously consuming DE.
+  - [Development implementation](docs/machines/laser-bridge.md) projects a walkable 3×3 floor, expandable to 11×11. It shares the Barrier controls and upkeep. Damage starts at zero. The filter selects damage recipients while collision stays solid for everyone. Native testing is pending.
 
 - 🟢 **Liquifier**
   - **Purpose:** Convert solids into industrial liquids.
@@ -562,10 +562,10 @@ Unless explicitly stated otherwise, Superior Machines use a **single operating p
   - One Titanium Dust and one Tungsten Dust produce two Mixed Dust.
   - Sixteen Mixed Dust replace the two eight-dust metal inputs in either the shard or the crystal recipe. The separate-powder recipes remain available.
 
-- 🟡 **Dark Matter Crystal**
+- 🔵 **Dark Matter Crystal**
   - Crystallize liquid Dark Matter in Fluid Crystallizer. Liquifier already produces the liquid from sources such as Void Essence and Obsidian.
   - Start balancing at **4,000 mB of Dark Matter per crystal**. The current Liquifier recipes would require 64 Obsidian or 8 Void Essence for that amount.
-  - Proposed use as a solid containment component in high-energy machinery. Evaluate it as an ingredient for a Containment Matrix or as an ingredient in Kyarium Matrix construction. Confirm the amount of liquid per crystal and the entry point before making it a progression requirement.
+  - The Fabricator compresses 1,024 crystals into one Singularity. In development, the Matrix includes this family when the production chain is present. Additional uses in containment equipment remain open.
 
 - 🟠 **Incandescent Niobium** *(working name)*
   - Candidate for the pale metal represented by the white handles of Kyarium tools.
@@ -783,7 +783,7 @@ Based on current behavior from both packs (machine templates, wrench patterns, u
 
 - Measure sustained **Decay Generator** output, including the Pure tier connected to the Singularity Fabricator and the Kyarium Matrix's future per-craft energy draw.
 - Define **Cryo Reservoir**'s extra ingredient, modular interface, processing rate, energy use, and capacity.
-- Define **Fluid Crystallizer** input recipes for Aetherium Crystals and Dark Matter Crystals. Decide which containment components should use the new crystal and whether compression should retain a liquid Dark Matter cost.
+- Playtest **Fluid Crystallizer** throughput and the Dark Matter Crystal Singularity cost before release. Decide which containment components should use the new crystal and whether compression should retain a liquid Dark Matter cost.
 - Define **Climate Controller** weather catalysts, energy costs, activation rules, and multiblock structure.
 - Decide whether **Quantum Reactor** ships in 1.0 as an optional generator. If it does, define its structure, fuels, resource roles, and thermal behavior.
 - Define **Cold Fusion Reactor** construction requirements, thermal sources, coolant, energy output, temperature behavior, and its exact unlock point within the Titanium technology line.

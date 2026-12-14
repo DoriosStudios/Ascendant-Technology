@@ -1,0 +1,78 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.utilitycraft_reefling.action": {
+      "initial_state": "idle",
+      "states": {
+        "strike": {
+          "animations": [
+            "strike"
+          ],
+          "transitions": [
+            {
+              "swim": "!query.is_delayed_attacking && query.is_in_water"
+            },
+            {
+              "walk": "!query.is_delayed_attacking && query.ground_speed > 0.08"
+            },
+            {
+              "idle": "!query.is_delayed_attacking && query.ground_speed <= 0.08"
+            }
+          ],
+          "blend_transition": 0.09
+        },
+        "swim": {
+          "animations": [
+            "swim"
+          ],
+          "transitions": [
+            {
+              "strike": "query.is_delayed_attacking"
+            },
+            {
+              "walk": "!query.is_in_water && query.ground_speed > 0.08"
+            },
+            {
+              "idle": "!query.is_in_water && query.ground_speed <= 0.08"
+            }
+          ],
+          "blend_transition": 0.14
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "strike": "query.is_delayed_attacking"
+            },
+            {
+              "swim": "query.is_in_water"
+            },
+            {
+              "idle": "query.ground_speed < 0.04"
+            }
+          ],
+          "blend_transition": 0.14
+        },
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "strike": "query.is_delayed_attacking"
+            },
+            {
+              "swim": "query.is_in_water"
+            },
+            {
+              "walk": "query.ground_speed > 0.08"
+            }
+          ],
+          "blend_transition": 0.14
+        }
+      }
+    }
+  }
+}

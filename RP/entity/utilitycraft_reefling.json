@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:reefling",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_reefling"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/reefling",
+        "strike": "textures/entity/mobs/reefling_strike"
+      },
+      "animations": {
+        "idle": "animation.utilitycraft_reefling.idle",
+        "blink": "animation.utilitycraft_reefling.blink",
+        "current": "animation.utilitycraft_reefling.current",
+        "swim": "animation.utilitycraft_reefling.swim",
+        "walk": "animation.utilitycraft_reefling.walk",
+        "strike": "animation.utilitycraft_reefling.strike",
+        "action": "controller.animation.utilitycraft_reefling.action"
+      },
+      "scripts": {
+        "animate": [
+          "action",
+          {
+            "blink": "!query.is_delayed_attacking"
+          },
+          "current"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.utilitycraft_reefling"
+      ],
+      "spawn_egg": {
+        "base_color": "#10364A",
+        "overlay_color": "#EF6580"
+      }
+    }
+  }
+}

@@ -3043,6 +3043,8 @@ tile.utilitycraft:alchemical_station.tooltip=§r§7対応アップグレード:\
 ## Localization parity (0.9.4)
 at:itemGroup.name.modules=アスケイン モジュール \n§u( Ascendant Technology )
 at:itemGroup.name.superior_machines=優れたマシン \n§u( Ascendant Technology )\n§6実験的なコンテンツのため、バランスが取れていなかったり、バグがある可能性があります。
+entity.utilitycraft:reefling.name=リーフリング
+item.spawn_egg.entity.utilitycraft:reefling.name=リーフリングのスポーンエッグ
 entity.utilitycraft:riftcaller.name=裂け目の使者
 item.spawn_egg.entity.utilitycraft:riftcaller.name=裂け目の使者のスポーンエッグ
 entity.utilitycraft:riftcaller_seal.name=裂け目の封印

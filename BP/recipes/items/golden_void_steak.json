@@ -1,0 +1,21 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "utilitycraft:golden_void_steak_craft"
+        },
+        "tags": ["crafting_table"],
+        "pattern": ["GGG", "GSG", "GGG"],
+        "key": {
+            "G": { "item": "minecraft:gold_nugget" },
+            "S": { "item": "utilitycraft:void_steak" }
+        },
+        "result": {
+            "item": "utilitycraft:golden_void_steak",
+            "count": 1
+        },
+        "unlock": [
+            { "item": "utilitycraft:void_steak" }
+        ]
+    }
+}

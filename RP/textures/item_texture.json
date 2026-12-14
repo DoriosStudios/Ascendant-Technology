@@ -8,6 +8,9 @@
         "utilitycraft_void_steak": {
             "textures": "textures/items/food/void_steak"
         },
+        "utilitycraft_golden_void_steak": {
+            "textures": "textures/items/food/golden_void_steak"
+        },
         "utilitycraft_advanced_thermal_regulator": {
             "textures": "textures/items/machinery/advanced_thermal_regulator"
         },

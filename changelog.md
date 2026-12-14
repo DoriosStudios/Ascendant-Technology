@@ -73,6 +73,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 ### Food
 
 - Updated the textures for **Raw Void Steak** and **Cooked Void Steak**.
+- Surround a **Cooked Void Steak** with eight gold nuggets at a crafting table to make **Golden Void Steak**. It restores 16 hunger points and up to 20 saturation points.
 
 ### Materials
 

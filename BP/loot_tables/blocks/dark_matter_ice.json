@@ -2,13 +2,110 @@
     "pools": [
         {
             "rolls": 1,
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:dark_matter_ice",
-                    "weight": 1
-                }
-            ]
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}]}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:dark_matter_ice"}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 1}}], "operator": "not"}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:frozen_dark_matter_shard", "functions": [{"function": "set_count", "count": {"min": 1, "max": 3}}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 1, "range_max": 1}}]}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:frozen_dark_matter_shard", "functions": [{"function": "set_count", "count": {"min": 1, "max": 4}}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 2, "range_max": 2}}]}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:frozen_dark_matter_shard", "functions": [{"function": "set_count", "count": {"min": 2, "max": 5}}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 3, "range_max": 3}}]}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:frozen_dark_matter_shard", "functions": [{"function": "set_count", "count": {"min": 2, "max": 6}}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 4, "range_max": 4}}]}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:frozen_dark_matter_shard", "functions": [{"function": "set_count", "count": {"min": 3, "max": 7}}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 5, "range_max": 5}}]}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:frozen_dark_matter_shard", "functions": [{"function": "set_count", "count": {"min": 3, "max": 8}}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 6, "range_max": 6}}]}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:frozen_dark_matter_shard", "functions": [{"function": "set_count", "count": {"min": 4, "max": 9}}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 7, "range_max": 7}}]}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:frozen_dark_matter_shard", "functions": [{"function": "set_count", "count": {"min": 4, "max": 10}}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 8, "range_max": 8}}]}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:frozen_dark_matter_shard", "functions": [{"function": "set_count", "count": {"min": 5, "max": 11}}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 9, "range_max": 9}}]}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:frozen_dark_matter_shard", "functions": [{"function": "set_count", "count": {"min": 5, "max": 12}}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [
+                {"condition": "match_tool", "minecraft:match_tool_filter_any": ["minecraft:is_pickaxe"]},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+                {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 10}}]}
+            ],
+            "entries": [{"type": "item", "name": "utilitycraft:frozen_dark_matter_shard", "functions": [{"function": "set_count", "count": {"min": 6, "max": 13}}]}]
         }
     ]
 }

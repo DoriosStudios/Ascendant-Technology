@@ -16,6 +16,9 @@ import { singularityFabricatorRecipeDefinitions } from "./singularityFabricator.
 export const duplicatorExclusions = new Map([
     ["utilitycraft:duplicator", "Cannot Duplicate Itself"],
     ["utilitycraft:singularity_fabricator", "Cannot Duplicate \nSingularity Machinery"],
+    ["utilitycraft:frozen_dark_matter_shard", "Cannot Duplicate Dark Matter"],
+    ["utilitycraft:dark_matter_ice", "Cannot Duplicate Dark Matter"],
+    ["utilitycraft:dark_matter_liquid", "Cannot Duplicate Dark Matter"],
     ["utilitycraft:dark_matter_crystal", "Cannot Duplicate Dark Matter Crystals"],
     ["utilitycraft:aetherium_crystal", "Cannot Duplicate Aetherium Crystals"],
     ["utilitycraft:aetherium_crystal_block", "Cannot Duplicate \nMineral Blocks"],
@@ -37,6 +40,7 @@ for (const recipe of singularityFabricatorRecipeDefinitions) {
 }
 
 registerDuplicatorExclusions(duplicatorExclusions);
+registerDuplicatorPatternExclusion(/^utilitycraft:dark_matter_liquid_capsule_(?:[1-8]|infinite)$/, "Cannot Duplicate Dark Matter");
 registerDuplicatorPatternExclusion(/^utilitycraft:[a-z0-9_]+_singularity$/, "Cannot Duplicate Singularities");
 
 registerDuplicatorPatternExclusion(/^minecraft:(?:[a-z_]+_)?banner$/, "Cannot Duplicate Banners");

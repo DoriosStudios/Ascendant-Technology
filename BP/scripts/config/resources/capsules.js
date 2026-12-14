@@ -35,6 +35,12 @@ export function getFluidCapsuleId(fluid, buckets) {
     return family ? `utilitycraft:${family}_${buckets}` : undefined;
 }
 
+/** Returns the stored bucket count only for finite capsules of the requested fluid. */
+export function getFluidCapsuleTier(itemId, fluid) {
+    const entry = fluidItems[itemId];
+    return entry && entry.type === fluid && !entry.infinite ? entry.amount / 1000 : undefined;
+}
+
 for (const [capsule, fluid] of Object.entries(fluidFamilies)) {
     for (let tier = 1; tier <= 8; tier++) {
         fluidItems[`utilitycraft:${capsule}_${tier}`] = {

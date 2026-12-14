@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:item": {
+        "description": {
+            "identifier": "utilitycraft:frozen_dark_matter_shard",
+            "menu_category": {
+                "category": "items",
+                "group": "at:itemGroup.name.materials_resources"
+            }
+        },
+        "components": {
+            "minecraft:icon": "utilitycraft_frozen_dark_matter_shard"
+        }
+    }
+}

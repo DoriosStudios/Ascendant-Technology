@@ -277,6 +277,8 @@ function generateVanillaDrops(block, permutation, tool) {
   } catch (error) {
     console.warn(`[AT Drops] Loot generation failed for ${block?.typeId}:`, error);
   }
+  // Empty loot is intentional for liquid pockets and ice mined without a pickaxe.
+  if (block?.typeId === "utilitycraft:dark_matter_liquid" || block?.typeId === "utilitycraft:dark_matter_ice") return [];
   if (DROP_SETTINGS.excavate?.lootFallback !== "block_item" || !block?.typeId) return [];
   try {
     return [new ItemStack(block.typeId, 1)];

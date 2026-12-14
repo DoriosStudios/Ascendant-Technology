@@ -77,6 +77,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ### Materials
 
+- Added **Frozen Dark Matter Shards**. A pickaxe drops 1–3 shards from Dark Matter Ice. Fortune increases the yield and Silk Touch preserves the block. The Liquifier extracts 125 mB per shard or 375 mB per block.
 - Added **Dark Matter Crystals**. Compress 1,024 crystals to make one **Dark Matter Crystal Singularity**.
 - Added **Divine Rod Blanks** and **Divine Rods** for Kyarium equipment.
 - Added **Energy Cores**, **Thermal Regulators** and **Containment Cells** in six tiers from Basic through Pure.
@@ -139,7 +140,7 @@ The **Bloomling**, **Cragling**, **Hushling**, **Reefling** and **Riftcaller** a
 
 ## FLUIDS
 
-- Added pockets of **Liquid Dark Matter** beneath the thickest ice in Soul Peaks. Contact with the liquid slows you down.
+- Added pockets of **Liquid Dark Matter** beneath the thickest ice in Soul Peaks. Contact with the liquid slows you down. Collect 1,000 mB per source with an empty or partially filled Dark Matter capsule. Breaking the liquid drops nothing.
 
 ## RECIPES
 

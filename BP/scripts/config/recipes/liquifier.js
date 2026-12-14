@@ -48,6 +48,20 @@ export const liquifierRecipes = {
         cost: 3200,
         ticks: 300,
     },
+    "utilitycraft:frozen_dark_matter_shard": {
+        required: 1,
+        liquid: "dark_matter",
+        amount: 125,
+        cost: 400,
+        ticks: 40,
+    },
+    "utilitycraft:dark_matter_ice": {
+        required: 1,
+        liquid: "dark_matter",
+        amount: 375,
+        cost: 1200,
+        ticks: 120,
+    },
     "utilitycraft:void_essence": {
         required: 1,
         liquid: "dark_matter",

@@ -2,6 +2,7 @@
 
 import { ItemStack, system, world } from "@minecraft/server";
 import * as DoriosLib from "DoriosLib/index.js";
+import { getFluidCapsuleId, getFluidCapsuleTier } from "./capsules.js";
 
 const EMPTY_CAPSULE = "utilitycraft:empty_liquid_capsule";
 const CAPSULE_CAPACITY_BUCKETS = 8;
@@ -13,6 +14,7 @@ const collectionFluids = new Map(
         sound: `bucket.fill_${fluid}`,
     }]),
 );
+collectionFluids.set("utilitycraft:dark_matter_liquid", { fluid: "dark_matter", sound: "bucket.fill_water" });
 const DIAGONAL_OFFSETS = Object.freeze([
     { x: 1, z: 1 },
     { x: 1, z: -1 },
@@ -54,8 +56,8 @@ function tryCollectSource(player, usedItem, block) {
     const removedSources = removeSources(sources);
     if (removedSources.length === 0) return false;
 
-    const nextItemId = `utilitycraft:${collection.fluid}_capsule_${capsule.tier + removedSources.length}`;
-    if (!replaceSelectedCapsule(player, usedItem.typeId, nextItemId)) {
+    const nextItemId = getFluidCapsuleId(collection.fluid, capsule.tier + removedSources.length);
+    if (!nextItemId || !replaceSelectedCapsule(player, usedItem.typeId, nextItemId)) {
         restoreSources(removedSources);
         return false;
     }
@@ -74,11 +76,8 @@ function tryCollectSource(player, usedItem, block) {
 function getCapsuleCollectionState(itemId, fluid) {
     if (itemId === EMPTY_CAPSULE) return { tier: 0, remaining: CAPSULE_CAPACITY_BUCKETS };
 
-    const match = new RegExp(`^utilitycraft:${fluid}_capsule_([1-8])$`).exec(itemId ?? "");
-    if (!match) return undefined;
-
-    const tier = Number(match[1]);
-    if (tier >= CAPSULE_CAPACITY_BUCKETS) return undefined;
+    const tier = getFluidCapsuleTier(itemId, fluid);
+    if (!tier || tier >= CAPSULE_CAPACITY_BUCKETS) return undefined;
     return { tier, remaining: CAPSULE_CAPACITY_BUCKETS - tier };
 }
 
@@ -142,6 +141,8 @@ function restoreSources(sources) {
 }
 
 function isSourceBlock(block) {
+    // Every custom liquid block is a finite source without a vanilla depth state.
+    if (block.typeId === "utilitycraft:dark_matter_liquid") return true;
     try {
         const depth = block.permutation.getState("liquid_depth");
         return depth === undefined || depth === 0;
@@ -151,47 +152,47 @@ function isSourceBlock(block) {
 }
 
 function replaceSelectedCapsule(player, expectedItemId, nextItemId) {
-    const inventory = player.getComponent("minecraft:inventory")?.container;
-    if (!inventory) return false;
-
-    const slot = player.selectedSlotIndex;
-    const selected = inventory.getItem(slot);
-    if (!selected || selected.typeId !== expectedItemId) return false;
-
     try {
-        if (mergeCompletedCapsule(inventory, slot, selected, nextItemId)) return true;
+        const inventory = player.getComponent("minecraft:inventory")?.container;
+        if (!inventory) return false;
+        const slot = player.selectedSlotIndex;
+        const selected = inventory.getItem(slot);
+        if (!selected || selected.typeId !== expectedItemId) return false;
 
-        if (selected.amount === 1) {
-            inventory.setItem(slot, new ItemStack(nextItemId, 1));
+        const output = new ItemStack(nextItemId, 1);
+        let mergeSlot;
+        for (let i = 0; i < inventory.size; i++) {
+            if (i === slot) continue;
+            const stack = inventory.getItem(i);
+            if (stack?.isStackableWith(output) && stack.amount < stack.maxAmount) {
+                mergeSlot = i;
+                break;
+            }
+        }
+        if (selected.amount === 1 && mergeSlot === undefined) {
+            inventory.setItem(slot, output);
             return true;
         }
 
-        selected.amount -= 1;
-        inventory.setItem(slot, selected);
-
-        const overflow = inventory.addItem(new ItemStack(nextItemId, 1));
-        if (overflow) player.dimension.spawnItem(overflow, player.location);
+        // Debit one capsule before crediting the filled stack. Keep the original for rollback.
+        const remainder = selected.clone();
+        if (remainder.amount > 1) remainder.amount--;
+        inventory.setItem(slot, selected.amount === 1 ? undefined : remainder);
+        try {
+            if (mergeSlot !== undefined) {
+                const stack = inventory.getItem(mergeSlot);
+                stack.amount++;
+                inventory.setItem(mergeSlot, stack);
+            } else {
+                const overflow = inventory.addItem(output);
+                if (overflow) player.dimension.spawnItem(overflow, player.location);
+            }
+        } catch {
+            inventory.setItem(slot, selected);
+            return false;
+        }
         return true;
     } catch {
         return false;
     }
-}
-
-/** Adds a completed capsule to a matching partial stack before using a new slot. */
-function mergeCompletedCapsule(inventory, selectedSlot, selected, nextItemId) {
-    for (let slot = 0; slot < inventory.size; slot++) {
-        if (slot === selectedSlot) continue;
-        const stack = inventory.getItem(slot);
-        if (!stack || stack.typeId !== nextItemId || stack.amount >= stack.maxAmount) continue;
-
-        stack.amount++;
-        inventory.setItem(slot, stack);
-        if (selected.amount === 1) inventory.setItem(selectedSlot, undefined);
-        else {
-            selected.amount--;
-            inventory.setItem(selectedSlot, selected);
-        }
-        return true;
-    }
-    return false;
 }

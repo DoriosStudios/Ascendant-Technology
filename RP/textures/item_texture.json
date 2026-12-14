@@ -329,6 +329,9 @@
         "utilitycraft_absolute_chip": {
             "textures": "textures/items/machinery/absolute_chip"
         },
+        "utilitycraft_frozen_dark_matter_shard": {
+            "textures": "textures/items/ores/frozen_dark_matter_shard"
+        },
         "utilitycraft_dark_matter_crystal": {
             "textures": "textures/items/ores/dark_matter_crystal"
         },

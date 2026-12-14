@@ -72,6 +72,20 @@ test("Each player sees their own terrain without a repeated push or shared parti
     assert.deepEqual(a.commands, [peaks, remove, cliffs]);
 });
 
+test("Forest fog follows tall canopies and clears on shared soil", () => {
+    const p = visitor("forest", "utilitycraft:corrupted_leaves");
+    p.location.y = 68;
+    const sim = start(p);
+    sim.advance();
+    p.location.y = 88;
+    p.surface = "utilitycraft:veil_orchid";
+    sim.advance();
+    p.surface = "utilitycraft:end_sand";
+    sim.advance(60);
+    assert.deepEqual(p.commands, ["fog @s push utilitycraft:corrupted_forest " + stack, remove]);
+    assert.deepEqual(p.particles, []);
+});
+
 test("An isolated block or shared material cannot tint the End", () => {
     const p = visitor("edge", (x, z) => x === 42 && z === 20 ? "utilitycraft:dark_matter_ice" : "utilitycraft:duskstone");
     const sim = start(p);
@@ -121,7 +135,7 @@ test("Rejoin, script reload and dimension changes remove only AT fog", () => {
 });
 
 test("Fog stays at the edge of the render distance in air and particle art resolves", () => {
-    for (const name of ["soul_peaks", "amber_cliffs"]) {
+    for (const name of ["soul_peaks", "amber_cliffs", "corrupted_forest"]) {
         const fog = JSON.parse(read("RP/fogs/" + name + ".json"))["minecraft:fog_settings"];
         assert.equal(fog.description.identifier, "utilitycraft:" + name);
         assert.deepEqual(Object.keys(fog.distance), ["air"]);

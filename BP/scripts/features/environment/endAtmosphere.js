@@ -3,6 +3,7 @@ import { system, world } from "@minecraft/server";
 const END = "minecraft:the_end";
 const PEAKS = "utilitycraft:soul_peaks";
 const CLIFFS = "utilitycraft:amber_cliffs";
+const FOREST = "utilitycraft:corrupted_forest";
 const ICE = "utilitycraft:dark_matter_ice";
 const STACK = "utilitycraft_at_end_atmosphere";
 const MARKER = "utilitycraft:has_end_fog";
@@ -20,8 +21,13 @@ const cliffs = new Set([
     "utilitycraft:sunbell", "utilitycraft:skybell",
 ]);
 
+const forest = new Set([
+    "utilitycraft:corrupted_leaves", "utilitycraft:corrupted_grass", "utilitycraft:corrupted_tuft",
+    "utilitycraft:corrupted_plume", "utilitycraft:dusk_lily", "utilitycraft:veil_orchid",
+]);
+
 function sample(dimension, position, angle) {
-    let cold = 0, warm = 0, ice;
+    let cold = 0, warm = 0, wooded = 0, ice;
     // Rotate two perpendicular pairs to avoid depending on a single block underfoot.
     for (const radius of [0, 4, -4, 11, -11]) {
         const theta = Math.abs(radius) === 11 ? angle + Math.PI / 2 : angle;
@@ -29,8 +35,11 @@ function sample(dimension, position, angle) {
         const z = Math.floor(position.z + radius * Math.sin(theta));
         try {
             const block = dimension.getTopmostBlock({ x, z });
-            if (!block || block.y > position.y + 12 || block.y < position.y - 36) continue;
+            if (!block || block.y < position.y - 36) continue;
             const id = block.typeId;
+            // The canopy can be well above a visitor walking between the trunks.
+            if (block.y > position.y + (id === "utilitycraft:corrupted_leaves" ? 24 : 12)) continue;
+            if (forest.has(id)) wooded++;
             if (peaks.has(id)) cold++;
             if (cliffs.has(id)) warm++;
             if (!ice && id === ICE && radius && Math.abs(block.y - position.y) <= 12) {
@@ -40,7 +49,10 @@ function sample(dimension, position, angle) {
             // A sample can cross an unloaded chunk at the edge of the simulation.
         }
     }
-    const fog = cold >= 2 && cold > warm ? PEAKS : warm >= 2 && warm > cold ? CLIFFS : undefined;
+    let fog;
+    if (cold >= 2 && cold > Math.max(warm, wooded)) fog = PEAKS;
+    if (warm >= 2 && warm > Math.max(cold, wooded)) fog = CLIFFS;
+    if (wooded >= 2 && wooded > Math.max(cold, warm)) fog = FOREST;
     return { fog, ice };
 }
 

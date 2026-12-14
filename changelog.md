@@ -122,6 +122,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 - Fixed clipped **Amber Cliffs** formations by placing each island at the center of its clearance checks.
 - Fixed clipped **Nacre Reefs** and empty stretches of Pearl Shelf. Banks now form around successfully placed basins.
 - Added **Nacre Reefs** with shallow water, branching corals and harvestable Nacre Colonies. Grow colonies on Nacre Stone next to water, harvest them by hand or with the Verdant Cultivator, and combine one colony with four End Nacres to make two colonies.
+- Added a soft violet sky tint to the **Corrupted Forest**, including under tall canopies.
 - Updated **Soul Peaks** with wider islands, lower shores, irregular bays and deep ridges beneath the peaks in newly generated chunks.
 - Added an operator tool to restore isolated gaps in previously generated **Soul Peaks**. Back up the world, preview nearby chunks with `/sc:repair_peaks scan`, then run `/sc:repair_peaks apply` in the same spot.
 - Fixed **Soul Peaks** stopping below their summits, leaving exposed sand in place of glacial ridges, grass and deadwood groves.

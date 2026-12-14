@@ -27,10 +27,10 @@ As [Escarpas de Âmbar](bioma-escarpas-de-ambar.md) já contam com uma referênc
 
 ![Geleira nos Picos das Almas à esquerda e salto entre as Escarpas de Âmbar à direita](pics/end-atmosphere.jpg)
 
-Simulação em perspectiva com as texturas do AT e as distâncias dos arquivos de neblina. O céu, a luz e o movimento dos fragmentos são aproximações. Conferir no Bedrock com diferentes distâncias de renderização.
+Simulação com as texturas do AT e distância de renderização de 12 chunks. A névoa começa a 88% do alcance de cada jogador e só atinge a cor plena no limite da renderização. Com 12 chunks, a transição vai de aproximadamente 169 a 192 blocos. O céu, a luz e o movimento dos fragmentos são aproximações. Conferir no Bedrock com diferentes distâncias de renderização.
 
-- **Picos das Almas** — A névoa azul-petróleo começa a 12 blocos e atinge a cor plena a 94. O gelo de matéria escura exposto libera trios de fragmentos luminosos que sobem e desaparecem em 2,6 a 4,2 segundos. Para conferir o efeito isolado, usar `/particle utilitycraft:glacier_wisp ~ ~1 ~`.
-- **Escarpas de Âmbar** — A névoa acobreada começa a 30 blocos e atinge a cor plena a 146. Durante o salto do Sino Celeste, verificar se a névoa continua sobre o vazio e se a próxima plataforma permanece legível.
+- **Picos das Almas** — O horizonte ganha um tom azul-petróleo escuro. O gelo de matéria escura exposto libera trios de fragmentos luminosos que sobem e desaparecem em 2,6 a 4,2 segundos. Para conferir o efeito isolado, usar `/particle utilitycraft:glacier_wisp ~ ~1 ~`.
+- **Escarpas de Âmbar** — O horizonte ganha um tom de cobre suave. Durante o salto do Sino Celeste, verificar se a névoa continua sobre o vazio e se a próxima plataforma permanece legível.
 
 O [script](../BP/scripts/features/environment/endAtmosphere.js) verifica cinco colunas por jogador no Fim a cada dez ticks. Pelo menos duas superfícies características precisam coincidir e superar a contagem da outra região. Construções com esses blocos também podem ativar o efeito. A névoa persiste por até dois segundos fora da região ou dez segundos no ar nas Escarpas, com limite de 48 blocos desde a última detecção. Ao mudar de dimensão, o jogador deve perder apenas a camada do AT. Testar também após reconectar e com dois jogadores em regiões diferentes.
 

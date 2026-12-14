@@ -120,15 +120,16 @@ test("Rejoin, script reload and dimension changes remove only AT fog", () => {
     assert.equal(p.commands.length, 6);
 });
 
-test("Fog presets affect air only and particle art resolves", () => {
+test("Fog stays at the edge of the render distance in air and particle art resolves", () => {
     for (const name of ["soul_peaks", "amber_cliffs"]) {
         const fog = JSON.parse(read("RP/fogs/" + name + ".json"))["minecraft:fog_settings"];
         assert.equal(fog.description.identifier, "utilitycraft:" + name);
         assert.deepEqual(Object.keys(fog.distance), ["air"]);
         const air = fog.distance.air;
-        assert.equal(air.render_distance_type, "fixed");
+        assert.equal(air.render_distance_type, "render");
         assert.ok(air.fog_start < air.fog_end);
-        if (name === "amber_cliffs") assert.ok(air.fog_start >= 30);
+        assert.ok(air.fog_start >= 0.85);
+        assert.equal(air.fog_end, 1);
     }
     const particle = JSON.parse(read("RP/particles/glacier_wisp.json")).particle_effect;
     assert.equal(particle.description.identifier, "utilitycraft:glacier_wisp");

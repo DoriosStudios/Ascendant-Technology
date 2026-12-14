@@ -139,6 +139,24 @@
         "utilitycraft_dark_matter_liquid": {
             "textures": "textures/entity/dark_matter_fluid"
         },
+        "utilitycraft_dark_matter_rime": {
+            "textures": "textures/blocks/nature/dark_matter_rime"
+        },
+        "utilitycraft_dark_matter_ice": {
+            "textures": {
+                "variations": [
+                    { "path": "textures/blocks/nature/dark_matter_ice", "weight": 6 },
+                    { "path": "textures/blocks/nature/dark_matter_ice_2", "weight": 3 },
+                    { "path": "textures/blocks/nature/dark_matter_ice_3", "weight": 1 }
+                ]
+            }
+        },
+        "utilitycraft_frostbell": {
+            "textures": "textures/blocks/nature/frostbell"
+        },
+        "utilitycraft_soul_frost": {
+            "textures": "textures/blocks/nature/soul_frost"
+        },
         "utilitycraft_soul_deadwood_side": {
             "textures": "textures/blocks/nature/soul_deadwood_side"
         },

@@ -118,7 +118,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 - Added **Corrupted End Plains** with patches of Corrupted Grass, shrubs and trees over End sand.
 - Updated corrupted tree bark, leaves and Soul Tufts. Corrupted Grass now has six surface textures, Amber Grass has four and Soul Grass has three.
 - Added **End Niobium Ore** and **Dense End Niobium Ore** in the outer End.
-- Added **Soul Peaks** with raised summits, Dark Matter rivers, Soul Riverbanks, Soul Grass, Soul Tufts and twisted deadwood trees.
+- Added **Soul Peaks** with irregular ridges, Dark Matter Ice, Frostbells and deadwood groves. Pitch Lizards hunt on Frosted Soul Grass along glacier edges.
 - Increased the **Aetherium Ore** placement chance from 1 in 48 to 1 in 36 across all three Overworld height bands.
 
 ## MOBS
@@ -138,7 +138,7 @@ The **Bloomling**, **Cragling**, **Hushling**, **Reefling** and **Riftcaller** a
 
 ## FLUIDS
 
-- Added rivers of **Liquid Dark Matter** to the End. Wading through them slows you down.
+- Added pockets of **Liquid Dark Matter** beneath the thickest ice in Soul Peaks. Contact with the liquid slows you down.
 
 ## RECIPES
 

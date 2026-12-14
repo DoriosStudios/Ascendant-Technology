@@ -5,8 +5,9 @@
             "identifier": "utilitycraft:soul_peaks_surface"
         },
         "features": [
-            "utilitycraft:soul_peaks_river_gate",
-            "utilitycraft:soul_peaks_riverbank_gate",
+            "utilitycraft:soul_peaks_rim",
+            "utilitycraft:soul_peaks_glacier_gate",
+            "utilitycraft:soul_peaks_frost_gate",
             "utilitycraft:soul_peaks_summit_gate"
         ],
         "early_out": "first_success"

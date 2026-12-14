@@ -212,7 +212,7 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 
 - The four rules use the End biome tag and surface blocks. Matching player-placed surfaces can also qualify. Hostile encounters require Easy or higher. Weights are relative selection values.
 - Natural Riftcallers need footing around the spawn and at least two ways off the immediate platform. Check each spawn once. Preserve command and egg placement.
-- End Cows and End Pigs share the plains. Soul Goats occupy summits and Pitch Lizards hunt along riverbanks. Keep Stalker Endermen rare across the End.
+- End Cows and End Pigs share the plains. Soul Goats occupy summits and Pitch Lizards hunt on frosted grass beside glaciers. Keep Stalker Endermen rare across the End.
 - Reserve natural Reefling groups for Nacre Reefs. Test groups of 2–4 on Nacre Stone within six blocks of water, with weight 14 and a surface cap of 8. Liquid Dark Matter cannot serve as the water source.
 - Compare encounters in multiple seeds and at different simulation distances. Check Hushling visibility through trees, Cragling attacks on slopes and Riftcaller seal evasion near cliffs.
 
@@ -225,7 +225,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 | Biome | Status | Terrain | Resource and use |
 |---|---|---|---|
 | **Corrupted End Plains** | 🟢 Implemented | Violet groves, Corrupted Grass and End sand clearings | Corrupted Fiber for grapples and filters |
-| **Soul Peaks** | 🟢 Implemented | Teal summits, deadwood, rivers and dense Niobium | Collect Liquid Dark Matter for industry |
+| **Soul Peaks** | 🟢 Implemented | Teal ridges, Dark Matter glaciers, Frostbells, deadwood and dense Niobium | Collect Liquid Dark Matter for industry |
 | **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
 | **Nacre Reefs** | ⚪ Proposed | Pearl and coral basins, shallow water channels and colonies | End Nacre for the Cryo Reservoir |
 | **Aetherium Fields** | ⚪ Proposed | Cyan clusters, shallow caves and geodes | Aetherium Budding Matrix for shard cultivation |
@@ -238,7 +238,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 Keep the seven eras. Every environmental material must have a use and a route independent of combat. Visiting all eight regions stays optional. No new mandatory Singularities. Test these numbers before adopting them.
 
 - **Corrupted End Plains** — Shear leaves for fiber or break normally for decoration. Four leaves make one sapling or four fibers in the Residue Processor. Grow saplings on Corrupted Grass and add explicit Genetic Seed Synthesizer support. Reserve fiber for the Grapple and Particle Condenser cartridges.
-- **Soul Peaks** — Consume one world block per 1,000 mB collected into an existing capsule, up to 8,000 mB. Test against the renewable Void Essence route (100 mB plus a bottle and Crushed Endstone yields essence worth 500 mB). Consider optional Pitch Lizard drops. Keep Niobium available outside the peaks.
+- **Soul Peaks** — Tap liquid pockets beneath thick ice. Consume one liquid block per 1,000 mB collected into an existing capsule, up to 8,000 mB. Test against the renewable Void Essence route (100 mB plus a bottle and Crushed Endstone yields essence worth 500 mB). Consider optional Pitch Lizard drops. Keep Niobium available outside the peaks.
 - **Amber Cliffs** — Replace the current self-drop with one raw Sunamber per ore unless mined with Silk Touch. Press four into one Sunamber Lens in either press. Allow raw duplication after discovery. Use lenses in the Probe and future Aurora's Lance optics. Keep existing laser recipes intact.
 - **Nacre Reefs** — Harvest one Nacre from a mature colony without destroying its base. Move the base by breaking it. One colony and four Nacres produce two colonies. Grow on the correct substrate beside water. Target one Nacre per minute and reset age on Verdant Cultivator harvest. Deliver colonies, Reefling spawns and the Cryo Reservoir together.
 - **Aetherium Fields** — Silk Touch recovers a Budding Matrix from a geode. Mature adjacent crystals yield shards. Test one matrix, four Aetherium Crystals and one Amethyst Block for two matrices. Keep passive production slower than industrial farms.

@@ -1,0 +1,19 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:single_block_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_rime"
+        },
+        "places_block": {
+            "name": "utilitycraft:dark_matter_ice",
+            "states": {
+                "utilitycraft:frosted": true
+            }
+        },
+        "enforce_placement_rules": false,
+        "enforce_survivability_rules": false,
+        "may_replace": [
+            "utilitycraft:end_sand"
+        ]
+    }
+}

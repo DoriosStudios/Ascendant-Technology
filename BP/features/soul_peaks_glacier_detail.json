@@ -1,0 +1,13 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_glacier_detail"
+        },
+        "features": [
+            "utilitycraft:soul_peaks_pocket",
+            "utilitycraft:soul_peaks_fins"
+        ],
+        "early_out": "none"
+    }
+}

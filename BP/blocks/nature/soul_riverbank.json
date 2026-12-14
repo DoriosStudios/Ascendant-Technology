@@ -19,7 +19,7 @@
                     "render_method": "opaque"
                 },
                 "up": {
-                    "texture": "utilitycraft_soul_grass_top",
+                    "texture": "utilitycraft_soul_frost",
                     "render_method": "opaque"
                 },
                 "down": {

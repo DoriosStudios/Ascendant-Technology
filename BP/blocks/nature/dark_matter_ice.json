@@ -1,0 +1,49 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:dark_matter_ice",
+            "menu_category": {
+                "category": "nature"
+            },
+            "states": {
+                "utilitycraft:frosted": [
+                    false,
+                    true
+                ]
+            }
+        },
+        "components": {
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 1.1
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 5
+            },
+            "minecraft:loot": "loot_tables/blocks/dark_matter_ice.json",
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "utilitycraft_dark_matter_ice",
+                    "render_method": "opaque"
+                }
+            },
+            "tag:minecraft:is_pickaxe_item_destructible": {},
+            "minecraft:friction": 0.12,
+            "minecraft:light_emission": 3
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('utilitycraft:frosted') == true",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_dark_matter_rime",
+                            "render_method": "opaque"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

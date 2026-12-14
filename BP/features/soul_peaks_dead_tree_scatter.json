@@ -6,7 +6,7 @@
         },
         "places_feature": "utilitycraft:soul_peaks_dead_trees",
         "distribution": {
-            "iterations": "v.at_sp_run >= 5 && v.at_sp_target >= 85 && v.at_sp_target < 132 && math.random(0, 1) < (0.002 + 0.007 * math.max(0, math.sin(v.worldx * 5 + v.worldz * 2) * math.cos(v.worldz * 6 - v.worldx * 1.5))) ? 1 : 0",
+            "iterations": "v.at_sp_run >= 5 && v.at_sp_target >= 82 && v.at_sp_target < 133 && math.random(0, 1) < (0.0015 + 0.021 * v.at_sp_grove * v.at_sp_grove) ? 1 : 0",
             "coordinate_eval_order": "xyz",
             "x": 0,
             "y": 1,

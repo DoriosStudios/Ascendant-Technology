@@ -515,6 +515,12 @@
     "utilitycraft:dark_matter_liquid": {
         "sound": "slime"
     },
+    "utilitycraft:dark_matter_ice": {
+        "sound": "glass"
+    },
+    "utilitycraft:frostbell": {
+        "sound": "azalea_leaves"
+    },
     "utilitycraft:soul_riverbank": {
         "sound": "grass"
     },

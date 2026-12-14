@@ -1,0 +1,13 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_frost_cover"
+        },
+        "features": [
+            "utilitycraft:soul_peaks_mantle",
+            "utilitycraft:soul_peaks_frostbell_scatter"
+        ],
+        "early_out": "none"
+    }
+}

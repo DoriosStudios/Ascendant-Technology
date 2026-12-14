@@ -6,7 +6,7 @@
         },
         "places_feature": "utilitycraft:soul_peaks_tuft",
         "distribution": {
-            "iterations": "math.random(0, 1) < (0.065 + 0.055 * math.max(0, math.sin(v.worldx * 5 + v.worldz * 2) * math.cos(v.worldz * 6 - v.worldx * 1.5))) ? 1 : 0",
+            "iterations": "math.random(0, 1) < 0.045 + 0.20 * v.at_sp_grove ? 1 : 0",
             "coordinate_eval_order": "xyz",
             "x": 0,
             "y": 1,

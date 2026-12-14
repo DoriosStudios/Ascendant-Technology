@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:soul_peaks_mantle"
+        },
+        "places_feature": "utilitycraft:soul_peaks_rock",
+        "distribution": {
+            "iterations": "v.at_sp_depth = 0; return math.min(v.at_sp_target - v.at_sp_base - 1, 1 + math.floor(1.5 + 1.5 * v.at_sp_spur));",
+            "coordinate_eval_order": "xyz",
+            "x": 0,
+            "y": "v.at_sp_depth = v.at_sp_depth - 1; return v.at_sp_depth;",
+            "z": 0
+        }
+    }
+}

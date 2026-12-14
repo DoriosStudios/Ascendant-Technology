@@ -6,7 +6,8 @@
         },
         "features": [
             "utilitycraft:soul_peaks_dead_tree_scatter",
-            "utilitycraft:soul_peaks_tuft_scatter"
+            "utilitycraft:soul_peaks_tuft_scatter",
+            "utilitycraft:soul_peaks_frostbell_scatter"
         ],
         "early_out": "none"
     }

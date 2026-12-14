@@ -6,16 +6,20 @@ O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Este plano propõe uma 
 
 ![Planícies Corrompidas e Picos das Almas, simulados em volumes de 96 blocos por eixo](pics/end-recortes.jpg)
 
-Cada volume contém 96 × 96 × 96 posições, incluindo o ar. A base de End Stone é sintética. As coordenadas abaixo alimentam as fórmulas da versão `7bf3006`. Uma seed real pode ter vazio ou outra ilha na mesma posição. A simulação usa as texturas do AT, exceto pela representação da End Stone, e aproxima o sorteio de vegetação, o formato das copas, a distribuição de minério e a iluminação. Não inclui criaturas, construções vanilla nem atualizações de fluidos.
+Cada volume contém 96 × 96 × 96 posições, incluindo o ar. A base de End Stone é sintética. As coordenadas abaixo alimentam as fórmulas de geração do AT. Uma seed real pode ter vazio ou outra ilha na mesma posição. A simulação usa as texturas do AT, exceto pela representação da End Stone, e aproxima o sorteio de vegetação, o formato das copas, a distribuição de minério e a iluminação. Não inclui criaturas, construções vanilla nem atualizações de fluidos.
 
 | Recorte | Limites inclusivos | O que observar |
 | --- | --- | --- |
 | Corrupted End Plains | X 1872–1967, Y 42–137, Z 96–191 | A máscara cobre 9.012 das 9.216 colunas. A simulação posicionou 43 árvores e 96 arbustos. |
-| Soul Peaks | X 4176–4271, Y 54–149, Z 80–175 | O rio se bifurca em Y 76. Há 1.422 colunas de líquido, 1.299 de margem, cinco árvores secas e 503 tufos. |
+| Soul Peaks | X 4176–4271, Y 54–149, Z 80–175 | Há 1.784 colunas com gelo, 969 de grama com geada, 28 árvores secas, 774 tufos e 129 Sinos de Geada. |
 
 **Planícies.** A [regra de superfície](../BP/features/corrupted_end_plains_column.json) cobre a End Stone com Corrupted Grass e tenta substituir de três a sete camadas inferiores por End Sand. Neste trecho a borda clara é End Stone. Para produzir as clareiras de areia descritas no Roadmap, testar pequenas áreas de End Sand exposta dentro da máscara. Medir quanto espaço sobra para árvores e arbustos, que exigem Corrupted Grass.
 
-**Picos.** A [preparação do relevo](../BP/features/soul_peaks_prepare.json) considera apoio, distância à borda e ao rio. Este recorte pressupõe apoio contínuo nas quatro direções. As paredes claras são End Sand entre degraus de Soul Grass. Soul Riverbank compartilha a textura dessa grama. Antes de alterar a inclinação, testar a subida a pé, o espaço disponível para árvores e a leitura da margem ao nível do jogador.
+**Picos.** A [preparação do relevo](../BP/features/soul_peaks_prepare.json) combina dobras, depressões e patamares com o apoio da ilha. O recorte pressupõe apoio contínuo nas quatro direções. A base continua sendo End Sand. Entre a areia e a grama há até quatro camadas de Duskstone. As árvores secas se concentram em bosques, com clareiras entre eles.
+
+O gelo acompanha as encostas a partir de Y 88. Uma borda azulada de duas camadas envolve faixas escuras de até quatro blocos. Nos núcleos mais frios, a partir de Y 113, há bolsas de matéria escura líquida sob três blocos de gelo. A Grama das Almas Gelada conserva o identificador `utilitycraft:soul_riverbank` para manter o habitat do Pitch Lizard, inclusive em chunks antigos. Os Sinos de Geada são mais frequentes nessa faixa. A mudança de geração afeta chunks novos.
+
+As texturas de topo usam pesos por bioma. Há seis variações nas Planícies, quatro nas Escarpas e três nos Picos. A grama com geada marca a transição para a geleira e não entra na seleção aleatória da grama comum.
 
 As [Escarpas de Âmbar](bioma-escarpas-de-ambar.md) já contam com uma referência regional própria. Usar suas verificações de espaço livre como ponto de partida para ilhas suspensas.
 

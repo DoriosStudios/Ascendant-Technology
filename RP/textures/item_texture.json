@@ -497,6 +497,9 @@
         "utilitycraft:end_cow": {
             "textures": "textures/items/mobs/end_cow"
         },
+        "utilitycraft:rime_colossus": {
+            "textures": "textures/items/mobs/rime_colossus"
+        },
         "utilitycraft:riftcaller": {
             "textures": "textures/items/mobs/riftcaller"
         },

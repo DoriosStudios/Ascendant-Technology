@@ -128,7 +128,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ## MOBS
 
-The **Bloomling**, **Cragling**, **Hushling**, **Reefling** and **Riftcaller** are available through Creative spawn eggs. All five also have natural spawn rules in the End.
+The **Bloomling**, **Cragling**, **Hushling**, **Reefling**, **Riftcaller** and **Rime Colossus** are available through Creative spawn eggs. All six also have natural spawn rules in the End.
 
 - Each Creative spawn egg now shows a feature of its mob, from the Bloomling’s flower to the Hushling’s horns.
 - Added the **Bloomling**. Hold an Enderling Tear or Pure Enderling Tear to lure it closer and interact with it to open its flower.
@@ -138,6 +138,7 @@ The **Bloomling**, **Cragling**, **Hushling**, **Reefling** and **Riftcaller** a
 - Added the **Pitch Lizard**, a predator that hunts players and Soul Goats.
 - Added the **Reefling**. It spawns in groups of 2–4 on Nacre Stone near water and fights back when attacked.
 - Added the **Riftcaller**, which summons Rift Seals in combat.
+- Added the **Rime Colossus**, a rare Soul Peaks elite that fights players and Wardens. At half health its ice turns violet. Leave the ring within 0.9 seconds to dodge the second impact. It drops Frozen Dark Matter Shards and Enderling Tears.
 - Fixed Reeflings, Hushlings, Craglings, Riftcallers and Stalker Endermen ignoring attacks from other mobs. Stalkers resume their original hunt once the threat passes.
 - Added the **Soul Goat**. Use wheat to lure and breed it.
 - Added the **Stalker Enderman**. It closes the distance when you look away. Hold its gaze to make it vanish before it gets close enough to attack.

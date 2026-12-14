@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.utilitycraft_rime_colossus.action": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": ["idle"],
+          "transitions": [
+            { "fracture": "query.property('utilitycraft:awakening')" },
+            { "slam": "query.is_delayed_attacking" },
+            { "walk": "query.ground_speed > 0.08" }
+          ],
+          "blend_transition": 0.12
+        },
+        "walk": {
+          "animations": ["walk"],
+          "transitions": [
+            { "fracture": "query.property('utilitycraft:awakening')" },
+            { "slam": "query.is_delayed_attacking" },
+            { "idle": "query.ground_speed < 0.04" }
+          ],
+          "blend_transition": 0.12
+        },
+        "slam": {
+          "animations": ["slam"],
+          "transitions": [
+            { "fracture": "query.property('utilitycraft:awakening')" },
+            { "walk": "!query.is_delayed_attacking && query.ground_speed > 0.08" },
+            { "idle": "!query.is_delayed_attacking || query.any_animation_finished" }
+          ],
+          "blend_transition": 0.08
+        },
+        "fracture": {
+          "animations": ["fracture"],
+          "transitions": [
+            { "slam": "!query.property('utilitycraft:awakening') && query.is_delayed_attacking" },
+            { "idle": "!query.property('utilitycraft:awakening')" }
+          ],
+          "blend_transition": 0.08
+        }
+      }
+    }
+  }
+}

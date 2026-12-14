@@ -1,0 +1,99 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "utilitycraft:rime_colossus",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "utilitycraft:fractured": { "type": "bool", "default": false, "client_sync": true },
+        "utilitycraft:awakening": { "type": "bool", "default": false, "client_sync": true }
+      }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["rime_colossus", "enderling", "elite", "monster", "mob"] },
+      "minecraft:health": { "value": 560, "max": 560 },
+      "minecraft:collision_box": { "width": 2.6, "height": 4.6 },
+      "minecraft:knockback_resistance": { "value": 1 },
+      "minecraft:damage_sensor": {
+        "triggers": [{ "cause": "entity_attack", "damage_multiplier": 0.75 }]
+      },
+      "minecraft:physics": {},
+      "minecraft:nameable": {},
+      "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
+      "minecraft:despawn": { "despawn_from_distance": {} },
+      "minecraft:loot": { "table": "loot_tables/entities/rime_colossus.json" },
+      "minecraft:experience_reward": { "on_death": "query.last_hit_by_player ? 40 : 0" },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": { "avoid_water": true, "can_path_over_water": false },
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:behavior.float": { "priority": 0 },
+      "minecraft:behavior.hurt_by_target": { "priority": 1, "alert_same_type": false },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 2,
+        "must_see": true,
+        "must_see_forget_duration": 5,
+        "reselect_targets": false,
+        "within_radius": 28,
+        "entity_types": [
+          { "filters": { "test": "is_family", "subject": "other", "value": "warden" }, "max_dist": 28 },
+          { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 18 }
+        ]
+      },
+      "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 0.55 },
+      "minecraft:behavior.random_look_around": { "priority": 7 }
+    },
+    "component_groups": {
+      "utilitycraft:combat": {
+        "minecraft:behavior.delayed_attack": {
+          "priority": 3,
+          "attack_duration": 1.5,
+          "hit_delay_pct": 0.6,
+          "track_target": true,
+          "reach_multiplier": 1.05,
+          "speed_multiplier": 1
+        }
+      },
+      "utilitycraft:armored": {
+        "minecraft:movement": { "value": 0.24 },
+        "minecraft:attack": { "damage": 32 },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "filters": { "test": "actor_health", "subject": "self", "operator": "<=", "value": 280 },
+              "event": "utilitycraft:fracture"
+            }
+          ]
+        }
+      },
+      "utilitycraft:breaking": {
+        "minecraft:movement": { "value": 0 },
+        "minecraft:timer": {
+          "time": 1.45,
+          "looping": false,
+          "time_down_event": { "event": "utilitycraft:awaken", "target": "self" }
+        }
+      },
+      "utilitycraft:unbound": {
+        "minecraft:movement": { "value": 0.31 },
+        "minecraft:attack": { "damage": 46 }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": { "component_groups": ["utilitycraft:combat", "utilitycraft:armored"] }
+      },
+      "utilitycraft:fracture": {
+        "remove": { "component_groups": ["utilitycraft:combat", "utilitycraft:armored"] },
+        "add": { "component_groups": ["utilitycraft:breaking"] },
+        "set_property": { "utilitycraft:fractured": true, "utilitycraft:awakening": true }
+      },
+      "utilitycraft:awaken": {
+        "remove": { "component_groups": ["utilitycraft:breaking"] },
+        "add": { "component_groups": ["utilitycraft:combat", "utilitycraft:unbound"] },
+        "set_property": { "utilitycraft:awakening": false }
+      }
+    }
+  }
+}

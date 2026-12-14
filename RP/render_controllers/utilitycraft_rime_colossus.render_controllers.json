@@ -1,0 +1,10 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.utilitycraft_rime_colossus": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["query.property('utilitycraft:fractured') ? Texture.fractured : Texture.default"]
+    }
+  }
+}

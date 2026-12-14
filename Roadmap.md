@@ -88,6 +88,7 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | **Pitch Lizard** | 🟢 Implemented | Natural End spawns. Hunts players and Soul Goats. |
 | **Reefling** | 🟢 Implemented | Nacre Reefs near shallow water. Returns to water and retaliates when hurt. |
 | **Riftcaller** | 🟢 Implemented | Amber Cliffs terraces. Summons Rift Seals in combat. |
+| **Rime Colossus** | 🟢 Implemented | Soul Peaks elite. Attacks players and Wardens. At half health it fractures and its blows leave a delayed impact. |
 | **Soul Goat** | 🟢 Implemented | Natural End spawns. Can be bred with wheat. |
 | **Stalker Enderman** | 🟢 Implemented | Natural End spawns. Approaches unseen and vanishes under a sustained gaze. |
 | **Shardling** | ⚪ Proposed | Aetherium Fields. Seeks crystal clusters and retracts when threatened. Leave growing crystals intact. |
@@ -108,9 +109,10 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | Hushling | Corrupted Grass | Monster | 5 | 1 | 2 | 24–48 |
 | Cragling | Amber Grass, Amber Shale, Banded Shale | Monster | 12 | 1–2 | 4 | Default |
 | Riftcaller | Amber Grass | Monster | 2 | 1 | 1 | 32–64 |
+| Rime Colossus | Frosted Soul Grass or Dark Matter Ice | Monster | 1 | 1 | 1 | 36–64 |
 | Reefling | Nacre Stone near water | Animal | 14 | 2–4 | 8 | Default |
 
-- The five rules use the End biome tag and surface blocks. Matching player-placed surfaces can also qualify. Hostile encounters require Easy or higher. Weights are relative selection values.
+- The six rules use the End biome tag and surface blocks. Matching player-placed surfaces can also qualify. Hostile encounters require Easy or higher. Weights are relative selection values.
 - Natural Riftcallers need footing around the spawn and at least two ways off the immediate platform. Check each spawn once. Preserve command and egg placement.
 - End Cows and End Pigs share the forest. Soul Goats occupy summits and Pitch Lizards hunt on frosted grass beside glaciers. Keep Stalker Endermen rare across the End.
 - Natural Reeflings require water within six blocks at ground level. Test access to the channels after spawning. Liquid Dark Matter cannot serve as the water source.

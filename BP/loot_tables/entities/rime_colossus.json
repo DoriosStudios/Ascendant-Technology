@@ -1,0 +1,18 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [{
+        "type": "item", "name": "utilitycraft:frozen_dark_matter_shard",
+        "functions": [{ "function": "set_count", "count": { "min": 6, "max": 10 } }]
+      }]
+    },
+    {
+      "rolls": 1,
+      "entries": [{
+        "type": "item", "name": "utilitycraft:enderling_tear",
+        "functions": [{ "function": "set_count", "count": { "min": 1, "max": 2 } }]
+      }]
+    }
+  ]
+}

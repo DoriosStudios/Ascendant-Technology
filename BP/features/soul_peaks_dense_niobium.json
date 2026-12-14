@@ -6,7 +6,7 @@
         },
         "places_feature": "utilitycraft:niobium_end_dense_vein",
         "distribution": {
-            "iterations": "v.at_sp_index == v.at_sp_dense_column && v.at_sp_target >= 80 ? 1 : 0",
+            "iterations": "!v.at_sp_repair && v.at_sp_index == v.at_sp_dense_column && v.at_sp_target >= 80 ? 1 : 0",
             "coordinate_eval_order": "xyz",
             "x": 0,
             "y": "v.at_sp_target + 1 - v.worldy",

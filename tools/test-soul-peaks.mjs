@@ -9,10 +9,11 @@ const feature = name => Object.values(read("BP/features/soul_peaks_" + name + ".
 function expression(code) {
     assert.match(code, /^[\d .;,()?:+*/%<>=!&|_a-z-]+$/);
     for (const token of code.match(/[a-z_][a-z_0-9.]*/g) ?? []) {
-        assert.match(token, /^(return|math\.(floor|sqrt|mod|abs|clamp|sin|cos|min|max|random_integer)|q\.heightmap|v\.(world[xyz]|at_(sp|end)_[a-z_]+))$/);
+        assert.match(token, /^(return|math\.(floor|sqrt|mod|abs|clamp|sin|cos|min|max|random|random_integer)|q\.heightmap|v\.(world[xyz]|at_(sp|end)_[a-z_]+))$/);
     }
     const evaluate = Function("v", "math", "q", '"use strict"; ' + (code.includes("return") ? code : "return " + code));
     const math = {
+        random: (a, b) => a,
         random_integer: (a, b) => Math.floor((a + b) / 2),
         floor: Math.floor, sqrt: Math.sqrt, abs: Math.abs, min: Math.min, max: Math.max,
         clamp: (a, lo, hi) => Math.min(hi, Math.max(lo, a)), mod: (a, b) => a % b,
@@ -21,7 +22,6 @@ function expression(code) {
     return (v, height = 0) => evaluate(v, math, { heightmap: () => height });
 }
 
-const column = expression(feature("chunk").distribution.y);
 const profile = expression(feature("prepare").distribution.iterations);
 const rule = read("BP/feature_rules/soul_peaks_rule.json")["minecraft:feature_rules"];
 const activate = expression(rule.distribution.y);
@@ -38,7 +38,6 @@ test("Soul Peaks route every column to one surface and keep liquid below solid i
         const levels = new Set();
         for (let x = -320; x < 320; x += 4) for (let z = -124; z < 128; z += 4) {
             const v = { worldx: cell * 768 + 384 + x, worldz: 128 + z, worldy: 0 };
-            column(v);
             if (!inside(v)) continue;
             profile(v);
             assert.ok(v.at_sp_target >= 72 && v.at_sp_target <= 130);
@@ -106,6 +105,11 @@ test("Glacier layers and fins select one texture per ice state", () => {
 
 test("The same relief spans void, island edges and chunk boundaries", () => {
     const fill = feature("fill");
+    assert.equal(feature("chunk").places_feature, "utilitycraft:soul_peaks_column");
+    assert.equal(feature("chunk").distribution.y, 0);
+    const column = feature("column");
+    assert.deepEqual([column.distribution.x, column.distribution.y, column.distribution.z], [0, 0, 0]);
+    assert.equal(column.places_feature, "utilitycraft:soul_peaks_gate");
     assert.equal(feature("gate").places_feature, "utilitycraft:soul_peaks_prepare");
     assert.equal(feature("prepare").places_feature, "utilitycraft:soul_peaks_build");
     assert.deepEqual(feature("build").features, ["utilitycraft:soul_peaks_raise", "utilitycraft:soul_peaks_finish_column"]);
@@ -119,7 +123,6 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
         let edges = 0, obstructions = 0;
         for (let x = -240; x < 240; x++) for (let z = -112; z < 112; z++) {
             const v = { worldx: cx + x, worldz: cz + z, worldy: 0 };
-            column(v);
             if (!inside(v)) continue;
             const chunk = { worldx: Math.floor(v.worldx / 16) * 16, worldz: Math.floor(v.worldz / 16) * 16 };
             activate(chunk);
@@ -189,5 +192,27 @@ test("Soul Peaks respect the central exclusion and alternating forest cells", ()
         const v = { worldx, worldz };
         activate(v);
         assert.equal(v.at_sp_active, false);
+    }
+});
+
+test("Restored columns follow the same profile with a ceiling below End City structures", () => {
+    const tree = count("dead_tree_scatter"), ore = count("dense_niobium");
+    for (const worldy of [0, 130, 87, 72]) {
+        const v = { worldx: 4280, worldz: 1141, worldy };
+        assert.ok(inside(v));
+        profile(v);
+        const natural = { ...v, worldy: 0 };
+        inside(natural);
+        profile(natural);
+        assert.equal(v.at_sp_base, natural.at_sp_base);
+        assert.equal(v.at_sp_target, Math.min(worldy || 130, natural.at_sp_target));
+        assert.equal(v.at_sp_repair, worldy !== 0);
+        if (!worldy) {
+            assert.equal(tree(v), 1);
+            assert.equal(ore({ ...v, at_sp_dense_column: 12, at_sp_index: 12 }), 1);
+        } else {
+            assert.equal(tree(v), 0);
+            assert.equal(ore(v), 0);
+        }
     }
 });

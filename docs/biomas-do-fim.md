@@ -25,7 +25,7 @@ Conferir em chunks novos se as raízes acompanham as encostas, se as clareiras a
 
 ![Ilha completa dos Picos das Almas simulada sobre o vazio](pics/soul-peaks.jpg)
 
-A [regra regional](../BP/feature_rules/soul_peaks_rule.json) reserva uma janela de 480 × 224 blocos nas células alternadas com a Floresta cujo centro fica a mais de 1.500 blocos da origem. A [silhueta da ilha](../BP/features/soul_peaks_chunk.json) e o [perfil das encostas](../BP/features/soul_peaks_prepare.json) dependem das coordenadas. Assim, a montanha atravessa o vazio e as bordas de ilhas vanilla sem reiniciar a subida. O preenchimento com End Sand preserva blocos sólidos existentes. O mapa de alturas serve apenas para limpar plantas de coro acima do novo topo.
+A [regra regional](../BP/feature_rules/soul_peaks_rule.json) reserva uma janela de 480 × 224 blocos nas células alternadas com a Floresta cujo centro fica a mais de 1.500 blocos da origem. A [silhueta da ilha](../BP/features/soul_peaks_gate.json) e o [perfil das encostas](../BP/features/soul_peaks_prepare.json) dependem das coordenadas. Assim, a montanha atravessa o vazio e as bordas de ilhas vanilla sem reiniciar a subida. O preenchimento com End Sand preserva blocos sólidos existentes. O mapa de alturas serve apenas para limpar plantas de coro acima do novo topo.
 
 ![Picos das Almas antes e depois da correção, com o relevo isolado da End Stone](pics/soul-peaks-bedrock.jpg)
 
@@ -40,6 +40,18 @@ O gelo acompanha as encostas a partir de Y 88. Uma borda azulada de duas camadas
 As texturas de topo usam pesos por bioma. Há seis variações na Floresta, quatro nas Escarpas e três nos Picos. A grama com geada marca a transição para a geleira e não entra na seleção aleatória da grama comum.
 
 As [Escarpas de Âmbar](bioma-escarpas-de-ambar.md) já contam com uma referência regional própria. Usar suas verificações de espaço livre como ponto de partida para ilhas suspensas.
+
+### Recuperar lacunas de versões anteriores
+
+Chunks salvos podem conservar a End Stone entre encostas geradas em versões diferentes. O [comando de recuperação](../BP/scripts/features/environment/repairSoulPeaks.js) só roda quando um operador o solicita, com cheats habilitados. Faça uma cópia do mundo antes de aplicar.
+
+1. No Fim, voe até o centro da área, acima de Y 135, e espere o terreno carregar.
+2. Use `/sc:repair_peaks scan`. A prévia mostra quantos chunks estão aptos entre os candidatos e lista as coordenadas X e Z dos seus cantos de menor coordenada. Confira a lista.
+3. No mesmo local, use `/sc:repair_peaks apply`. O comando verifica de novo a área de até 11 × 11 chunks centrada no jogador. Repita a prévia para conferir o resultado.
+
+A busca exige cobertura dos Picos em lados opostos, a até três chunks de distância. Uma coluna com grama dos Picos ou gelo já basta para descartar o chunk. A recuperação pula áreas com jogadores na altura da obra, materiais desconhecidos ou vizinhos descarregados. Se a lacuna estiver no limite da simulação, aproxime-se e repita a prévia.
+
+A [entrada por coluna](../BP/features/soul_peaks_column.json) inicializa as coordenadas do Bedrock antes do cálculo do relevo. Na geração natural, a origem é Y 0. Na recuperação, o Y de entrada limita o topo para manter espaço sob as peças da Cidade do Fim. O comando não sorteia árvores nem veios novos. Pode ocupar espaços vazios e substituir plantas de coro. Evite usá-lo em bases ou escavações feitas com os mesmos blocos do terreno natural.
 
 ## Atmosfera local
 

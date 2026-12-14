@@ -597,6 +597,20 @@
                                     0
                                 ]
                             }
+                        },
+                        {
+                            "conditioned_niobium_toggle@catalyst_weaver.catalyst_weaver_recipe_toggle": {
+                                "anchor_from": "top_left",
+                                "anchor_to": "top_left",
+                                "$toggle_index": 4106,
+                                "$toggle_hover_text": "item.utilitycraft:conditioned_niobium",
+                                "$toggle_control_name": "cw_conditioned_niobium_recipe",
+                                "$recipe_icon": "textures/items/ores/cond_niobium_ingot",
+                                "offset": [
+                                    90,
+                                    0
+                                ]
+                            }
                         }
                     ]
                 }
@@ -1110,6 +1124,8 @@
                     "controls": [
                         {
                             "input@catalyst_weaver.recipe_input": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true
@@ -1159,6 +1175,8 @@
                         },
                         {
                             "catalyst_2@catalyst_weaver.recipe_catalyst_2": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true,
@@ -1168,6 +1186,8 @@
                         },
                         {
                             "catalyst_3@catalyst_weaver.recipe_catalyst_3": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.utilitycraft_aetherium_block",
                                 "$slot_item_texture": "textures/blocks/ores/aetherium_block",
                                 "$slot_hover_text": "tile.utilitycraft:aetherium_block.name",
                                 "$has_slot_hover": true
@@ -1279,6 +1299,8 @@
                         },
                         {
                             "catalyst_2@catalyst_weaver.recipe_catalyst_2": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true
@@ -1314,6 +1336,8 @@
                         },
                         {
                             "catalyst_2@catalyst_weaver.recipe_catalyst_2": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_emerald_block",
                                 "$slot_item_texture": "textures/blocks/emerald_block",
                                 "$slot_hover_text": "tile.emerald_block.name",
                                 "$has_slot_hover": true
@@ -1321,6 +1345,8 @@
                         },
                         {
                             "catalyst_3@catalyst_weaver.recipe_catalyst_3": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true
@@ -1363,6 +1389,8 @@
                         },
                         {
                             "catalyst_3@catalyst_weaver.recipe_catalyst_3": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true
@@ -1398,6 +1426,8 @@
                         },
                         {
                             "catalyst_2@catalyst_weaver.recipe_catalyst_2": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true
@@ -1433,6 +1463,8 @@
                         },
                         {
                             "catalyst_2@catalyst_weaver.recipe_catalyst_2": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.utilitycraft_spawner_core",
                                 "$slot_item_texture": "textures/blocks/spawners/core",
                                 "$slot_hover_text": "tile.utilitycraft:spawner_core.name",
                                 "$has_slot_hover": true
@@ -1440,6 +1472,8 @@
                         },
                         {
                             "catalyst_3@catalyst_weaver.recipe_catalyst_3": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true
@@ -1482,6 +1516,8 @@
                         },
                         {
                             "catalyst_3@catalyst_weaver.recipe_catalyst_3": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true
@@ -1688,6 +1724,8 @@
                         },
                         {
                             "catalyst_1@catalyst_weaver.recipe_catalyst_1": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_block_crushed_endstone",
                                 "$slot_item_texture": "textures/blocks/materials/crushed_endstone",
                                 "$slot_hover_text": "tile.utilitycraft:crushed_endstone.name",
                                 "$has_slot_hover": true
@@ -1729,6 +1767,8 @@
                         },
                         {
                             "catalyst_2@catalyst_weaver.recipe_catalyst_2": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true,
@@ -1773,6 +1813,8 @@
                         },
                         {
                             "catalyst_2@catalyst_weaver.recipe_catalyst_2": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true,
@@ -1782,6 +1824,8 @@
                         },
                         {
                             "catalyst_3@catalyst_weaver.recipe_catalyst_3": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.utilitycraft_expert_battery",
                                 "$slot_item_texture": "textures/blocks/generators/battery/expert_0_side",
                                 "$slot_hover_text": "tile.utilitycraft:expert_battery.name",
                                 "$has_slot_hover": true
@@ -1810,6 +1854,8 @@
                         },
                         {
                             "catalyst_1@catalyst_weaver.recipe_catalyst_1": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_glass",
                                 "$slot_item_texture": "textures/blocks/glass",
                                 "$slot_hover_text": "tile.glass.name",
                                 "$has_slot_hover": true
@@ -1817,6 +1863,8 @@
                         },
                         {
                             "catalyst_2@catalyst_weaver.recipe_catalyst_2": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true,
@@ -1826,6 +1874,8 @@
                         },
                         {
                             "catalyst_3@catalyst_weaver.recipe_catalyst_3": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.utilitycraft_expert_fluid_tank",
                                 "$slot_item_texture": "textures/blocks/tanks/fluid_t3_icon",
                                 "$slot_hover_text": "tile.utilitycraft:expert_fluid_tank.name",
                                 "$has_slot_hover": true
@@ -1854,6 +1904,8 @@
                         },
                         {
                             "catalyst_1@catalyst_weaver.recipe_catalyst_1": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_glass",
                                 "$slot_item_texture": "textures/blocks/glass",
                                 "$slot_hover_text": "tile.glass.name",
                                 "$has_slot_hover": true
@@ -1861,6 +1913,8 @@
                         },
                         {
                             "catalyst_2@catalyst_weaver.recipe_catalyst_2": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true,
@@ -1870,6 +1924,8 @@
                         },
                         {
                             "catalyst_3@catalyst_weaver.recipe_catalyst_3": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.utilitycraft_expert_gas_tank",
                                 "$slot_item_texture": "textures/blocks/tanks/gas_t3_icon",
                                 "$slot_hover_text": "tile.utilitycraft:expert_gas_tank.name",
                                 "$has_slot_hover": true
@@ -1905,6 +1961,8 @@
                         },
                         {
                             "catalyst_2@catalyst_weaver.recipe_catalyst_2": {
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "uc.recipe_vanilla_block_redstone_block",
                                 "$slot_item_texture": "textures/blocks/redstone_block",
                                 "$slot_hover_text": "tile.redstone_block.name",
                                 "$has_slot_hover": true,
@@ -1924,6 +1982,33 @@
                                 "$slot_item_texture": "textures/items/machinery/resource_efficiency_upgrade",
                                 "$slot_hover_text": "item.utilitycraft:resource_efficiency_upgrade",
                                 "$has_slot_hover": true
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "conditioned_niobium_panel@uc.recipe_panel": {
+                    "$recipe_control_name": "cw_conditioned_niobium_recipe",
+                    "controls": [
+                        {
+                            "input@catalyst_weaver.recipe_input": {
+                                "$slot_item_texture": "textures/items/ores/unst_niobium_ingot",
+                                "$slot_hover_text": "item.utilitycraft:unstable_niobium",
+                                "$has_slot_hover": true
+                            }
+                        },
+                        {
+                            "output@catalyst_weaver.recipe_output": {
+                                "$slot_item_texture": "textures/items/ores/cond_niobium_ingot",
+                                "$slot_hover_text": "item.utilitycraft:conditioned_niobium",
+                                "$has_slot_hover": true
+                            }
+                        },
+                        {
+                            "fluid@catalyst_weaver.recipe_fluid_requirement": {
+                                "$fluid_texture": "textures/ui/at_icons/liquified_aetherium",
+                                "$fluid_text": "Liquified Aetherium\n1 B"
                             }
                         }
                     ]

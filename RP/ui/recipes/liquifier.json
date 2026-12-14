@@ -530,6 +530,8 @@
                                 "$toggle_checked_hover_text_localize": false,
                                 "$toggle_unchecked_hover": "textures/ui/recipe_book_item_bg",
                                 "$toggle_checked_hover": "textures/ui/recipe_book_touch_cell_selected",
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "at_recipe_icons.utilitycraft_compressed_obsidian",
                                 "$recipe_icon": "textures/blocks/compressed/obsidian",
                                 "$toggle_layer": 2,
                                 "$toggle_icon_uv_size": [
@@ -569,6 +571,8 @@
                                 "$toggle_checked_hover_text_localize": false,
                                 "$toggle_unchecked_hover": "textures/ui/recipe_book_item_bg",
                                 "$toggle_checked_hover": "textures/ui/recipe_book_touch_cell_selected",
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "at_recipe_icons.utilitycraft_compressed_obsidian_2",
                                 "$recipe_icon": "textures/blocks/compressed/obsidian_2",
                                 "$toggle_layer": 2,
                                 "$toggle_icon_uv_size": [
@@ -597,6 +601,8 @@
                                 "$toggle_checked_hover_text_localize": false,
                                 "$toggle_unchecked_hover": "textures/ui/recipe_book_item_bg",
                                 "$toggle_checked_hover": "textures/ui/recipe_book_touch_cell_selected",
+                                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                                "$slot_native_item": "at_recipe_icons.utilitycraft_compressed_obsidian_3",
                                 "$recipe_icon": "textures/blocks/compressed/obsidian_3",
                                 "$toggle_layer": 2,
                                 "$toggle_icon_uv_size": [
@@ -1504,6 +1510,8 @@
                                     -28,
                                     2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.utilitycraft_compressed_obsidian",
                                 "$slot_item_texture": "textures/blocks/compressed/obsidian",
                                 "$has_slot_count": true,
                                 "$slot_count_text": "1"
@@ -1607,6 +1615,8 @@
                                     -28,
                                     2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.utilitycraft_compressed_obsidian_2",
                                 "$slot_item_texture": "textures/blocks/compressed/obsidian_2",
                                 "$has_slot_count": true,
                                 "$slot_count_text": "1"
@@ -1710,6 +1720,8 @@
                                     -28,
                                     2
                                 ],
+                                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                                "$slot_native_item": "at_recipe_icons.utilitycraft_compressed_obsidian_3",
                                 "$slot_item_texture": "textures/blocks/compressed/obsidian_3",
                                 "$has_slot_count": true,
                                 "$slot_count_text": "1"

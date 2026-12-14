@@ -70,6 +70,8 @@
                 "$toggle_index": 3001,
                 "$toggle_hover_text": "tile.crying_obsidian.name",
                 "$toggle_control_name": "at_crying_obsidian_recipe",
+                "$toggle_icon_control": "uc.recipe_toggle_native_icon",
+                "$slot_native_item": "uc.recipe_vanilla_block_crying_obsidian",
                 "$recipe_icon": "textures/blocks/crying_obsidian",
                 "offset": [36, 0]
               }
@@ -180,6 +182,8 @@
             },
             {
               "input@uc.infuser_recipe_input": {
+                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                "$slot_native_item": "uc.recipe_vanilla_block_obsidian",
                 "$slot_item_texture": "textures/blocks/obsidian",
                 "$slot_hover_text": "tile.obsidian.name",
                 "$has_slot_hover": true
@@ -187,6 +191,8 @@
             },
             {
               "output@uc.infuser_recipe_output": {
+                "$slot_item_control": "uc.recipe_slot_item_with_native",
+                "$slot_native_item": "uc.recipe_vanilla_block_crying_obsidian",
                 "$slot_item_texture": "textures/blocks/crying_obsidian",
                 "$slot_hover_text": "tile.crying_obsidian.name",
                 "$has_slot_hover": true

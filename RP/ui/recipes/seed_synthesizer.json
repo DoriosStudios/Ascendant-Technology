@@ -9,6 +9,8 @@
                     {
                         "at_pink_soil_strip@uc.seed_soil_strip": {
                             "$soil_texture": "textures/blocks/soil_5",
+                            "$soil_icon_control": "uc.recipe_slot_item_with_native",
+                            "$slot_native_item": "at_recipe_icons.utilitycraft_pink_soil",
                             "$soil_name": "Pink Soil",
                             "$soil_speed_text": "x10",
                             "$soil_efficiency_text": "x0.1"

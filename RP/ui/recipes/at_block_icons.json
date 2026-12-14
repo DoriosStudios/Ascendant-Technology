@@ -1,0 +1,147 @@
+{
+    "namespace": "at_recipe_icons",
+    "minecraft_dead_brain_coral_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:dead_brain_coral_block", "#item_id_aux": 0 }
+    },
+    "minecraft_dead_bubble_coral_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:dead_bubble_coral_block", "#item_id_aux": 0 }
+    },
+    "minecraft_dead_fire_coral_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:dead_fire_coral_block", "#item_id_aux": 0 }
+    },
+    "minecraft_dead_horn_coral_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:dead_horn_coral_block", "#item_id_aux": 0 }
+    },
+    "minecraft_dead_tube_coral_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:dead_tube_coral_block", "#item_id_aux": 0 }
+    },
+    "minecraft_dragon_egg@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:dragon_egg", "#item_id_aux": 0 }
+    },
+    "minecraft_hanging_roots@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:hanging_roots", "#item_id_aux": 0 }
+    },
+    "minecraft_hardened_clay@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:hardened_clay", "#item_id_aux": 0 }
+    },
+    "minecraft_magma@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:magma", "#item_id_aux": 0 }
+    },
+    "minecraft_muddy_mangrove_roots@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:muddy_mangrove_roots", "#item_id_aux": 0 }
+    },
+    "minecraft_polished_andesite@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:polished_andesite", "#item_id_aux": 0 }
+    },
+    "minecraft_polished_basalt@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:polished_basalt", "#item_id_aux": 0 }
+    },
+    "minecraft_polished_blackstone@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:polished_blackstone", "#item_id_aux": 0 }
+    },
+    "minecraft_polished_diorite@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:polished_diorite", "#item_id_aux": 0 }
+    },
+    "minecraft_polished_granite@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:polished_granite", "#item_id_aux": 0 }
+    },
+    "minecraft_seagrass@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:seagrass", "#item_id_aux": 0 }
+    },
+    "minecraft_smooth_stone@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:smooth_stone", "#item_id_aux": 0 }
+    },
+    "minecraft_sponge@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:sponge", "#item_id_aux": 0 }
+    },
+    "minecraft_web@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:web", "#item_id_aux": 0 }
+    },
+    "minecraft_wither_rose@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "minecraft:wither_rose", "#item_id_aux": 0 }
+    },
+    "utilitycraft_aetherium_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:aetherium_block", "#item_id_aux": 0 }
+    },
+    "utilitycraft_aetherium_crystal_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:aetherium_crystal_block", "#item_id_aux": 0 }
+    },
+    "utilitycraft_compressed_obsidian@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:compressed_obsidian", "#item_id_aux": 0 }
+    },
+    "utilitycraft_compressed_obsidian_2@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:compressed_obsidian_2", "#item_id_aux": 0 }
+    },
+    "utilitycraft_compressed_obsidian_3@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:compressed_obsidian_3", "#item_id_aux": 0 }
+    },
+    "utilitycraft_compressed_raw_titanium_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:compressed_raw_titanium_block", "#item_id_aux": 0 }
+    },
+    "utilitycraft_compressed_raw_titanium_block_2@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:compressed_raw_titanium_block_2", "#item_id_aux": 0 }
+    },
+    "utilitycraft_compressed_raw_titanium_block_3@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:compressed_raw_titanium_block_3", "#item_id_aux": 0 }
+    },
+    "utilitycraft_compressed_raw_titanium_block_4@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:compressed_raw_titanium_block_4", "#item_id_aux": 0 }
+    },
+    "utilitycraft_compressed_titanium_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:compressed_titanium_block", "#item_id_aux": 0 }
+    },
+    "utilitycraft_compressed_titanium_block_2@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:compressed_titanium_block_2", "#item_id_aux": 0 }
+    },
+    "utilitycraft_compressed_titanium_block_3@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:compressed_titanium_block_3", "#item_id_aux": 0 }
+    },
+    "utilitycraft_compressed_titanium_block_4@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:compressed_titanium_block_4", "#item_id_aux": 0 }
+    },
+    "utilitycraft_deepslate_aetherium_ore@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:deepslate_aetherium_ore", "#item_id_aux": 0 }
+    },
+    "utilitycraft_deepslate_titanium_ore@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:deepslate_titanium_ore", "#item_id_aux": 0 }
+    },
+    "utilitycraft_deepslate_tungsten_ore@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:deepslate_tungsten_ore", "#item_id_aux": 0 }
+    },
+    "utilitycraft_end_aetherium_ore@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:end_aetherium_ore", "#item_id_aux": 0 }
+    },
+    "utilitycraft_expert_battery@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:expert_battery", "#item_id_aux": 0 }
+    },
+    "utilitycraft_expert_fluid_tank@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:expert_fluid_tank", "#item_id_aux": 0 }
+    },
+    "utilitycraft_expert_gas_tank@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:expert_gas_tank", "#item_id_aux": 0 }
+    },
+    "utilitycraft_nether_tungsten_ore@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:nether_tungsten_ore", "#item_id_aux": 0 }
+    },
+    "utilitycraft_pink_soil@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:pink_soil", "#item_id_aux": 0 }
+    },
+    "utilitycraft_raw_titanium_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:raw_titanium_block", "#item_id_aux": 0 }
+    },
+    "utilitycraft_raw_tungsten_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:raw_tungsten_block", "#item_id_aux": 0 }
+    },
+    "utilitycraft_resonant_casing@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:resonant_casing", "#item_id_aux": 0 }
+    },
+    "utilitycraft_spawner_core@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:spawner_core", "#item_id_aux": 0 }
+    },
+    "utilitycraft_titanium_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:titanium_block", "#item_id_aux": 0 }
+    },
+    "utilitycraft_tungsten_block@uc.recipe_slot_native_item": {
+        "property_bag": { "#item_name": "utilitycraft:tungsten_block", "#item_id_aux": 0 }
+    }
+}

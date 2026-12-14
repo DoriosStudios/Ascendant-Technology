@@ -6,6 +6,7 @@
         "ui/at_button_card.json",
         "ui/at_test.json",
         "ui/absolute_container.json",
+        "ui/recipes/at_block_icons.json",
         "ui/catalyst_weaver.json",
         "ui/recipes/catalyst_weaver.json",
         "ui/arcane_enchanter.json",

@@ -4664,11 +4664,13 @@
                                     18,
                                     18
                                 ],
+                                "$slot_item_texture": "textures/blocks/slime",
+                                "$slot_native_item": "uc.recipe_vanilla_block_slime",
+                                "$has_slot_item": true,
+                                "$slot_item_offset": [0, 0],
                                 "controls": [
                                     {
-                                        "icon": {
-                                            "type": "image",
-                                            "texture": "textures/blocks/slime",
+                                        "icon@uc.recipe_slot_item_with_native": {
                                             "anchor_from": "top_left",
                                             "anchor_to": "top_left",
                                             "offset": [
@@ -6212,11 +6214,13 @@
                                     18,
                                     18
                                 ],
+                                "$slot_item_texture": "textures/blocks/flower_wither_rose",
+                                "$slot_native_item": "at_recipe_icons.minecraft_wither_rose",
+                                "$has_slot_item": true,
+                                "$slot_item_offset": [0, 0],
                                 "controls": [
                                     {
-                                        "icon": {
-                                            "type": "image",
-                                            "texture": "textures/blocks/flower_wither_rose",
+                                        "icon@uc.recipe_slot_item_with_native": {
                                             "anchor_from": "top_left",
                                             "anchor_to": "top_left",
                                             "offset": [

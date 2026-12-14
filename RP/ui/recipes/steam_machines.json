@@ -65,11 +65,11 @@
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
+                                "bindings": [],
                                 "$slot_offset": [
                                     -27,
                                     -12
                                 ],
-                                "bindings": [],
                                 "$slot_item_texture": "textures/entity/water_fluid",
                                 "$has_slot_count": false,
                                 "$slot_count_text": "1000",
@@ -94,11 +94,11 @@
                         },
                         {
                             "output@uc.recipe_slot_overlay": {
+                                "bindings": [],
                                 "$slot_offset": [
                                     27,
                                     -12
                                 ],
-                                "bindings": [],
                                 "$slot_item_texture": "textures/static/images/steam",
                                 "$has_slot_count": false,
                                 "$slot_count_text": "1000",
@@ -308,11 +308,11 @@
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
+                                "bindings": [],
                                 "$slot_offset": [
                                     -27,
                                     -12
                                 ],
-                                "bindings": [],
                                 "$slot_item_texture": "textures/entity/water_fluid",
                                 "$has_slot_count": false,
                                 "$slot_count_text": "1000",
@@ -337,11 +337,11 @@
                         },
                         {
                             "output@uc.recipe_slot_overlay": {
+                                "bindings": [],
                                 "$slot_offset": [
                                     27,
                                     -12
                                 ],
-                                "bindings": [],
                                 "$slot_item_texture": "textures/static/images/steam",
                                 "$has_slot_count": false,
                                 "$slot_count_text": "1000",
@@ -440,11 +440,11 @@
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
+                                "bindings": [],
                                 "$slot_offset": [
                                     -27,
                                     -12
                                 ],
-                                "bindings": [],
                                 "$slot_item_texture": "textures/entity/cryofluid",
                                 "$has_slot_count": false,
                                 "$slot_count_text": "1000",
@@ -469,11 +469,11 @@
                         },
                         {
                             "output@uc.recipe_slot_overlay": {
+                                "bindings": [],
                                 "$slot_offset": [
                                     27,
                                     -12
                                 ],
-                                "bindings": [],
                                 "$slot_item_texture": "textures/static/images/steam",
                                 "$has_slot_count": false,
                                 "$slot_count_text": "3000",
@@ -572,11 +572,11 @@
                     "controls": [
                         {
                             "input@uc.recipe_slot_overlay": {
+                                "bindings": [],
                                 "$slot_offset": [
                                     -27,
                                     -12
                                 ],
-                                "bindings": [],
                                 "$slot_item_texture": "textures/entity/saline_coolant_fluid",
                                 "$has_slot_count": false,
                                 "$slot_count_text": "1000",
@@ -601,11 +601,11 @@
                         },
                         {
                             "output@uc.recipe_slot_overlay": {
+                                "bindings": [],
                                 "$slot_offset": [
                                     27,
                                     -12
                                 ],
-                                "bindings": [],
                                 "$slot_item_texture": "textures/static/images/steam",
                                 "$has_slot_count": false,
                                 "$slot_count_text": "1500",

@@ -11,3 +11,8 @@ This hotfix restores access to Power Beacons that could become unresponsive imme
 - Fixed **Power Beacons** sometimes losing their inventory access immediately after placement.
 
 Contributors: @Kauziin
+
+## Unreleased
+
+- Recipe books show 3D previews for vanilla and custom blocks when loaded with the updated UtilityCraft resource pack.
+- The Residue Processor groups drops below the recipe input and packs its output slots into a 2×2 grid.

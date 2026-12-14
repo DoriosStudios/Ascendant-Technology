@@ -54,8 +54,8 @@ function sample(x, z, height = () => 0) {
     const type = selected[0].name;
     const radius = type.endsWith("_mother") ? 23 : type.endsWith("_platform") ? 6 : 15;
     const dx = shiftX(v), dz = shiftZ(v);
-    assert.equal(dx, 8);
-    assert.equal(dz, dx);
+    assert.equal(v.at_ac_radius, radius);
+    assert.ok(Math.max(Math.abs(dx - 8), Math.abs(dz - 8)) <= (radius === 6 ? 2 : 0));
     // A rotated template takes its center as the anchor. Return its minimum corner for bounds checks.
     return { x: x + dx - radius, y, z: z + dz - radius, type, radius, originX: x, originZ: z };
 }
@@ -72,7 +72,7 @@ function region(col, row) {
 }
 
 test("Amber routes span both heights and stay inside the forest-side margin", () => {
-    const counts = new Set();
+    const counts = new Set(), variants = new Set();
     assert.equal(rule.conditions["minecraft:biome_filter"][0].value, "the_end");
     for (let c = -5; c <= 5; c++) for (let r = -12; r <= 12; r++) {
         const slots = region(c, r);
@@ -81,10 +81,11 @@ test("Amber routes span both heights and stay inside the forest-side margin", ()
             continue;
         }
         assert.equal(slots.length, 17);
+        for (const slot of slots) variants.add(slot.type);
         const mothers = slots.filter(p => p.radius === 23);
         counts.add(mothers.length);
         assert.equal(slots.filter(p => p.radius === 6).length, 9);
-        assert.equal(new Set(slots.map(p => p.type)).size, 7);
+        assert.ok(new Set(slots.map(p => p.type)).size >= 6);
         const levels = slots.map(p => p.y + (p.radius === 23 ? 16 : p.radius === 6 ? 7 : 10));
         assert.equal(Math.max(...levels) - Math.min(...levels), 48);
         const side = (c + r) % 2 === 0 ? 1 : -1;
@@ -100,19 +101,20 @@ test("Amber routes span both heights and stay inside the forest-side margin", ()
                 }
             }
             for (const q of slots) if (p !== q) {
-                const gap = Math.max(Math.abs(p.originX - q.originX), Math.abs(p.originZ - q.originZ));
+                const gap = Math.max(Math.abs(p.x + p.radius - q.x - q.radius), Math.abs(p.z + p.radius - q.z - q.radius));
                 assert.ok(gap > p.radius + q.radius);
             }
         }
         // Check connected candidate routes, not player physics.
         const reached = new Set([slots[0]]);
         for (const p of reached) for (const q of slots) {
-            const distance = Math.hypot(p.originX - q.originX, p.originZ - q.originZ);
+            const distance = Math.hypot(p.x + p.radius - q.x - q.radius, p.z + p.radius - q.z - q.radius);
             if (distance <= 36 && Math.abs(p.y - q.y) <= 18) reached.add(q);
         }
         assert.equal(reached.size, slots.length);
     }
     assert.deepEqual(counts, new Set([1, 2]));
+    assert.deepEqual(variants, new Set(gates.map(gate => gate.name)));
 });
 
 test("Each footprint rejects occupied probes independently of chunk order", () => {
@@ -130,10 +132,14 @@ test("Each footprint rejects occupied probes independently of chunk order", () =
 test("Every rotated template fits the source chunk and its immediate neighbors", () => {
     // The reported cut was near X 3071, Z 578, on the boundary of regions 3 and 4.
     const slots = [...region(4, 2), ...region(-3, -2)];
+    for (let row = -12; row <= 12; row++) slots.push(...region(4, row));
+    assert.equal(new Set(slots.map(p => p.type)).size, gates.length);
     assert.ok(slots.some(p => p.type.endsWith("_mother")));
+    const sizes = new Map();
     for (const slot of slots) {
         const file = resolve(root, "structures/utilitycraft/" + slot.type + ".mcstructure");
-        const bytes = readFileSync(file);
+        if (!sizes.has(file)) sizes.set(file, readFileSync(file));
+        const bytes = sizes.get(file);
         const marker = bytes.indexOf(Buffer.from("\x09\x04\x00size\x03"));
         assert.ok(marker >= 0);
         const width = bytes.readInt32LE(marker + 12);

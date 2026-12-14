@@ -6,7 +6,11 @@ Regiões de ilhas ocres no Fim externo. Os bosques de Braseiras e as grandes mes
 
 A regra `amber_cliffs_region_rule` usa a grade de 768 × 256 do Fim externo. Seleciona a faixa livre do lado da Floresta Corrompida, entre o limite da célula e o início da cobertura vegetal. O centro de referência precisa estar a mais de 1.500 blocos da origem.
 
-Em espaço livre, são 17 formações numa área de 95 × 223 blocos. A posição, a inversão do traçado e a altura são calculadas a partir das coordenadas da região. A orientação das estruturas varia. Os níveis de referência das extremidades diferem em 48 blocos. A altura de cada ponto de pouso depende do relevo local.
+Em espaço livre, são 17 formações. Cada plataforma pequena pode variar até dois blocos em X e um em Y e Z. As nove sondagens de terreno acompanham o centro deslocado. A posição, a inversão do traçado e a altura são calculadas a partir das coordenadas da região. A orientação das estruturas varia. Os níveis de referência das extremidades diferem em 48 blocos. A altura de cada ponto de pouso depende do relevo local.
+
+![Variantes das Escarpas de Âmbar](pics/amber-variants.jpg)
+
+A tabela descreve as posições antes da seleção de variantes. O gerador escolhe o modelo de cada posição pelas coordenadas da região e da ilha.
 
 | Tipo em `at_ac_kind` | Estrutura | Posições | Papel na paisagem |
 | --- | --- | ---: | --- |
@@ -18,7 +22,9 @@ Em espaço livre, são 17 formações numa área de 95 × 223 blocos. A posiçã
 | 6 | `mother` | 1 ou 2 | Ilhas-mãe de 47 × 35 × 47, com bosques, patamares e Sunamber |
 | 7 | `platform` | 9 | Plataformas de 13 × 9 × 13 com uma flor central |
 
-As dimensões indicam a caixa de cada modelo, incluindo o ar. Os tipos 1 a 5 usam 31 × 29 × 31. O tipo zero pula a posição. Com `rotate_around_center`, o Bedrock recebe o centro da estrutura. O deslocamento (8, 8) mantém a ilha-mãe entre −15 e 31 nos dois eixos em relação à origem do chunk. Isso permite girar o modelo dentro dos três chunks disponíveis em cada direção. Cada candidato consulta nove amostras de altura ajustadas ao próprio raio e exige apenas ar na colocação. Terreno existente pode suprimir uma ilha ou interromper a rota. A verificação não garante distância mínima das Cidades do Fim.
+As ilhas-mãe também podem formar uma caldeira (8) ou uma fenda com duas pontes naturais (9). As posições médias podem receber um poço aberto para o vazio (10), cristas paralelas (11) ou chaminés de rocha com topos largos (12). As plataformas alternam entre a original, o losango (13), a sela (14) e o gancho (15). Todos os modelos mantêm a caixa e a quantidade de flores do tipo de origem.
+
+As dimensões indicam a caixa de cada modelo, incluindo o ar. Os tipos 1 a 5 e 10 a 12 usam 31 × 29 × 31. O tipo zero pula a posição. Com `rotate_around_center`, o Bedrock recebe o centro da estrutura. O deslocamento (8, 8) mantém a ilha-mãe entre −15 e 31 nos dois eixos em relação à origem do chunk. Isso permite girar o modelo dentro dos três chunks disponíveis em cada direção. Cada candidato consulta nove amostras de altura ajustadas ao próprio raio e exige apenas ar na colocação. Terreno existente pode suprimir uma ilha ou interromper a rota. A verificação não garante distância mínima das Cidades do Fim.
 
 No Bedrock Dedicated Server 1.26.70.3, o teste isolou uma ilha-mãe em Y 130 no chunk de origem X 3072, Z 576. Usar o canto como âncora gerou 5.102 blocos. Com a âncora central, os 16.763 blocos do modelo apareceram dentro do limite.
 

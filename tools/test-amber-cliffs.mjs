@@ -32,6 +32,7 @@ const gates = group.features.map(id => {
     const structure = feature(gate.places_feature, "structure_template");
     const name = structure.structure_name.split(":")[1];
     assert.ok(existsSync(resolve(root, "structures/utilitycraft/" + name + ".mcstructure")));
+    assert.equal(structure.rotate_around_center, true);
     assert.deepEqual(structure.constraints.block_intersection.block_allowlist, ["minecraft:air"]);
     return { name, active: expression(gate.distribution.iterations) };
 });
@@ -53,7 +54,7 @@ function sample(x, z, height = () => 0) {
     const type = selected[0].name;
     const radius = type.endsWith("_mother") ? 23 : type.endsWith("_platform") ? 6 : 15;
     const dx = shiftX(v), dz = shiftZ(v);
-    assert.equal(dx, 15 - radius);
+    assert.equal(dx, 8 - radius);
     assert.equal(dz, dx);
     return { x: x + dx, y, z: z + dz, type, radius, originX: x, originZ: z };
 }
@@ -69,7 +70,7 @@ function region(col, row) {
     return slots;
 }
 
-test("Amber routes span both heights and stay inside the plains-side margin", () => {
+test("Amber routes span both heights and stay inside the forest-side margin", () => {
     const counts = new Set();
     assert.equal(rule.conditions["minecraft:biome_filter"][0].value, "the_end");
     for (let c = -5; c <= 5; c++) for (let r = -12; r <= 12; r++) {
@@ -88,7 +89,7 @@ test("Amber routes span both heights and stay inside the plains-side margin", ()
         const side = (c + r) % 2 === 0 ? 1 : -1;
         for (const p of slots) {
             assert.ok(p.y >= 35 && p.y <= 89);
-            if (p.radius === 23) assert.equal((p.originX + 16 - c * 768) * side, 48);
+            if (p.radius === 23) assert.equal((p.originX + 8 - c * 768) * side, 56);
             for (const x of [p.x, p.x + 2 * p.radius]) {
                 const distance = side * (x - c * 768);
                 assert.ok(distance >= 0 && distance < 104);
@@ -121,6 +122,31 @@ test("Each footprint rejects occupied probes independently of chunk order", () =
             const height = (x, z) => x === p.x + dx && z === p.z + dz ? 64 : 0;
             const result = [...slots].reverse().map(q => sample(q.originX, q.originZ, height)).filter(Boolean);
             assert.deepEqual(result.reverse(), slots.filter(q => q !== p));
+        }
+    }
+});
+
+test("Every rotated template fits the source chunk and its immediate neighbors", () => {
+    // The reported cut was near X 3071, Z 578, on the boundary of regions 3 and 4.
+    const slots = [...region(4, 2), ...region(-3, -2)];
+    assert.ok(slots.some(p => p.type.endsWith("_mother")));
+    for (const slot of slots) {
+        const file = resolve(root, "structures/utilitycraft/" + slot.type + ".mcstructure");
+        const bytes = readFileSync(file);
+        const marker = bytes.indexOf(Buffer.from("\x09\x04\x00size\x03"));
+        assert.ok(marker >= 0);
+        const width = bytes.readInt32LE(marker + 12);
+        const depth = bytes.readInt32LE(marker + 20);
+        assert.equal(width, 2 * slot.radius + 1);
+        assert.equal(depth, width);
+        const x = slot.x - slot.originX, z = slot.z - slot.originZ;
+        // Bounding the four corners also bounds every voxel, including leaves.
+        for (const dx of [0, width - 1]) for (const dz of [0, depth - 1]) {
+            let u = dx, v = dz;
+            for (let turn = 0; turn < 4; turn++) {
+                assert.ok(x + u >= -16 && x + u <= 31 && z + v >= -16 && z + v <= 31);
+                [u, v] = [width - 1 - v, u];
+            }
         }
     }
 });

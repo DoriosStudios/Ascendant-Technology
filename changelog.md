@@ -110,6 +110,7 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 - Added **Amber Cliffs** to the outer End. Look for clusters of up to nine formations, including arches, terraces, groves, spires and stepping stones.
 - Added **Corrupted End Plains** with patches of Corrupted Grass, shrubs and trees over End sand.
+- Updated Corrupted Grass, corrupted tree bark and leaves, Soul Grass and Soul Tufts. Both grass blocks blend into End Sand.
 - Added **End Niobium Ore** and **Dense End Niobium Ore** in the outer End.
 - Added **Soul Peaks** with raised summits, Dark Matter rivers, Soul Riverbanks, Soul Grass, Soul Tufts and twisted deadwood trees.
 - Increased the **Aetherium Ore** placement chance from 1 in 48 to 1 in 36 across all three Overworld height bands.

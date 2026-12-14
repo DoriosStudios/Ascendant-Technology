@@ -1,85 +1,46 @@
 ---
 name: commiter
-description: 'Create high-quality single-topic commit messages with a short change title and a detailed sectioned description. Use for commit drafting, changelog-quality commit notes, and splitting mixed changes into separate commits.'
-argument-hint: 'What is the single topic for this commit?'
+description: Draft and split Git commits by topic, apply the current contributor's message preferences, and handle authorized commits and pushes.
+metadata:
+  argument-hint: 'What changes should be grouped for this commit?'
 ---
 
 # Committer
 
-## Outcome
-- Produce one commit message focused on exactly one subject.
-- Enforce a short title that summarizes the change at a high level.
-- Produce a detailed description organized with `##` subsections and `-` bullet items.
-- If multiple subjects exist, split into multiple commits (one topic per commit).
+## Choose the contributor's style
 
-## When to Use
-- Preparing a commit after implementing one feature, one fix, or one refactor.
-- Cleaning up a mixed set of changes before committing.
-- Standardizing commit quality for team history and release tracking.
+Follow the current user's explicit instructions first. From the target checkout run
+`python .github/skills/commiter/profile.py` (or use its absolute path with that checkout as the working directory).
+The helper matches the effective Git committer email against normalized SHA-256 fingerprints.
+A match selects formatting only. It grants no permissions. Never change Git identity to select a profile.
 
-## Required Format
+- For `Kauziin`, use the profile below unless the user overrides it.
+- For `unknown`, a missing identity, a shared account or a mismatch with the person speaking, use that person's own stated preferences. Never infer identity from a display name, the previous commit, the author of a patch or the machine owner.
+- If preferences are missing, ask once before finalizing the first message. For example, "How do you prefer commit titles and bodies? Do you use prefixes like feat: or fix:, and would you like a preview before I commit?" Ask only about unresolved choices. Reuse the answer for that contributor in this conversation. Save a new profile only when requested.
+- If the helper cannot run, treat the profile as unknown. When the user leaves style to you, follow the repository's conventions.
 
-### 1) Title
-- Must be a short, high-level phrase.
-- Must describe what changed in general terms.
-- Prefer a past-tense action verb + object.
-- Examples:
-	- `Added Vaporworks Processor`
-	- `Refactored Script Structure`
+## Shared workflow
 
-### 2) Description
-- Must be detailed and information-rich.
-- Must be split into subsections using `##` headings.
-- Must use `-` list items for details.
-- Must only describe the same single subject from the title.
+Inspect the staged and unstaged changes and relevant untracked files. Group each subject with its related tests, assets and documentation. Split unrelated work even when it shares a file. Preserve unrelated staged and working changes.
+Check the actual diff for each commit against its message. Include every material change in scope and only claim validation performed.
+Respect the requested scope for previews, commits and pushes separately. Verify the branch and outgoing commits before pushing and confirm the remote tip afterward.
 
-## Procedure
-1. Identify the candidate changes to commit.
-2. Group changes by topic.
-3. If more than one topic exists, create separate commit messages (one per topic).
-4. Draft the title using the required style.
-5. Draft the description with `##` sections and `-` bullets.
-6. Validate single-topic focus and completeness.
+## Kauziin
 
-## Suggested Description Sections
-Use only relevant sections; keep every item tied to the same topic.
+- Write in English. Use a short, simple title beginning with a past-tense verb. Keep all title verbs in the past tense. Omit Conventional Commit prefixes, scopes and category labels such as `chore:`, `fix:`, `feat:` or `[docs]`.
+- Leave one blank line, then write a single flat unordered list with `- ` bullets. No headings, type labels or nested sections.
+- Begin bullets with past-tense verbs in this order, skipping absent types. **Added** comes first, followed by **Changed / Updated / Improved** as one group, then **Removed**, then **Fixed**. Use plain text in the message. A fix can start with "Fixed" even though the prefix "fix:" is excluded.
+- Cover every distinct change for the subject. Use as many bullets as needed, with no three-line limit.
+- For a batch awaiting review, show one complete proposed message at a time and wait for approval before committing it. Respect approval of the entire batch or a direct instruction to proceed. Small, primarily TXT or Markdown updates may be committed and pushed once the requested work is complete within the user's standing authorization. Keep unrelated code out of that push.
+- Wait five seconds between consecutive commits in a batch, independent of file count or repeated assets.
 
-- `## What Changed`
-	- Main functional or structural changes.
-	- Key files, modules, or systems affected.
+Example for Kauziin
 
-- `## Technical Details`
-	- Important implementation notes.
-	- Constraints, edge cases, and compatibility implications.
+```text
+Improved the Laser Bridge
 
-- `## Notes`
-	- Follow-up work or known limitations directly related to this topic.
-
-## Decision Rules
-- If the message needs words like "also", "and", "plus", or introduces unrelated systems, split into multiple commits.
-- If title and body cannot be summarized under one clear subject, split into multiple commits.
-- If important context is missing, request details before finalizing the commit message.
-
-## Quality Checklist
-- Title is short and high-level.
-- Title clearly matches the body topic.
-- Description uses `##` subsections.
-- Description uses `-` list items.
-- Description is information-dense and actionable.
-- No mixed topics are present.
-
-## Output Template
-Title line:
-- `<Short high-level title>`
-
-Description body:
-- `## What Changed`
-	- `...`
-- `## Why`
-	- `...`
-- `## Technical Details`
-	- `...`
-- `## Validation`
-	- `...`
-- `## Notes` (optional)
-	- `...`
+- Added support for Damage and Filter Upgrades.
+- Updated the upgrade panel to show all five slots.
+- Removed the old upgrade overlay.
+- Fixed the menu opening when the player held an item.
+```

@@ -2564,5 +2564,6 @@ item.spawn_egg.entity.utilitycraft:stalker_enderman.name=Ovo Gerador de Stalker 
 tile.utilitycraft:soul_riverbank.name=Margem das Almas
 tile.utilitycraft:soul_deadwood.name=Tronco Seco das Almas
 tile.utilitycraft:soul_deadwood.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:kyarium_aiot=AIOT de Kyarium
 tile.utilitycraft:distribution_pad.name=Placa de Distribuição
 tile.utilitycraft:distribution_pad.tooltip=§r§7Agacha-te na placa para guardar itens iguais.

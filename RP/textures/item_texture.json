@@ -68,6 +68,12 @@
         "utilitycraft_incandescent_niobium": {
             "textures": "textures/items/ores/incandescent_niobium"
         },
+        "utilitycraft_divine_rod_blank": {
+            "textures": "textures/items/ores/divine_rod_blank"
+        },
+        "utilitycraft_divine_rod": {
+            "textures": "textures/items/ores/divine_rod"
+        },
         "utilitycraft_niobium": {
             "textures": "textures/items/ores/niobium_ingot"
         },

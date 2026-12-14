@@ -1,0 +1,98 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:item": {
+        "description": {
+            "identifier": "utilitycraft:kyarium_hammer",
+            "menu_category": {
+                "category": "equipment",
+                "group": "dorios:itemGroup.name.hammers"
+            }
+        },
+        "components": {
+            "minecraft:tags": {
+                "tags": [
+                    "minecraft:is_pickaxe",
+                    "minecraft:digger",
+                    "utilitycraft:harvests_niobium",
+                    "minecraft:is_tool",
+                    "minecraft:diamond_tier",
+                    "minecraft:netherite_tier",
+                    "minecraft:transformable_items",
+                    "utilitycraft:kyarium_tool",
+                    "utilitycraft:kyarium_tier"
+                ]
+            },
+            "minecraft:max_stack_size": 1,
+            "minecraft:hand_equipped": true,
+            "minecraft:durability": {
+                "max_durability": 9980
+            },
+            "minecraft:fire_resistant": {
+                "value": true
+            },
+            "minecraft:damage": 17,
+            "minecraft:icon": "utilitycraft_kyarium_hammer",
+            "minecraft:enchantable": {
+                "value": 40,
+                "slot": "pickaxe"
+            },
+            "minecraft:repairable": {
+                "repair_items": [
+                    {
+                        "items": [
+                            "utilitycraft:kyarium"
+                        ],
+                        "repair_amount": "(q.max_durability * 0.333)"
+                    },
+                    {
+                        "items": [
+                            "utilitycraft:kyarium_hammer"
+                        ],
+                        "repair_amount": "((q.remaining_durability) + q.max_durability) / 2"
+                    }
+                ]
+            },
+            "minecraft:digger": {
+                "use_efficiency": true,
+                "destroy_speeds": [
+                    {
+                        "speed": 40,
+                        "block": {
+                            "tags": "q.any_tag('minecraft:is_pickaxe_item_destructible') && q.any_tag('minecraft:diamond_tier_destructible', 'minecraft:netherite_tier_destructible', 'utilitycraft:aetherium_tier_destructible')"
+                        }
+                    },
+                    {
+                        "speed": 36,
+                        "block": {
+                            "tags": "q.any_tag('minecraft:is_pickaxe_item_destructible') && q.any_tag('minecraft:iron_tier_destructible') && !q.any_tag('minecraft:diamond_tier_destructible', 'minecraft:netherite_tier_destructible', 'utilitycraft:aetherium_tier_destructible')"
+                        }
+                    },
+                    {
+                        "speed": 34,
+                        "block": {
+                            "tags": "q.any_tag('minecraft:is_pickaxe_item_destructible') && !q.any_tag('minecraft:iron_tier_destructible') && !q.any_tag('minecraft:diamond_tier_destructible', 'minecraft:netherite_tier_destructible', 'utilitycraft:aetherium_tier_destructible')"
+                        }
+                    },
+                    {
+                        "speed": 27,
+                        "block": {
+                            "tags": "query.any_tag( 'utilitycraft:compressed_siftable' )"
+                        }
+                    },
+                    {
+                        "speed": 24,
+                        "block": "minecraft:dirt"
+                    },
+                    {
+                        "speed": 24,
+                        "block": "minecraft:gravel"
+                    },
+                    {
+                        "speed": 24,
+                        "block": "minecraft:sand"
+                    }
+                ]
+            }
+        }
+    }
+}

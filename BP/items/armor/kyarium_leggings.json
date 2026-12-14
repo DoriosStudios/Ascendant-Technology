@@ -1,0 +1,27 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:item": {
+        "description": {
+            "identifier": "utilitycraft:kyarium_leggings",
+            "menu_category": {
+                "category": "equipment",
+                "group": "minecraft:itemGroup.name.leggings"
+            }
+        },
+        "components": {
+            "minecraft:icon": "utilitycraft_kyarium_leggings",
+            "minecraft:wearable": {
+                "slot": "slot.armor.legs",
+                "protection": 18
+            },
+            "minecraft:max_stack_size": 1,
+            "minecraft:enchantable": {
+                "slot": "armor_legs",
+                "value": 30
+            },
+            "minecraft:durability": {
+                "max_durability": 15375
+            }
+        }
+    }
+}

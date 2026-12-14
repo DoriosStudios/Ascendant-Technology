@@ -905,6 +905,12 @@ function getInferredSpecialOverrides(id, tierName, type, branch) {
     const path = getItemPath(id);
     const advanced = ADVANCED_ABILITY_TIERS.has(tierName);
 
+    // These tools own their loot conversion and harvest mechanics.
+    if (id === "utilitycraft:kyarium_hammer" || id === "utilitycraft:kyarium_hoe") return {};
+    if (id === "utilitycraft:kyarium_sword") {
+        return { attributes: { effects: [createSweepEffect(tierName)] } };
+    }
+
     if (path.includes("smelting") && branch === "pickaxe") {
         return {
             rarity: "tool",

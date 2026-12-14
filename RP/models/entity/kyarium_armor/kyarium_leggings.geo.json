@@ -1,0 +1,338 @@
+{
+    "format_version": "1.12.0",
+    "minecraft:geometry": [
+        {
+            "description": {
+                "identifier": "geometry.utilitycraft.kyarium_leggings",
+                "texture_width": 64,
+                "texture_height": 32,
+                "visible_bounds_width": 3,
+                "visible_bounds_height": 4,
+                "visible_bounds_offset": [
+                    0,
+                    1,
+                    0
+                ]
+            },
+            "bones": [
+                {
+                    "name": "leggings",
+                    "pivot": [
+                        0,
+                        0,
+                        0
+                    ]
+                },
+                {
+                    "name": "leftLeg",
+                    "parent": "leggings",
+                    "pivot": [
+                        1.9,
+                        12,
+                        0
+                    ],
+                    "cubes": [
+                        {
+                            "origin": [
+                                -0.1,
+                                0,
+                                -2
+                            ],
+                            "size": [
+                                4,
+                                12,
+                                4
+                            ],
+                            "inflate": 0.5,
+                            "uv": [
+                                0,
+                                16
+                            ],
+                            "mirror": true
+                        },
+                        {
+                            "origin": [
+                                -0.1,
+                                6,
+                                -2
+                            ],
+                            "size": [
+                                4,
+                                3,
+                                1
+                            ],
+                            "inflate": 0.6,
+                            "pivot": [
+                                0,
+                                6,
+                                0
+                            ],
+                            "rotation": [
+                                12.5,
+                                0,
+                                0
+                            ],
+                            "uv": [
+                                54,
+                                24
+                            ],
+                            "mirror": true
+                        }
+                    ]
+                },
+                {
+                    "name": "body",
+                    "parent": "leggings",
+                    "pivot": [
+                        0,
+                        24,
+                        0
+                    ],
+                    "cubes": [
+                        {
+                            "origin": [
+                                -4,
+                                12,
+                                -2
+                            ],
+                            "size": [
+                                8,
+                                12,
+                                4
+                            ],
+                            "inflate": 0.65,
+                            "uv": [
+                                16,
+                                16
+                            ]
+                        },
+                        {
+                            "origin": [
+                                -4,
+                                3,
+                                1
+                            ],
+                            "size": [
+                                8,
+                                12,
+                                1
+                            ],
+                            "inflate": 0.7,
+                            "uv": [
+                                46,
+                                11
+                            ]
+                        },
+                        {
+                            "origin": [
+                                -6.8,
+                                10,
+                                -2
+                            ],
+                            "size": [
+                                3,
+                                5,
+                                4
+                            ],
+                            "inflate": 0.8,
+                            "pivot": [
+                                -8,
+                                -2,
+                                0
+                            ],
+                            "rotation": [
+                                0,
+                                0,
+                                7.5
+                            ],
+                            "uv": [
+                                0,
+                                7
+                            ]
+                        },
+                        {
+                            "origin": [
+                                -6.8,
+                                10,
+                                -2
+                            ],
+                            "size": [
+                                3,
+                                5,
+                                4
+                            ],
+                            "inflate": 0.8,
+                            "pivot": [
+                                -8,
+                                -2,
+                                0
+                            ],
+                            "rotation": [
+                                0,
+                                0,
+                                7.5
+                            ],
+                            "uv": [
+                                0,
+                                7
+                            ]
+                        },
+                        {
+                            "origin": [
+                                -6.8,
+                                7,
+                                -2
+                            ],
+                            "size": [
+                                3,
+                                5,
+                                4
+                            ],
+                            "inflate": 0.75,
+                            "pivot": [
+                                -8,
+                                -5,
+                                0
+                            ],
+                            "rotation": [
+                                0,
+                                0,
+                                7.5
+                            ],
+                            "uv": [
+                                0,
+                                7
+                            ]
+                        },
+                        {
+                            "origin": [
+                                9.2,
+                                10,
+                                -2
+                            ],
+                            "size": [
+                                3,
+                                5,
+                                4
+                            ],
+                            "inflate": 0.8,
+                            "pivot": [
+                                8,
+                                -2,
+                                0
+                            ],
+                            "rotation": [
+                                0,
+                                180,
+                                -7.5
+                            ],
+                            "uv": [
+                                0,
+                                7
+                            ]
+                        },
+                        {
+                            "origin": [
+                                9.2,
+                                7,
+                                -2
+                            ],
+                            "size": [
+                                3,
+                                5,
+                                4
+                            ],
+                            "inflate": 0.75,
+                            "pivot": [
+                                8,
+                                -5,
+                                0
+                            ],
+                            "rotation": [
+                                0,
+                                180,
+                                -7.5
+                            ],
+                            "uv": [
+                                0,
+                                7
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "rightLeg",
+                    "parent": "leggings",
+                    "pivot": [
+                        -1.9,
+                        12,
+                        0
+                    ],
+                    "cubes": [
+                        {
+                            "origin": [
+                                -3.9,
+                                6,
+                                -2
+                            ],
+                            "size": [
+                                4,
+                                3,
+                                1
+                            ],
+                            "inflate": 0.6,
+                            "pivot": [
+                                0,
+                                6,
+                                0
+                            ],
+                            "rotation": [
+                                12.5,
+                                0,
+                                0
+                            ],
+                            "uv": [
+                                54,
+                                28
+                            ]
+                        },
+                        {
+                            "origin": [
+                                -3.9,
+                                0,
+                                -2
+                            ],
+                            "size": [
+                                4,
+                                12,
+                                4
+                            ],
+                            "inflate": 0.5,
+                            "uv": [
+                                0,
+                                16
+                            ]
+                        },
+                        {
+                            "origin": [
+                                -3.9,
+                                0,
+                                -2
+                            ],
+                            "size": [
+                                4,
+                                12,
+                                4
+                            ],
+                            "inflate": 0.5,
+                            "uv": [
+                                0,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

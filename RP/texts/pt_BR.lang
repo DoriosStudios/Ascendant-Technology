@@ -4114,6 +4114,8 @@ tile.utilitycraft:dark_matter_crystal.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:resonant_casing.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:niobium_block.name=Bloco de Nióbio
 tile.utilitycraft:niobium_block.tooltip=§r§o§9@UC: Ascendant Technology
+
+progressScreen.title.modifiedWorldWarning=Carregando Mundo com Add-Ons
 tile.utilitycraft:distribution_pad.name=Placa de Distribuição
 tile.utilitycraft:distribution_pad.tooltip=§r§7Agache na placa para guardar itens iguais.
 tile.utilitycraft:laser_bridge.name=Ponte de Laser

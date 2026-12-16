@@ -16,14 +16,14 @@
                     "utilitycraft:corrupted_grass"
                 ],
                 "minecraft:weight": {
-                    "default": 7
+                    "default": 12
                 },
                 "minecraft:herd": {
-                    "min_size": 1,
+                    "min_size": 2,
                     "max_size": 3
                 },
                 "minecraft:density_limit": {
-                    "surface": 5
+                    "surface": 7
                 }
             }
         ]

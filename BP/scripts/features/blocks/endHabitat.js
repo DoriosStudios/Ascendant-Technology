@@ -4,18 +4,48 @@ import { nearWater } from "../mobs/reeflingSpawn.js";
 
 const STATE = "utilitycraft:habitat";
 const PREFIX = "utilitycraft:habitat_";
-const residents = new Map([
-    ["utilitycraft:corrupted_grass", "bloomling"],
-    ["utilitycraft:soul_grass", "soul_goat"],
-    ["utilitycraft:amber_grass", "cragling"],
-    ["utilitycraft:nacre_stone", "reefling"],
-]);
+const habitats = [
+    { terrain: "corrupted_grass", nest: "corrupted_nest", original: "bloomling",
+        species: ["bloomling", "end_cow", "end_pig", "end_cow", "hushling", "end_pig"] },
+    { terrain: "soul_grass", nest: "soul_nest", original: "soul_goat",
+        species: ["soul_goat", "soul_goat", "pitch_lizard", "soul_goat"] },
+    { terrain: "amber_grass", nest: "amber_nest", original: "cragling", species: ["cragling", "soul_goat"] },
+    { terrain: "nacre_stone", nest: "nacre_nest", original: "reefling", species: ["reefling"] },
+];
+const byBlock = new Map();
+for (const habitat of habitats) {
+    byBlock.set("utilitycraft:" + habitat.terrain, habitat);
+    byBlock.set("utilitycraft:" + habitat.nest, habitat);
+}
+const hostile = new Set(["hushling", "pitch_lizard", "cragling"]);
 
-// Match the origins of the four feature rules, including negative coordinates.
-function regionKey(mob, { x, z }) {
-    const col = Math.floor((x + (mob === "cragling" ? 384 : 0)) / 768);
-    const row = Math.floor((z + (mob === "reefling" ? 128 : 0)) / 256);
-    return PREFIX + mob + "_" + col + "_" + row;
+// Retain the old 768 × 256 origins and split each biome along its natural axes.
+function sector(habitat, { x, y, z }) {
+    const amber = habitat.terrain === "amber_grass";
+    const reef = habitat.terrain === "nacre_stone";
+    const col = Math.floor((x + (amber ? 384 : 0)) / 768);
+    const row = Math.floor((z + (reef ? 128 : 0)) / 256);
+    const east = amber ? 0 : reef ? Number(x >= col * 768 + 192) : Math.floor((x - col * 768) / 96);
+    const south = Number(z >= row * 256 + (reef ? 0 : 128));
+    const layer = amber ? (y < 130 ? 0 : y < 191 ? 1 : 2) : 0;
+    const index = amber ? Number(layer === 1) : Math.abs(col * 7 + row * 5 + east + south * 3);
+    return {
+        region: col + "_" + row,
+        cell: east + "_" + south + "_" + layer,
+        mob: habitat.species[index % habitat.species.length],
+    };
+}
+
+function site(habitat, block) {
+    const { region, cell, mob } = sector(habitat, block);
+    const previous = PREFIX + habitat.original + "_" + region;
+    const oldOwner = world.getDynamicProperty(previous);
+    if (oldOwner) {
+        // Keep the original pair and its death notifications in an upgraded world.
+        const [x, y, z] = oldOwner.split(",").map(Number);
+        if (sector(habitat, { x, y, z }).cell === cell) return { key: previous, mob: habitat.original };
+    }
+    return { key: PREFIX + habitat.nest + "_" + region + "_" + cell, mob };
 }
 
 function hidden(position, players, replacement) {
@@ -32,23 +62,25 @@ function hidden(position, players, replacement) {
     return true;
 }
 
-function ground(block, x, z) {
+function ground(block, terrain, x, z) {
     // Dense canopies can hide the ground from the heightmap.
-    if (block.typeId === "utilitycraft:corrupted_grass") {
+    if (terrain === "corrupted_grass") {
         for (const dy of [0, 1, -1, 2, -2]) {
             const candidate = block.dimension.getBlock({ x, y: block.y + dy, z });
-            if (candidate?.typeId === block.typeId) return candidate;
+            if (candidate?.typeId === "utilitycraft:" + terrain) return candidate;
         }
     }
     // Search around this nest's ledge even if a second island shares its X/Z.
-    if (block.typeId === "utilitycraft:amber_grass") {
+    if (terrain === "amber_grass") {
         const surface = block.dimension.getTopmostBlock({ x, z }, block.y + 10);
         return surface && surface.y >= block.y - 10 ? surface : undefined;
     }
     return block.dimension.getTopmostBlock({ x, z });
 }
 
-function landing(block, mob, key, replacement, players) {
+function landing(block, habitat, mob, replacement, players) {
+    const { terrain } = habitat;
+    const home = sector(habitat, block);
     const dimension = block.dimension;
     const start = Math.random() * 2 * Math.PI;
     for (let i = 0; i < 48; i++) {
@@ -56,12 +88,15 @@ function landing(block, mob, key, replacement, players) {
         const radius = i < 24 ? i % 8 : 8 + (i % 17);
         const x = block.x + Math.round(Math.cos(angle) * radius);
         const z = block.z + Math.round(Math.sin(angle) * radius);
-        if (regionKey(mob, { x, z }) !== key) continue;
+
         try {
-            const surface = ground(block, x, z);
-            if (!surface || surface.typeId !== block.typeId) continue;
+            const surface = ground(block, terrain, x, z);
+            if (!surface || surface.typeId !== "utilitycraft:" + terrain) continue;
             const y = surface.y + 1;
-            if (mob === "soul_goat" && (y < 86 || y > 142)) continue;
+            const target = sector(habitat, { x, y: surface.y, z });
+            if (target.region !== home.region || target.cell !== home.cell) continue;
+            if (terrain === "soul_grass" && (y < 86 || y > 142)) continue;
+            if (mob === "hushling" && !surface.above(3)?.isAir) continue;
             const location = { x: x + 0.5, y, z: z + 0.5 };
             if (!hidden(location, players, replacement)) continue;
             if (!surface.above()?.isAir || !surface.above(2)?.isAir) continue;
@@ -80,20 +115,19 @@ function positionKey({ x, y, z }) {
 
 function update({ block }) {
     if (block.dimension.id !== "minecraft:the_end") return;
-    const mob = residents.get(block.typeId);
-    if (!mob) return;
-    const key = regionKey(mob, block);
+    const habitat = byBlock.get(block.typeId);
+    if (!habitat) return;
+    const { key, mob } = site(habitat, block);
     const owner = positionKey(block);
     const active = world.getDynamicProperty(key);
     if (active && active !== owner) {
-        block.setPermutation(block.permutation.withState(STATE, 0));
+        if (block.typeId === "utilitycraft:" + habitat.nest) block.setType("utilitycraft:" + habitat.terrain);
+        else block.setPermutation(block.permutation.withState(STATE, 0));
         return;
     }
     if (!active) world.setDynamicProperty(key, owner);
-    if (block.permutation.getState(STATE) === 1) {
-        block.setPermutation(block.permutation.withState(STATE, 2));
-    }
-    if (!world.gameRules.doMobSpawning || (mob === "cragling" && world.getDifficulty() === Difficulty.Peaceful)) return;
+    if (block.typeId !== "utilitycraft:" + habitat.nest) block.setType("utilitycraft:" + habitat.nest);
+    if (!world.gameRules.doMobSpawning || (hostile.has(mob) && world.getDifficulty() === Difficulty.Peaceful)) return;
     let players;
     for (const slot of [0, 1]) {
         const tag = key + "_" + slot;
@@ -106,7 +140,7 @@ function update({ block }) {
             continue;
         }
         players ??= block.dimension.getPlayers();
-        const location = landing(block, mob, key, id === "", players);
+        const location = landing(block, habitat, mob, id === "", players);
         if (!location) continue;
         const entity = block.dimension.spawnEntity("utilitycraft:" + mob, location, { initialPersistence: true });
         try {
@@ -119,7 +153,7 @@ function update({ block }) {
     }
 }
 
-const residentTypes = new Set([...residents.values()].map(mob => "utilitycraft:" + mob));
+const residentTypes = new Set(habitats.flatMap(h => h.species.map(mob => "utilitycraft:" + mob)));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
     if (!residentTypes.has(deadEntity.typeId)) return;
     for (const tag of deadEntity.getTags()) {
@@ -133,9 +167,9 @@ DoriosLib.registry.blockComponent("utilitycraft:end_habitat", {
     onTick: update,
     onBreak({ block, brokenBlockPermutation }) {
         if (block.dimension.id !== "minecraft:the_end") return;
-        const mob = residents.get(brokenBlockPermutation.type.id);
-        if (!mob) return;
-        const key = regionKey(mob, block);
+        const habitat = byBlock.get(brokenBlockPermutation.type.id);
+        if (!habitat) return;
+        const { key } = site(habitat, block);
         // A later candidate can take over, but must inherit both occupied slots.
         if (world.getDynamicProperty(key) === positionKey(block)) world.setDynamicProperty(key, undefined);
     },

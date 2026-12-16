@@ -105,14 +105,18 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 
 | Mob | Surface | Population | Weight | Group | Surface cap | Player distance |
 |---|---|---|---:|---:|---:|---|
-| Bloomling | Corrupted Grass | Animal | 7 | 1–3 | 5 | Default |
+| Bloomling | Corrupted Grass | Animal | 12 | 2–3 | 7 | Default |
+| End Cow | Corrupted Grass, End Dirt | Animal | 16 | 2–4 | 7 | Default |
+| End Pig | Corrupted Grass, End Dirt | Animal | 15 | 2–4 | 7 | Default |
+| Soul Goat | Soul Grass Y 86–142 | Animal | 18 | 2–5 | 9 | Default |
+| Soul Goat | Amber Grass Y 76–190 | Animal | 9 | 2–3 | 5 | Default |
 | Hushling | Corrupted Grass | Monster | 5 | 1 | 2 | 24–48 |
 | Cragling | Amber Grass, Amber Shale, Banded Shale | Monster | 12 | 1–2 | 4 | Default |
 | Riftcaller | Amber Grass | Monster | 2 | 1 | 1 | 32–64 |
 | Rime Colossus | Frosted Soul Grass or Dark Matter Ice | Monster | 1 | 1 | 1 | 36–64 |
-| Reefling | Nacre Stone near water | Animal | 14 | 2–4 | 8 | Default |
+| Reefling | Nacre Stone near water | Animal | 19 | 2–5 | 10 | Default |
 
-- The six rules use the End biome tag and surface blocks. Matching player-placed surfaces can also qualify. Hostile encounters require Easy or higher. Weights are relative selection values.
+- The rules use the End biome tag and surface blocks. Matching player-placed surfaces can also qualify. Hostile encounters require Easy or higher. Weights are relative selection values.
 - Natural Riftcallers need footing around the spawn and at least two ways off the immediate platform. Check each spawn once. Preserve command and egg placement.
 - End Cows and End Pigs share the forest. Soul Goats occupy summits and Pitch Lizards hunt on frosted grass beside glaciers. Keep Stalker Endermen rare across the End.
 - Natural Reeflings require water within six blocks at ground level. Test access to the channels after spawning. Liquid Dark Matter cannot serve as the water source.

@@ -11,7 +11,7 @@ const rule = id => json("spawn_rules/" + id + ".json")["minecraft:spawn_rules"];
 const uc = id => "utilitycraft:" + id;
 
 for (const [id, blocks, weight, max, cap, distance] of [
-    ["bloomling", ["corrupted_grass"], 7, 3, 5],
+    ["bloomling", ["corrupted_grass"], 12, 3, 7],
     ["hushling", ["corrupted_grass"], 5, 1, 2, [24, 48]],
     ["cragling", ["amber_grass", "amber_shale", "banded_shale"], 12, 2, 4],
     ["riftcaller", ["amber_grass"], 2, 1, 1, [32, 64]],
@@ -30,7 +30,7 @@ for (const [id, blocks, weight, max, cap, distance] of [
             assert.equal(json("blocks/nature/" + block + ".json")["minecraft:block"].description.identifier, uc(block));
         }
         assert.equal(c["minecraft:weight"].default, weight);
-        assert.equal(c["minecraft:herd"].min_size, 1);
+        assert.equal(c["minecraft:herd"].min_size, id === "bloomling" ? 2 : 1);
         assert.equal(c["minecraft:herd"].max_size, max);
         assert.equal(c["minecraft:density_limit"].surface, cap);
         assert.deepEqual(c["minecraft:distance_filter"], distance && { min: distance[0], max: distance[1] });
@@ -43,9 +43,9 @@ test("Natural Reefling groups require a Nacre Stone shore within six blocks of w
     assert.equal(c["minecraft:biome_filter"].value, "the_end");
     assert.deepEqual(c["minecraft:spawns_on_block_filter"], [uc("nacre_stone")]);
     const event = uc("reefling_natural_spawn");
-    assert.deepEqual(c["minecraft:herd"], { min_size: 2, max_size: 4, event });
-    assert.equal(c["minecraft:weight"].default, 14);
-    assert.equal(c["minecraft:density_limit"].surface, 8);
+    assert.deepEqual(c["minecraft:herd"], { min_size: 2, max_size: 5, event });
+    assert.equal(c["minecraft:weight"].default, 19);
+    assert.equal(c["minecraft:density_limit"].surface, 10);
     assert.ok(json("entities/mobs/reefling.json")["minecraft:entity"].events[event]);
     let handler;
     const world = { afterEvents: { dataDrivenEntityTrigger: { subscribe(fn, options) {
@@ -101,4 +101,23 @@ test("only the natural Riftcaller event checks terrain and retains normal combat
     assert.ok(!accepted(x => x === 0 ? 50 : 0));
     assert.ok(!accepted(() => 50, true));
     assert.ok(!accepted(() => undefined));
+});
+
+test("Forest herds use End Dirt too and goat herds have separate altitude limits", () => {
+    for (const [name, index, blocks, weight, max, cap, height] of [
+        ["end_cow", 0, ["corrupted_grass", "end_dirt"], 16, 4, 7],
+        ["end_pig", 0, ["corrupted_grass", "end_dirt"], 15, 4, 7],
+        ["soul_goat", 0, ["soul_grass"], 18, 5, 9, { min: 86, max: 142 }],
+        ["soul_goat", 1, ["amber_grass"], 9, 3, 5, { min: 76, max: 190 }],
+    ]) {
+        const { description, conditions } = rule(name);
+        const c = conditions[index];
+        assert.equal(description.population_control, "animal");
+        assert.equal(c["minecraft:biome_filter"].value, "the_end");
+        assert.deepEqual(c["minecraft:spawns_on_block_filter"], blocks.map(uc));
+        assert.deepEqual(c["minecraft:herd"], { min_size: 2, max_size: max });
+        assert.equal(c["minecraft:weight"].default, weight);
+        assert.equal(c["minecraft:density_limit"].surface, cap);
+        assert.deepEqual(c["minecraft:height_filter"], height);
+    }
 });

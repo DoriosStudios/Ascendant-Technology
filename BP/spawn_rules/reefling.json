@@ -16,15 +16,15 @@
                     "utilitycraft:nacre_stone"
                 ],
                 "minecraft:weight": {
-                    "default": 14
+                    "default": 19
                 },
                 "minecraft:herd": {
                     "min_size": 2,
-                    "max_size": 4,
+                    "max_size": 5,
                     "event": "utilitycraft:reefling_natural_spawn"
                 },
                 "minecraft:density_limit": {
-                    "surface": 8
+                    "surface": 10
                 }
             }
         ]

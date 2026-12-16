@@ -4,20 +4,20 @@ O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Os Recifes de Nácar es
 
 ## População residente
 
-Uma região pode manter um par de residentes além dos spawns naturais. As áreas de referência medem 768 × 256 blocos, com a mesma origem usada pela regra de cada bioma.
+Cada setor com terreno elegível pode manter um ninho com dois moradores da mesma espécie, além dos spawns naturais. A área de referência de 768 × 256 blocos mantém a origem da regra de cada bioma. A Floresta e os Picos usam setores de 96 × 128 blocos. Os Recifes usam quatro quadrantes e as Escarpas dividem cada metade do arquipélago em três faixas de altura.
 
 | Bioma | Bloco | Residentes |
 | --- | --- | --- |
-| Floresta Corrompida | Grama Corrompida | Bloomlings |
-| Picos das Almas | Grama das Almas | Cabras das Almas entre Y 86 e 142 |
-| Escarpas de Âmbar | Grama de Âmbar | Craglings fora do Pacífico |
+| Floresta Corrompida | Grama Corrompida | Bloomlings, vacas e porcos do Fim ou Hushlings |
+| Picos das Almas | Grama das Almas | Cabras das Almas ou Pitch Lizards entre Y 86 e 142 |
+| Escarpas de Âmbar | Grama de Âmbar | Cabras das Almas em Y 130–190 e Craglings nas demais alturas |
 | Recifes de Nácar | Pedra de Nácar | Reeflings até seis blocos da água |
 
-O estado `utilitycraft:habitat` vale 0 no terreno comum. A geração marca candidatos com 1 nas estruturas de Âmbar e Nácar e numa grade de 32 blocos sobre grama elegível nos outros biomas. O primeiro candidato carregado reserva a região e passa ao estado 2. Os demais voltam a 0 quando carregam. O ninho tem uma pequena depressão na textura, tempo base de quebra de 120 segundos, nenhuma ferramenta preferencial e nenhum drop. O terreno comum mantém as propriedades originais. Blocos colocados manualmente e áreas antigas não recebem candidatos automaticamente.
+O estado `utilitycraft:habitat` vale 0 no terreno comum. A geração marca candidatos com 1 nas estruturas de Âmbar e Nácar e numa grade de 32 blocos sobre grama elegível nos outros biomas. O primeiro candidato carregado reserva o setor e vira um bloco de ninho oculto no menu criativo. Os demais voltam a 0 quando carregam. Ninhos antigos no estado 2 conservam o par e as tags durante a conversão. No Pacífico, os ninhos de monstros ficam inativos. O ninho tem uma pequena depressão na textura, tempo base de quebra de 120 segundos, nenhuma ferramenta preferencial e nenhum drop. O terreno comum mantém as propriedades originais. Blocos colocados manualmente e áreas antigas não recebem candidatos automaticamente.
 
 Após dez ticks, o candidato tenta criar dois residentes. O [componente do bloco](../BP/scripts/features/blocks/endHabitat.js) usa uma tag por vaga e guarda o ID correspondente no mundo. Cada morte confirmada libera somente a vaga do indivíduo que morreu. A cada 600 ticks de simulação o bloco tenta preencher vagas num raio de até 24 blocos. Respeita a regra de geração de criaturas, o terreno e uma distância mínima de oito blocos dos jogadores. Para reposições, o local precisa ficar atrás da direção de visão de todos os jogadores a até 512 blocos. A câmera em terceira pessoa pode divergir dessa direção.
 
-Um chunk descarregado mantém a reserva. Remover uma entidade sem evento de morte também pode manter a vaga ocupada. Quebrar o bloco interrompe as checagens até que outro candidato da mesma região seja carregado. A disponibilidade de terreno adequado e a visibilidade podem adiar a formação do par.
+Um chunk descarregado mantém a reserva. Remover uma entidade sem evento de morte também pode manter a vaga ocupada. Quebrar o bloco interrompe as checagens até que outro candidato do mesmo setor seja carregado. A disponibilidade de terreno adequado e a visibilidade podem adiar a formação do par.
 
 ## Minérios locais
 
@@ -133,7 +133,7 @@ Cada modelo ocupa uma caixa de 47 × 36 × 47. O nível da água varia entre Y 6
 
 Colocar a Colônia de Nácar sobre Pedra de Nácar com água ao lado da pedra, na mesma altura. Dois estágios de 580 a 620 ticks levam cerca de um minuto com a área ativa. Interagir sem agachar com a colônia madura rende um Nácar do Fim. O Verdant Cultivator também colhe sem arrancar a base. Quebrar a colônia permite transportá-la. Combinar uma colônia com quatro nácares na bancada produz duas. O uso no Cryo Reservoir ainda é uma proposta.
 
-**Teste no Bedrock.** Entrar pelos quatro lados em chunks novos e observar as emendas após recarregar. Verificar a retenção da água e o retorno de grupos de dois a quatro Reeflings aos canais. O spawn natural exige Pedra de Nácar com água a até seis blocos na mesma altura. Retirar a água de uma colônia isolada e confirmar que a maturação para. Repetir com matéria escura e com o cultivador.
+**Teste no Bedrock.** Entrar pelos quatro lados em chunks novos e observar as emendas após recarregar. Verificar a retenção da água e o retorno de grupos de dois a cinco Reeflings aos canais. O spawn natural exige Pedra de Nácar com água a até seis blocos na mesma altura. Retirar a água de uma colônia isolada e confirmar que a maturação para. Repetir com matéria escura e com o cultivador.
 
 ## Próximos protótipos
 

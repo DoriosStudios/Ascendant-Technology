@@ -44,25 +44,26 @@ function habitat() {
         return {
             typeId: "utilitycraft:amber_grass", x, y: 90, z: 120, dimension, state: 1,
             get permutation() { return { getState: () => this.state, withState: (_, v) => v }; },
+            setType(value) { this.typeId = value; },
             setPermutation(value) { this.state = value; },
         };
     }
     return { world, players, mobs, block, hooks, tick: block => hooks.onTick({ block }), kill: deadEntity => death({ deadEntity }) };
 }
 
-test("Only one active block owns two independent persistent slots per region", () => {
+test("Only one active block owns two independent persistent slots per sector", () => {
     const { tick, mobs, block, hooks } = habitat();
     const first = block(-2300), other = block(-2260);
     tick(first);
     tick(other);
-    assert.deepEqual([first.state, other.state, mobs.length], [2, 0, 2]);
+    assert.deepEqual([first.typeId, other.state, mobs.length], ["utilitycraft:amber_nest", 0, 2]);
     assert.notEqual(mobs[0].getTags()[0], mobs[1].getTags()[0]);
     mobs[0].loaded = false;
     tick(first);
     hooks.onBreak({ block:first, brokenBlockPermutation: {type:{id:first.typeId}} });
     const successor = block(-2240);
     tick(successor);
-    assert.equal(successor.state, 2);
+    assert.equal(successor.typeId, "utilitycraft:amber_nest");
     assert.equal(mobs.length, 2);
     tick(block(-1530));
     assert.equal(mobs.length, 4);
@@ -155,4 +156,51 @@ test("Craglings stay on the nest's level when Amber islands overlap", () => {
     });
     tick(home);
     assert.deepEqual(mobs.map(m => m.location.y), [91, 91]);
+});
+
+test("Dedicated nests are hidden, tool independent and drop nothing", () => {
+    for (const name of ["amber", "corrupted", "soul", "nacre"]) {
+        const { description, components: c } = JSON.parse(read("blocks/nature/" + name + "_nest.json"))["minecraft:block"];
+        assert.equal(description.menu_category.category, "none");
+        assert.equal(description.identifier, "utilitycraft:" + name + "_nest");
+        assert.deepEqual(c["minecraft:tick"].interval_range, [600, 600]);
+        assert.ok(c["utilitycraft:end_habitat"]);
+        assert.equal(c["minecraft:destructible_by_mining"].seconds_to_destroy, 120);
+        assert.equal(c["minecraft:destructible_by_explosion"], false);
+        assert.ok(!Object.keys(c).some(k => k.startsWith("tag:")));
+        assert.deepEqual(JSON.parse(read(c["minecraft:loot"])).pools, []);
+    }
+});
+
+test("Legacy pairs retain their tags while new sectors fill independently", () => {
+    const { tick, world, block, mobs } = habitat();
+    const prefix = "utilitycraft:habitat_cragling_3_0";
+    world.setDynamicProperty(prefix, "2330,90,120");
+    world.setDynamicProperty(prefix + "_0", "unloaded");
+    const home = block(2330);
+    home.state = 2;
+    tick(home);
+    assert.equal(home.typeId, "utilitycraft:amber_nest");
+    assert.deepEqual(mobs.map(m => m.getTags()[0]), [prefix + "_1"]);
+    for (const y of [152, 210]) {
+        const upper = block(2330);
+        upper.y = y;
+        upper.dimension.getTopmostBlock = () => ({ typeId: "utilitycraft:amber_grass", y, above: () => ({ isAir: true }) });
+        tick(upper);
+    }
+    assert.deepEqual(mobs.map(m => m.typeId.split(":")[1]), ["cragling", "soul_goat", "soul_goat", "cragling", "cragling"]);
+});
+
+test("Forest and peak sectors rotate their residents on either side of zero", () => {
+    for (const [terrain, expected] of [["corrupted_grass", ["bloomling", "end_cow", "end_pig", "hushling"]], ["soul_grass", ["soul_goat", "pitch_lizard"]]]) {
+        const { tick, mobs, block } = habitat();
+        for (let x = -720; x < 768; x += 96) {
+            const home = block(x);
+            const typeId = home.typeId = "utilitycraft:" + terrain;
+            home.dimension.getBlock = home.dimension.getTopmostBlock = () => ({ typeId, y: 90, above: () => ({ isAir: true }) });
+            tick(home);
+        }
+        assert.equal(new Set(mobs.map(m => m.getTags()[0])).size, 32);
+        assert.deepEqual(new Set(mobs.map(m => m.typeId.split(":")[1])), new Set(expected));
+    }
 });

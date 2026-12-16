@@ -527,7 +527,13 @@
     "utilitycraft:soul_deadwood": {
         "sound": "stem"
     },
+    "utilitycraft:soul_nest": {
+        "sound": "grass"
+    },
     "utilitycraft:soul_grass": {
+        "sound": "grass"
+    },
+    "utilitycraft:amber_nest": {
         "sound": "grass"
     },
     "utilitycraft:amber_grass": {
@@ -569,6 +575,9 @@
     "utilitycraft:corrupted_plume": {
         "sound": "azalea_leaves"
     },
+    "utilitycraft:nacre_nest": {
+        "sound": "stone"
+    },
     "utilitycraft:nacre_stone": {
         "sound": "stone"
     },
@@ -601,6 +610,9 @@
     },
     "utilitycraft:end_dirt": {
         "sound": "gravel"
+    },
+    "utilitycraft:corrupted_nest": {
+        "sound": "grass"
     },
     "utilitycraft:corrupted_grass": {
         "sound": "grass"

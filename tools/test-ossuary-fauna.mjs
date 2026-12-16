@@ -165,12 +165,10 @@ test("Only healthy bonded adults breed and the offspring must grow before breedi
     assert.ok(breed.require_tame && breed.require_full_health);
     assert.deepEqual(breed.breed_items, [uc("aetherium_shard")]);
     assert.ok(pet["minecraft:behavior.breed"].priority < pet["minecraft:behavior.follow_owner"].priority);
-    const pair = breed.breeds_with;
-    assert.equal(pair.mate_type, uc("shardling"));
-    assert.equal(pair.baby_type, pair.mate_type);
-    assert.equal(pair.breed_event.target, "baby");
+    // In 1.26 the entity key defaults to same-species offspring and minecraft:entity_born.
+    assert.deepEqual(breed.breeds_with, { [uc("shardling")]: {} });
     active.clear();
-    const baby = apply(pair.breed_event.event);
+    const baby = apply("minecraft:entity_born");
     assert.ok(baby["minecraft:is_baby"] && baby["minecraft:is_tamed"] && baby["minecraft:persistent"]);
     assert.equal(baby["minecraft:breedable"], undefined);
     assert.deepEqual(baby["minecraft:ageable"].feed_items, breed.breed_items);

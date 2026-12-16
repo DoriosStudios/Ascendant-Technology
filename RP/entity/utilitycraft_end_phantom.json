@@ -3,11 +3,12 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "utilitycraft:end_phantom",
-      "materials": { "default": "entity_alphatest" },
+      "materials": { "default": "entity_emissive_alpha" },
       "geometry": { "default": "geometry.utilitycraft_end_phantom" },
       "textures": { "default": "textures/entity/mobs/end_phantom" },
       "animations": {
         "flight": "animation.utilitycraft_end_phantom.flight",
+        "glide": "animation.utilitycraft_end_phantom.glide",
         "dive": "animation.utilitycraft_end_phantom.dive",
         "action": "controller.animation.utilitycraft_end_phantom.action"
       },

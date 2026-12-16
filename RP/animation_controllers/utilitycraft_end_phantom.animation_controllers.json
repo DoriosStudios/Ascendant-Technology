@@ -6,8 +6,19 @@
       "states": {
         "flight": {
           "animations": ["flight"],
-          "transitions": [{ "dive": "query.vertical_speed < -2.2" }],
-          "blend_transition": 0.2
+          "transitions": [
+            { "dive": "query.vertical_speed < -2.2" },
+            { "glide": "query.state_time >= 4.8 && query.vertical_speed < 1.2" }
+          ],
+          "blend_transition": 0.24
+        },
+        "glide": {
+          "animations": ["glide"],
+          "transitions": [
+            { "dive": "query.vertical_speed < -2.2" },
+            { "flight": "query.state_time >= 3.2 || query.vertical_speed > 1.8" }
+          ],
+          "blend_transition": 0.32
         },
         "dive": {
           "animations": ["dive"],

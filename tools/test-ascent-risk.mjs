@@ -133,7 +133,13 @@ test("Only ascent hunts expire and the flight controller references the rig", ()
     const { animation_controllers } = json("RP/animation_controllers/utilitycraft_end_phantom.animation_controllers.json");
     const { animations } = json("RP/animations/utilitycraft_end_phantom.animation.json");
     const states = animation_controllers[client.animations.action].states;
-    for (const name of ["flight", "dive"]) {
+    assert.equal(client.materials.default, "entity_emissive_alpha");
+    assert.equal(animations[client.animations.flight].animation_length, 2.4);
+    assert.equal(animations[client.animations.glide].animation_length, 3.2);
+    assert.match(states.flight.transitions.find(t => t.glide).glide, /query.state_time >= 4\.8/);
+    assert.ok(states.glide.transitions.some(t => t.flight));
+    for (const state of [states.flight, states.glide]) assert.ok(state.transitions[0].dive);
+    for (const name of ["flight", "glide", "dive"]) {
         const clip = animations[client.animations[states[name].animations[0]]];
         assert.ok(clip.loop);
         for (const bone of Object.keys(clip.bones)) assert.ok(geometry.bones.some(b => b.name === bone));

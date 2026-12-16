@@ -845,6 +845,15 @@
         "utilitycraft_residue_processor_on_west": {
             "textures": "textures/blocks/machines/faces/residue_processor/on/west"
         },
+        "utilitycraft_laser_bridge_off": {
+            "textures": "textures/blocks/machines/laser_bridge_off"
+        },
+        "utilitycraft_laser_bridge_on": {
+            "textures": "textures/blocks/machines/laser_bridge_on"
+        },
+        "utilitycraft_laser_bridge_field": {
+            "textures": "textures/blocks/laser_bridge_field"
+        },
         "utilitycraft_laser_barrier_off": {
             "textures": "textures/blocks/machines/laser_barrier_off"
         },

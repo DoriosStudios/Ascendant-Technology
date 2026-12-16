@@ -44,7 +44,7 @@
             "minecraft:geometry": "geometry.utilitycraft_laser_bridge",
             "minecraft:material_instances": {
                 "*": {
-                    "texture": "utilitycraft_laser_barrier_off",
+                    "texture": "utilitycraft_laser_bridge_off",
                     "render_method": "alpha_test"
                 }
             },
@@ -69,7 +69,7 @@
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "utilitycraft_laser_barrier_on",
+                            "texture": "utilitycraft_laser_bridge_on",
                             "render_method": "alpha_test"
                         }
                     },
@@ -80,6 +80,8 @@
                 "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
                 "components": {
                     "minecraft:transformation": {
+                        "scale": [1.5, 1.3333333333, 1.3333333333],
+                        "translation": [0, 0.1666666667, 0],
                         "rotation": [0, 0, 0]
                     }
                 }
@@ -88,6 +90,8 @@
                 "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
                 "components": {
                     "minecraft:transformation": {
+                        "scale": [1.5, 1.3333333333, 1.3333333333],
+                        "translation": [0, 0.1666666667, 0],
                         "rotation": [0, 180, 0]
                     }
                 }
@@ -96,6 +100,8 @@
                 "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
                 "components": {
                     "minecraft:transformation": {
+                        "scale": [1.5, 1.3333333333, 1.3333333333],
+                        "translation": [0, 0.1666666667, 0],
                         "rotation": [0, -90, 0]
                     }
                 }
@@ -104,6 +110,8 @@
                 "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
                 "components": {
                     "minecraft:transformation": {
+                        "scale": [1.5, 1.3333333333, 1.3333333333],
+                        "translation": [0, 0.1666666667, 0],
                         "rotation": [0, 90, 0]
                     }
                 }

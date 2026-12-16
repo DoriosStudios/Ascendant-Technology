@@ -1,0 +1,13 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:amber_cliffs_layers"
+        },
+        "features": [
+            "utilitycraft:amber_cliffs_layout",
+            "utilitycraft:amber_cliffs_ascent"
+        ],
+        "early_out": "none"
+    }
+}

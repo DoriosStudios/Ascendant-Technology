@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:amber_cliffs_ascent"
+        },
+        "places_feature": "utilitycraft:amber_cliffs_clearance",
+        "distribution": {
+            "iterations": "v.at_ac_inside && (v.at_ac_u == 0 ? (v.at_ac_v == 5 || v.at_ac_v == -1 || v.at_ac_v == -5) : (v.at_ac_v >= -2 && v.at_ac_v <= 4 && math.mod(v.at_ac_v, 2) == 0)) ? 1 : 0",
+            "coordinate_eval_order": "xyz",
+            "x": 0,
+            "y": "v.at_ac_step = v.at_ac_v == -5 ? 6 : (v.at_ac_v == -2 ? 5 : (v.at_ac_v == -1 ? 4 : (v.at_ac_v == 5 ? 0 : 3 - v.at_ac_v / 2))); v.at_ac_side = v.at_ac_u * (math.mod(v.at_ac_seed, 3) == 0 ? -1 : 1); v.at_ac_drift = math.mod(13 * v.at_ac_seed + 17 * v.at_ac_step + 31 * v.at_ac_side + 100, 101); v.at_ac_bridge = v.at_ac_step == 0 || (v.at_ac_side == 1 && v.at_ac_step == 2) || (v.at_ac_side == -1 && v.at_ac_step == 3); v.at_ac_kind = v.at_ac_bridge ? 13 + math.mod(v.at_ac_drift, 3) : (v.at_ac_step == 6 ? 25 + math.mod(math.floor(v.at_ac_seed / 3), 2) : 20 + math.mod(v.at_ac_seed + (v.at_ac_step == 4 ? 3 : v.at_ac_step + v.at_ac_side) + 5, 5)); v.at_ac_radius = v.at_ac_bridge ? 6 : (v.at_ac_step == 6 ? 23 : 15); v.at_ac_floor = v.at_ac_bridge ? 7 : (v.at_ac_step == 6 ? 16 : 10); v.at_ac_dx = v.at_ac_step == 0 ? math.mod(v.at_ac_drift, 3) - 1 : v.at_ac_dir * v.at_ac_u * (v.at_ac_bridge ? math.mod(v.at_ac_drift, 12) - 9 : (v.at_ac_step == 1 ? math.mod(v.at_ac_drift, 2) - 8 : math.mod(v.at_ac_drift, 2) - 1)); v.at_ac_dz = v.at_ac_flip * (v.at_ac_step == 0 ? -6 : (v.at_ac_step == 6 ? 0 : v.at_ac_step == 4 ? math.mod(v.at_ac_drift, 3) - 1 : (v.at_ac_bridge ? math.mod(v.at_ac_drift, 6) - 8 : math.mod(v.at_ac_drift, 2) - 8))); v.at_ac_pitch = 12 + math.mod(math.floor(v.at_ac_seed / 5), 4); return math.mod(v.at_ac_seed, 7) + (v.at_ac_step == 0 ? 132 : 154 + v.at_ac_pitch * (v.at_ac_step - 1) + math.mod(v.at_ac_drift, 2)) - v.at_ac_floor;",
+            "z": 0
+        }
+    }
+}

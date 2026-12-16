@@ -40,6 +40,11 @@ function ground(block, x, z) {
             if (candidate?.typeId === block.typeId) return candidate;
         }
     }
+    // Search around this nest's ledge even if a second island shares its X/Z.
+    if (block.typeId === "utilitycraft:amber_grass") {
+        const surface = block.dimension.getTopmostBlock({ x, z }, block.y + 10);
+        return surface && surface.y >= block.y - 10 ? surface : undefined;
+    }
     return block.dimension.getTopmostBlock({ x, z });
 }
 

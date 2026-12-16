@@ -23,7 +23,14 @@
             "utilitycraft:amber_cliffs_vault_mother_gate",
             "utilitycraft:amber_cliffs_crown_mother_gate",
             "utilitycraft:amber_cliffs_plateau_north_mother_gate",
-            "utilitycraft:amber_cliffs_plateau_south_mother_gate"
+            "utilitycraft:amber_cliffs_plateau_south_mother_gate",
+            "utilitycraft:amber_cliffs_sail_gate",
+            "utilitycraft:amber_cliffs_horseshoe_gate",
+            "utilitycraft:amber_cliffs_toadstools_gate",
+            "utilitycraft:amber_cliffs_comb_gate",
+            "utilitycraft:amber_cliffs_saddleback_gate",
+            "utilitycraft:amber_cliffs_citadel_mother_gate",
+            "utilitycraft:amber_cliffs_amphitheatre_mother_gate"
         ],
         "early_out": "none"
     }

@@ -16,7 +16,7 @@ function visitor(id, surface) {
         id, surface, commands: [], particles: [], probes: 0,
         location: { x: 42, y: 88, z: 20 }, isOnGround: true,
         dimension: {
-            id: "minecraft:the_end",
+            id: "minecraft:the_end", heightRange: { min: 0, max: 256 },
             getTopmostBlock({ x, z }) {
                 player.probes++;
                 const typeId = typeof player.surface === "function" ? player.surface(x, z) : player.surface;
@@ -148,4 +148,13 @@ test("Fog stays at the edge of the render distance in air and particle art resol
     const particle = JSON.parse(read("RP/particles/glacier_wisp.json")).particle_effect;
     assert.equal(particle.description.identifier, "utilitycraft:glacier_wisp");
     assert.ok(existsSync("RP/" + particle.description.basic_render_parameters.texture + ".png"));
+});
+
+test("The lower Amber ledge remains visible beneath another island", () => {
+    const p = visitor("lower", "utilitycraft:amber_grass");
+    p.dimension.getTopmostBlock = (_, ceiling) => ({
+        typeId: "utilitycraft:amber_grass", y: ceiling < 200 ? 87 : 200,
+    });
+    start(p).advance();
+    assert.deepEqual(p.commands, [cliffs]);
 });

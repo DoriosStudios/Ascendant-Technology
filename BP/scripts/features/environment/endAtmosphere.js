@@ -28,13 +28,15 @@ const forest = new Set([
 
 function sample(dimension, position, angle) {
     let cold = 0, warm = 0, wooded = 0, ice;
+    // A higher island can hide the surface under a player.
+    const ceiling = Math.min(dimension.heightRange.max - 1, Math.floor(position.y) + 24);
     // Rotate two perpendicular pairs to avoid depending on a single block underfoot.
     for (const radius of [0, 4, -4, 11, -11]) {
         const theta = Math.abs(radius) === 11 ? angle + Math.PI / 2 : angle;
         const x = Math.floor(position.x + radius * Math.cos(theta));
         const z = Math.floor(position.z + radius * Math.sin(theta));
         try {
-            const block = dimension.getTopmostBlock({ x, z });
+            const block = dimension.getTopmostBlock({ x, z }, ceiling);
             if (!block || block.y < position.y - 36) continue;
             const id = block.typeId;
             // The canopy can be well above a visitor walking between the trunks.

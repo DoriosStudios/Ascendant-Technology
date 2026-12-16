@@ -145,3 +145,14 @@ test("Each ore inherits its host texture and Nacre nests cannot become ore", () 
         }
     }
 });
+
+test("Craglings stay on the nest's level when Amber islands overlap", () => {
+    const { tick, mobs, block } = habitat();
+    const home = block(2330);
+    const ground = home.dimension.getTopmostBlock;
+    home.dimension.getTopmostBlock = (_, ceiling) => ({
+        ...ground(), y: ceiling < 190 ? home.y : 190,
+    });
+    tick(home);
+    assert.deepEqual(mobs.map(m => m.location.y), [91, 91]);
+});

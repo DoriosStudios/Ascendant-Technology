@@ -17,14 +17,17 @@ function expression(source) {
     const code = String(source);
     assert.match(code, /^[\d .;,()?:+*/%<>=!&|_a-z-]+$/);
     for (const token of code.match(/[a-z_][a-z_0-9.]*/g) ?? []) {
-        assert.match(token, /^(return|math\.(floor|mod|abs)|q\.heightmap|v\.(world[xyz]|at_ac_[a-z_]+))$/);
+        assert.match(token, /^(return|math\.(floor|mod|abs|max)|q\.heightmap|v\.(world[xyz]|at_ac_[a-z_]+))$/);
     }
     const fn = Function("v", "math", "q", '"use strict"; ' + (code.includes("return") ? code : "return " + code));
-    const math = { floor: Math.floor, abs: Math.abs, mod: (x, y) => x % y };
+    const math = { max: Math.max, floor: Math.floor, abs: Math.abs, mod: (x, y) => x % y };
     return (v, heightmap) => fn(v, math, { heightmap });
 }
 
-const layout = feature(rule.description.places_feature, "scatter");
+const layers = feature(rule.description.places_feature, "aggregate");
+const [layout, ascent] = layers.features.map(id => feature(id, "scatter"));
+assert.equal(layers.early_out, "none");
+assert.equal(ascent.places_feature, layout.places_feature);
 const clearance = feature(layout.places_feature, "scatter");
 const island = feature(clearance.places_feature, "sequence");
 assert.equal(island.features[1], "utilitycraft:amber_ores");
@@ -41,15 +44,17 @@ const gates = group.features.map(id => {
 const setup = expression(rule.distribution.y);
 const inside = expression(layout.distribution.iterations);
 const choose = expression(layout.distribution.y);
+const upstairs = expression(ascent.distribution.iterations);
+const climb = expression(ascent.distribution.y);
 const shiftX = expression(clearance.distribution.x);
 const shiftZ = expression(clearance.distribution.z);
 const clear = expression(clearance.distribution.iterations);
 
-function sample(x, z, height = () => 0) {
+function sample(x, z, height = () => 0, upper = false) {
     const v = { worldx: x, worldz: z };
     const base = setup(v);
-    if (!inside(v)) return;
-    const y = base + choose(v);
+    if (!(upper ? upstairs : inside)(v)) return;
+    const y = base + (upper ? climb : choose)(v);
     v.worldy = y;
     if (!clear(v, height)) return;
     const selected = gates.filter(g => g.active(v));
@@ -58,16 +63,16 @@ function sample(x, z, height = () => 0) {
     const radius = type.endsWith("_mother") ? 23 : type.endsWith("_platform") ? 6 : 15;
     const dx = shiftX(v), dz = shiftZ(v);
     assert.equal(v.at_ac_radius, radius);
-    assert.ok(Math.max(Math.abs(dx - 8), Math.abs(dz - 8)) <= (radius === 6 ? 9 : 1));
+    assert.ok(Math.max(Math.abs(dx - 8), Math.abs(dz - 8)) <= (radius === 6 ? 9 : upper && radius === 15 ? 8 : 1));
     // A rotated template takes its center as the anchor. Return its minimum corner for bounds checks.
-    return { x: x + dx - radius, y, z: z + dz - radius, type, radius, originX: x, originZ: z };
+    return { step: v.at_ac_step, floor: v.at_ac_floor, x: x + dx - radius, y, z: z + dz - radius, type, radius, originX: x, originZ: z };
 }
 
-function region(col, row) {
+function region(col, row, upper = false) {
     const slots = [];
     for (let x = col * 768 - 384; x < col * 768 + 384; x += 16) {
         for (let z = row * 256; z < row * 256 + 256; z += 16) {
-            const slot = sample(x, z);
+            const slot = sample(x, z, undefined, upper);
             if (slot) slots.push(slot);
         }
     }
@@ -127,7 +132,7 @@ test("Amber routes span both heights and stay inside the forest-side margin", ()
         assert.equal(reached.size, slots.length);
     }
     assert.deepEqual(counts, new Set([1, 2]));
-    assert.deepEqual(variants, new Set(gates.map(gate => gate.name)));
+    assert.equal(variants.size, 19);
 });
 
 test("Low terrain leaves room under islands while close terrain blocks placement", () => {
@@ -152,8 +157,8 @@ test("Each footprint rejects occupied probes independently of chunk order", () =
 test("Every rotated template fits the source chunk and its immediate neighbors", () => {
     // The reported cut was near X 3071, Z 578, on the boundary of regions 3 and 4.
     const slots = [...region(4, 2), ...region(-3, -2)];
-    for (let row = -12; row <= 12; row++) slots.push(...region(4, row));
-    assert.equal(new Set(slots.map(p => p.type)).size, gates.length);
+    for (let row = -12; row <= 12; row++) slots.push(...region(4, row), ...region(4, row, true));
+    assert.deepEqual(new Set(slots.map(p => p.type)), new Set(gates.map(gate => gate.name)));
     assert.ok(slots.some(p => p.type.endsWith("_mother")));
     const sizes = new Map();
     for (const slot of slots) {
@@ -164,6 +169,8 @@ test("Every rotated template fits the source chunk and its immediate neighbors",
         assert.ok(marker >= 0);
         const width = bytes.readInt32LE(marker + 12);
         const depth = bytes.readInt32LE(marker + 20);
+        const height = bytes.readInt32LE(marker + 16);
+        assert.ok(slot.y >= 0 && slot.y + height <= 256);
         assert.equal(width, 2 * slot.radius + 1);
         assert.equal(depth, width);
         const x = slot.x - slot.originX, z = slot.z - slot.originZ;
@@ -201,5 +208,93 @@ test("The plateau has a continuous walkable tunnel across the two templates", ()
         }
         assert.ok(next.length, "blocked tunnel at z=" + z);
         previous = next;
+    }
+});
+
+test("The ascent forks twice, clears the base and stays in the original strip", () => {
+    const summits = new Set();
+    const surface = p => p.y + p.floor;
+    const heights = { 6: 9, 15: 29, 23: 35 };
+    for (let c = -12; c <= 12; c++) for (let r = -20; r <= 20; r++) {
+        const upper = region(c, r, true);
+        const base = region(c, r);
+        if (!base.length) {
+            assert.equal(upper.length, 0);
+            continue;
+        }
+        const steps = Array.from({ length: 7 }, (_, i) => upper.filter(p => p.step === i));
+        assert.deepEqual(steps.map(s => s.length), [1, 2, 2, 2, 1, 2, 1]);
+        assert.equal(upper.length, 11);
+        assert.equal(upper.filter(p => p.radius === 6).length, 3);
+        assert.equal(new Set(upper.filter(p => p.radius === 15).map(p => p.type)).size, 5);
+        assert.equal(steps[6][0].radius, 23);
+        summits.add(steps[6][0].type);
+        for (const p of upper) {
+            assert.ok(p.y + heights[p.radius] <= 256);
+            assert.ok(Math.abs(p.x + p.radius - c * 768) + p.radius < 104);
+            assert.equal(Math.floor(p.z / 256), r);
+            assert.equal(Math.floor((p.z + 2 * p.radius) / 256), r);
+            assert.equal(sample(p.originX, p.originZ, () => p.y - 5, true), undefined);
+            for (const q of [...base, ...upper]) {
+                if (p === q) continue;
+                const dx = Math.abs(p.x + p.radius - q.x - q.radius);
+                const dz = Math.abs(p.z + p.radius - q.z - q.radius);
+                if (Math.max(dx, dz) <= p.radius + q.radius) {
+                    assert.ok(q.y + heights[q.radius] <= p.y || p.y + heights[p.radius] <= q.y);
+                }
+            }
+            // Require an approach from the immediately preceding step, including both forks.
+            const previous = p.step === 0 ? base : steps[p.step - 1];
+            assert.ok(previous.some(q => {
+                const rise = surface(p) - surface(q);
+                const gap = Math.hypot(p.x + p.radius - q.x - q.radius,
+                    p.z + p.radius - q.z - q.radius) - p.radius - q.radius;
+                return rise > 0 && rise <= 26 && gap <= 19;
+            }));
+        }
+    }
+    assert.equal(summits.size, 2);
+});
+
+test("Local ore attempts grow with altitude for both island sizes and skip launch pads", () => {
+    const ore = feature(island.features[1], "scatter");
+    assert.equal(ore.places_feature, "utilitycraft:end_local_ores");
+    const count = expression(ore.distribution.iterations);
+    for (const [radius, floor, initial] of [[6, 7, 0], [15, 10, 6], [23, 16, 14]]) {
+        const at = y => count({ worldy: y - floor, at_ac_radius: radius, at_ac_floor: floor });
+        assert.equal(at(80), initial);
+        assert.equal(at(158), 2 * initial);
+        assert.equal(at(206), 3 * initial);
+        for (let y = 81; y <= 236; y++) assert.ok(at(y) >= at(y - 1));
+    }
+});
+
+test("Each new mining island has a single nest candidate and four open Skybells", () => {
+    const mining = new Set();
+    for (let r = 0; r < 8; r++) {
+        for (const p of region(5, r, true)) if (p.radius > 6) mining.add(p.type);
+    }
+    assert.equal(mining.size, 7);
+    for (const name of mining) {
+        const bytes = readFileSync(resolve(root, "structures/utilitycraft/" + name + ".mcstructure"));
+        const size = bytes.indexOf(Buffer.from("\x09\x04\x00size\x03")) + 12;
+        const width = bytes.readInt32LE(size), height = bytes.readInt32LE(size + 4);
+        const layer = bytes.indexOf(Buffer.from("block_indices\x09\x02\x00\x00\x00\x03")) + 19;
+        const length = bytes.readInt32LE(layer);
+        assert.equal(length, width * height * width);
+        // All Amber templates share the grass, Skybell and candidate palette slots.
+        const at = i => bytes.readInt32LE(layer + 4 + 4 * i);
+        let bells = 0, nests = 0;
+        assert.ok(bytes.includes(Buffer.from("utilitycraft:habitat")));
+        for (let i = 0; i < length; i++) {
+            const id = at(i);
+            if (id === 11) nests++;
+            if (id !== 10) continue;
+            bells++;
+            const y = Math.floor(i / width) % height;
+            assert.ok(y > 0 && at(i - width) === 0);
+            for (let h = 1; h < height - y; h++) assert.equal(at(i + h * width), -1);
+        }
+        assert.deepEqual([bells, nests], [4, 1], name);
     }
 });

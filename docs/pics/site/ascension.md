@@ -1,43 +1,39 @@
 # Ascension · estudos de capa da 1.0
 
-A composição acompanha um jogador equipado com Kyarium e seu Cristalino na borda do Ossuário de Aetherium. As ilhas das Escarpas de Âmbar sobem em direção aos Fantasmas do Fim. À direita, o Colosso da Geada ocupa um patamar dos Picos das Almas.
+## A · Ossuário de Aetherium
 
-## A · Vista principal
+![Jogador em Kyarium e Cristalino perto de uma ossada no Ossuário](ascension-capa.jpg)
 
-![Estudo da capa com o logo do Ascendant Technology](ascension-capa.jpg)
-
-## B · Vista panorâmica
-
-![Vista elevada das ossadas, das plataformas e da encosta do Colosso](ascension-panorama.jpg)
-
-## C · Câmera baixa
-
-![O jogador e o Cristalino vistos de baixo contra a nebulosa](ascension-horizonte.jpg)
-
-Os três ângulos foram renderizados no Blender com Cycles. A vista principal ajusta os cristais da direita e a posição dos Fantasmas para abrir espaço ao redor do Colosso e da ilha superior. A cena combina modelos, texturas e formações do addon com céu procedural, iluminação e terreno montados para a capa. Escala, poses e distância entre os biomas são escolhas de composição. A capa publicada continua em uso.
+O jogador e seu Cristalino observam os Fantasmas sobre as costelas fossilizadas. A capa e as cenas de equipamentos usam blocos de tamanho uniforme e rotações em múltiplos de 90°. O terreno foi montado para as câmeras no Blender, com as texturas e formações do addon.
 
 ## Destaques da 1.0
 
 ### O cerco
 
-![Criaturas dos cinco ambientes cercam um jogador equipado com Kyarium](ascension-criaturas.jpg)
+![O Colosso avança sobre o jogador enquanto o Litomante invoca um cristal](ascension-criaturas.jpg)
 
-O Fraturante e o Litomante avançam das Escarpas de Âmbar e do Ossuário. Mais perto do jogador, o Hushling e o Recifante saem da Floresta Corrompida e dos Recifes de Nácar. Nos Picos das Almas, dois Fantasmas do Fim sobrevoam o Colosso da Geada.
+Os Fantasmas mergulham sobre o jogador. O Colosso ergue o punho e o Litomante invoca um cristal em queda. A luz sobre o jogador destaca o ponto de encontro das criaturas. Os recortes de cinco biomas e as trajetórias luminosas são uma composição promocional.
 
-### Catálogo de máquinas
+### Catálogo de máquinas · Escarpas de Âmbar
 
-![Vinte e seis máquinas em quatro fileiras](ascension-maquinas.jpg)
+![Vinte e seis máquinas em quatro terraços de Âmbar](ascension-maquinas.jpg)
 
-O Energizador, o Fabricador de Singularidade e a Câmara Catalisadora ocupam a primeira fileira. A seleção usa as texturas das máquinas em funcionamento.
+O Energizador, o Fabricador de Singularidade e a Câmara Catalisadora ocupam a primeira fileira. As máquinas usam as texturas de funcionamento e estão voltadas para a mesma direção.
 
-### Multiblocos
+### Multiblocos · Picos das Almas
 
 ![Câmara de Mobs de titânio e Cristalizador de Fluidos de Aetherium](ascension-multiblocos.jpg)
 
-O jogador entre os dois multiblocos dá uma referência de escala. A Câmara de Mobs mede 5 × 3 × 4 blocos e o Cristalizador mede 3 × 3 × 5, em largura, profundidade e altura. A ilustração mostra o exterior. Os módulos internos foram simplificados para a cena.
+A Câmara de Mobs mede 5 × 3 × 4 blocos e o Cristalizador mede 3 × 3 × 5, em largura, profundidade e altura. Os dois usam células de energia e fluido e um módulo de processamento do UtilityCraft. A câmara também contém um núcleo e um módulo de essência.
 
-### Armaduras
+[Comparar as texturas das faces](ascension-faces.png)
+
+### Armaduras · Floresta Corrompida
 
 ![Titânio à esquerda, Kyarium ao centro e Aetherium à direita](ascension-armaduras.jpg)
 
-O conjunto de Kyarium usa as quatro texturas equipadas e o mapeamento das botas da revisão `cc4ff69`, também aplicados aos três ângulos de Ascension.
+A pose deixa visíveis os chifres do elmo e as ombreiras do conjunto de Aetherium. Kyarium usa as texturas e o mapeamento das botas da revisão `cc4ff69`.
+
+## Estudos anteriores
+
+As vistas [panorâmica](ascension-panorama.jpg) e [de câmera baixa](ascension-horizonte.jpg) preservam a primeira montagem, com escalas e distâncias artísticas entre os biomas.

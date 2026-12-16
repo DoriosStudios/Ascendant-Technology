@@ -6,7 +6,7 @@
         },
         "places_feature": "utilitycraft:ossuary_crumbs",
         "distribution": {
-            "iterations": "return v.at_os_edge > 4 && !v.at_os_wet && v.at_os_fault > 2 && 0.55 * math.sin(22 * v.at_os_x + 13 * v.at_os_h + v.at_os_phase) + 0.45 * math.cos(28 * v.at_os_z - 17 * v.at_os_u) - 0.18 * v.at_os_patch > 0.54 ? 1 : 0;",
+            "iterations": "return v.at_os_grit > 0.54 && v.at_os_grit <= 0.8 ? 1 : 0;",
             "coordinate_eval_order": "xzy",
             "x": 0,
             "z": 0,

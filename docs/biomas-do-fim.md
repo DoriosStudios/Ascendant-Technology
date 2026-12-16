@@ -184,7 +184,7 @@ O terreno tem uma base própria de Pedra do Fim, uma camada de Duskstone, mancha
 
 ![Frondas, samambaias ósseas e farelo entre as formações do Ossuário](pics/ossuary-ground.jpg)
 
-As samambaias ósseas crescem entre as frondas sobre as cinzas. O farelo cristalino forma manchas de ⅛ de bloco de altura sobre cinzas e Duskstone, longe das fendas úmidas. A camada pode ser recolhida e colocada sobre outras superfícies. As novas formações e a cobertura surgem em chunks novos.
+As samambaias ósseas crescem entre as frondas sobre as cinzas. O farelo cristalino forma manchas de uma ou duas camadas sobre cinzas e Duskstone, longe das fendas úmidas. Junto às bases de cristal, o acúmulo chega a sete camadas. Cada camada tem ⅛ de bloco de altura. Use farelo na face superior para empilhar até oito camadas. Quebrar a pilha devolve todas as camadas. As novas formações e a cobertura surgem em chunks novos.
 
 ### Cultivo de Aetherium
 
@@ -216,7 +216,7 @@ Para reproduzir os Cristalinos, deixe dois adultos domados em pé e próximos. C
 
 No servidor Bedrock 1.26.70.3, a amostra de 480 × 480 em torno de X 3488, Z 256 na seed `87013` continha quatro matrizes. As cinzas se estendiam por 458 × 427 blocos. A matriz central ficava em X 3492, Y 78, Z 265. Uma busca sobre os blocos coletados encontrou caminhos da superfície até as quatro matrizes com dois blocos de altura livre e degraus de até um bloco. As imagens são reconstruções das camadas do bioma a partir dos blocos lidos no servidor, com iluminação simulada e sem a base de Pedra do Fim.
 
-Após a revisão da vegetação, uma nova amostra de 160 × 160 blocos no mesmo centro continha 3.885 camadas de farelo, 1.830 samambaias e 1.514 frondas. Nenhuma tinha ar logo abaixo. O servidor executou os eventos de nascimento e crescimento. A alimentação do casal e o vínculo do filhote com o dono ainda precisam de teste com jogador.
+Após a revisão das camadas, uma amostra de 160 × 160 blocos no mesmo centro continha 4.444 pilhas de farelo, 1.820 samambaias e 1.493 frondas. Das pilhas, 570 tinham três a sete camadas. Nenhuma tinha ar logo abaixo. O servidor executou os eventos de nascimento e crescimento. A alimentação do casal e o vínculo do filhote com o dono ainda precisam de teste com jogador.
 
 O [teste automatizado](../tools/test-ossuary.mjs) verifica a reserva das células, o relevo, as ligações entre as regras, as rampas das geodas, o cultivo, os materiais e a localização. O [teste de fauna](../tools/test-ossuary-fauna.mjs) cobre os vínculos entre modelos e animações, os critérios de geração, a domesticação, o ciclo de reprodução e a esquiva da magia. Ainda falta medir a frequência de encontros e testar a domesticação, a exploração a pé e a colheita no cliente. A instalação de pesquisa abandonada e a comparação com fazendas industriais permanecem em estudo.
 

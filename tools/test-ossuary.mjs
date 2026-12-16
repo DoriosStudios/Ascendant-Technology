@@ -278,21 +278,23 @@ test("Landmark offsets vary on both axes and avoid immediate neighbors", () => {
 test("Crystal grit forms low connected patches on dry ground without blocking landmarks", () => {
     const components = block("crystal_grit").components;
     const geo = read("RP/models/blocks/crystal_grit.geo.json")["minecraft:geometry"][0];
-    assert.equal(components["minecraft:geometry"], geo.description.identifier);
+    assert.equal(components["minecraft:geometry"].identifier, geo.description.identifier);
     assert.deepEqual(geo.bones[0].cubes[0].size, [16, 2, 16]);
     for (const key of ["minecraft:collision_box", "minecraft:selection_box"]) {
         assert.deepEqual(components[key].size, geo.bones[0].cubes[0].size);
     }
-    for (const id of ["fern", "crumbs"]) {
+    for (const id of ["fern", "crumbs", "double_crumbs"]) {
         const plant = feature(id);
         assert.deepEqual(plant.may_replace, ["minecraft:air"]);
         for (const file of readdirSync("BP/features").filter(n => n.startsWith("ossuary_"))) {
             const template = read("BP/features/" + file)["minecraft:structure_template_feature"];
-            if (template) assert.ok(template.constraints.block_intersection.block_allowlist.includes(plant.places_block), file);
+            if (template) assert.ok(template.constraints.block_intersection.block_allowlist.includes(plant.places_block.name ?? plant.places_block), file);
         }
     }
     const drifts = expression(feature("drifts").distribution.iterations);
-    let count = 0, adjacent = 0;
+    const deep = expression(feature("deep_drifts").distribution.iterations);
+    assert.equal(feature("double_crumbs").places_block.states["utilitycraft:layers"], 2);
+    let count = 0, adjacent = 0, raised = 0;
     const covered = new Set();
     for (let x = 3408; x < 3568; x += 16) {
         for (let z = 176; z < 336; z += 16) {
@@ -300,7 +302,11 @@ test("Crystal grit forms low connected patches on dry ground without blocking la
             terrain(v);
             for (let i = 0; i < 256; i++) {
                 v.at_os_i = i;
-                if (!column(v) || !drifts(v)) continue;
+                if (!column(v)) continue;
+                const height = drifts(v) + 2 * deep(v);
+                assert.ok(height <= 2);
+                if (!height) continue;
+                if (height === 2) raised++;
                 assert.ok(!v.at_os_wet && v.at_os_fault > 2);
                 const key = v.at_os_x * 512 + v.at_os_z;
                 if (covered.has(key - 1) || covered.has(key - 512)) adjacent++;
@@ -311,4 +317,60 @@ test("Crystal grit forms low connected patches on dry ground without blocking la
     }
     assert.ok(count > 2500 && count < 6500, count);
     assert.ok(adjacent > count * 0.8);
+    assert.ok(raised > count * 0.1 && raised < count * 0.6);
+});
+
+test("All eight grit heights match their collision, selection, visible geometry and drops", () => {
+    const grit = block("crystal_grit");
+    const geo = read("RP/models/blocks/crystal_grit.geo.json")["minecraft:geometry"][0];
+    const heights = grit.description.states["utilitycraft:layers"];
+    assert.deepEqual(heights, [1, 2, 3, 4, 5, 6, 7, 8]);
+    for (const height of heights) {
+        const matches = expr => Function("q", "return " + expr)({
+            block_state(key) { assert.equal(key, "utilitycraft:layers"); return height; },
+        });
+        const c = Object.assign({}, grit.components, ...grit.permutations.filter(p => matches(p.condition)).map(p => p.components));
+        assert.equal(Boolean(c["utilitycraft:stack_grit"]), height < 8);
+        const visible = geo.bones.filter(b => matches(c["minecraft:geometry"].bone_visibility[b.name]));
+        assert.equal(visible.length, 1);
+        const cube = visible[0].cubes[0];
+        assert.deepEqual(cube.size, [16, 2 * height, 16]);
+        for (const key of ["minecraft:collision_box", "minecraft:selection_box"]) {
+            assert.deepEqual(c[key].size, cube.size);
+            assert.deepEqual(c[key].origin, cube.origin);
+        }
+        const item = read("BP/" + c["minecraft:loot"]).pools[0].entries[0];
+        assert.equal(item.name, grit.description.identifier);
+        assert.equal(item.functions?.[0].count ?? 1, height);
+    }
+});
+
+test("Stacking grit requires the top face and matching item, stops at eight and respects creative", () => {
+    let interact, hand, mode = "survival";
+    runInNewContext(text("BP/scripts/features/blocks/crystalGrit.js").replace(/^import .*;/gm, ""), {
+        DoriosLib: { registry: { blockComponent(id, hook) { interact = hook.onPlayerInteract; } } },
+        Direction: { Up: "up" }, EquipmentSlot: { Mainhand: "main" }, GameMode: { Creative: "creative" },
+    });
+    const permutation = n => ({ getState: () => n, withState: (_, h) => permutation(h) });
+    const block = { typeId: "utilitycraft:crystal_grit", permutation: permutation(1),
+        setPermutation(p) { this.permutation = p; }, dimension: { playSound() {} }, center() {} };
+    const player = { getGameMode: () => mode, getComponent: () => ({
+        getEquipment: () => hand, setEquipment: (_, item) => { hand = item; },
+    }) };
+    const click = (face = "up") => interact({ block, face, player });
+    hand = { typeId: "minecraft:sand", amount: 1 };
+    click();
+    hand = { typeId: block.typeId, amount: 6 };
+    click("north");
+    assert.equal(block.permutation.getState(), 1);
+    for (let i = 0; i < 6; i++) click();
+    assert.equal(hand, undefined);
+    assert.equal(block.permutation.getState(), 7);
+    mode = "creative";
+    hand = { typeId: block.typeId, amount: 1 };
+    click();
+    mode = "survival";
+    click();
+    assert.equal(hand.amount, 1);
+    assert.equal(block.permutation.getState(), 8);
 });

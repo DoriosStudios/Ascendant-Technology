@@ -8,6 +8,7 @@ import "./darkMatterLiquid.js";
 import "./skybell.js";
 import "./nacreColony.js";
 import "./aetheriumMatrix.js";
+import "./crystalGrit.js";
 import "./endWood.js";
 import "./endHabitat.js";
 import "./corruptedVine.js";

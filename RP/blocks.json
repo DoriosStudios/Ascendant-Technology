@@ -578,6 +578,9 @@
     "utilitycraft:nacre_nest": {
         "sound": "stone"
     },
+    "utilitycraft:ossuary_nest": {
+        "sound": "stone"
+    },
     "utilitycraft:ossuary_ash": {
         "sound": "stone"
     },

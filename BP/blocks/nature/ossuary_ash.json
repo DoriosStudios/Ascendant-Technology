@@ -1,10 +1,17 @@
 {
-    "format_version": "1.20.80",
+    "format_version": "1.21.120",
     "minecraft:block": {
         "description": {
             "identifier": "utilitycraft:ossuary_ash",
             "menu_category": {
                 "category": "nature"
+            },
+            "states": {
+                "utilitycraft:habitat": [
+                    0,
+                    1,
+                    2
+                ]
             }
         },
         "components": {
@@ -21,8 +28,71 @@
                     "texture": "utilitycraft_ossuary_ash",
                     "render_method": "opaque"
                 }
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('utilitycraft:habitat') == 1",
+                "components": {
+                    "minecraft:tick": {
+                        "interval_range": [
+                            10,
+                            10
+                        ],
+                        "looping": true
+                    },
+                    "utilitycraft:end_habitat": {},
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 120
+                    },
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/blocks/end_nest.json",
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_ossuary_ash",
+                            "render_method": "opaque"
+                        },
+                        "up": {
+                            "texture": "utilitycraft_ossuary_ash_nest",
+                            "render_method": "opaque"
+                        }
+                    }
+                }
             },
-            "tag:minecraft:is_pickaxe_item_destructible": {}
-        }
+            {
+                "condition": "q.block_state('utilitycraft:habitat') == 2",
+                "components": {
+                    "minecraft:tick": {
+                        "interval_range": [
+                            600,
+                            600
+                        ],
+                        "looping": true
+                    },
+                    "utilitycraft:end_habitat": {},
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 120
+                    },
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/blocks/end_nest.json",
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_ossuary_ash",
+                            "render_method": "opaque"
+                        },
+                        "up": {
+                            "texture": "utilitycraft_ossuary_ash_nest",
+                            "render_method": "opaque"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:habitat') == 0",
+                "components": {
+                    "tag:minecraft:is_pickaxe_item_destructible": {}
+                }
+            }
+        ]
     }
 }

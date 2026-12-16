@@ -889,6 +889,7 @@ tile.utilitycraft:corrupted_tuft.name=腐化草丛
 tile.utilitycraft:corrupted_plume.name=腐化羽草
 tile.utilitycraft:nacre_nest.name=珍珠岩
 tile.utilitycraft:ossuary_ash.name=骸骨地灰烬
+tile.utilitycraft:ossuary_nest.name=骸骨地灰烬
 tile.utilitycraft:mineralized_bone.name=矿化骨
 tile.utilitycraft:fossil_bone.name=化石骨
 tile.utilitycraft:fossil_crystal.name=化石晶体

@@ -942,6 +942,7 @@ tile.utilitycraft:corrupted_tuft.name=Corrupted Tuft
 tile.utilitycraft:corrupted_plume.name=Corrupted Plume
 tile.utilitycraft:nacre_nest.name=Nacre Stone
 tile.utilitycraft:ossuary_ash.name=Ossuary Ash
+tile.utilitycraft:ossuary_nest.name=Ossuary Ash
 tile.utilitycraft:mineralized_bone.name=Mineralized Bone
 tile.utilitycraft:fossil_bone.name=Fossil Bone
 tile.utilitycraft:fossil_crystal.name=Fossil Crystal

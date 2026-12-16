@@ -11,7 +11,8 @@
             "utilitycraft:ossuary_pools",
             "utilitycraft:ossuary_sprouts",
             "utilitycraft:ossuary_flecks",
-            "utilitycraft:ossuary_veins"
+            "utilitycraft:ossuary_veins",
+            "utilitycraft:ossuary_candidates"
         ],
         "early_out": "none"
     }

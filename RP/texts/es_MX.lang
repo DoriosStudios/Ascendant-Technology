@@ -1167,6 +1167,7 @@ tile.utilitycraft:corrupted_tuft.name=Mata corrupta
 tile.utilitycraft:corrupted_plume.name=Plumero corrupto
 tile.utilitycraft:nacre_nest.name=Piedra de nácar
 tile.utilitycraft:ossuary_ash.name=Ceniza del osario
+tile.utilitycraft:ossuary_nest.name=Ceniza del osario
 tile.utilitycraft:mineralized_bone.name=Hueso mineralizado
 tile.utilitycraft:fossil_bone.name=Hueso fósil
 tile.utilitycraft:fossil_crystal.name=Cristal fósil

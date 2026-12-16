@@ -8,11 +8,17 @@ const source = read("scripts/features/blocks/endHabitat.js").replace(/^import .*
 
 function habitat() {
     const properties = new Map(), mobs = [], players = [];
-    let hooks, death;
+    let hooks, death, befriend;
     const world = {
         gameRules: { doMobSpawning: true },
         getDifficulty: () => "Normal",
-        afterEvents: { entityDie: { subscribe(fn) { death = fn; } } },
+        afterEvents: {
+            entityDie: { subscribe(fn) { death = fn; } },
+            dataDrivenEntityTrigger: { subscribe(fn, options) {
+                assert.equal(options.eventTypes[0], "utilitycraft:befriend");
+                befriend = fn;
+            } },
+        },
         getDynamicProperty: key => properties.get(key),
         setDynamicProperty: (key, value) => properties.set(key, value),
         getEntity: id => mobs.find(e => e.id === id && e.loaded),
@@ -27,6 +33,8 @@ function habitat() {
             const tags = new Set();
             const entity = {
                 id: String(mobs.length + 1), location, typeId, loaded: true, isValid: true,
+                removeTag: tag => tags.delete(tag),
+                getComponent: key => key === "minecraft:is_tamed" && entity.tamed,
                 getTags: () => [...tags], hasTag: t => tags.has(t), addTag: t => tags.add(t),
             };
             mobs.push(entity);
@@ -48,7 +56,7 @@ function habitat() {
             setPermutation(value) { this.state = value; },
         };
     }
-    return { world, players, mobs, block, hooks, tick: block => hooks.onTick({ block }), kill: deadEntity => death({ deadEntity }) };
+    return { world, players, mobs, block, hooks, tame: entity => befriend({ entity }), tick: block => hooks.onTick({ block }), kill: deadEntity => death({ deadEntity }) };
 }
 
 test("Only one active block owns two independent persistent slots per sector", () => {
@@ -105,7 +113,7 @@ test("Difficulty, dimension and mob spawning rule prevent hostile launches", () 
 });
 
 test("Ordinary terrain does not tick and active sites check every 600 ticks", () => {
-    for (const name of ["amber_grass","corrupted_grass","soul_grass","nacre_stone"]) {
+    for (const name of ["amber_grass","corrupted_grass","soul_grass","nacre_stone","ossuary_ash"]) {
         const b = JSON.parse(read("blocks/nature/" + name + ".json"))["minecraft:block"];
         assert.equal(b.description.states["utilitycraft:habitat"][0], 0);
         assert.equal(b.components["minecraft:tick"], undefined);
@@ -114,7 +122,7 @@ test("Ordinary terrain does not tick and active sites check every 600 ticks", ()
 });
 
 test("Nest candidates and active nests resist mining and never inherit tool tags or loot", () => {
-    for (const name of ["amber_grass","corrupted_grass","soul_grass","nacre_stone"]) {
+    for (const name of ["amber_grass","corrupted_grass","soul_grass","nacre_stone","ossuary_ash"]) {
         const block = JSON.parse(read("blocks/nature/" + name + ".json"))["minecraft:block"];
         for (const state of [0,1,2]) {
             const permutation = block.permutations.find(p => p.condition.endsWith("== " + state));
@@ -159,7 +167,7 @@ test("Craglings stay on the nest's level when Amber islands overlap", () => {
 });
 
 test("Dedicated nests are hidden, tool independent and drop nothing", () => {
-    for (const name of ["amber", "corrupted", "soul", "nacre"]) {
+    for (const name of ["amber", "corrupted", "soul", "nacre", "ossuary"]) {
         const { description, components: c } = JSON.parse(read("blocks/nature/" + name + "_nest.json"))["minecraft:block"];
         assert.equal(description.menu_category.category, "none");
         assert.equal(description.identifier, "utilitycraft:" + name + "_nest");
@@ -203,4 +211,68 @@ test("Forest and peak sectors rotate their residents on either side of zero", ()
         assert.equal(new Set(mobs.map(m => m.getTags()[0])).size, 32);
         assert.deepEqual(new Set(mobs.map(m => m.typeId.split(":")[1])), new Set(expected));
     }
+});
+
+function ash(sim, x, z) {
+    const b = sim.block(x);
+    b.z = z;
+    b.typeId = "utilitycraft:ossuary_ash";
+    b.dimension.getTopmostBlock = () => ({ typeId: "utilitycraft:ossuary_ash", y: 78, above: () => ({ isAir: true }) });
+    b.dimension.getBlock = () => ({ isSolid: false });
+    b.setType = typeId => {
+        const previous = b.typeId;
+        b.typeId = typeId;
+        sim.hooks.onBreak({ block: b, brokenBlockPermutation: { type: { id: previous } } });
+    };
+    return b;
+}
+
+test("Ossuary placement reserves one nest per sector across both halves of a region", () => {
+    for (const [col, pair] of [[4, 0], [-4, -1]]) {
+        const sim = habitat(), counts = new Map();
+        for (let i = 0; i < 4; i++) {
+            for (let j = 0; j < 3; j++) {
+                const x = col * 768 + 272 + 96 * i, z = pair * 512 + 144 + 112 * j;
+                const first = ash(sim, x, z), second = ash(sim, x + 12, z + 7);
+                sim.tick(first);
+                sim.tick(second);
+                assert.equal(first.typeId, "utilitycraft:ossuary_nest");
+                assert.equal(second.state, 0);
+            }
+        }
+        for (const e of sim.mobs) counts.set(e.typeId, (counts.get(e.typeId) ?? 0) + 1);
+        for (const species of ["marrowsworn", "geode_caller", "prism_flare", "shardling", "shardhart", "duskback"]) {
+            assert.equal(counts.get("utilitycraft:" + species), 4, species);
+        }
+        assert.equal(new Set(sim.mobs.flatMap(e => e.getTags())).size, 24);
+    }
+});
+
+test("Taming a resident releases only its wild slot, preserving the pet and its partner", () => {
+    const sim = habitat(), nest = ash(sim, 3440, 144);
+    sim.tick(nest);
+    const [pet, partner] = sim.mobs;
+    const [key] = pet.getTags();
+    assert.equal(pet.typeId, "utilitycraft:shardling");
+    sim.tame(pet);
+    assert.deepEqual(pet.getTags(), []);
+    assert.equal(sim.world.getDynamicProperty(key), "");
+    sim.players.push({ getHeadLocation: () => ({ x: 3370, y: 79, z: 144 }), getViewDirection: () => ({ x: 1, y: 0, z: 0 }) });
+    sim.tick(nest);
+    assert.equal(sim.mobs.length, 2);
+    sim.players.pop();
+    sim.tick(nest);
+    sim.kill(pet);
+    sim.tick(nest);
+    assert.equal(sim.mobs.length, 3);
+    assert.deepEqual(sim.mobs[2].getTags(), [key]);
+    assert.equal(sim.world.getDynamicProperty(partner.getTags()[0]), partner.id);
+});
+
+test("Only non-hostile pairs spawn on peaceful Ossuary ash", () => {
+    const sim = habitat();
+    sim.world.getDifficulty = () => "Peaceful";
+    for (let x = 3344; x < 3680; x += 96) for (const z of [144, 256, 368]) sim.tick(ash(sim, x, z));
+    assert.equal(sim.mobs.length, 12);
+    assert.ok(sim.mobs.every(m => /:(shardling|shardhart|duskback)$/.test(m.typeId)));
 });

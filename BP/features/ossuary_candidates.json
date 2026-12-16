@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_candidates"
+        },
+        "places_feature": "utilitycraft:ossuary_ash_habitat",
+        "distribution": {
+            "iterations": "v.at_os_tile_x = math.floor((v.at_os_x + 192) / 32); v.at_os_tile_z = math.floor((v.at_os_z + 168) / 28); v.at_os_seed = v.at_os_tile_x * 117 + v.at_os_tile_z * 97 + v.at_os_phase; return v.at_os_ash && v.at_os_edge > 14 && math.abs(v.at_os_x) < 192 && math.abs(v.at_os_z) < 168 && math.mod(v.at_os_x + 192, 32) == 16 + math.round(8 * math.sin(v.at_os_seed)) && math.mod(v.at_os_z + 168, 28) == 14 + math.round(6 * math.cos(3.7 * v.at_os_seed)) ? 1 : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": 0
+        }
+    }
+}

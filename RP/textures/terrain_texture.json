@@ -242,6 +242,9 @@
         "utilitycraft_aetherium_bud_2": {
             "textures": "textures/blocks/nature/aetherium_bud_2"
         },
+        "utilitycraft_ossuary_ash_nest": {
+            "textures": "textures/blocks/nature/ossuary_ash_nest"
+        },
         "utilitycraft_ossuary_ash": {
             "textures": "textures/blocks/nature/ossuary_ash"
         },

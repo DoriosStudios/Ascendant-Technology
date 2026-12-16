@@ -890,6 +890,7 @@ tile.utilitycraft:corrupted_tuft.name=Touffe corrompue
 tile.utilitycraft:corrupted_plume.name=Plumeau corrompu
 tile.utilitycraft:nacre_nest.name=Pierre de nacre
 tile.utilitycraft:ossuary_ash.name=Cendres de l’ossuaire
+tile.utilitycraft:ossuary_nest.name=Cendres de l’ossuaire
 tile.utilitycraft:mineralized_bone.name=Os minéralisé
 tile.utilitycraft:fossil_bone.name=Os fossile
 tile.utilitycraft:fossil_crystal.name=Cristal fossile

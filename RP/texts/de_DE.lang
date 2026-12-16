@@ -1102,6 +1102,7 @@ tile.utilitycraft:corrupted_tuft.name=Verdorbenes Grasbüschel
 tile.utilitycraft:corrupted_plume.name=Verdorbenes Federgras
 tile.utilitycraft:nacre_nest.name=Perlmuttstein
 tile.utilitycraft:ossuary_ash.name=Beinhausasche
+tile.utilitycraft:ossuary_nest.name=Beinhausasche
 tile.utilitycraft:mineralized_bone.name=Mineralisierter Knochen
 tile.utilitycraft:fossil_bone.name=Fossiler Knochen
 tile.utilitycraft:fossil_crystal.name=Fossiler Kristall

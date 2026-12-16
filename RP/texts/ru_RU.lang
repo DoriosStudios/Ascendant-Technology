@@ -889,6 +889,7 @@ tile.utilitycraft:corrupted_tuft.name=Пучок искажённой травы
 tile.utilitycraft:corrupted_plume.name=Искажённый ковыль
 tile.utilitycraft:nacre_nest.name=Перламутровый камень
 tile.utilitycraft:ossuary_ash.name=Пепел костницы
+tile.utilitycraft:ossuary_nest.name=Пепел костницы
 tile.utilitycraft:mineralized_bone.name=Минерализованная кость
 tile.utilitycraft:fossil_bone.name=Ископаемая кость
 tile.utilitycraft:fossil_crystal.name=Ископаемый кристалл

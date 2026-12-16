@@ -1240,6 +1240,7 @@ tile.utilitycraft:corrupted_tuft.name=Tufo Corrompido
 tile.utilitycraft:corrupted_plume.name=Pluma Corrompida
 tile.utilitycraft:nacre_nest.name=Pedra de Nácar
 tile.utilitycraft:ossuary_ash.name=Cinzas do Ossuário
+tile.utilitycraft:ossuary_nest.name=Cinzas do Ossuário
 tile.utilitycraft:mineralized_bone.name=Osso Mineralizado
 tile.utilitycraft:fossil_bone.name=Osso Fóssil
 tile.utilitycraft:fossil_crystal.name=Cristal Fóssil

@@ -889,6 +889,7 @@ tile.utilitycraft:corrupted_tuft.name=侵食された草むら
 tile.utilitycraft:corrupted_plume.name=侵食されたススキ
 tile.utilitycraft:nacre_nest.name=真珠石
 tile.utilitycraft:ossuary_ash.name=納骨堂の灰
+tile.utilitycraft:ossuary_nest.name=納骨堂の灰
 tile.utilitycraft:mineralized_bone.name=鉱化した骨
 tile.utilitycraft:fossil_bone.name=骨の化石
 tile.utilitycraft:fossil_crystal.name=化石結晶

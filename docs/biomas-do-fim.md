@@ -113,17 +113,25 @@ Os estudos usam volumes de 96³ com materiais provisórios. O recorte define o t
 
 ## Recifes de Nácar
 
-![Recorte simulado dos Recifes de Nácar com quatro bacias](pics/nacre-reefs.jpg)
+![Vistas superior, isométrica e laterais dos Recifes de Nácar](pics/nacre-region.jpg)
 
-**Recorte de 96³.** A simulação cobre X 1680–1775, Y 40–135 e Z −48–47. Usa as três estruturas do pack com uma delas repetida em outra orientação. Sobre uma ilha sintética, as quatro bacias somam 36 colônias, 48 corais ramificados e 2.984 blocos de água. As cores da água e a iluminação são aproximações. Em um mundo real, a seed determina quantas bacias cabem na região.
+As bacias têm uma base própria de Pedra de Nácar e Banco Perolado. Podem se formar acima do vazio ou se encaixar na superfície das ilhas do Fim. Os corais crescem em alturas variadas entre as margens. O atol envolve uma ilhota central e o delta tem canais que se ramificam. Esses dois modelos se juntam à lagoa, à meia-lua e ao estreito.
 
-**Geração.** A [regra das bacias](../BP/feature_rules/nacre_reefs_rule.json) testa quatro posições por região, ao redor de X = 768n + 192 e Z = 256m, além de 1.550 blocos da origem. Cada posição exige altura de 48 a 86 e oito amostras de apoio com até quatro blocos de desnível. A [sequência de geração](../BP/features/nacre_reef.json) centraliza a bacia no ponto local (8, 8) do chunk e só espalha Banco Perolado em volta se a colocação tiver sucesso. Cada estrutura de 45 × 14 × 45 inclui fundo, margens e canais conectados de um a três blocos de profundidade. Os canais não dependem de uma estrutura vizinha para reter água.
+**Geração.** A [regra das bacias](../BP/feature_rules/nacre_reefs_rule.json) seleciona duas em cada três células da grade de 768 × 256, com centro em X = 768n + 192 e Z = 256m, além de 1.550 blocos da origem. Em cada região selecionada, seis posições centrais e quatro laterais ocupam uma área de até 144 × 192 blocos. As extremidades mudam de lado conforme a região. As posições ficam espaçadas em 48 blocos. Procure as margens que se projetam em direção à bacia vizinha para atravessar os vãos.
+
+Cada modelo ocupa uma caixa de 47 × 36 × 47. O nível da água varia entre Y 66 e 69. Nove sondagens descartam posições com terreno alto e a lista de blocos permitidos evita substituir construções de outros materiais. Cada bacia contém sua própria água, com profundidade de um a três blocos. A [sequência de geração](../BP/features/nacre_reef.json) espalha o banco externo e os veios somente depois de posicionar a bacia. As nove colônias ficam perto da água e os candidatos a ninho continuam compartilhando um só par de residentes por região.
+
+**Verificação no servidor.** No Bedrock 1.26.70.3, a região em X 4032, Z 1024 da seed `87013` passou de duas para nove bacias. Foram encontradas 81 colônias, 108 brotos, 7.018 blocos de água parada e nenhum de água corrente. As quatro regiões selecionadas entre as oito amostradas nessa seed receberam de sete a dez bacias cada. As vistas isolam os blocos do bioma. A cor da água e a iluminação são aproximações.
+
+### Antes da expansão
 
 ![Recifes de Nácar antes e depois da correção, na mesma área da seed 87013](pics/nacre-reefs-bedrock.jpg)
 
 **Verificação no servidor.** Na seed 87013, a área de 96 × 96 blocos ao redor de X 4032, Z 1024 gerou duas bacias com 18 colônias, 24 brotos e 1.348 blocos de água parada. A imagem usa os blocos registrados pelo servidor, com cores e iluminação aproximadas. A varredura de oito áreas em cada uma das seeds 87013, 7777 e 123456 encontrou nove bacias em seis áreas. As outras 18 ficaram sem Banco Perolado.
 
-**Cultivo.** Colocar a Colônia de Nácar sobre Pedra de Nácar com água ao lado da pedra, na mesma altura. Dois estágios de 580 a 620 ticks levam cerca de um minuto com a área ativa. Interagir sem agachar com a colônia madura rende um Nácar do Fim. O Verdant Cultivator também colhe sem arrancar a base. Quebrar a colônia permite transportá-la. Combinar uma colônia com quatro nácares na bancada produz duas. O uso no Cryo Reservoir ainda é uma proposta.
+### Cultivo e testes
+
+Colocar a Colônia de Nácar sobre Pedra de Nácar com água ao lado da pedra, na mesma altura. Dois estágios de 580 a 620 ticks levam cerca de um minuto com a área ativa. Interagir sem agachar com a colônia madura rende um Nácar do Fim. O Verdant Cultivator também colhe sem arrancar a base. Quebrar a colônia permite transportá-la. Combinar uma colônia com quatro nácares na bancada produz duas. O uso no Cryo Reservoir ainda é uma proposta.
 
 **Teste no Bedrock.** Entrar pelos quatro lados em chunks novos e observar as emendas após recarregar. Verificar a retenção da água e o retorno de grupos de dois a quatro Reeflings aos canais. O spawn natural exige Pedra de Nácar com água a até seis blocos na mesma altura. Retirar a água de uma colônia isolada e confirmar que a maturação para. Repetir com matéria escura e com o cultivador.
 

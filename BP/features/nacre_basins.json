@@ -16,6 +16,14 @@
             [
                 "utilitycraft:nacre_strait",
                 1
+            ],
+            [
+                "utilitycraft:nacre_atoll",
+                1
+            ],
+            [
+                "utilitycraft:nacre_delta",
+                1
             ]
         ]
     }

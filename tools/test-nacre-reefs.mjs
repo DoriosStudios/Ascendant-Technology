@@ -8,7 +8,7 @@ const json = file => JSON.parse(read(file));
 const feature = (name, type) => json("BP/features/nacre_" + name + ".json")["minecraft:" + type + "_feature"];
 const id = name => "utilitycraft:" + name;
 
-test("Four separate reef candidates per outer region require island support", () => {
+test("Nacre reefs span up to ten basins, including supported shelves above void", () => {
     const rule = json("BP/feature_rules/nacre_reefs_rule.json")["minecraft:feature_rules"];
     assert.equal(rule.conditions["minecraft:biome_filter"][0].value, "the_end");
     const support = feature("support", "scatter").distribution;
@@ -16,25 +16,30 @@ test("Four separate reef candidates per outer region require island support", ()
     const gate = new Function("v","q","math","return " + support.iterations);
     function place(worldx, worldz, heightmap = () => 64) {
         const v = { worldx, worldz }, q = { heightmap };
-        const height = locate(v, q, Math);
+        const height = locate(v, q, {floor:Math.floor, abs:Math.abs, mod:(x,y) => x % y});
         return gate(v, q, Math) ? [worldx + support.x, height + support.y, worldz + support.z] : null;
     }
-    for (const [x,z] of [[1728,0],[-2112,-256],[192,1792]]) {
+    for (let col = -6; col <= 6; col++) for (let row = -10; row <= 10; row++) {
+        const x = 768*col + 192, z = 256*row;
         const hits = [];
-        for (let i = -64; i < 64; i += 16) for (let j = -64; j < 64; j += 16) {
+        for (let i = -128; i < 128; i += 16) for (let j = -128; j < 128; j += 16) {
             const target = place(x+i,z+j);
             if (target) hits.push(target);
         }
-        assert.equal(hits.length,4);
+        if (Math.hypot(x,z) <= 1550 || Math.abs(11*col + 7*row) % 3 === 0) {
+            assert.equal(hits.length, 0);
+            continue;
+        }
+        assert.equal(hits.length,10);
         for (const [u,h,v] of hits) {
-            assert.equal(h,59);
-            assert.equal(Math.abs(u-x),24);
-            assert.equal(Math.abs(v-z),24);
+            assert.ok(h >= 46 && h <= 49);
+            assert.ok(Math.abs(u-x)<=56 && Math.abs(v-z)<=72);
+            assert.deepEqual(place(u-8,v-8,()=>0), [u,h,v]);
+            assert.equal(place(u-8,v-8,(i,j) => i===u+18 && j===v ? 100 : 60), null);
+            assert.ok(hits.some(([a,,b]) => Math.hypot(a-u,b-v) === 48));
+            assert.ok(hits.every(([a,,b]) => (a===u && b===v) || Math.max(Math.abs(a-u), Math.abs(b-v)) >= 48));
         }
     }
-    assert.equal(place(160,-32), null);
-    assert.equal(place(1696,16,() => 0), null);
-    assert.equal(place(1696,16,(x,z) => x === 1722 && z === 24 ? 0 : 64), null);
 });
 
 test("Nacre banks follow successful basins within the same three chunks per axis", () => {
@@ -67,12 +72,12 @@ for (const [path] of feature("basins","weighted_random").features) {
         const buf = readFileSync("BP/structures/" + path.replace(":","/") + ".mcstructure");
         const size = buf.indexOf(Buffer.from("\x09\x04\x00size\x03")) + 8;
         const [w,h,d] = [4,8,12].map(i => buf.readInt32LE(size+i));
-        assert.deepEqual([w,h,d],[45,14,45]);
+        assert.deepEqual([w,h,d],[47,36,47]);
         assert.equal(template.rotate_around_center, true);
         const anchor = feature("support", "scatter").distribution;
         for (const [center, size] of [[anchor.x, w], [anchor.z, d]]) {
             const radius = Math.floor(size / 2);
-            assert.deepEqual([center - radius, center + radius], [-14, 30]);
+            assert.deepEqual([center - radius, center + radius], [-15, 31]);
         }
         const allowed = template.constraints.block_intersection.block_allowlist;
         for (const block of ["minecraft:chorus_plant", "minecraft:chorus_flower", id("end_aetherium_ore"),
@@ -88,6 +93,11 @@ for (const [path] of feature("basins","weighted_random").features) {
             "rose_coral","pearl_bud","nacre_fan","nacre_colony","nacre_colony","nacre_colony","nacre_stone"].map(id)]) {
             cursor = buf.indexOf(name,cursor+1);
             assert.ok(cursor > 0);
+        }
+        // The tips of the four banks face adjacent shelves across a one-block gap.
+        for (const [x,z] of [[0,23],[46,23],[23,0],[23,46]]) {
+            assert.ok([2,3].includes(at(x,20,z)));
+            assert.ok(at(x,21,z) <= 0 && at(x,22,z) <= 0);
         }
         const depths = new Set();
         let colonies = 0, candidates = 0;

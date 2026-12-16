@@ -10,7 +10,7 @@
             "coordinate_eval_order": "xzy",
             "x": "math.random_integer(-14,14)",
             "z": "math.random_integer(-14,14)",
-            "y": "math.random_integer(1,4)"
+            "y": "math.random_integer(6,20)"
         }
     }
 }

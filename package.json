@@ -1,7 +1,7 @@
 {
   "devDependencies": {
-    "commitizen": "^4.3.1",
-    "cz-conventional-changelog": "^3.3.0",
+    "commitizen": "5.0.1",
+    "cz-conventional-changelog": "4.0.0",
     "esbuild": "^0.28.0",
     "pngjs": "^7.0.0"
   },
@@ -30,5 +30,10 @@
   },
   "allowScripts": {
     "esbuild@0.28.1": true
+  },
+  "overrides": {
+    "commitizen": {
+      "cz-conventional-changelog": "$cz-conventional-changelog"
+    }
   }
 }

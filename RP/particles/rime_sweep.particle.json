@@ -5,67 +5,42 @@
       "identifier": "utilitycraft:rime_sweep",
       "basic_render_parameters": {
         "material": "particles_add",
-        "texture": "textures/particle/glacier_wisp"
+        "texture": "textures/particle/spell_glint"
       }
     },
     "components": {
-      "minecraft:emitter_rate_instant": {
-        "num_particles": 4
-      },
       "minecraft:emitter_lifetime_once": {
         "active_time": 0.05
       },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 3
+      },
       "minecraft:emitter_shape_disc": {
-        "plane_normal": [
-          0,
-          1,
-          0
-        ],
-        "radius": 0.13,
+        "plane_normal": [0, 1, 0],
+        "radius": 0.11,
+        "offset": [0, 0.12, 0],
         "surface_only": true,
-        "direction": [
-          0,
-          1,
-          0
-        ]
+        "direction": [0, 1, 0]
       },
       "minecraft:particle_lifetime_expression": {
         "max_lifetime": 0.75
       },
-      "minecraft:particle_initial_speed": 0.2,
+      "minecraft:particle_initial_speed": 0.14,
       "minecraft:particle_motion_dynamic": {
-        "linear_acceleration": [
-          0,
-          1.2,
-          0
-        ]
+        "linear_acceleration": [0, 0.4, 0]
       },
       "minecraft:particle_appearance_billboard": {
-        "size": [
-          0.085,
-          "0.10 + 0.14 * v.particle_age"
-        ],
-        "facing_camera_mode": "lookat_xyz",
+        "size": [0.14, "0.22 * (0.55 + 0.6 * v.particle_age / v.particle_lifetime + 0.24 * math.sin(900 * v.particle_age / v.particle_lifetime))"],
+        "facing_camera_mode": "lookat_y",
         "uv": {
           "texture_width": 8,
           "texture_height": 8,
-          "uv": [
-            0,
-            0
-          ],
-          "uv_size": [
-            8,
-            8
-          ]
+          "uv": [0, 0],
+          "uv_size": [8, 8]
         }
       },
       "minecraft:particle_appearance_tinting": {
-        "color": [
-          1,
-          0.6,
-          0.93,
-          1
-        ]
+        "color": [1, 0.47, 0.89, "0.8 + 0.2 * math.cos(1080 * v.particle_age / v.particle_lifetime)"]
       }
     }
   }

@@ -204,8 +204,8 @@ As seis espécies surgem naturalmente sobre as Cinzas do Ossuário no Fim. O Oss
 | Criatura | Identificador | Encontro |
 |---|---|---|
 | Ossificado | `utilitycraft:marrowsworn` | Morto-vivo com costelas expostas. O golpe causa lentidão. |
-| Flama Prismática | `utilitycraft:prism_flare` | Flutua entre os cristais e lança rajadas de três dardos. |
-| Litomante | `utilitycraft:geode_caller` | Ergue os braços e marca o chão. Saia do círculo antes da queda do cristal, que ocorre 1,2 segundo após o aviso. |
+| Flama Prismática | `utilitycraft:prism_flare` | Dispara rajadas de três dardos. Cada um deixa um rastro e se estilhaça no primeiro impacto com um bloco ou uma criatura. |
+| Litomante | `utilitycraft:geode_caller` | Conjura a até 32 blocos e tenta manter distância. Só luta corpo a corpo durante a recarga, se o alvo estiver a até três blocos. |
 | Couraçado do Ocaso | `utilitycraft:duskback` | Neutro, resistente a repulsão. Aceita a aproximação de quem segura uma fronda. |
 | Cervo de Cristal | `utilitycraft:shardhart` | Neutro e veloz. Siga o rebanho ou atraia os animais com frondas. |
 | Cristalino | `utilitycraft:shardling` | Ofereça fragmentos de Aetherium. Cada tentativa tem 50% de chance de domesticar. Depois, use fragmentos para curar 6 pontos de vida. Pode seguir o dono ou ficar sentado. |
@@ -229,6 +229,16 @@ Uma criatura colossal ficou soterrada no vale. A proposta é que a Essência do 
 O recorte usa as texturas do pacote para Duskstone, minério, bloco cristalino e Dark Matter. As formações inclinadas passam de ameixa escura nas bases a rosa nas pontas. O osso claro destaca as rotas entre as rochas. A iluminação e os blocos experimentais são parte da simulação local.
 
 ![Vista do alto da margem, na altura do jogador](pics/aetherium-ribs.png)
+
+## Ataques especiais do Fim
+
+![Guarda e varredura do Colosso, selo do Arauto e ataques do Litomante e da Flama Prismática](pics/end-spells.jpg)
+
+Prévia em Blender com os modelos e as texturas do pacote. A posição das partículas foi simulada para comparar os avisos. A iluminação e o brilho podem mudar no cliente.
+
+- **Colosso da Geada**. Saia do anel azul antes da onda de gelo (1,1 s). Quando aparecer o arco rosa, passe para trás do Colosso antes da varredura (0,75 s). À distância, os círculos da fenda indicam onde os espinhos vão surgir após um segundo. Na segunda fase, a fenda ganha dois braços laterais. Mesmo na interseção, cada alvo só recebe um golpe.
+- **Arauto da Fenda**. A partir de 12 blocos de distância, dois portais anunciam a perseguição. Quebrar a linha de visão antes da travessia interrompe o teleporte. Saia do selo em até 1,2 s ou, se o Arauto erguer os braços de perto, afaste-se mais de quatro blocos para evitar a levitação.
+- **Litomante e Flama Prismática**. O círculo no chão fixa a posição da queda do cristal. Há 1,2 s para sair do raio de 1,5 bloco. Durante as rajadas da Flama, use as formações do Ossuário como cobertura.
 
 ## Próximos protótipos
 

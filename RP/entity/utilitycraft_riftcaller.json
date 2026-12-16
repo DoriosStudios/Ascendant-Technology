@@ -21,7 +21,7 @@
         "strike": "animation.utilitycraft_riftcaller.strike"
       },
       "scripts": {
-        "animate": ["action", "aura", { "blink": "!query.property('utilitycraft:edict') && !query.is_casting && !query.is_delayed_attacking" }]
+        "animate": ["action", "aura", { "blink": "!query.property('utilitycraft:edict') && !query.property('utilitycraft:channeling') && !query.is_delayed_attacking" }]
       },
       "render_controllers": ["controller.render.utilitycraft_riftcaller"],
       "spawn_egg": { "texture": "utilitycraft:riftcaller", "texture_index": 0 }

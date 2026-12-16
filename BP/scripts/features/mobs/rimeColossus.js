@@ -1,4 +1,5 @@
 import { EntityDamageCause, system, world } from "@minecraft/server";
+import { alive, visible } from "./spellTarget.js";
 
 const COLOSSUS = "utilitycraft:rime_colossus";
 const TECHNIQUE = "utilitycraft:technique";
@@ -13,11 +14,6 @@ const cooling = new Set();
 const GUARD = { name: "guard", id: 1, ticks: 22, damage: 14 };
 const SWEEP = { name: "sweep", id: 2, ticks: 15, damage: 18 };
 const RIFT = { name: "rift", id: 3, ticks: 20, damage: 16 };
-
-function alive(entity, dimension) {
-    return entity?.isValid && entity.dimension.id === dimension.id &&
-        entity.getComponent("minecraft:health")?.currentValue > 0;
-}
 
 function inDisc(point, center, radius) {
     return Math.abs(point.y - center.y) <= 2 && Math.hypot(point.x - center.x, point.z - center.z) <= radius;
@@ -38,6 +34,7 @@ function echo(source, victim) {
     if (!warn(dimension, "echo", [center])) return;
     system.runTimeout(() => {
         if (alive(source, dimension) && alive(victim, dimension) && inDisc(victim.location, center, ECHO_RADIUS)) {
+            warn(dimension, "burst", [center]);
             victim.applyDamage(12, { cause: EntityDamageCause.magic, damagingEntity: source });
         }
     }, 18);
@@ -54,6 +51,10 @@ function footprint(move, origin, target, yaw, fractured) {
             const angle = yaw + (i - 8) * Math.PI / 16;
             return { x: origin.x - Math.sin(angle) * SWEEP_RADIUS, y: origin.y, z: origin.z + Math.cos(angle) * SWEEP_RADIUS };
         });
+        // Delineate both open edges of the semicircle, including the blind side.
+        for (let i = 1; i <= 4; i++) {
+            for (const side of [-1, 1]) marks.push({ x: origin.x + z * i * side, y: origin.y, z: origin.z - x * i * side });
+        }
         return { marks, contains: p => inDisc(p, origin, SWEEP_RADIUS) &&
             (p.x - origin.x) * x + (p.z - origin.z) * z >= 0 };
     }
@@ -67,27 +68,15 @@ function footprint(move, origin, target, yaw, fractured) {
     return { marks, contains: p => marks.some(center => inDisc(p, center, RIFT_RADIUS)) };
 }
 
-function visible(source, target) {
-    const start = source.getHeadLocation(), end = target.getHeadLocation();
-    const x = end.x - start.x, y = end.y - start.y, z = end.z - start.z;
-    const length = Math.hypot(x, y, z);
-    try {
-        return length < 0.1 || !source.dimension.getBlockFromRay(start, { x: x / length, y: y / length, z: z / length },
-            { maxDistance: length - 0.05, includePassableBlocks: false, includeLiquidBlocks: false });
-    } catch {
-        return false;
-    }
-}
-
 function counter(source, target, followUp) {
     if (!source.isValid || cooling.has(source.id) || source.getProperty(TECHNIQUE) ||
         source.getProperty("utilitycraft:awakening")) return;
     const dimension = source.dimension;
-    if (!alive(source, dimension) || !alive(target, dimension) || source.id === target.id) return;
+    if (!alive(source, dimension) || !visible(source, target)) return;
     const origin = source.location, point = target.location;
     const dx = point.x - origin.x, dz = point.z - origin.z;
     const range = Math.hypot(dx, dz);
-    if (range > 24 || Math.abs(point.y - origin.y) > 8 || !visible(source, target)) return;
+    if (range > 24 || Math.abs(point.y - origin.y) > 8) return;
     const far = range > GUARD_RADIUS || Math.abs(point.y - origin.y) > 2;
     if (followUp && far) return;
     let move = RIFT;
@@ -106,15 +95,40 @@ function counter(source, target, followUp) {
     system.runTimeout(() => {
         if (!alive(source, dimension) || source.getProperty(TECHNIQUE) !== move.id ||
             source.getProperty("utilitycraft:awakening")) return;
+        if (move === GUARD) warn(dimension, "shock", [origin]);
+        else if (move === SWEEP) warn(dimension, "slash", zone.marks);
+        else warn(dimension, "spike", zone.marks);
         warn(dimension, "burst", move === RIFT ? zone.marks : [origin]);
-        // Only the opponent who provoked the response can be hit.
-        if (!alive(target, dimension) || !zone.contains(target.location) || !visible(source, target)) return;
-        if (!target.applyDamage(fractured ? Math.round(move.damage * 1.2) : move.damage, { cause: EntityDamageCause.magic, damagingEntity: source }) ||
-            !alive(target, dimension)) return;
-        if (move === SWEEP) target.applyKnockback({ x: -Math.sin(yaw) * 1.25, z: Math.cos(yaw) * 1.25 }, 0.32);
-        else target.addEffect("minecraft:slowness", move === RIFT ? 50 : 30, { amplifier: 1 });
+
+        // Evaluate the marked area once, including nearby players but no neutral bystanders.
+        const center = move === RIFT ? point : origin;
+        const victims = new Map([[target.id, target]]);
+        for (const player of dimension.getPlayers({ location: center, maxDistance: 6 })) victims.set(player.id, player);
+        for (const victim of victims.values()) {
+            if (!visible(source, victim) || !zone.contains(victim.location)) continue;
+            if (!victim.applyDamage(fractured ? Math.round(move.damage * 1.2) : move.damage,
+                { cause: EntityDamageCause.magic, damagingEntity: source }) || !alive(victim, dimension)) continue;
+            if (move === SWEEP) victim.applyKnockback({ x: -Math.sin(yaw) * 1.25, z: Math.cos(yaw) * 1.25 }, 0.32);
+            else victim.addEffect("minecraft:slowness", move === RIFT ? 50 : 30, { amplifier: 1 });
+        }
     }, move.ticks);
+    return true;
 }
+
+// The combat timer is absent during special moves and the fracture transition.
+// Choose the opener by distance without waiting to take damage.
+world.afterEvents.dataDrivenEntityTrigger.subscribe(({ entity: boss }) => {
+    if (!boss.isValid || boss.typeId !== COLOSSUS || cooling.has(boss.id)) return;
+    const d = boss.dimension;
+    const location = boss.location;
+    const targets = [
+        ...d.getEntities({ type: "minecraft:warden", location, maxDistance: 24 }),
+        ...d.getPlayers({ location, maxDistance: 18 }),
+    ];
+    for (const target of targets) {
+        if (counter(boss, target, false)) break;
+    }
+}, { eventTypes: ["utilitycraft:survey"] });
 
 world.afterEvents.entityHurt.subscribe(({ damageSource, hurtEntity: victim }) => {
     const source = damageSource.damagingEntity;

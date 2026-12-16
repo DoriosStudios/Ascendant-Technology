@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
+import * as targeting from "../BP/scripts/features/mobs/spellTarget.js";
+
 const read = path => readFileSync("BP/" + path, "utf8");
 const components = id => JSON.parse(read("entities/" + id + ".json"))["minecraft:entity"].components;
 
@@ -70,17 +72,21 @@ test("Riftcaller spells include recent mob attackers without double-hitting play
         runTimeout(fn) { timers.set(fn, fn); return fn; },
         clearRun(id) { timers.delete(id); },
     };
-    runInNewContext(read("scripts/features/mobs/riftcallerDefense.js").replace(/^import .*;/, ""),
-        { world, system, EntityDamageCause: { magic: "magic" } });
+    runInNewContext(read("scripts/features/mobs/riftcallerDefense.js").replace(/^import .*;/gm, ""),
+        { ...targeting, world, system, EntityDamageCause: { magic: "magic" } });
     const effects = [];
     const actor = (id, x) => ({
-        id, typeId: id, isValid: true, dimension: { id: "end" }, location: { x, y: 65, z: 4 },
-        getComponent: () => ({}), addEffect(name, ticks) { effects.push([id, name, ticks]); },
+        id, typeId: id, isValid: true, dimension: { id: "end", spawnParticle() {}, getBlockFromRay() {} }, location: { x, y: 65, z: 4 },
+        getHeadLocation() { return this.location; }, getGameMode: () => "survival",
+        getComponent: () => ({ currentValue: 30 }), addEffect(name, ticks) { effects.push([id, name, ticks]); },
         applyDamage(amount, cause) { effects.push([id, amount, cause.damagingEntity.id]); },
     });
     const mage = actor(caster.description.identifier, 0);
     const target = actor("skeleton", pulse.effect_range);
     const rune = actor(seal.description.identifier, target.location.x + attack.damage_range);
+    const actors = new Map([[mage.id, mage], [target.id, target]]);
+    world.getEntity = id => actors.get(id);
+    rune.getDynamicProperty = name => name === "utilitycraft:caster" ? mage.id : "distant";
     const hit = damagingEntity => handlers.entityHurt({ hurtEntity: mage, damageSource: { damagingEntity } });
     const cast = () => {
         handlers.dataDrivenEntityTrigger({ entity: mage, eventId: "utilitycraft:lift" });
@@ -92,11 +98,13 @@ test("Riftcaller spells include recent mob attackers without double-hitting play
     assert.deepEqual(effects, []);
     hit(target);
     hit(target);
-    assert.equal(timers.size, 2);
+    assert.equal(timers.size, 1);
+    rune.getDynamicProperty = name => name === "utilitycraft:caster" ? mage.id : target.id;
     cast();
     assert.deepEqual(effects, [["skeleton", "minecraft:levitation", pulse.effect_time * 20],
         ["skeleton", attack.damage_per_tick, mage.id]]);
     for (const timeout of timers.values()) timeout();
+    actors.delete(mage.id);
     cast();
     assert.equal(effects.length, 2);
 });

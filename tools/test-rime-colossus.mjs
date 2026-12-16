@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
+import * as targeting from "../BP/scripts/features/mobs/spellTarget.js";
 
 const read = path => readFileSync(path, "utf8");
 const json = path => JSON.parse(read(path));
@@ -100,9 +101,9 @@ test("The echo warns only after fracture, misses dodges and stops on death or di
         system.fire = fn;
         system.ticks = ticks;
     } };
-    const world = { afterEvents: { entityHurt: { subscribe(fn) { hit = fn; } } } };
-    runInNewContext(read("BP/scripts/features/mobs/rimeColossus.js").replace(/^import .*;/, ""),
-        { world, system, EntityDamageCause: { entityAttack: "melee", magic: "magic" } });
+    const world = { afterEvents: { dataDrivenEntityTrigger: { subscribe() {} }, entityHurt: { subscribe(fn) { hit = fn; } } } };
+    runInNewContext(read("BP/scripts/features/mobs/rimeColossus.js").replace(/^import .*;/gm, ""),
+        { ...targeting, world, system, EntityDamageCause: { entityAttack: "melee", magic: "magic" } });
     const particle = json("RP/particles/rime_echo.particle.json")["particle_effect"];
     const radius = particle.components["minecraft:emitter_shape_disc"].radius;
     for (const scenario of ["inside", "dodge", "dead", "unloaded", "changed", "no warning"]) {
@@ -142,14 +143,14 @@ test("The echo warns only after fracture, misses dodges and stops on death or di
 });
 
 function arena(range, fractured = false) {
-    const queue = [], marks = [], damage = [], effects = [], pushes = [], events = [];
-    let hit, blocked = false, missing = false;
-    const world = { afterEvents: { entityHurt: { subscribe(fn) { hit = fn; } } } };
+    const queue = [], marks = [], damage = [], effects = [], pushes = [], events = [], players = [];
+    let survey, hit, blocked = false, missing = false;
+    const world = { afterEvents: { dataDrivenEntityTrigger: { subscribe(fn) { survey = fn; } }, entityHurt: { subscribe(fn) { hit = fn; } } } };
     const system = { runTimeout(fn, ticks) { queue.push({ fn, ticks }); } };
-    runInNewContext(read("BP/scripts/features/mobs/rimeColossus.js").replace(/^import .*;/, ""),
-        { world, system, EntityDamageCause: { entityAttack: "melee", magic: "magic" } });
+    runInNewContext(read("BP/scripts/features/mobs/rimeColossus.js").replace(/^import .*;/gm, ""),
+        { ...targeting, world, system, EntityDamageCause: { entityAttack: "melee", magic: "magic" } });
     const dimension = {
-        id: "end", getBlockFromRay() { return blocked; },
+        id: "end", getPlayers: () => players, getEntities: () => [], getBlockFromRay() { return blocked; },
         spawnParticle(id, p) { if (missing) throw Error("unloaded"); marks.push({ id, p }); },
     };
     function actor(id, z) {
@@ -178,7 +179,8 @@ function arena(range, fractured = false) {
     }
     const boss = actor(rp.identifier, 0), opponent = actor("minecraft:warden", range);
     return {
-        boss, opponent, queue, marks, damage, effects, pushes, events,
+        boss, opponent, queue, marks, damage, effects, pushes, events, players, actor,
+        survey() { survey({ entity: boss }); },
         strike(source = opponent) {
             hit({ hurtEntity: source === boss ? opponent : boss, damageSource: { damagingEntity: source, cause: "melee" } });
         },
@@ -304,4 +306,39 @@ test("Fury opens the arms before changing skins and reduces incoming damage afte
         assert.equal(t.cause, "all");
         assert.ok(t.damage_multiplier < bp.components["minecraft:damage_sensor"].triggers[i].damage_multiplier);
     }
+});
+
+test("A proactive rift warns first and only hits exposed players inside its marks once", () => {
+    const a = arena(14, true);
+    for (const [id, x, mode] of [["target", 0, "survival"], ["second", 2.75, "adventure"],
+        ["observer", 0, "creative"], ["outside", 6, "survival"]]) {
+        const p = a.actor(id, 14);
+        p.typeId = "minecraft:player";
+        p.getGameMode = () => mode;
+        p.location.x = x;
+        a.players.push(p);
+    }
+    a.survey();
+    a.survey();
+    assert.deepEqual(a.events, ["utilitycraft:rift"]);
+    assert.equal(a.damage.length, 0);
+    a.tick(20);
+    assert.deepEqual(a.damage, [19, 19]);
+    assert.equal(a.marks.filter(m => m.id === "utilitycraft:rime_spike").length, 5);
+    const covered = arena(12);
+    covered.players.push(a.players[0]);
+    covered.wall();
+    covered.survey();
+    assert.deepEqual(covered.events, []);
+});
+
+test("The Colossus can open with guard against a nearby player before taking damage", () => {
+    const a = arena(2);
+    const player = a.actor("minecraft:player", 2);
+    player.getGameMode = () => "survival";
+    a.players.push(player);
+    a.survey();
+    assert.deepEqual(a.events, ["utilitycraft:guard"]);
+    a.tick(22);
+    assert.deepEqual(a.damage, [14]);
 });

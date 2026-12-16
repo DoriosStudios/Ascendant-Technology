@@ -4,7 +4,7 @@
     "controller.render.utilitycraft_riftcaller": {
       "geometry": "Geometry.default",
       "materials": [{ "*": "Material.default" }],
-      "textures": ["query.property('utilitycraft:edict') ? Texture.edict : (query.is_casting ? Texture.cast : Texture.default)"]
+      "textures": ["query.property('utilitycraft:edict') ? Texture.edict : (query.property('utilitycraft:channeling') ? Texture.cast : Texture.default)"]
     }
   }
 }

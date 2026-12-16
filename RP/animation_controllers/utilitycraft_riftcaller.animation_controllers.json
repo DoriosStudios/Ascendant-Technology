@@ -8,7 +8,7 @@
           "animations": ["idle"],
           "transitions": [
             { "edict": "query.property('utilitycraft:edict')" },
-            { "casting": "query.is_casting" },
+            { "casting": "query.property('utilitycraft:channeling')" },
             { "striking": "query.is_delayed_attacking" },
             { "moving": "query.ground_speed > 0.08" }
           ],
@@ -18,7 +18,7 @@
           "animations": ["glide"],
           "transitions": [
             { "edict": "query.property('utilitycraft:edict')" },
-            { "casting": "query.is_casting" },
+            { "casting": "query.property('utilitycraft:channeling')" },
             { "striking": "query.is_delayed_attacking" },
             { "idle": "query.ground_speed < 0.04" }
           ],
@@ -28,16 +28,16 @@
           "animations": ["cast"],
           "transitions": [
             { "edict": "query.property('utilitycraft:edict')" },
-            { "striking": "!query.is_casting && query.is_delayed_attacking" },
-            { "moving": "!query.is_casting && query.ground_speed > 0.08" },
-            { "idle": "!query.is_casting" }
+            { "striking": "!query.property('utilitycraft:channeling') && query.is_delayed_attacking" },
+            { "moving": "!query.property('utilitycraft:channeling') && query.ground_speed > 0.08" },
+            { "idle": "!query.property('utilitycraft:channeling')" }
           ],
           "blend_transition": 0.12
         },
         "edict": {
           "animations": ["edict"],
           "transitions": [
-            { "casting": "!query.property('utilitycraft:edict') && query.is_casting" },
+            { "casting": "!query.property('utilitycraft:edict') && query.property('utilitycraft:channeling')" },
             { "striking": "!query.property('utilitycraft:edict') && query.is_delayed_attacking" },
             { "moving": "!query.property('utilitycraft:edict') && query.ground_speed > 0.08" },
             { "idle": "!query.property('utilitycraft:edict')" }
@@ -48,7 +48,7 @@
           "animations": ["strike"],
           "transitions": [
             { "edict": "query.property('utilitycraft:edict')" },
-            { "casting": "query.is_casting" },
+            { "casting": "query.property('utilitycraft:channeling')" },
             { "moving": "!query.is_delayed_attacking && query.ground_speed > 0.08" },
             { "idle": "!query.is_delayed_attacking" }
           ],

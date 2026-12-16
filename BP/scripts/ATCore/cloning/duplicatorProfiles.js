@@ -65,6 +65,7 @@ const CLONER_RARITY_DATA = {
             "utilitycraft:absolute_furnator": "legendary",
             "utilitycraft:absolute_magmator": "legendary",
             "utilitycraft:absolute_solar_panel": "legendary",
+            "utilitycraft:kyarium_solar_panel": "transcendent",
             "utilitycraft:absolute_thermo_generator": "legendary",
             "utilitycraft:absolute_wind_turbine": "legendary",
         },

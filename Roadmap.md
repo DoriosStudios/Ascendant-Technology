@@ -35,7 +35,7 @@ Feature status legend for machines, items, mobs and biomes
 | 🟢 **Energizer** | 🟢 **Pattern Placer** |
 | 🟡 **Essence Collector** | 🟢 **Pulverizer** |
 | 🔵 **Fluid Crystallizer** | 🟢 **Reinforcement Anvil** |
-| 🟡 **Kyarium Generators** | 🟢 **Seismic Breaker** |
+| 🔵 **Kyarium Generators** | 🟢 **Seismic Breaker** |
 | 🟢 **Kyarium Matrix** | 🟢 **Verdant Cultivator** |
 | 🟢 **Laser Barrier** | — |
 | 🔵 **Laser Bridge** | — |
@@ -213,7 +213,7 @@ The 1.0 roster incorporates the [earlier machine progression map](extras/progres
   - The stage's generator/storage roster includes Absolute Furnator, Absolute Magmator, Absolute Thermo Generator, Absolute Solar Panel, and Absolute Battery.
 - **Niobium** introduces the main Decay Generator power route alongside Climate Controller, Duplicator, and Aurora's Lance. Quantum Reactor remains a candidate for an optional generator. Item Phaser, Liquid Phaser, and Gas Phaser join the transport line. Energy Core, Thermal Regulator, Containment Cell, Resonant Casing, Way Device, Resonance Probe and Niobium Grapple belong to this stage.
 - **Singularities** use the Singularity Fabricator for compression and the powered Kyarium Matrix for assembly. Build the Matrix first to craft the components needed by the Fabricator.
-- **Kyarium** unlocks the Kyarium Decay Generator, armor and tools. Other generator families, Particle Condenser and Universal Phaser remain planned.
+- **Kyarium** unlocks the Kyarium Decay Generator, Kyarium Solar Panel, armor and tools. Other generator families, Particle Condenser and Universal Phaser remain planned.
 
 ### Proposed production priorities
 
@@ -262,7 +262,7 @@ The 1.0 roster incorporates the [earlier machine progression map](extras/progres
 - The **Singularity Fabricator** spends **1 TDE per Singularity** and 240 mB of Dark Matter at base efficiency. Its 128 GDE buffer needs continuous replenishment during compression.
 - The **Kyarium Matrix** draws **400 DE/s** while loaded, even with its screen closed. It holds 1,024,000 DE. The first ingot takes one Singularity from each active pre-Kyarium family, in any order.
 - The recipe book and craft check use the same active set. Optional add-ons can supply extra families. Uranium requires a sieve route and Dark Matter Crystal requires the crystallization chain.
-- The first ingot unlocks four armor pieces, eight tools and the last Decay Generator tier. The Ascendant Omni-Tool and other planned Kyarium generators remain separate projects.
+- The first ingot unlocks four armor pieces, eight tools and the last Decay Generator tier and the Kyarium Solar Panel. The Ascendant Omni-Tool and other planned Kyarium generators remain separate projects.
 
 ### Singularity balance proposal
 
@@ -367,11 +367,12 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
   - Additional crystallization recipes may use Vanilla and AT resources.
   - Base rates are one Aetherium Crystal per 100 mB of Liquified Aetherium, 16,000 DE and 4 seconds, or one Dark Matter Crystal per 4,000 mB of Dark Matter, 160,000 DE and 10 seconds. Both lines can operate simultaneously. Native Survival verification is pending.
 
-- 🟡 **Kyarium Generators**
+- 🔵 **Kyarium Generators**
   - **Purpose:** End-game DE generators built around Kyarium technology.
   - **Operating Mode:** Generates massive amounts of DE and supports dedicated modifiers and Overclock.
-  - Planned 1.0 performance targets 128× the corresponding predecessor. Generation, storage, transfer limits, and the predecessor used for each comparison still need explicit values.
-  - The remaining roster includes Kyarium Furnator, Kyarium Magmator, Kyarium Solar Panel, Kyarium Thermo Generator and Kyarium Wind Turbine. The former Property Generator concept is covered by the Kyarium Decay Generator.
+  - 🟢 **Kyarium Solar Panel** — Upgrades the Absolute Solar Panel at the UtilityCraft Workbench. Peaks at 1,228,800 DE/t and stores 3,276,800,000 DE (128× Absolute for both). Uses the standard daylight curve and network output. Dedicated modifiers and Overclock remain planned.
+  - Remaining 1.0 performance targets 128× the corresponding predecessor. Generation, storage, transfer limits, and the predecessor used for each comparison still need explicit values.
+  - The remaining roster includes Kyarium Furnator, Kyarium Magmator, Kyarium Thermo Generator and Kyarium Wind Turbine. The former Property Generator concept is covered by the Kyarium Decay Generator.
   - **Modifiers:**
     - **Flux Amplifier:** Increases generation rate.
     - **Efficiency Matrix:** Reduces resource consumption.

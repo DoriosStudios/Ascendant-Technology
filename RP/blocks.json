@@ -186,6 +186,9 @@
     "utilitycraft:absolute_solar_panel": {
         "sound": "metal"
     },
+    "utilitycraft:kyarium_solar_panel": {
+        "sound": "metal"
+    },
     "utilitycraft:absolute_thermo_generator": {
         "sound": "metal"
     },

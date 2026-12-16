@@ -440,6 +440,12 @@
         "utilitycraft_absolute_magmator_on": {
             "textures": "textures/blocks/generators/absolute_magmator_on"
         },
+        "utilitycraft_kyarium_solar_panel_off": {
+            "textures": "textures/blocks/generators/kyarium_solarpanel_off"
+        },
+        "utilitycraft_kyarium_solar_panel_on": {
+            "textures": "textures/blocks/generators/kyarium_solarpanel_on"
+        },
         "utilitycraft_absolute_solar_panel_off": {
             "textures": "textures/blocks/generators/absolute_solarpanel_off"
         },

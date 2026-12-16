@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:shardling",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/shardling"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_shardling"
+      },
+      "animations": {
+        "idle": "animation.utilitycraft_shardling.idle",
+        "walk": "animation.utilitycraft_shardling.walk",
+        "sit": "animation.utilitycraft_shardling.sit",
+        "curious": "animation.utilitycraft_shardling.curious",
+        "action": "controller.animation.utilitycraft_shardling.action"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "utilitycraft:shardling",
+        "texture_index": 0
+      },
+      "scripts": {
+        "animate": [
+          "action"
+        ]
+      }
+    }
+  }
+}

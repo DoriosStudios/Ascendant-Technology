@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:duskback",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/duskback"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_duskback"
+      },
+      "animations": {
+        "idle": "animation.utilitycraft_duskback.idle",
+        "walk": "animation.utilitycraft_duskback.walk",
+        "strike": "animation.utilitycraft_duskback.strike",
+        "action": "controller.animation.utilitycraft_duskback.action"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "utilitycraft:duskback",
+        "texture_index": 0
+      },
+      "scripts": {
+        "animate": [
+          "action"
+        ]
+      }
+    }
+  }
+}

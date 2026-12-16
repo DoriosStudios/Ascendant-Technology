@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:shardhart",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/shardhart"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_shardhart"
+      },
+      "animations": {
+        "idle": "animation.utilitycraft_shardhart.idle",
+        "walk": "animation.utilitycraft_shardhart.walk",
+        "strike": "animation.utilitycraft_shardhart.strike",
+        "action": "controller.animation.utilitycraft_shardhart.action"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "utilitycraft:shardhart",
+        "texture_index": 0
+      },
+      "scripts": {
+        "animate": [
+          "action"
+        ]
+      }
+    }
+  }
+}

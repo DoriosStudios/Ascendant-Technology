@@ -1,0 +1,78 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.utilitycraft_geode_caller.action": {
+      "initial_state": "idle",
+      "states": {
+        "cast": {
+          "animations": [
+            "cast"
+          ],
+          "transitions": [
+            {
+              "strike": "!(query.property('utilitycraft:casting')) && (query.is_delayed_attacking)"
+            },
+            {
+              "walk": "!(query.property('utilitycraft:casting')) && (query.ground_speed > 0.06)"
+            },
+            {
+              "idle": "!(query.property('utilitycraft:casting')) && (1.0)"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "strike": {
+          "animations": [
+            "strike"
+          ],
+          "transitions": [
+            {
+              "cast": "query.property('utilitycraft:casting')"
+            },
+            {
+              "walk": "!(query.is_delayed_attacking) && (query.ground_speed > 0.06)"
+            },
+            {
+              "idle": "!(query.is_delayed_attacking) && (1.0)"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "cast": "query.property('utilitycraft:casting')"
+            },
+            {
+              "strike": "query.is_delayed_attacking"
+            },
+            {
+              "idle": "!(query.ground_speed > 0.06) && (1.0)"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "cast": "query.property('utilitycraft:casting')"
+            },
+            {
+              "strike": "query.is_delayed_attacking"
+            },
+            {
+              "walk": "query.ground_speed > 0.06"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    }
+  }
+}

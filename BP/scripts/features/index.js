@@ -13,6 +13,7 @@ import "./overclock/index.js";
 import "./mobs/stalkerEnderman.js";
 import "./mobs/riftcallerSpawn.js";
 import "./mobs/riftcallerDefense.js";
+import "./mobs/geodeCaller.js";
 import "./mobs/reeflingSpawn.js";
 import "./mobs/ascentRisk.js";
 import "./mobs/rimeColossus.js";

@@ -92,7 +92,12 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | **Rime Colossus** | 🟢 Implemented | Soul Peaks elite. Hunts players and Wardens, guards against melee hits and marks ice fissures under ranged attackers. At half health it strikes faster, adds a delayed echo and branches the fissures. |
 | **Soul Goat** | 🟢 Implemented | Natural End spawns. Can be bred with wheat. |
 | **Stalker Enderman** | 🟢 Implemented | Natural End spawns. Approaches unseen and vanishes under a sustained gaze. |
-| **Shardling** | ⚪ Proposed | Aetherium Ossuary. Seeks crystal clusters and retracts when threatened. Leave growing crystals intact. |
+| **Marrowsworn** | 🟢 Implemented | Aetherium Ossuary. An undead attacker that slows its victim. |
+| **Prism Flare** | 🟢 Implemented | Aetherium Ossuary. Hovers above the ash and fires three crystal bolts per burst. |
+| **Geode Caller** | 🟢 Implemented | Aetherium Ossuary. Marks a position before dropping a slowing crystal. |
+| **Duskback** | 🟢 Implemented | Aetherium Ossuary. Armored grazer that retaliates when hurt. |
+| **Shardhart** | 🟢 Implemented | Aetherium Ossuary. Neutral herd animal with mineralized antlers. |
+| **Shardling** | 🟢 Implemented | Aetherium Ossuary. Tame and heal with Aetherium Shards. Can follow its owner or sit. |
 | **Cinderback** | ⚪ Proposed | Obsidian Barrens. A visible heat buildup warns of a short straight charge. |
 | **Pallid Skitter** | ⚪ Proposed | Pale Wastes. Hides among outcrops, then flees in bursts when approached. |
 | **Drift Ray** | ⚪ Proposed | Fractured Expanse. Glides between islands and flees attacks. No riding in the first design. |

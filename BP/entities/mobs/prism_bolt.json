@@ -1,0 +1,66 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "utilitycraft:prism_bolt",
+      "is_spawnable": false,
+      "is_summonable": false
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "prism_bolt",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:projectile": {
+        "power": 1.9,
+        "gravity": 0.001,
+        "inertia": 1,
+        "anchor": 1,
+        "offset": [
+          0,
+          0.34,
+          0
+        ],
+        "shoot_target": true,
+        "on_hit": {
+          "impact_damage": {
+            "damage": 5,
+            "knockback": true
+          },
+          "remove_on_hit": {}
+        }
+      },
+      "minecraft:timer": {
+        "time": 6,
+        "looping": false,
+        "time_down_event": {
+          "event": "utilitycraft:expire",
+          "target": "self"
+        }
+      }
+    },
+    "component_groups": {
+      "utilitycraft:expired": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "events": {
+      "utilitycraft:expire": {
+        "add": {
+          "component_groups": [
+            "utilitycraft:expired"
+          ]
+        }
+      }
+    }
+  }
+}

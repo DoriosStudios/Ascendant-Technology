@@ -515,6 +515,24 @@
         "utilitycraft:end_phantom": {
             "textures": "textures/items/mobs/end_phantom"
         },
+        "utilitycraft:marrowsworn": {
+            "textures": "textures/items/mobs/marrowsworn"
+        },
+        "utilitycraft:prism_flare": {
+            "textures": "textures/items/mobs/prism_flare"
+        },
+        "utilitycraft:geode_caller": {
+            "textures": "textures/items/mobs/geode_caller"
+        },
+        "utilitycraft:duskback": {
+            "textures": "textures/items/mobs/duskback"
+        },
+        "utilitycraft:shardhart": {
+            "textures": "textures/items/mobs/shardhart"
+        },
+        "utilitycraft:shardling": {
+            "textures": "textures/items/mobs/shardling"
+        },
         "utilitycraft:cragling": {
             "textures": "textures/items/mobs/cragling"
         },

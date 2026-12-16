@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:geode_caller",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/geode_caller"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_geode_caller"
+      },
+      "animations": {
+        "idle": "animation.utilitycraft_geode_caller.idle",
+        "walk": "animation.utilitycraft_geode_caller.walk",
+        "strike": "animation.utilitycraft_geode_caller.strike",
+        "cast": "animation.utilitycraft_geode_caller.cast",
+        "action": "controller.animation.utilitycraft_geode_caller.action"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "utilitycraft:geode_caller",
+        "texture_index": 0
+      },
+      "scripts": {
+        "animate": [
+          "action"
+        ]
+      }
+    }
+  }
+}

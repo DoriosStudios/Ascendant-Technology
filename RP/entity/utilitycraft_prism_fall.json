@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:prism_fall",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/prism_fall"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_prism_fall"
+      },
+      "animations": {
+        "plunge": "animation.utilitycraft_prism_fall.plunge"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "scripts": {
+        "animate": [
+          "plunge"
+        ]
+      }
+    }
+  }
+}

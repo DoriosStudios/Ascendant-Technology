@@ -1,0 +1,57 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.utilitycraft_prism_bolt.pulse": {
+      "animation_length": 0.48,
+      "bones": {
+        "crystal": {
+          "rotation": {
+            "0.0": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.12": {
+              "post": [0, 45, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.24": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.36": {
+              "post": [0, -45, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.48": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            }
+          },
+          "position": {
+            "0.0": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.12": {
+              "post": [0, 0.4, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.24": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.36": {
+              "post": [0, -0.4, 0],
+              "lerp_mode": "catmullrom"
+            },
+            "0.48": {
+              "post": [0, 0, 0],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      },
+      "loop": true
+    }
+  }
+}

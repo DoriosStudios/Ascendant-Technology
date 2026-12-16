@@ -182,11 +182,26 @@ O terreno tem uma base própria de Pedra do Fim, uma camada de Duskstone, mancha
 3. Interaja com o broto maduro sem se agachar ou quebre o broto para obter um fragmento. A matriz permanece. Brotos jovens não soltam fragmentos.
 4. Na bancada, combine [uma matriz, quatro cristais de Aetherium e um bloco de ametista](../BP/recipes/blocks/general/aetherium_budding_matrix.json) para obter duas matrizes.
 
+### Fauna do Ossuário
+
+![Seis habitantes do Ossuário com seus ovos, em escalas diferentes](pics/ossuary-fauna.png)
+
+As seis espécies surgem naturalmente sobre as Cinzas do Ossuário no Fim. O Ossificado também pode surgir nos ossos, e a Flama Prismática e o Cristalino podem aparecer sobre os cristais fósseis. Os três hostis caçam jogadores a partir da dificuldade Fácil. Tanto eles quanto os neutros revidam quando outra criatura os ataca.
+
+| Criatura | Identificador | Encontro |
+|---|---|---|
+| Ossificado | `utilitycraft:marrowsworn` | Morto-vivo com costelas expostas. O golpe causa lentidão. |
+| Flama Prismática | `utilitycraft:prism_flare` | Flutua entre os cristais e lança rajadas de três dardos. |
+| Litomante | `utilitycraft:geode_caller` | Ergue os braços e marca o chão. Saia do círculo antes da queda do cristal, que ocorre 1,2 segundo após o aviso. |
+| Couraçado do Ocaso | `utilitycraft:duskback` | Neutro, resistente a repulsão. Aceita a aproximação de quem segura uma fronda. |
+| Cervo de Cristal | `utilitycraft:shardhart` | Neutro e veloz. Siga o rebanho ou atraia os animais com frondas. |
+| Cristalino | `utilitycraft:shardling` | Ofereça fragmentos de Aetherium. Cada tentativa tem 50% de chance de domesticar. Depois, use fragmentos para curar 6 pontos de vida. Pode seguir o dono ou ficar sentado. |
+
 ### Verificação do protótipo
 
 No servidor Bedrock 1.26.70.3, a amostra de 480 × 480 em torno de X 3488, Z 256 na seed `87013` continha quatro matrizes. As cinzas se estendiam por 458 × 427 blocos. A matriz central ficava em X 3492, Y 78, Z 265. Uma busca sobre os blocos coletados encontrou caminhos da superfície até as quatro matrizes com dois blocos de altura livre e degraus de até um bloco. As imagens são reconstruções das camadas do bioma a partir dos blocos lidos no servidor, com iluminação simulada e sem a base de Pedra do Fim.
 
-O [teste automatizado](../tools/test-ossuary.mjs) verifica a reserva das células, o relevo, as ligações entre as regras, as rampas das geodas, o cultivo, os materiais e a localização. Ainda falta testar a exploração a pé e a colheita no cliente, comparar a produção com fazendas industriais e avaliar o Shardling e a instalação de pesquisa abandonada.
+O [teste automatizado](../tools/test-ossuary.mjs) verifica a reserva das células, o relevo, as ligações entre as regras, as rampas das geodas, o cultivo, os materiais e a localização. O [teste de fauna](../tools/test-ossuary-fauna.mjs) cobre os vínculos entre modelos e animações, os critérios de geração, a domesticação e a esquiva da magia. Ainda falta medir a frequência de encontros e testar a domesticação, a exploração a pé e a colheita no cliente. A instalação de pesquisa abandonada e a comparação com fazendas industriais permanecem em estudo.
 
 ### Estudo inicial
 

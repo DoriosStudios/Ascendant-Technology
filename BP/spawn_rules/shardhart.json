@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:spawn_rules": {
+    "description": {
+      "identifier": "utilitycraft:shardhart",
+      "population_control": "animal"
+    },
+    "conditions": [
+      {
+        "minecraft:spawns_on_surface": {},
+        "minecraft:biome_filter": {
+          "test": "has_biome_tag",
+          "value": "the_end"
+        },
+        "minecraft:spawns_on_block_filter": [
+          "utilitycraft:ossuary_ash"
+        ],
+        "minecraft:weight": {
+          "default": 15
+        },
+        "minecraft:herd": {
+          "min_size": 1,
+          "max_size": 3
+        },
+        "minecraft:density_limit": {
+          "surface": 6
+        }
+      }
+    ]
+  }
+}

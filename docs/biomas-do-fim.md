@@ -166,15 +166,17 @@ Colocar a Colônia de Nácar sobre Pedra de Nácar com água ao lado da pedra, n
 
 ## Ossuário de Aetherium
 
-![Vista geral da superfície do Ossuário na seed 87013](pics/ossuary-region.png)
+![Distribuição antes e depois da expansão e mapa do Ossuário perto de X 1184, Z −1280](pics/ossuary-distribution.png)
 
 Entre as costelas claras e as agulhas de pontas rosadas, procure uma abertura na encosta de uma elevação coberta de cinzas. Ela leva a uma geoda. A rocha das agulhas é decorativa. As matrizes no interior das geodas são a fonte renovável de fragmentos.
 
 ### Distribuição no Fim
 
-O [gerador](../BP/feature_rules/ossuary_terrain.json) reserva uma região a cada 21 pares de células de 768 × 256 blocos, com centros a mais de 2.500 blocos da origem. A seleção por coordenadas mantém a posição dos centros entre seeds. A orientação e a escolha das [formações](../BP/features/ossuary_formations.json) podem mudar. A reserva substitui as tentativas de Floresta Corrompida e Picos das Almas no par escolhido. Só afeta chunks novos.
+O [gerador](../BP/feature_rules/ossuary_terrain.json) reserva quatro em cada 21 pares de células de 768 × 256 blocos, com centros a mais de 1.500 blocos da origem. Antes era um par em 21 além de 2.500 blocos. Os centros antigos permanecem elegíveis. A seleção deixa espaço a oeste para os Recifes de Nácar. A Floresta Corrompida e os Picos das Almas cedem as duas células do par escolhido. **Só chunks novos recebem a mudança.** Podem surgir descontinuidades onde o terreno antigo encontra a nova geração.
 
-O terreno tem uma base própria de Pedra do Fim, uma camada de Duskstone, manchas de cinzas e frondas, veios de Aetherium e fendas com Dark Matter. A costa oeste recua perto dos Recifes de Nácar. A distribuição das cinzas varia independentemente da altura. Os pontos de interesse mudam de posição nos dois eixos dentro das zonas candidatas e evitam as fendas. O ponto central prioriza uma geoda quando o terreno permite.
+Dentro de um raio de 4.096 blocos, o número de centros passou de 4 para 21. Num levantamento de 12.060 pontos a cada 64 blocos entre os raios de 1.024 e 4.096, a distância mediana em linha reta até o centro mais próximo caiu de 1.363 para 611 blocos. O cálculo inclui centros fora do círculo. A seed pode mudar as [formações](../BP/features/ossuary_formations.json) e os obstáculos do percurso. As coordenadas dos centros são fixas.
+
+O terreno tem base própria de Pedra do Fim, uma camada de Pedra do Crepúsculo, manchas de cinzas e frondas e veios de Aetherium. O rio de Dark Matter corre em Y 69, divide-se em braços e deixa passagens secas entre as margens. Procure essas passagens para evitar a lentidão. As formações evitam o leito, e a área central fica seca para receber uma geoda quando o terreno permite.
 
 - **Ossadas** incluem um leviatã, uma caixa torácica, um crânio e uma sequência de vértebras.
 - **Cristais fósseis** formam lâminas chanfradas, leques, coroas, pares inclinados e campos de lascas. Veios rosados percorrem as laterais dos prismas escuros.
@@ -213,6 +215,16 @@ As seis espécies surgem naturalmente sobre as Cinzas do Ossuário no Fim. O Oss
 Para reproduzir os Cristalinos, deixe dois adultos domados em pé e próximos. Com a vida cheia, cada um precisa receber um fragmento de Aetherium. O filhote segue os pais e leva 20 minutos para crescer. Oferecer fragmentos acelera o crescimento.
 
 ### Verificação do protótipo
+
+Na comparação de três regiões antigas, a área média calculada pelo gerador passou de 147.755 para 191.428 colunas de terreno, um aumento de cerca de 30%. Os centros usados foram (3488, 256), (−2656, −256) e (1952, 2816).
+
+No Bedrock 1.26.70.3, as seeds `87013`, `327706885793721851` e `789012` receberam cinzas e Dark Matter nos três novos centros testados e no centro antigo. Em 11 das 12 amostras de 160 × 160 havia matrizes. Na seed `327706885793721851`, a amostra em (1952, −256) não tinha matriz nesse recorte.
+
+O mapa acima mostra uma região de 576 × 512 da mesma seed em X 1184, Z −1280. As cores distinguem os materiais coletados no servidor. A geoda central continha duas matrizes, em (1188, 79, −1275) e (1196, 79, −1273). A reconstrução encontrou acesso a ambas e três travessias secas entre Z −1408 e Z −1152 com degraus de até um bloco.
+
+#### Registros anteriores à expansão
+
+![Superfície anterior na seed 87013](pics/ossuary-region.png)
 
 No servidor Bedrock 1.26.70.3, a amostra de 480 × 480 em torno de X 3488, Z 256 na seed `87013` continha quatro matrizes. As cinzas se estendiam por 458 × 427 blocos. A matriz central ficava em X 3492, Y 78, Z 265. Uma busca sobre os blocos coletados encontrou caminhos da superfície até as quatro matrizes com dois blocos de altura livre e degraus de até um bloco. As imagens são reconstruções das camadas do bioma a partir dos blocos lidos no servidor, com iluminação simulada e sem a base de Pedra do Fim.
 

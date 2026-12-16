@@ -28,7 +28,7 @@ const landmarks = expression(rule("ossuary_landmarks").distribution.y);
 const column = expression(feature("column").distribution.iterations);
 const site = expression(feature("sites").distribution.iterations);
 
-test("Ossuaries occupy one in 21 distant pairs of End cells and reserve both halves", () => {
+test("Ossuaries occupy four in 21 outer End cell pairs and reserve both halves", () => {
     const others = [
         ["soul_peaks", "at_sp_active"], ["corrupted_end_plains", "at_cp_active"],
         ["outer_end_vegetation", "at_end_vegetated"],
@@ -37,7 +37,7 @@ test("Ossuaries occupy one in 21 distant pairs of End cells and reserve both hal
         for (let j = -4; j <= 3; j++) {
             const v = { worldx: i * 768 + 416, worldz: j * 512 + 256 };
             terrain(v);
-            if (Math.hypot(v.worldx, v.worldz) <= 2500) assert.ok(!v.at_os_active);
+            if (Math.hypot(v.worldx, v.worldz) <= 1500) assert.ok(!v.at_os_active);
         }
     }
     for (const offset of [-42, 21]) {
@@ -47,7 +47,11 @@ test("Ossuaries occupy one in 21 distant pairs of End cells and reserve both hal
                 const v = { worldx: i * 768 + 416, worldz: j * 512 + 256 };
                 terrain(v);
                 landmarks(v);
+                // Preserve old locations, including negative cells where Molang mod is signed.
+                const clearOfReef = (11 * i + 14 * j + 7) % 3 === 0;
+                if (clearOfReef && (5 * i + 2 * j + 1) % 7 === 0) assert.ok(v.at_os_active);
                 if (!v.at_os_active) continue;
+                assert.ok(clearOfReef);
                 active++;
                 assert.equal(site(v), 1);
                 assert.ok(v.at_os_core);
@@ -61,15 +65,39 @@ test("Ossuaries occupy one in 21 distant pairs of End cells and reserve both hal
                 }
             }
         }
-        assert.equal(active, 21);
+        assert.equal(active, 84);
     }
 });
 
+test("The first 4096 blocks offer nearby Ossuaries from all approach directions", () => {
+    // Include centers beyond the sampled circle when measuring travel to the closest one.
+    const centers = [];
+    for (let i = -9; i <= 8; i++) for (let j = -13; j <= 12; j++) {
+        const v = { worldx: i * 768 + 416, worldz: j * 512 + 256 };
+        terrain(v);
+        if (v.at_os_active) centers.push([v.worldx, v.worldz]);
+    }
+    assert.equal(centers.filter(([x, z]) => Math.hypot(x, z) <= 4096).length, 21);
+    const distances = [];
+    for (let x = -4096; x <= 4096; x += 64) for (let z = -4096; z <= 4096; z += 64) {
+        const radius = Math.hypot(x, z);
+        if (radius < 1024 || radius > 4096) continue;
+        let nearest = Infinity;
+        for (const [cx, cz] of centers) nearest = Math.min(nearest, (cx - x) ** 2 + (cz - z) ** 2);
+        distances.push(Math.sqrt(nearest));
+    }
+    distances.sort((a, b) => a - b);
+    assert.equal(distances.length, 12060);
+    assert.ok(distances[Math.floor(distances.length * 0.9)] <= 900);
+    assert.ok(distances.at(-1) < 1600);
+});
+
 test("Large connected terrain tapers inside the window and sites match their ground", () => {
-    for (const [x, z] of [[3488, 256], [-2656, -256], [1952, 2816]]) {
+    for (const [x, z] of [[3488, 256], [-2656, -256], [1952, 2816], [1184, -1280], [416, 2304], [-1888, 768]]) {
         let area = 0, sites = 0;
-        for (let dx = -256; dx <= 240; dx += 16) {
-            for (let dz = -240; dz <= 224; dz += 16) {
+        const filled = new Uint8Array(576 * 512);
+        for (let dx = -320; dx < 256; dx += 16) {
+            for (let dz = -256; dz < 256; dz += 16) {
                 const v = { worldx: x + dx, worldz: z + dz };
                 terrain(v);
                 const active = v.at_os_active;
@@ -77,7 +105,7 @@ test("Large connected terrain tapers inside the window and sites match their gro
                 assert.equal(v.at_os_active, active);
                 const placed = site(v);
                 const top = v.at_os_top;
-                for (const i of [0, 15, 240, 255, 136]) {
+                for (let i = 0; i < 256; i++) {
                     v.at_os_i = i;
                     const inside = column(v);
                     if (placed && i === 136) {
@@ -85,15 +113,62 @@ test("Large connected terrain tapers inside the window and sites match their gro
                         assert.equal(top, v.at_os_top);
                         assert.ok(inside);
                     }
-                    if (Math.max(Math.abs(v.at_os_x), Math.abs(v.at_os_z)) < 110) assert.ok(inside);
+                    // The two reef inlets round the western corners of the central basin.
+                    if (v.at_os_x ** 2 + v.at_os_z ** 2 < 124 ** 2) assert.ok(inside);
                     if (!inside) continue;
                     assert.ok(active);
                     assert.ok(v.at_os_top - v.at_os_thickness >= 12);
-                    if (i === 136) area += 256;
+                    // Keep out of the Amber strip and the two neighboring Nacre shelves.
+                    const px = v.at_os_x + 416;
+                    assert.ok(px >= 104 && px < 768 - 104);
+                    assert.ok(Math.abs(px - 192) > 106 || Math.abs(v.at_os_z) < 136);
+                    assert.ok(Math.abs(v.at_os_z) < 250);
+                    filled[(v.at_os_z + 256) * 576 + v.at_os_x + 320] = 1;
+                    area++;
                 }
             }
         }
-        assert.ok(area > 130000 && sites >= 36, [area, sites].join(", "));
+        const stack = [256 * 576 + 320];
+        let connected = 0;
+        while (stack.length) {
+            const p = stack.pop();
+            if (!filled[p]) continue;
+            filled[p] = 0;
+            connected++;
+            stack.push(p - 1, p + 1, p - 576, p + 576);
+        }
+        assert.equal(connected, area);
+        assert.ok(area > 185000 && sites >= 40, [area, sites].join(", "));
+    }
+});
+
+test("Dark Matter branches around dry crossings, clear of the central geode", () => {
+    // The column and site passes must use the same banks and floor height.
+    const shape = code => code.slice(code.indexOf("v.at_os_u ="), code.indexOf(";", code.indexOf("v.at_os_top =")));
+    assert.equal(shape(feature("column").distribution.iterations), shape(feature("sites").distribution.iterations));
+    for (const [x, z] of [[3488, 256], [1184, -1280], [-1888, 768]]) {
+        let forks = 0, wide = 0, dry = 0, wet = 0;
+        for (let dx = -192; dx < 192; dx++) {
+            let runs = 0, width = 0, water = false;
+            for (let dz = -96; dz < 96; dz++) {
+                const v = { worldx: x + Math.floor(dx / 16) * 16, worldz: z + Math.floor(dz / 16) * 16 };
+                terrain(v);
+                v.at_os_i = (dx & 15) + 16 * (dz & 15);
+                assert.equal(column(v), 1);
+                if (v.at_os_wet) {
+                    if (!water) runs++;
+                    width++;
+                    wet++;
+                    assert.equal(v.at_os_top, 69);
+                    assert.ok(v.at_os_thickness > 10 && v.at_os_radius > 33 && !v.at_os_ash);
+                }
+                water = v.at_os_wet;
+            }
+            if (!runs) dry++;
+            if (runs > 1) forks++;
+            if (width >= 10) wide++;
+        }
+        assert.ok(wet > 3000 && dry >= 10 && forks > 20 && wide > 100, [wet, dry, forks, wide].join(", "));
     }
 });
 
@@ -257,15 +332,15 @@ test("Ossuary blocks have 16px materials and names in every active locale", () =
 
 test("Landmark offsets vary on both axes and avoid immediate neighbors", () => {
     const anchors = [];
-    for (let x = -224; x <= 224; x += 16) {
-        for (let z = -208; z <= 208; z += 16) {
+    for (let x = -320; x < 256; x += 16) {
+        for (let z = -256; z < 256; z += 16) {
             const v = { worldx: 3488 + x, worldz: 256 + z };
             landmarks(v);
             if (site(v)) anchors.push([x, z]);
         }
     }
     for (const axis of [0, 1]) {
-        const offsets = new Set(anchors.map(a => (a[axis] + 240) % 48));
+        const offsets = new Set(anchors.map(a => (a[axis] + 336) % 48));
         assert.ok(offsets.size > 1);
     }
     for (const a of anchors) {

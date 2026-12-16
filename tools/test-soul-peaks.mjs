@@ -118,7 +118,8 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
     const raise = count("raise"), start = expression(feature("prepare").distribution.y);
     const lift = expression(feature("raise").distribution.y);
     const finish = expression(feature("finish").distribution.y);
-    for (const [cx, cz] of [[4224,128], [-1920,128], [1152,-1408], [384,2432]]) {
+    // The pairs containing (1152, -1408) and (384, 2432) now host Ossuaries.
+    for (const [cx, cz] of [[4224,128], [-1920,128], [1152,-1920], [384,2944]]) {
         const heights = new Map();
         let edges = 0, obstructions = 0, cliffs = 0, tips = 0;
         for (let x = -240; x < 240; x++) for (let z = -112; z < 112; z++) {

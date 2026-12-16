@@ -6,7 +6,7 @@
         },
         "places_feature": "utilitycraft:ossuary_duskstone",
         "distribution": {
-            "iterations": "v.at_os_d = -1; return math.min(5, v.at_os_thickness);",
+            "iterations": "v.at_os_d = -1; return v.at_os_crust;",
             "coordinate_eval_order": "xzy",
             "x": 0,
             "z": 0,

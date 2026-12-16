@@ -94,7 +94,7 @@ test("The first 4096 blocks offer nearby Ossuaries from all approach directions"
 
 test("Large connected terrain tapers inside the window and sites match their ground", () => {
     for (const [x, z] of [[3488, 256], [-2656, -256], [1952, 2816], [1184, -1280], [416, 2304], [-1888, 768]]) {
-        let area = 0, sites = 0;
+        let area = 0, sites = 0, shelf = 0;
         const filled = new Uint8Array(576 * 512);
         for (let dx = -320; dx < 256; dx += 16) {
             for (let dz = -256; dz < 256; dz += 16) {
@@ -118,6 +118,13 @@ test("Large connected terrain tapers inside the window and sites match their gro
                     if (!inside) continue;
                     assert.ok(active);
                     assert.ok(v.at_os_top - v.at_os_thickness >= 12);
+                    assert.ok(v.at_os_thickness >= v.at_os_crust + 2);
+                    if (v.at_os_edge <= 0) {
+                        shelf++;
+                        assert.equal(v.at_os_crust, 0);
+                        assert.ok(!v.at_os_wet && !v.at_os_ash && !v.at_os_grit);
+                        assert.ok(v.at_os_top >= 44 && v.at_os_top <= 60);
+                    }
                     // Keep out of the Amber strip and the two neighboring Nacre shelves.
                     const px = v.at_os_x + 416;
                     assert.ok(px >= 104 && px < 768 - 104);
@@ -138,8 +145,38 @@ test("Large connected terrain tapers inside the window and sites match their gro
             stack.push(p - 1, p + 1, p - 576, p + 576);
         }
         assert.equal(connected, area);
-        assert.ok(area > 185000 && sites >= 40, [area, sites].join(", "));
+        assert.ok(shelf > 20000, shelf);
+        assert.ok(area - shelf > 185000 && sites >= 40, [area, sites].join(", "));
     }
+});
+
+test("End Stone reaches the surface outside the mantle and tapers toward the void", () => {
+    const fill = feature("fill");
+    assert.equal(fill.places_block, "minecraft:end_stone");
+    assert.deepEqual(fill.may_replace, ["minecraft:air", "minecraft:chorus_plant", "minecraft:chorus_flower"]);
+    const layers = ["interior", "mantle"].map(name => {
+        const { iterations, y } = feature(name).distribution;
+        return [expression(iterations), expression(y)];
+    });
+    const depths = new Set();
+    for (let x = 864; x < 1440; x += 16) {
+        const v = { worldx: x, worldz: -1280 };
+        terrain(v);
+        for (let i = 0; i < 16; i++) {
+            v.at_os_i = i;
+            if (!column(v)) continue;
+            const blocks = layers.map(([count, offset]) => Array.from({ length: count(v) }, () => offset(v)));
+            const [stone, crust] = blocks;
+            depths.add(crust.length);
+            assert.equal(crust.length, v.at_os_crust);
+            assert.equal(stone.length + crust.length, v.at_os_thickness);
+            assert.equal(stone[0], 0 - crust.length);
+            assert.equal(stone.at(-1), 1 - v.at_os_thickness);
+            if (crust.length) assert.equal(crust[0], 0);
+            if (v.at_os_edge > 34) assert.equal(crust.length, 5);
+        }
+    }
+    assert.ok(depths.has(0) && depths.has(5) && depths.size >= 4);
 });
 
 test("Dark Matter branches around dry crossings, clear of the central geode", () => {

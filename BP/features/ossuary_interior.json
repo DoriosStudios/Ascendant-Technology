@@ -6,7 +6,7 @@
         },
         "places_feature": "utilitycraft:ossuary_fill",
         "distribution": {
-            "iterations": "v.at_os_d = 4; return math.max(0, v.at_os_thickness - 5);",
+            "iterations": "v.at_os_d = v.at_os_crust - 1; return v.at_os_thickness - v.at_os_crust;",
             "coordinate_eval_order": "xzy",
             "x": 0,
             "z": 0,

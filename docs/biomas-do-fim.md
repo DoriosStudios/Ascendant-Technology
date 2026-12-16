@@ -182,6 +182,14 @@ O terreno tem base própria de Pedra do Fim, uma camada de Pedra do Crepúsculo,
 - **Cristais fósseis** formam lâminas chanfradas, leques, coroas, pares inclinados e campos de lascas. Veios rosados percorrem as laterais dos prismas escuros.
 - **Geodas** têm uma entrada em rampa. A gruta e a variante com claraboia abrigam uma matriz cada. A câmara dupla abriga duas.
 
+### Transição para as ilhas do Fim
+
+![Cortes verticais do Ossuário antes e depois da extensão da base](pics/ossuary-shore.png)
+
+A Pedra do Fim continua além das cinzas. A camada de Pedra do Crepúsculo diminui de cinco blocos até desaparecer, expondo uma encosta mais baixa que se une ao terreno comum quando há uma ilha próxima. A faixa se estreita perto dos Recifes de Nácar e das Escarpas de Âmbar. Sobre o vazio, a base termina em uma ponta de pedra. Ainda pode haver vãos entre ilhas distantes.
+
+Na seed de laboratório `-6774901353740565295`, os cortes comparam blocos lidos no Bedrock em mundos novos, perto de X 1184, Z −1280. Em Z −1160, a base fechou um vão de 53 blocos. Em Z −1056, a superfície passou a cobrir os 160 blocos do corte com desnível máximo de um bloco entre colunas vizinhas.
+
 ### Cobertura do solo
 
 ![Frondas, samambaias ósseas e farelo entre as formações do Ossuário](pics/ossuary-ground.jpg)

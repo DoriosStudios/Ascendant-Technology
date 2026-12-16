@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
+import * as targeting from "../BP/scripts/features/mobs/spellTarget.js";
+
 const text = path => readFileSync(path, "utf8");
 const read = path => JSON.parse(text(path));
 const hostiles = ["marrowsworn", "prism_flare", "geode_caller"];
@@ -90,7 +92,10 @@ test("Prism Flare fires three nonexplosive bolts that expire", () => {
     assert.equal(c["minecraft:behavior.ranged_attack"].burst_shots, 3);
     assert.equal(c["minecraft:shooter"].def, uc("prism_bolt"));
     const bolt = entity("prism_bolt");
-    assert.ok(bolt.components["minecraft:projectile"].on_hit.remove_on_hit);
+    const impact = bolt.components["minecraft:projectile"].on_hit;
+    assert.equal(impact.remove_on_hit, undefined);
+    assert.equal(impact.impact_damage.damage, 5);
+    assert.equal(impact.explode, undefined);
     assert.ok(bolt.components["minecraft:timer"].time <= 6);
     assert.ok(!bolt.description.is_spawnable);
 });
@@ -99,16 +104,17 @@ test("Crystal fall warns, locks its impact point, and only hurts a visible, undo
     const callbacks = {}, timers = new Map(), hits = [], marks = [];
     const world = { afterEvents: new Proxy({}, { get: (_, k) => ({ subscribe(fn) { callbacks[k] = fn; } }) }) };
     const system = { runTimeout(fn, ticks) { timers.set(ticks, fn); } };
-    runInNewContext(text("BP/scripts/features/mobs/geodeCaller.js").replace(/^import .*;/, ""), {
+    runInNewContext(text("BP/scripts/features/mobs/geodeCaller.js").replace(/^import .*;/gm, ""), {
+        ...targeting,
         system, world, EntityDamageCause: { magic: "magic" },
     });
     const dimension = {
-        id: "minecraft:the_end", getBlockFromRay() {},
+        id: "minecraft:the_end", getBlockFromRay() {}, spawnParticle() {},
         spawnEntity(id, p) { marks.push([id, p.x]); return { isValid: true }; },
     };
     const actor = (typeId, x) => ({
         typeId, dimension, id: typeId, isValid: true, location: { x, y: 72, z: 0 },
-        getGameMode: () => "survival", getProperty: () => false, getHeadLocation() { return this.location; },
+        lookAt() {}, getGameMode: () => "survival", getProperty: () => false, getHeadLocation() { return this.location; },
         getComponent: () => ({ currentValue: 20 }), triggerEvent() {}, addEffect() {},
         applyDamage(n, source) { hits.push([this.typeId, n, source.damagingEntity.id]); return true; },
     });
@@ -120,16 +126,18 @@ test("Crystal fall warns, locks its impact point, and only hurts a visible, undo
     timers.get(24)();
     assert.deepEqual(marks, [[uc("prism_fall"), 8]]);
     assert.deepEqual(hits, []);
-    timers.get(110)();
+    timers.get(76)();
     retaliate();
     timers.get(11)();
     timers.get(24)();
     assert.deepEqual(hits, [["minecraft:cow", 11, caster.id]]);
-    timers.get(110)();
-    const player = actor("minecraft:player", 9);
+    timers.get(76)();
+    mob.isValid = false;
+    const player = actor("minecraft:player", 29);
     dimension.getPlayers = () => [player];
     callbacks.dataDrivenEntityTrigger({ entity: caster });
     timers.get(11)();
+    assert.deepEqual(marks.at(-1), [uc("prism_fall"), 29]);
     dimension.getBlockFromRay = () => ({});
     timers.get(24)();
     assert.equal(hits.length, 1);
@@ -139,7 +147,11 @@ test("Geode Caller restores its looping search timer after casting", () => {
     const { component_groups: groups, events } = entity("geode_caller");
     const waiting = events["minecraft:entity_spawned"].add.component_groups;
     const casting = events[uc("invoke_crystal")];
-    assert.deepEqual(casting.remove.component_groups, waiting);
+    assert.deepEqual(casting.remove.component_groups, [...waiting, uc("cornered")]);
+    const melee = "minecraft:behavior.delayed_attack";
+    assert.ok(groups[uc("cornered")][melee]);
+    assert.ok(!groups[waiting[0]][melee] && !groups[uc("casting")][melee]);
+    assert.ok(groups[waiting[0]]["minecraft:behavior.avoid_mob_type"]);
     const windup = groups[casting.add.component_groups[0]]["minecraft:timer"];
     const release = events[windup.time_down_event.event];
     assert.equal(release.set_property[uc("casting")], false);

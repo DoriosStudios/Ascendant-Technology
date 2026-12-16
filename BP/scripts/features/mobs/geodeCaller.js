@@ -1,51 +1,38 @@
 import { EntityDamageCause, system, world } from "@minecraft/server";
+import { alive, distance, spellTarget, visible } from "./spellTarget.js";
 
 const CASTER = "utilitycraft:geode_caller";
-const SEEK = "utilitycraft:seek_crystal_target";
+const RANGE = 32;
 const cooldown = new Set();
-
-function alive(entity, dimension) {
-    if (!entity?.isValid || entity.dimension.id !== dimension.id ||
-        !(entity.getComponent("minecraft:health")?.currentValue > 0)) return false;
-    if (entity.typeId !== "minecraft:player") return true;
-    return ["survival", "adventure"].includes(entity.getGameMode().toLowerCase());
-}
-
-function visible(source, target) {
-    const a = source.getHeadLocation(), b = target.getHeadLocation();
-    const x = b.x - a.x, y = b.y - a.y, z = b.z - a.z;
-    const distance = Math.hypot(x, y, z);
-    if (distance < 0.1 || distance > 18) return false;
-    try {
-        return !source.dimension.getBlockFromRay(a, { x: x / distance, y: y / distance, z: z / distance },
-            { maxDistance: distance - 0.05, includePassableBlocks: false, includeLiquidBlocks: false });
-    } catch {
-        return false;
-    }
-}
+const attackers = new Map();
 
 function cast(caster, target) {
     const dimension = caster.dimension;
-    if (cooldown.has(caster.id) || caster.getProperty("utilitycraft:casting") ||
-        !alive(caster, dimension) || !alive(target, dimension) ||
-        target.id === caster.id || !visible(caster, target)) return;
+    if (caster.getProperty("utilitycraft:casting") || !alive(caster, dimension) ||
+        !visible(caster, target, RANGE)) return;
     const id = caster.id;
+    if (cooldown.has(id)) return;
     cooldown.add(id);
-    system.runTimeout(() => cooldown.delete(id), 110);
+    system.runTimeout(() => cooldown.delete(id), 76);
+    caster.lookAt(target.getHeadLocation());
     caster.triggerEvent("utilitycraft:invoke_crystal");
+    dimension.spawnParticle("utilitycraft:prism_focus", caster.getHeadLocation());
 
-    // Lock the point when the warning appears. The crystal never follows a dodge.
+    // Lock the point as the crystal appears. Contact is at 1.2 s on the plunge clip.
     system.runTimeout(() => {
-        if (!alive(caster, dimension) || !alive(target, dimension) || !visible(caster, target)) return;
+        if (!alive(caster, dimension) || !visible(caster, target, RANGE)) return;
         const point = target.location;
         let marker;
         try {
             marker = dimension.spawnEntity("utilitycraft:prism_fall", point);
+            dimension.spawnParticle("utilitycraft:prism_warning", { ...point, y: point.y + 0.1 });
         } catch {
             return;
         }
         system.runTimeout(() => {
-            if (!marker.isValid || !alive(caster, dimension) || !alive(target, dimension) || !visible(caster, target)) return;
+            if (!marker.isValid || !alive(caster, dimension)) return;
+            dimension.spawnParticle("utilitycraft:prism_shatter", { ...point, y: point.y + 0.4 });
+            if (!visible(caster, target, RANGE)) return;
             const p = target.location;
             if (Math.abs(p.y - point.y) > 1.8 || Math.hypot(p.x - point.x, p.z - point.z) > 1.5) return;
             if (target.applyDamage(11, { cause: EntityDamageCause.magic, damagingEntity: caster }) && alive(target, dimension)) {
@@ -55,15 +42,24 @@ function cast(caster, target) {
     }, 11);
 }
 
-world.afterEvents.entityHurt.subscribe(({ hurtEntity, damageSource }) => {
-    if (hurtEntity.isValid && hurtEntity.typeId === CASTER) cast(hurtEntity, damageSource.damagingEntity);
+world.afterEvents.entityHurt.subscribe(({ hurtEntity: caster, damageSource }) => {
+    if (!caster.isValid || caster.typeId !== CASTER) return;
+    const target = damageSource.damagingEntity;
+    if (!alive(target, caster.dimension) || target.id === caster.id) return;
+    const id = caster.id;
+    const memory = { target };
+    attackers.set(id, memory);
+    system.runTimeout(() => {
+        if (attackers.get(id) === memory) attackers.delete(id);
+    }, 240);
+    cast(caster, target);
 });
 
 world.afterEvents.dataDrivenEntityTrigger.subscribe(({ entity }) => {
-    if (!entity.isValid || entity.typeId !== CASTER || cooldown.has(entity.id)) return;
-    for (const player of entity.dimension.getPlayers({ location: entity.location, maxDistance: 18 })) {
-        if (!alive(player, entity.dimension) || !visible(entity, player)) continue;
-        cast(entity, player);
-        break;
-    }
-}, { eventTypes: [SEEK] });
+    if (!entity.isValid || entity.typeId !== CASTER) return;
+    const target = spellTarget(entity, RANGE, attackers.get(entity.id)?.target);
+    if (target && !cooldown.has(entity.id)) return cast(entity, target);
+    const close = Boolean(target && distance(entity.location, target.location) <= 3);
+    if (entity.getProperty("utilitycraft:cornered") === close) return;
+    entity.triggerEvent(close ? "utilitycraft:close_defense" : "utilitycraft:keep_distance");
+}, { eventTypes: ["utilitycraft:seek_crystal_target"] });

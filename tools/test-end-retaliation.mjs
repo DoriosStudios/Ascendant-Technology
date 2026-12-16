@@ -106,7 +106,7 @@ test("Melee damage lands on a contact pose before recovery, including both Colos
     const attacks = [
         ["pitch_lizard", "bite", 3, "jaw"],
         ["marrowsworn", "strike", 4, "arm_r"],
-        ["geode_caller", "strike", 3, "arm_r"],
+        ["geode_caller", "strike", 3, "arm_r", "utilitycraft:cornered"],
         ["duskback", "strike", 6, "head"],
         ["shardhart", "strike", 4, "head"],
         ["hushling", "strike", 5, "right_arm", "utilitycraft:hunting"],

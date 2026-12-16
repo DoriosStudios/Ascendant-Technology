@@ -10,6 +10,10 @@
           "type": "bool",
           "default": false,
           "client_sync": true
+        },
+        "utilitycraft:cornered": {
+          "type": "bool",
+          "default": false
         }
       }
     },
@@ -40,14 +44,6 @@
       "minecraft:attack": {
         "damage": 6
       },
-      "minecraft:behavior.delayed_attack": {
-        "priority": 3,
-        "attack_duration": 1,
-        "hit_delay_pct": 0.15,
-        "track_target": true,
-        "reach_multiplier": 1.35,
-        "speed_multiplier": 1.12
-      },
       "minecraft:behavior.random_stroll": {
         "priority": 7,
         "speed_multiplier": 0.78
@@ -71,9 +67,9 @@
       },
       "minecraft:behavior.nearest_attackable_target": {
         "priority": 2,
-        "within_radius": 21,
+        "within_radius": 32,
         "must_see": true,
-        "must_see_forget_duration": 2,
+        "must_see_forget_duration": 6,
         "entity_types": [
           {
             "filters": {
@@ -81,7 +77,7 @@
               "subject": "other",
               "value": "player"
             },
-            "max_dist": 21
+            "max_dist": 32
           }
         ]
       },
@@ -90,6 +86,10 @@
       },
       "minecraft:experience_reward": {
         "on_death": "query.last_hit_by_player ? 10 : 0"
+      },
+      "minecraft:follow_range": {
+        "value": 32,
+        "max": 32
       }
     },
     "events": {
@@ -100,7 +100,8 @@
       },
       "utilitycraft:invoke_crystal": {
         "set_property": {
-          "utilitycraft:casting": true
+          "utilitycraft:casting": true,
+          "utilitycraft:cornered": false
         },
         "add": {
           "component_groups": [
@@ -109,7 +110,8 @@
         },
         "remove": {
           "component_groups": [
-            "utilitycraft:searching"
+            "utilitycraft:searching",
+            "utilitycraft:cornered"
           ]
         }
       },
@@ -134,6 +136,26 @@
             "utilitycraft:searching"
           ]
         }
+      },
+      "utilitycraft:close_defense": {
+        "add": {
+          "component_groups": [
+            "utilitycraft:cornered"
+          ]
+        },
+        "set_property": {
+          "utilitycraft:cornered": true
+        }
+      },
+      "utilitycraft:keep_distance": {
+        "remove": {
+          "component_groups": [
+            "utilitycraft:cornered"
+          ]
+        },
+        "set_property": {
+          "utilitycraft:cornered": false
+        }
       }
     },
     "component_groups": {
@@ -152,7 +174,7 @@
       },
       "utilitycraft:searching": {
         "minecraft:timer": {
-          "time": 2,
+          "time": 0.5,
           "looping": true,
           "time_down_event": {
             "event": "utilitycraft:seek_crystal_target",
@@ -161,6 +183,36 @@
         },
         "minecraft:movement": {
           "value": 0.24
+        },
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 4,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 7,
+              "walk_speed_multiplier": 1.1,
+              "sprint_speed_multiplier": 1.3
+            }
+          ]
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 5,
+          "look_distance": 32,
+          "probability": 1
+        }
+      },
+      "utilitycraft:cornered": {
+        "minecraft:behavior.delayed_attack": {
+          "priority": 3,
+          "attack_duration": 1,
+          "hit_delay_pct": 0.15,
+          "track_target": true,
+          "reach_multiplier": 1.35,
+          "speed_multiplier": 1.12
         }
       }
     }

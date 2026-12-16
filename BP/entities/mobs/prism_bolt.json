@@ -35,8 +35,7 @@
           "impact_damage": {
             "damage": 5,
             "knockback": true
-          },
-          "remove_on_hit": {}
+          }
         }
       },
       "minecraft:timer": {
@@ -46,6 +45,14 @@
           "event": "utilitycraft:expire",
           "target": "self"
         }
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
       }
     },
     "component_groups": {

@@ -51,6 +51,7 @@
           }
         }
       },
+      "particle_effects": { "0.0": { "effect": "trail", "bind_to_actor": true } },
       "loop": true
     }
   }

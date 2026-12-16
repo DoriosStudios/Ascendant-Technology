@@ -22,6 +22,9 @@
         "animate": [
           "pulse"
         ]
+      },
+      "particle_effects": {
+        "trail": "utilitycraft:prism_trail"
       }
     }
   }

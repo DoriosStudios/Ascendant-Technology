@@ -65,7 +65,7 @@ function sample(x, z, height = () => 0, upper = false) {
     assert.equal(v.at_ac_radius, radius);
     assert.ok(Math.max(Math.abs(dx - 8), Math.abs(dz - 8)) <= (radius === 6 ? 9 : upper && radius === 15 ? 8 : 1));
     // A rotated template takes its center as the anchor. Return its minimum corner for bounds checks.
-    return { step: v.at_ac_step, floor: v.at_ac_floor, x: x + dx - radius, y, z: z + dz - radius, type, radius, originX: x, originZ: z };
+    return { step: v.at_ac_step, side: v.at_ac_side, floor: v.at_ac_floor, x: x + dx - radius, y, z: z + dz - radius, type, radius, originX: x, originZ: z };
 }
 
 function region(col, row, upper = false) {
@@ -211,9 +211,9 @@ test("The plateau has a continuous walkable tunnel across the two templates", ()
     }
 });
 
-test("The ascent forks twice, clears the base and stays in the original strip", () => {
+test("Two independent spirals overlap above the base and meet only at the summit", () => {
     const summits = new Set();
-    const surface = p => p.y + p.floor;
+    const surface = p => p.y + (p.radius === 23 ? 16 : p.floor);
     const heights = { 6: 9, 15: 29, 23: 35 };
     for (let c = -12; c <= 12; c++) for (let r = -20; r <= 20; r++) {
         const upper = region(c, r, true);
@@ -222,10 +222,10 @@ test("The ascent forks twice, clears the base and stays in the original strip", 
             assert.equal(upper.length, 0);
             continue;
         }
-        const steps = Array.from({ length: 7 }, (_, i) => upper.filter(p => p.step === i));
-        assert.deepEqual(steps.map(s => s.length), [1, 2, 2, 2, 1, 2, 1]);
-        assert.equal(upper.length, 11);
-        assert.equal(upper.filter(p => p.radius === 6).length, 3);
+        const steps = Array.from({ length: 8 }, (_, i) => upper.filter(p => p.step === i));
+        assert.deepEqual(steps.map(s => s.length), [2, 2, 2, 2, 2, 2, 1, 2]);
+        assert.equal(upper.length, 15);
+        assert.equal(upper.filter(p => p.radius === 6).length, 2);
         assert.equal(new Set(upper.filter(p => p.radius === 15).map(p => p.type)).size, 5);
         assert.equal(steps[6][0].radius, 23);
         summits.add(steps[6][0].type);
@@ -239,18 +239,34 @@ test("The ascent forks twice, clears the base and stays in the original strip", 
                 if (p === q) continue;
                 const dx = Math.abs(p.x + p.radius - q.x - q.radius);
                 const dz = Math.abs(p.z + p.radius - q.z - q.radius);
-                if (Math.max(dx, dz) <= p.radius + q.radius) {
+                // Corners of the empty template boxes may touch on the curve.
+                if (Math.hypot(dx, dz) < p.radius + q.radius - 1) {
                     assert.ok(q.y + heights[q.radius] <= p.y || p.y + heights[p.radius] <= q.y);
                 }
             }
-            // Require an approach from the immediately preceding step, including both forks.
-            const previous = p.step === 0 ? base : steps[p.step - 1];
-            assert.ok(previous.some(q => {
-                const rise = surface(p) - surface(q);
-                const gap = Math.hypot(p.x + p.radius - q.x - q.radius,
-                    p.z + p.radius - q.z - q.radius) - p.radius - q.radius;
-                return rise > 0 && rise <= 26 && gap <= 19;
-            }));
+        }
+        const top = steps[6][0];
+        const vector = p => [p.x + p.radius - top.x - top.radius, p.z + p.radius - top.z - top.radius];
+        const gap = (a, b) => Math.hypot(...vector(a).map((v,i) => v - vector(b)[i])) - a.radius - b.radius;
+        for (const side of [-1, 1]) {
+            const path = steps.slice(0, 6).map(s => s.find(p => p.side === side));
+            assert.equal(new Set(path.slice(1).map(p => p.type)).size, 5);
+            assert.ok(base.some(q => gap(path[0], q) <= 18 && surface(path[0]) - surface(q) <= 30));
+            const turns = [];
+            for (let i = 0; i < path.length; i++) {
+                const p = path[i], q = path[i+1] ?? top;
+                const rise = surface(q) - surface(p);
+                assert.ok(rise > 0 && rise <= 28 && gap(p, q) <= 17);
+                if (q === top) break;
+                const [x,z] = vector(p), [u,v] = vector(q);
+                turns.push(Math.atan2(x*v - z*u, x*u + z*v));
+            }
+            assert.ok(turns.every(angle => angle * turns[0] > 0));
+            assert.ok(Math.abs(turns.reduce((a,b) => a+b)) > 1.4 * Math.PI);
+            const opposite = steps[5].find(p => p.side !== side);
+            assert.ok(gap(path[2], opposite) < 0);
+            const spur = steps[7].find(p => p.side === side);
+            assert.ok(gap(path[2], spur) < 15 && gap(spur, opposite) < 15);
         }
     }
     assert.equal(summits.size, 2);

@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:nacre_strata"
+        },
+        "places_feature": "utilitycraft:nacre_end_stone",
+        "distribution": {
+            "iterations": "v.at_nr_step = 1; return v.at_nr_depth;",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_nr_step = v.at_nr_step - 1; return v.at_nr_step;"
+        }
+    }
+}

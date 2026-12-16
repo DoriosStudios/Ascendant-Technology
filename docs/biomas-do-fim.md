@@ -128,15 +128,22 @@ Os estudos usam volumes de 96³ com materiais provisórios. O recorte define o t
 
 ## Recifes de Nácar
 
-![Vistas superior, isométrica e laterais dos Recifes de Nácar](pics/nacre-region.jpg)
+![Recifes com margens conectadas e base contínua de Pedra do Fim](pics/nacre-terrace.png)
 
-As bacias têm uma base própria de Pedra de Nácar e Banco Perolado. Podem se formar acima do vazio ou se encaixar na superfície das ilhas do Fim. Os corais crescem em alturas variadas entre as margens. O atol envolve uma ilhota central e o delta tem canais que se ramificam. Esses dois modelos se juntam à lagoa, à meia-lua e ao estreito.
+A [fundação](../BP/feature_rules/nacre_foundation_rule.json) ocupa o vazio sob os recifes com Pedra do Fim. O centro é mais profundo e as extremidades afinam em degraus irregulares até encontrar o relevo existente. A geração calcula a altura de cada coluna a partir das coordenadas do mundo. Duas camadas de Banco Perolado cobrem o interior e formam passagens secas entre as margens. A base surge antes das lagoas e pode ficar exposta nos pontos onde o terreno bloqueia uma bacia.
 
-**Geração.** A [regra das bacias](../BP/feature_rules/nacre_reefs_rule.json) seleciona duas em cada três células da grade de 768 × 256, com centro em X = 768n + 192 e Z = 256m, além de 1.550 blocos da origem. Em cada região selecionada, seis posições centrais e quatro laterais ocupam uma área de até 144 × 192 blocos. As extremidades mudam de lado conforme a região. As posições ficam espaçadas em 48 blocos. Procure as margens que se projetam em direção à bacia vizinha para atravessar os vãos.
+Há oito variantes. A lagoa, a meia-lua, o estreito, o atol e o delta se juntam às lagoas gêmeas ligadas por um canal, à enseada em U e à coroa com uma ilhota central. O novo relevo aparece em chunks novos.
 
-Cada modelo ocupa uma caixa de 47 × 36 × 47. O nível da água varia entre Y 66 e 69. Nove sondagens descartam posições com terreno alto e a lista de blocos permitidos evita substituir construções de outros materiais. Cada bacia contém sua própria água, com profundidade de um a três blocos. A [sequência de geração](../BP/features/nacre_reef.json) espalha o banco externo e os veios somente depois de posicionar a bacia. As nove colônias ficam perto da água e os candidatos a ninho continuam compartilhando um só par de residentes por região.
+**Geração.** A [regra das bacias](../BP/feature_rules/nacre_reefs_rule.json) seleciona duas em cada três células da grade de 768 × 256, com centro em X = 768n + 192 e Z = 256m, além de 1.550 blocos da origem. Em cada região selecionada, seis posições centrais e quatro laterais ocupam uma área de até 144 × 192 blocos. As extremidades mudam de lado conforme a região. As posições ficam espaçadas em 48 blocos. Os terraços ocupam inclusive o intervalo de um bloco entre estruturas vizinhas.
 
-**Verificação no servidor.** No Bedrock 1.26.70.3, a região em X 4032, Z 1024 da seed `87013` passou de duas para nove bacias. Foram encontradas 81 colônias, 108 brotos, 7.018 blocos de água parada e nenhum de água corrente. As quatro regiões selecionadas entre as oito amostradas nessa seed receberam de sete a dez bacias cada. As vistas isolam os blocos do bioma. A cor da água e a iluminação são aproximações.
+Cada modelo ocupa uma caixa de 47 × 36 × 47. O nível da água varia entre Y 66 e 69. Nove sondagens descartam posições com terreno alto e a lista de blocos permitidos evita substituir construções de outros materiais. Cada bacia contém sua própria água, com profundidade de um a três blocos. A [sequência de geração](../BP/features/nacre_reef.json) espalha o banco externo e os veios somente depois de posicionar a bacia. As nove colônias ficam perto da água e cada quadrante pode manter um par de residentes.
+
+**Verificação no servidor.** No Bedrock 1.26.70.3, seed `87013`, dois recortes de 192 × 192 blocos em X 4032, Z 1024 e X 1728, Z 0 contêm nove e oito bacias, respectivamente. As leituras encontraram 7.533 e 5.937 blocos de água parada, sem água corrente. Uma busca na superfície seca com passos de até um bloco alcançou margens de todas as bacias de cada recorte. Essa simulação ignora colisões com vegetação. Os cortes retos nas bordas da imagem delimitam a área amostrada.
+
+### Registro anterior à fundação contínua
+
+![Recifes anteriores em vistas superior, isométrica e laterais](pics/nacre-region.jpg)
+
 
 ### Antes da expansão
 

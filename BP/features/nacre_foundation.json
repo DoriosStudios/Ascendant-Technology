@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:nacre_foundation"
+        },
+        "places_feature": "utilitycraft:nacre_terrace",
+        "distribution": {
+            "iterations": "v.at_nr_i = -1; return v.at_nr_active ? 256 : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": "v.at_nr_i = v.at_nr_i + 1; return math.mod(v.at_nr_i, 16);",
+            "z": "math.floor(v.at_nr_i / 16)",
+            "y": "v.at_nr_a = v.at_nr_x - 8 + math.mod(v.at_nr_i, 16); v.at_nr_b = v.at_nr_z - 8 + math.floor(v.at_nr_i / 16); v.at_nr_phase = 37 * math.mod(v.at_nr_seed, 13); v.at_nr_u = v.at_nr_a * v.at_nr_sign + 4 * math.sin(v.at_nr_b * 5 + v.at_nr_phase); v.at_nr_v = v.at_nr_b + 3 * math.cos(v.at_nr_a * 7 - v.at_nr_phase); v.at_nr_dx = math.max(0, math.abs(v.at_nr_u) - 49); v.at_nr_dz = math.max(0, math.abs(v.at_nr_v) - 24); v.at_nr_main = math.sqrt(v.at_nr_dx * v.at_nr_dx + v.at_nr_dz * v.at_nr_dz); v.at_nr_dx = math.max(0, math.abs(v.at_nr_u * (v.at_nr_v < 0 ? -1 : 1) - 24) - 24); v.at_nr_dz = math.max(0, math.abs(v.at_nr_v) - 71); v.at_nr_wave = 2 * math.sin(v.at_nr_u * 12 + v.at_nr_v * 7) + 2 * math.cos(v.at_nr_v * 14 - v.at_nr_u * 4 + v.at_nr_phase); v.at_nr_inset = 40 + v.at_nr_wave - math.min(v.at_nr_main, math.sqrt(v.at_nr_dx * v.at_nr_dx + v.at_nr_dz * v.at_nr_dz)); v.at_nr_ridge = 3 * math.sin(v.at_nr_u * 5 + v.at_nr_phase) + 4 * math.cos(v.at_nr_v * 6 + v.at_nr_u * 3); v.at_nr_ripple = math.sin(8 * v.at_nr_a + 4 * v.at_nr_b) + math.cos(6 * v.at_nr_b - 5 * v.at_nr_a + v.at_nr_phase); v.at_nr_cap = v.at_nr_inset + 3 * v.at_nr_ripple > 13; v.at_nr_top = 66 + math.mod(v.at_nr_seed, 4) + math.floor(0.24 * v.at_nr_wave + 0.83 * v.at_nr_ripple - 0.78 * math.max(0, 18 - v.at_nr_inset)); v.at_nr_depth = v.at_nr_inset > 0 ? 2 + math.floor(v.at_nr_inset * (0.88 + 0.026 * v.at_nr_ridge)) : 0; return v.at_nr_top;"
+        }
+    }
+}

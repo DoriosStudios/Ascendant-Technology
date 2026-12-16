@@ -24,6 +24,18 @@
             [
                 "utilitycraft:nacre_delta",
                 1
+            ],
+            [
+                "utilitycraft:nacre_twins",
+                1
+            ],
+            [
+                "utilitycraft:nacre_inlet",
+                1
+            ],
+            [
+                "utilitycraft:nacre_crown",
+                1
             ]
         ]
     }

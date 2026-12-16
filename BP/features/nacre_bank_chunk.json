@@ -10,7 +10,7 @@
             "coordinate_eval_order": "xzy",
             "x": "v.at_nr_i = v.at_nr_i + 1; return math.mod(v.at_nr_i, 48) - 24;",
             "z": "math.floor(v.at_nr_i / 48) - 24",
-            "y": "v.at_nr_u = math.mod(v.at_nr_i, 48) - 24; v.at_nr_v = math.floor(v.at_nr_i / 48) - 24; v.at_nr_shape = v.at_nr_u * v.at_nr_u + v.at_nr_v * v.at_nr_v + 42 * math.sin(v.at_nr_u * 14 + v.at_nr_v * 6) + 36 * math.cos(v.at_nr_v * 11 - v.at_nr_u * 7); v.at_nr_top = v.at_nr_shape > 270 && v.at_nr_shape < 540 ? q.heightmap(v.worldx, v.worldz) : 0; return math.max(0, v.at_nr_top - 1) - v.at_nr_base;"
+            "y": "v.at_nr_u = math.mod(v.at_nr_i, 48) - 24; v.at_nr_v = math.floor(v.at_nr_i / 48) - 24; v.at_nr_shape = v.at_nr_u * v.at_nr_u + v.at_nr_v * v.at_nr_v + 42 * math.sin(v.at_nr_u * 14 + v.at_nr_v * 6) + 36 * math.cos(v.at_nr_v * 11 - v.at_nr_u * 7); v.at_nr_top = v.at_nr_shape > 270 && v.at_nr_shape < 810 ? q.heightmap(v.worldx, v.worldz) : 0; return math.max(0, v.at_nr_top - 1) - v.at_nr_base;"
         }
     }
 }

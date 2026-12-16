@@ -189,3 +189,49 @@ test("Reef materials, growth stages and propagation recipe resolve in both packs
     assert.deepEqual(recipe.result,{item:id("nacre_colony"),count:2});
     assert.deepEqual(recipe.ingredients.map(i => i.item),[id("nacre_colony"),...Array(4).fill(id("end_nacre"))]);
 });
+
+test("End Stone tapers under the connected reef before the basins are placed", () => {
+    const rule = json("BP/feature_rules/nacre_foundation_rule.json")["minecraft:feature_rules"];
+    assert.equal(rule.conditions.placement_pass, "after_surface_pass");
+    assert.equal(rule.conditions["minecraft:biome_filter"][0].value, "the_end");
+    const locate = new Function("v", "math", rule.distribution.y);
+    const basin = new Function("v", "math", json("BP/feature_rules/nacre_reefs_rule.json")["minecraft:feature_rules"].distribution.y);
+    const chunk = feature("foundation", "scatter").distribution;
+    const scan = new Function("v", chunk.iterations);
+    const dx = new Function("v", "math", chunk.x);
+    const height = new Function("v", "math", chunk.y);
+    const math = Object.create(Math);
+    math.mod = (x,y) => x % y;
+    math.sin = x => Math.sin(x * Math.PI / 180);
+    math.cos = x => Math.cos(x * Math.PI / 180);
+    assert.equal(feature("basins","weighted_random").features.length, 8);
+    assert.deepEqual(feature("end_stone","single_block").may_replace, ["minecraft:air"]);
+    assert.equal(feature("end_stone","single_block").places_block, "minecraft:end_stone");
+    assert.deepEqual(feature("terrace","aggregate").features, [id("nacre_strata"), id("nacre_cap")]);
+    assert.equal(feature("crust","single_block").places_block, id("pearl_shelf"));
+    for (const col of [-6, -4, 0, 3, 5]) for (const row of [-2, 0, 1, 3]) {
+        const center = 768 * col + 192, z = row * 256;
+        const active = Math.hypot(center,z) > 1550 && Math.abs(11*col + 7*row) % 3 !== 0;
+        let count = 0;
+        for (let x = center-112; x < center+112; x+=16) for (let j=z-128; j<z+128; j+=16) {
+            const v = { worldx:x, worldz:j };
+            locate(v,math);
+            const total = scan(v);
+            if (!active) assert.equal(total, 0);
+            const level = basin({ ...v },math);
+            if (level) count++;
+            for (let i=0; i<total; i++) {
+                dx(v,math);
+                const top = height(v,math);
+                const depth = v.at_nr_depth;
+                if (level && i===136) {
+                    assert.ok(v.at_nr_cap && top >= level-4 && depth >= 20);
+                }
+                if (Math.abs(v.at_nr_a)<=48 && Math.abs(v.at_nr_b)<=24) assert.ok(v.at_nr_cap && depth>=16);
+                if (Math.abs(v.at_nr_b)>=119 || Math.abs(v.at_nr_a)>=100) assert.equal(depth,0);
+                if (depth) assert.ok(top-depth>0 && top<=71);
+            }
+        }
+        assert.equal(count,active ? 10 : 0);
+    }
+});

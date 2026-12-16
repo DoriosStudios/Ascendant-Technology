@@ -1,0 +1,13 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:nacre_terrace"
+        },
+        "features": [
+            "utilitycraft:nacre_strata",
+            "utilitycraft:nacre_cap"
+        ],
+        "early_out": "none"
+    }
+}

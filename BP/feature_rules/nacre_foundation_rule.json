@@ -1,0 +1,26 @@
+{
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "utilitycraft:nacre_foundation_rule",
+            "places_feature": "utilitycraft:nacre_foundation"
+        },
+        "conditions": {
+            "placement_pass": "after_surface_pass",
+            "minecraft:biome_filter": [
+                {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "the_end"
+                }
+            ]
+        },
+        "distribution": {
+            "iterations": 1,
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_nr_col = math.floor(v.worldx / 768); v.at_nr_row = math.floor((v.worldz + 128) / 256); v.at_nr_cx = 768 * v.at_nr_col + 192; v.at_nr_cz = 256 * v.at_nr_row; v.at_nr_seed = math.abs(11 * v.at_nr_col + 7 * v.at_nr_row); v.at_nr_x = v.worldx + 8 - v.at_nr_cx + (math.mod(v.at_nr_seed, 2) == 0 ? 8 : -8); v.at_nr_z = v.worldz + 8 - v.at_nr_cz; v.at_nr_active = v.at_nr_cx * v.at_nr_cx + v.at_nr_cz * v.at_nr_cz > 2402500 && math.mod(v.at_nr_seed, 3) != 0 && math.abs(v.at_nr_x) <= 112 && math.abs(v.at_nr_z) <= 120; v.at_nr_sign = math.mod(v.at_nr_seed, 4) < 2 ? 1 : -1; return 0;"
+        }
+    }
+}

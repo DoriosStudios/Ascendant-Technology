@@ -114,12 +114,18 @@ A [entrada por coluna](../BP/features/soul_peaks_column.json) inicializa as coor
 
 ![Geleira nos Picos das Almas à esquerda e salto entre as Escarpas de Âmbar à direita](pics/end-atmosphere.jpg)
 
-Simulação com as texturas do AT e distância de renderização de 12 chunks. A névoa começa a 88% do alcance de cada jogador e só atinge a cor plena no limite da renderização. Com 12 chunks, a transição vai de aproximadamente 169 a 192 blocos. O céu, a luz e o movimento dos fragmentos são aproximações. Conferir no Bedrock com diferentes distâncias de renderização.
+Simulação com as texturas do AT e distância de renderização de 12 chunks. Nos Picos e nas Escarpas, a névoa começa a 88% do alcance de cada jogador e só atinge a cor plena no limite da renderização. Com 12 chunks, a transição vai de aproximadamente 169 a 192 blocos. O céu, a luz e o movimento dos fragmentos são aproximações. Conferir no Bedrock com diferentes distâncias de renderização.
 
 - **Picos das Almas** — O horizonte ganha um tom azul-petróleo escuro. O gelo de matéria escura exposto libera trios de fragmentos luminosos que sobem e desaparecem em 2,6 a 4,2 segundos. Para conferir o efeito isolado, usar `/particle utilitycraft:glacier_wisp ~ ~1 ~`.
 - **Escarpas de Âmbar** — O horizonte ganha um tom de cobre suave. Durante o salto do Sino Celeste, verificar se a névoa continua sobre o vazio e se a próxima plataforma permanece legível.
 
-O [script](../BP/scripts/features/environment/endAtmosphere.js) verifica cinco colunas por jogador no Fim a cada dez ticks. Pelo menos duas superfícies características precisam coincidir e superar a contagem da outra região. Construções com esses blocos também podem ativar o efeito. A névoa persiste por até dois segundos fora da região ou dez segundos no ar nas Escarpas, com limite de 48 blocos desde a última detecção. Ao mudar de dimensão, o jogador deve perder apenas a camada do AT. Testar também após reconectar e com dois jogadores em regiões diferentes.
+![Fragmentos flutuando junto a uma formação de cristal fóssil no Ossuário](pics/ossuary-atmosphere.png)
+
+**Ossuário de Aetherium** — A névoa ameixa ocupa os últimos 9% do alcance de renderização. A poeira sobe das cinzas perto do chão. Colunas de pelo menos oito blocos consecutivos de cristal fóssil ou de ponta de cristal liberam pares de fragmentos junto a uma face exposta. Eles giram e desaparecem em 3,8 a 5,4 segundos. Cada jogador vê no máximo uma emissão de cada tipo por segundo. Para testar os efeitos isoladamente, use `/particle utilitycraft:ossuary_fragment ~ ~1 ~` e `/particle utilitycraft:ossuary_dust ~ ~1 ~`.
+
+A prévia simula o horizonte e os fragmentos a partir do terreno da seed `87013`, perto de X 3441, Y 80, Z 225. Para conferir no jogo, aproxime-se da formação a oeste e depois se afaste até que os fragmentos desapareçam. A atmosfera também funciona em áreas já geradas.
+
+O [script](../BP/scripts/features/environment/endAtmosphere.js) verifica cinco colunas por jogador no Fim a cada dez ticks. Pelo menos duas superfícies características precisam coincidir e superar a contagem de cada outra região. No Ossuário, a busca por cristais verifica até quatro colunas adicionais por segundo, além da amostra atual e de uma coluna recente, que precisa continuar exposta. Construções com esses blocos também podem ativar o efeito. A névoa persiste por até dois segundos fora da região ou dez segundos no ar nas Escarpas, com limite de 48 blocos desde a última detecção. Ao mudar de dimensão, o jogador deve perder apenas a camada do AT. Testar também após reconectar e com dois jogadores em regiões diferentes.
 
 ## Cinco estudos de conceito
 

@@ -135,7 +135,7 @@ test("Rejoin, script reload and dimension changes remove only AT fog", () => {
 });
 
 test("Fog stays at the edge of the render distance in air and particle art resolves", () => {
-    for (const name of ["soul_peaks", "amber_cliffs", "corrupted_forest"]) {
+    for (const name of ["soul_peaks", "amber_cliffs", "corrupted_forest", "aetherium_ossuary"]) {
         const fog = JSON.parse(read("RP/fogs/" + name + ".json"))["minecraft:fog_settings"];
         assert.equal(fog.description.identifier, "utilitycraft:" + name);
         assert.deepEqual(Object.keys(fog.distance), ["air"]);
@@ -157,4 +157,83 @@ test("The lower Amber ledge remains visible beneath another island", () => {
     });
     start(p).advance();
     assert.deepEqual(p.commands, [cliffs]);
+});
+
+const ossuary = "fog @s push utilitycraft:aetherium_ossuary " + stack;
+const fragment = "utilitycraft:ossuary_fragment";
+const dust = "utilitycraft:ossuary_dust";
+
+test("Ossuary ash gives local dust, never crystal fragments on its own", () => {
+    const p = visitor("ash", "utilitycraft:ossuary_ash");
+    const sim = start(p);
+    sim.advance(100);
+    assert.deepEqual(p.commands, [ossuary]);
+    assert.equal(p.particles.length, 5);
+    assert.ok(p.particles.every(e => e.name === dust && e.pos.y > 87));
+    p.surface = "utilitycraft:fossil_bone";
+    sim.advance(80);
+    assert.equal(p.particles.length, 5);
+    p.surface = "utilitycraft:ossuary_nest";
+    sim.advance(50);
+    p.surface = "utilitycraft:amber_shale";
+    sim.advance();
+    assert.deepEqual(p.commands, [ossuary, remove, cliffs]);
+});
+
+test("The Ossuary needs two matching samples and cannot win a tie with another biome", () => {
+    const p = visitor("seam", (x, z) => x === 42 && z === 20 ? "utilitycraft:fossil_crystal_tip" : "utilitycraft:duskstone");
+    const sim = start(p);
+    sim.advance();
+    const mix = ["ossuary_frond", "mineralized_bone", "soul_grass", "soul_grass", "end_sand"];
+    p.surface = () => "utilitycraft:" + mix.shift();
+    sim.advance();
+    assert.deepEqual(p.commands, []);
+    assert.deepEqual(p.particles, []);
+});
+
+test("A fragment needs a tall continuous crystal and room outside its face, including on cache hits", () => {
+    const p = visitor("crystals", "utilitycraft:ossuary_ash");
+    let base = 105, wall = false, gap = false;
+    p.dimension.getTopmostBlock = ({ x, z }) => {
+        p.probes++;
+        return x === 42 && z === 20 ? { typeId: "utilitycraft:fossil_crystal_tip", y: 108 }
+            : { typeId: "utilitycraft:ossuary_ash", y: 87 };
+    };
+    p.dimension.getBlock = ({ x, y, z }) => {
+        if (x === 42 && z === 20 && y >= base && !(gap && y === 104)) return { typeId: "utilitycraft:fossil_crystal" };
+        return { isAir: !wall, above: () => ({ isAir: !wall }) };
+    };
+    const sim = start(p);
+    const emitted = () => p.particles.filter(e => e.name === fragment);
+    sim.advance(40);
+    assert.equal(emitted().length, 0);
+    base = 101;
+    sim.advance(60);
+    assert.equal(emitted().length, 3);
+    assert.ok(emitted().every(({ pos }) => pos.y < 108 && (pos.x !== 42.5 || pos.z !== 20.5)));
+    wall = true;
+    sim.advance(20);
+    wall = false;
+    gap = true;
+    sim.advance(20);
+    assert.equal(emitted().length, 3);
+    assert.ok(p.probes <= 14 * 5 + 7 * 6);
+    p.dimension.getBlock = () => { throw Error("Unloaded"); };
+    sim.advance(20);
+    p.dimension.id = "minecraft:overworld";
+    sim.events.playerDimensionChange({ player: p });
+    assert.deepEqual(p.commands, [ossuary, remove]);
+});
+
+test("Ossuary emitters are short, single bursts using the native sprite dimensions", () => {
+    for (const name of ["ossuary_fragment", "ossuary_dust"]) {
+        const effect = JSON.parse(read("RP/particles/" + name + ".json")).particle_effect;
+        assert.equal(effect.description.identifier, "utilitycraft:" + name);
+        const png = readFileSync("RP/" + effect.description.basic_render_parameters.texture + ".png");
+        const c = effect.components;
+        assert.equal(c["minecraft:emitter_rate_instant"].num_particles, 2);
+        assert.ok(c["minecraft:emitter_lifetime_once"].active_time <= 0.1);
+        const uv = c["minecraft:particle_appearance_billboard"].uv;
+        assert.deepEqual(uv.uv_size, [png.readUInt32BE(16), png.readUInt32BE(20)]);
+    }
 });

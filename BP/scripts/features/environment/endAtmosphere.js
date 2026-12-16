@@ -4,6 +4,10 @@ const END = "minecraft:the_end";
 const PEAKS = "utilitycraft:soul_peaks";
 const CLIFFS = "utilitycraft:amber_cliffs";
 const FOREST = "utilitycraft:corrupted_forest";
+const OSSUARY = "utilitycraft:aetherium_ossuary";
+const ASH = "utilitycraft:ossuary_ash";
+const CRYSTAL = "utilitycraft:fossil_crystal";
+const TIP = "utilitycraft:fossil_crystal_tip";
 const ICE = "utilitycraft:dark_matter_ice";
 const STACK = "utilitycraft_at_end_atmosphere";
 const MARKER = "utilitycraft:has_end_fog";
@@ -26,8 +30,13 @@ const forest = new Set([
     "utilitycraft:corrupted_plume", "utilitycraft:dusk_lily", "utilitycraft:veil_orchid",
 ]);
 
+const ossuary = new Set([
+    ASH, "utilitycraft:ossuary_nest", "utilitycraft:ossuary_frond",
+    "utilitycraft:fossil_bone", "utilitycraft:mineralized_bone",
+]);
+
 function sample(dimension, position, angle) {
-    let cold = 0, warm = 0, wooded = 0, ice;
+    let cold = 0, warm = 0, wooded = 0, fossil = 0, ice, ash, crystal;
     // A higher island can hide the surface under a player.
     const ceiling = Math.min(dimension.heightRange.max - 1, Math.floor(position.y) + 24);
     // Rotate two perpendicular pairs to avoid depending on a single block underfoot.
@@ -39,8 +48,18 @@ function sample(dimension, position, angle) {
             const block = dimension.getTopmostBlock({ x, z }, ceiling);
             if (!block || block.y < position.y - 36) continue;
             const id = block.typeId;
+            if (id === CRYSTAL || id === TIP) {
+                // Tall spires may reach the sample ceiling.
+                crystal ??= { x, z };
+                fossil++;
+                continue;
+            }
             // The canopy can be well above a visitor walking between the trunks.
             if (block.y > position.y + (id === "utilitycraft:corrupted_leaves" ? 24 : 12)) continue;
+            if (ossuary.has(id)) fossil++;
+            if (!ash && id === ASH && radius && Math.abs(block.y - position.y) <= 8) {
+                ash = { x: x + 0.5, y: block.y + 1.25, z: z + 0.5 };
+            }
             if (forest.has(id)) wooded++;
             if (peaks.has(id)) cold++;
             if (cliffs.has(id)) warm++;
@@ -52,10 +71,62 @@ function sample(dimension, position, angle) {
         }
     }
     let fog;
-    if (cold >= 2 && cold > Math.max(warm, wooded)) fog = PEAKS;
-    if (warm >= 2 && warm > Math.max(cold, wooded)) fog = CLIFFS;
-    if (wooded >= 2 && wooded > Math.max(cold, warm)) fog = FOREST;
-    return { fog, ice };
+    if (cold >= 2 && cold > Math.max(warm, wooded, fossil)) fog = PEAKS;
+    if (warm >= 2 && warm > Math.max(cold, wooded, fossil)) fog = CLIFFS;
+    if (wooded >= 2 && wooded > Math.max(cold, warm, fossil)) fog = FOREST;
+    if (fossil >= 2 && fossil > Math.max(cold, warm, wooded)) fog = OSSUARY;
+    return { fog, ice, ash, crystal };
+}
+
+// Test a single spire, then walk out to its exposed face on the visitor's side.
+function fragmentSource(dimension, position, column, angle) {
+    const { x, z } = column;
+    if (Math.hypot(x + 0.5 - position.x, z + 0.5 - position.z) > 21) return;
+    try {
+        const top = dimension.getTopmostBlock(column, Math.min(dimension.heightRange.max - 1, Math.floor(position.y) + 32));
+        if (!top || top.y < position.y - 6 || (top.typeId !== TIP && top.typeId !== CRYSTAL)) return;
+        for (let dy = 1; dy <= 7; dy++) {
+            const id = dimension.getBlock({ x, y: top.y - dy, z })?.typeId;
+            if (id !== TIP && id !== CRYSTAL) return;
+        }
+        const y = top.y - 4 - Math.round(2 * Math.sin(angle));
+        const direction = Math.atan2(position.z - z - 0.5, position.x - x - 0.5) + 0.65 * Math.cos(angle);
+        for (let step = 1; step <= 6; step++) {
+            const point = { x: x + Math.round(step * Math.cos(direction)), y, z: z + Math.round(step * Math.sin(direction)) };
+            const side = dimension.getBlock(point);
+            if (!side || (!side.isAir && side.typeId !== CRYSTAL && side.typeId !== TIP)) return;
+            if (side.isAir && side.above()?.isAir) return { x: point.x + 0.5, y: y + 0.65, z: point.z + 0.5 };
+        }
+    } catch {
+        // A spire can straddle the simulation boundary.
+    }
+}
+
+function drift(player, state, position, ash, crystal) {
+    if (state.nextDrift > system.currentTick) return;
+    state.nextDrift = system.currentTick + 20;
+    try {
+        if (ash) player.spawnParticle("utilitycraft:ossuary_dust", ash);
+        // Revalidate a recent hit instead of searching the entire formation.
+        const columns = [];
+        if (crystal) columns.push(crystal);
+        if (state.spire && state.spireUntil > system.currentTick) columns.push(state.spire);
+        for (const radius of [7, -7, 16, -16]) {
+            const theta = state.angle + (Math.abs(radius) === 16 ? Math.PI / 2 : 0);
+            columns.push({ x: Math.floor(position.x + radius * Math.cos(theta)),
+                z: Math.floor(position.z + radius * Math.sin(theta)) });
+        }
+        for (const column of columns) {
+            const point = fragmentSource(player.dimension, position, column, state.angle);
+            if (!point) continue;
+            if (column !== state.spire) state.spireUntil = system.currentTick + 120;
+            state.spire = column;
+            player.spawnParticle("utilitycraft:ossuary_fragment", point);
+            break;
+        }
+    } catch {
+        // Particles are optional and must not delay a fog change.
+    }
 }
 
 function clearFog(player) {
@@ -70,6 +141,8 @@ function clearFog(player) {
 function changeFog(player, state, next) {
     if (state.fog === next) return;
     if (state.fog) {
+        state.spire = undefined;
+        state.nextDrift = 0;
         clearFog(player);
         state.fog = undefined;
     }
@@ -98,7 +171,7 @@ function update(player) {
 
     if (state.retryAt > system.currentTick) return;
     const position = player.location;
-    const { fog, ice } = sample(player.dimension, position, state.angle);
+    const { fog, ice, ash, crystal } = sample(player.dimension, position, state.angle);
     state.angle = (state.angle + 0.61) % (2 * Math.PI);
     if (fog) {
         state.last = { ...position };
@@ -111,6 +184,7 @@ function update(player) {
             Math.hypot(position.x - x, position.y - y, position.z - z) <= 48) return;
     }
     changeFog(player, state, fog);
+    if (fog === OSSUARY) drift(player, state, position, ash, crystal);
     if (fog === PEAKS && ice) {
         try {
             player.spawnParticle("utilitycraft:glacier_wisp", ice);

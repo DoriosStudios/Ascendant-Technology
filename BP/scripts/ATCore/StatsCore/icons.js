@@ -42,9 +42,25 @@ export function getElementIcon(elementId) {
     }
 }
 
+const attributeGlyphs = {
+    "attack multiplier": "attackMulti", "damage multiplier": "attackMulti",
+    "armor penetration": "armorPenetration", "knockback": "knockback",
+    "knockback resistance": "knockbackRes", "projectile damage": "projectileDamage",
+    "projectile protection": "projectileResistance", "projectile resistance": "projectileResistance",
+    "poison resistance": "potionResistance", "potion resistance": "potionResistance",
+    "fire protection": "fireProtection", "fire resistance": "fireProtection",
+    "ranged critical chance": "rangedCritChance", "ranged crit chance": "rangedCritChance",
+    "thorns": "thorns", "healing efficiency": "healingEfficiency",
+    "health regeneration": "healthRegen", "cooldown reduction": "cooldownReduction",
+    "extra jumps": "extraJumps", "extra jump": "extraJumps", "max mana": "mana",
+    "mana regeneration": "manaRegen", "mana steal": "manaSteal",
+};
+
 export function getAttributeIcon(label, context = "") {
     const normalized = normalizeLabel(label);
     const normalizedContext = normalizeLabel(context);
+    const key = attributeGlyphs[normalized];
+    if (key) return STATSCORE_ICONS[key];
 
     if (normalized.includes("critical multiplier")) return STATSCORE_ICONS.criticalMultiplier;
     if (normalized.includes("critical chance")) return STATSCORE_ICONS.criticalChance;

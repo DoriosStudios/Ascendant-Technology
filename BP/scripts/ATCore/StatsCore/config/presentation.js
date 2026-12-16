@@ -1,11 +1,28 @@
 /**
  * StatsCore glyph allowlist.
  *
- * Every value in this file is declared in root_extras/emojis.lang. Keeping the
+ * Every value in this file is declared in extras/emojis.txt. Keeping the
  * mapping centralized prevents system Unicode symbols or unsupported glyphs
  * from leaking into lore and action-bar feedback.
  */
 export const STATSCORE_ICONS = Object.freeze({
+    attackMulti: "",
+    armorPenetration: "",
+    knockback: "",
+    projectileDamage: "",
+    rangedCritChance: "",
+    thorns: "",
+    healingEfficiency: "",
+    healthRegen: "",
+    cooldownReduction: "",
+    extraJumps: "",
+    mana: "",
+    manaRegen: "",
+    manaSteal: "",
+    projectileResistance: "",
+    potionResistance: "",
+    knockbackRes: "",
+    fireProtection: "",
     attackDamage: "",
     damageReduction: "",
     walkingSpeed: "",

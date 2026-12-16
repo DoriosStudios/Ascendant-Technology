@@ -1,3 +1,4 @@
+import { STATSCORE_ICONS } from "../../ATCore/StatsCore/icons.js";
 // @ts-check
 
 import { resourceCost } from "../../ATCore/machinery/upgradeEffects.js";
@@ -672,12 +673,12 @@ function buildAllStats(preview) {
     if (preview.definition.type !== "support") {
         lines.push("\u00A7r\u00A78Combat");
         pushFlatStat(lines, "Extra Damage", attributes.flatDamageBonus);
-        pushPercentStat(lines, "Damage Bonus", Number(attributes.damageMultiplier ?? 1) - 1);
+        pushPercentStat(lines, `§f${STATSCORE_ICONS.attackMulti} §7Damage Bonus`, Number(attributes.damageMultiplier ?? 1) - 1);
         pushPercentStat(lines, "Critical Chance", attributes.crit?.chance);
         if (Number(attributes.crit?.multiplier ?? 1) > 1) {
             lines.push(`\u00A7r\u00A77Critical Multiplier: \u00A7fx${Number(attributes.crit.multiplier).toFixed(2)}`);
         }
-        pushPercentStat(lines, "Armor Penetration", attributes.penetration?.percent);
+        pushPercentStat(lines, `§f${STATSCORE_ICONS.armorPenetration} §7Armor Penetration`, attributes.penetration?.percent);
         pushPercentStat(lines, "Lifesteal", attributes.lifesteal?.percent);
 
         for (const element of attributes.elemental ?? []) {

@@ -151,7 +151,7 @@ function buildExtraDamageEntries(attributes) {
         entries.push(`\u00A7r${STATSCORE_ICONS.attackDamage} \u00A79Extra Damage \u00A7c+${flatDamage.toFixed(flatDamage % 1 === 0 ? 0 : 1)}`);
     }
     if (bonusDamage > 0) {
-        entries.push(`\u00A7r${STATSCORE_ICONS.attackDamage} \u00A79Bonus Damage \u00A7c+${formatPercent(bonusDamage)}`);
+        entries.push(`\u00A7r${STATSCORE_ICONS.attackMulti} \u00A79Bonus Damage \u00A7c+${formatPercent(bonusDamage)}`);
     }
     return [...entries, ...buildReadableElementEntries(attributes)];
 }
@@ -248,7 +248,7 @@ function buildReadableStatEntries(definition, attributes) {
             ...buildReadableElementEntries(attributes).map((line) => candidate(line, 1)),
             candidate(buildReadableStatEntry("Damage Reduction", damageReduction, STATSCORE_ICONS.damageReduction), 1),
             candidate(buildReadableStatEntry("Adaptive Resilience", adaptiveResilience, STATSCORE_ICONS.damageReduction), 0.8),
-            candidate(buildReadableStatEntry("Healing Efficiency", healingEfficiency, STATSCORE_ICONS.healedHeart), 0.75),
+            candidate(buildReadableStatEntry("Healing Efficiency", healingEfficiency, STATSCORE_ICONS.healingEfficiency), 0.75),
             candidate(dimensionalAttunement > 0
                 ? `\u00A7r${STATSCORE_ICONS.darkness} \u00A79${Math.round(dimensionalAttunement / 20)}s Dimensional Attunement`
                 : null, 0.35),
@@ -267,7 +267,7 @@ function buildReadableStatEntries(definition, attributes) {
                 candidate(buildReadableStatEntry("Critical Chance", critChance, STATSCORE_ICONS.criticalChance), critChance),
                 candidate(buildReadableMultiplierEntry("Critical Multiplier", critMultiplier, STATSCORE_ICONS.criticalMultiplier), critChance * 0.95),
                 candidate(buildReadableStatEntry("Lifesteal", lifesteal, STATSCORE_ICONS.healedHeart), lifesteal),
-                candidate(buildReadableStatEntry("Armor Penetration", penetration, STATSCORE_ICONS.fullArmor), penetration),
+                candidate(buildReadableStatEntry("Armor Penetration", penetration, STATSCORE_ICONS.armorPenetration), penetration),
                 candidate(buildReadableStatEntry("Preserving", preserving, STATSCORE_ICONS.preservingTool), preserving),
             ];
 

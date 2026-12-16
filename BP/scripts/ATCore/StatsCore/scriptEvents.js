@@ -1,3 +1,4 @@
+import { STATSCORE_ICONS } from "./icons.js";
 import { system } from "@minecraft/server";
 import { STATSCORE } from "./constants.js";
 import { getEquipment, persistEquipmentItem } from "./core/equipment.js";
@@ -57,7 +58,7 @@ function inspectHeldItem(sourceEntity) {
     );
     sendMessage(
         sourceEntity,
-        `\u00A77Armor Penetration: \u00A7f${formatPercent(attributes.penetration.percent)} \u00A78| \u00A77Lifesteal: \u00A7f${formatPercent(attributes.lifesteal.percent)}`,
+        `\u00A7f${STATSCORE_ICONS.armorPenetration} \u00A77Armor Penetration: \u00A7f${formatPercent(attributes.penetration.percent)} \u00A78| \u00A77Lifesteal: \u00A7f${formatPercent(attributes.lifesteal.percent)}`,
     );
     sendMessage(
         sourceEntity,

@@ -319,7 +319,7 @@ export function showCombatFeedback(attacker, target, result) {
     }
     if (result?.penetration?.restored > 0) {
         segments.push("\u00A7bPierce");
-        hudAttributes.push(formatInsightIcon(STATSCORE_ICONS.fullArmor));
+        hudAttributes.push(formatInsightIcon(STATSCORE_ICONS.armorPenetration));
     }
     if (result?.lifestealHealed > 0) {
         const lifesteal = `\u00A7aLifesteal +${Number(result.lifestealHealed).toFixed(1)}`;
@@ -345,7 +345,7 @@ export function showCombatFeedback(attacker, target, result) {
     const icons = uniqueIcons([
         result?.crit?.active === true ? STATSCORE_ICONS.criticalMultiplier : "",
         damage > 0.001 || extraDamage > 0.001 ? STATSCORE_ICONS.attackDamage : "",
-        result.penetration?.restored > 0 ? STATSCORE_ICONS.fullArmor : "",
+        result.penetration?.restored > 0 ? STATSCORE_ICONS.armorPenetration : "",
         ...elemental.map(getElementIcon),
     ]);
     const partialStyle = getStatsCoreFeedbackStyle(attacker) === "both_partial";

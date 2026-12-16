@@ -1,4 +1,17 @@
 // StatsCore / Dorios' Trinkets
+ Attack Multiplier
+ Armor Penetration
+ Knockback
+ Projectile Damage
+ Ranged Critical Chance
+ Thorns
+ Healing Efficiency
+ Health Regeneration
+ Cooldown Reduction
+ Extra Jumps
+ Max Mana
+ Mana Regeneration
+ Mana Steal
  Extra Damage (StatsCore) / Attack Damage (Dorios' Trinkets)
  Damage Reduction (StatsCore) / Resistance (? | Dorios' Trinkets)
  Death
@@ -154,7 +167,7 @@
  Effect Particle
  Fatal Poison
  Fire
- Fire Resistance
+ Fire Resistance / Fire Protection
  Haste
  Health Boost
  Hunger

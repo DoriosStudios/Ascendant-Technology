@@ -148,3 +148,31 @@ test("Geode Caller restores its looping search timer after casting", () => {
     assert.ok(timer.looping);
     assert.equal(timer.time_down_event.event, uc("seek_crystal_target"));
 });
+
+test("Only healthy bonded adults breed and the offspring must grow before breeding", () => {
+    const { component_groups: groups, events } = entity("shardling");
+    const active = new Set();
+    const apply = event => {
+        const { remove, add } = events[event];
+        for (const group of remove?.component_groups ?? []) active.delete(group);
+        for (const group of add.component_groups) active.add(group);
+        return Object.assign({}, ...Array.from(active, group => groups[group]));
+    };
+    const wild = apply("minecraft:entity_spawned");
+    assert.equal(wild["minecraft:breedable"], undefined);
+    const pet = apply(wild["minecraft:tameable"].tame_event.event);
+    const breed = pet["minecraft:breedable"];
+    assert.ok(breed.require_tame && breed.require_full_health);
+    assert.deepEqual(breed.breed_items, [uc("aetherium_shard")]);
+    assert.ok(pet["minecraft:behavior.breed"].priority < pet["minecraft:behavior.follow_owner"].priority);
+    const pair = breed.breeds_with;
+    assert.equal(pair.mate_type, uc("shardling"));
+    assert.equal(pair.baby_type, pair.mate_type);
+    assert.equal(pair.breed_event.target, "baby");
+    active.clear();
+    const baby = apply(pair.breed_event.event);
+    assert.ok(baby["minecraft:is_baby"] && baby["minecraft:is_tamed"] && baby["minecraft:persistent"]);
+    assert.equal(baby["minecraft:breedable"], undefined);
+    assert.deepEqual(baby["minecraft:ageable"].feed_items, breed.breed_items);
+    assert.deepEqual(apply(baby["minecraft:ageable"].grow_up.event), pet);
+});

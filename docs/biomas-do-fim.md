@@ -161,6 +161,25 @@ Colocar a Colônia de Nácar sobre Pedra de Nácar com água ao lado da pedra, n
 
 ### 2. Aetherium Fields · Campos de Aetherium
 
+#### Alternativa visual em estudo · Ossuário de Aetherium
+
+![Estudo de 96 × 96 × 96 blocos com costelas fossilizadas entre duas geodas](pics/aetherium-ossuary.png)
+
+Uma criatura colossal ficou soterrada no vale. A proposta é que a Essência do Vazio tenha se cristalizado nas fraturas dos ossos por onde se infiltrou a Dark Matter. A ideia vem de duas receitas do AT. O [Catalyst Weaver](../BP/scripts/config/recipes/catalystWeaver.js) combina Pedra do Fim triturada, uma garrafa e Dark Matter para produzir Essência do Vazio. O [Residue Processor](../BP/scripts/config/recipes/residueProcessor.js) recupera dois fragmentos de Aetherium por essência. A origem dos fósseis ainda é uma hipótese narrativa.
+
+O recorte usa as texturas do pacote para Duskstone, minério, bloco cristalino e Dark Matter. As formações inclinadas passam de ameixa escura nas bases a rosa nas pontas. O osso claro destaca as rotas entre as rochas. A iluminação e os blocos experimentais são parte da simulação local.
+
+![Vista do alto da margem, na altura do jogador](pics/aetherium-ribs.png)
+
+- Deixar a ossada completa para encontros raros. Alternar com vértebras isoladas, mandíbulas semienterradas e trilhas de lascas entre as fendas.
+- Usar as costelas como arcos e as fraturas rosadas como pistas. A primeira geoda se abre na encosta. A segunda aparece na face inferior da ilha, como desvio opcional.
+- Reservar o cultivo para as matrizes nas geodas. Testar as grandes agulhas como rocha decorativa para evitar que uma única formação forneça toda a produção de uma fazenda.
+- Fazer o Shardling procurar brotos e se abrigar entre os ossos ao perceber perigo.
+
+O nome é provisório. A geração, a fauna e a matriz continuam em planejamento.
+
+#### Conceito inicial e critérios de progressão
+
 - Distribuir cristais cianos sobre Crystalstone azul-acinzentada. Usar grupos inclinados como pistas de uma geoda parcialmente aberta. Manter espaço livre junto à matriz para crescimento e acesso por uma caverna rasa.
 - Permitir recuperar a Budding Matrix com Toque Suave. Fragmentos vêm do cristal maduro. Testar uma matriz, quatro Aetherium Crystals e um bloco de ametista para produzir duas matrizes. Manter as rotas do Catalyst Weaver e do Liquifier.
 - O Shardling busca aglomerados e se retrai ao sentir perigo. Preservar os cristais ao mover-se.

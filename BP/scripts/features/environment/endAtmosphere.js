@@ -36,6 +36,8 @@ const ossuary = new Set([
     "utilitycraft:fossil_bone", "utilitycraft:mineralized_bone",
 ]);
 
+export { sample as sampleEndSurface };
+
 function sample(dimension, position, angle) {
     let cold = 0, warm = 0, wooded = 0, fossil = 0, ice, ash, crystal;
     // A higher island can hide the surface under a player.

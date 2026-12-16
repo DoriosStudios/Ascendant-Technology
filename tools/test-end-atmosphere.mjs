@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 const read = file => readFileSync(file, "utf8");
-const code = read("BP/scripts/features/environment/endAtmosphere.js").replace(/^import .*;$/m, "");
+const code = read("BP/scripts/features/environment/endAtmosphere.js").replace(/^import .*;$/m, "").replace("export { sample as sampleEndSurface };", "");
 const stack = "utilitycraft_at_end_atmosphere";
 const remove = "fog @s remove " + stack;
 const peaks = "fog @s push utilitycraft:soul_peaks " + stack;

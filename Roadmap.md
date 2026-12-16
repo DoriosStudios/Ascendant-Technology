@@ -43,7 +43,7 @@ Feature status legend for machines, items, mobs and biomes
 | 🟢 **Decay Generator** | — |
 | 🟡 **Mob Chamber** | — |
 | 🟥 **Orbital Command Terminal** | — |
-| 🟡 **Particle Condenser** | — |
+| 🟢 **Particle Condenser** | — |
 | 🟡 **Quantum Reactor** | — |
 | 🟢 **Refining Table** | — |
 | 🟢 **Residue Processor** | — |
@@ -213,12 +213,12 @@ The 1.0 roster incorporates the [earlier machine progression map](extras/progres
   - The stage's generator/storage roster includes Absolute Furnator, Absolute Magmator, Absolute Thermo Generator, Absolute Solar Panel, and Absolute Battery.
 - **Niobium** introduces the main Decay Generator power route alongside Climate Controller, Duplicator, and Aurora's Lance. Quantum Reactor remains a candidate for an optional generator. Item Phaser, Liquid Phaser, and Gas Phaser join the transport line. Energy Core, Thermal Regulator, Containment Cell, Resonant Casing, Way Device, Resonance Probe and Niobium Grapple belong to this stage.
 - **Singularities** use the Singularity Fabricator for compression and the powered Kyarium Matrix for assembly. Build the Matrix first to craft the components needed by the Fabricator.
-- **Kyarium** unlocks the Kyarium Decay Generator, Kyarium Solar Panel, armor and tools. Other generator families, Particle Condenser and Universal Phaser remain planned.
+- **Kyarium** unlocks the Kyarium Decay Generator, Kyarium Solar Panel, armor and tools. The Particle Condenser uses Kyarium. Other generator families and Universal Phaser remain planned.
 
 ### Proposed production priorities
 
 - **Main progression** uses the Decay Generator for power, the reworked Singularity Fabricator for compression, and the 9×9 Kyarium Matrix for final assembly. The development recipe includes the Dark Matter Crystal Singularity when its Fluid Crystallizer route is available. Quantum Reactor remains a separate design candidate.
-- **Functional expansion candidates** include Cryo Reservoir, Cold Fusion Reactor, Essence Collector, Mob Chamber, Climate Controller, Aurora's Lance, the three specialized Phasers, Particle Condenser, and Universal Phaser. Their era placement is recorded above. Their production priority remains open.
+- **Functional expansion candidates** include Cryo Reservoir, Cold Fusion Reactor, Essence Collector, Mob Chamber, Climate Controller, Aurora's Lance, the three specialized Phasers and Universal Phaser. Their era placement is recorded above. Their production priority remains open.
 - Keep the UtilityCraft 3.7/3.8 redstone update in its own planning scope.
 
 ## Aetherium synthesis
@@ -437,14 +437,19 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
   - The 1.0 progression places this infrastructure in the Aetherium Metal stage.
   - **Design Requirement:** Universal routing must expose fine control per side, per resource type, and per importer/exporter endpoint.
 
-- 🟡 **Particle Condenser** *(formerly Vacuum Particle Condenser)*
+- 🟢 **Particle Condenser** *(formerly Vacuum Particle Condenser)*
   - **Purpose:** A late-game environmental machine that condenses ambient particles into solid resources by reading altitude, dimension, and biome instead of mining blocks directly.
   - **Operating Mode:** The machine filters surrounding air and converts contextual conditions into outputs; higher altitudes favor lighter particulate materials, lower depths favor denser or more compressed results, and special dimension rules can override the default table.
   - **Environment Hook:** Biomes matter; placing it near specific terrain types changes what it can produce, with beach-adjacent placement acting like an enhanced sand-screening path.
   - **Input / Fuel:** Uses DE as fuel and requires Filter Cartridges to define which particle classes are condensed efficiently.
   - **Identity:** This is not a disguised miner; it is a placement-dependent logistics machine whose value comes from location, not from brute-force automation.
   - **Visual:** A large rotor or fan-centered housing with a central condensation chamber, built to sell the idea of suction, pressure, and particle separation.
-  - Confirmed for the Kyarium stage in 1.0, retaining the environmental condensation concept under its new name.
+  - **Kyarium tier:** 8.192 MDE storage, 800 DE/t. Four independent rolls per batch. Stack increases rolls. One reusable cartridge and one optional sample have separate input modes. A matching sample doubles its resource weight before normalization. The 6×3 output grid holds 18 stacks. Blocked output preserves the draw and pauses energy use.
+  - **Sediment (64 kDE):** surface materials in the Overworld. Beaches, deserts, badlands, rivers and swamps have special tables.
+  - **Mineral (160 kDE):** five Overworld elevation bands starting at Y 128, 64, 0, -32 and below -32. Craft like the Sediment Cartridge with raw iron instead of gravel.
+  - **Aerosol (48 kDE):** cold biomes, high skies (Y ≥ 120) and Soul Peaks.
+  - **Planar (128 kDE):** five Nether tables and four End tables, including Corrupted Forest, Amber Cliffs and Aetherium Ossuary.
+  - [Weighted drop tables](BP/scripts/config/recipes/particleCondenser.js)
 
 - 🟢 **Steam Boiler / Vaporizer** *(Vaporworks rework)*
   - **Steam Boiler:** Basic electric water-to-steam machine, two upgrade slots, 128 kDE and 32,000 mB liquid/gas tanks. One 1,000 mB batch costs 2,400 DE and 160 ticks.
@@ -893,7 +898,7 @@ The consolidated plan is a design proposal. New recipes, rates and post-Kyarium 
 - Benchmark the current Pure Decay ceiling of 128 kDE/t against a proposed 100 MDE/t network. Size generators, transfer, buffers and consumption together. At 2.56 MDE/t a 1 TDE compression takes roughly 5 h 26 min at 20 TPS before acceleration.
 - Evaluate a separate 1 TDE first-ingot synthesis cost **in addition to** current 400 DE/s upkeep. A hypothetical 30 Singularities plus synthesis at 100 MDE/t would take at least 4 h 18 min from energy alone. Measure real bottlenecks and parallel lines in simulated chunks.
 - Test Transcendent Kyarium replication after the first sample. Target 8–15 minutes with Pure infrastructure and 1–3 minutes with Kyarium infrastructure. Review the proposed 128× generator targets against actual transfer limits.
-- Keep specialized Phasers within a dimension and the Universal Phaser cross-dimensional. Use Particle Condenser cartridges, region, altitude and sample requirements for environmental resources. Preserve exploration before automation.
+- Keep specialized Phasers within a dimension and the Universal Phaser cross-dimensional. Use Particle Condenser cartridges, region, altitude and optional samples for environmental resources. Preserve exploration before automation.
 - Sample fresh chunks across seeds. Check structure overlap, End City clearance, transitions, renewable resources and performance. Validate guide entries, automation, mob-free builds and optional pack compatibility.
 
 ## Art production planning
@@ -915,7 +920,7 @@ The consolidated plan is a design proposal. New recipes, rates and post-Kyarium 
 - Define **Cold Fusion Reactor** construction requirements, thermal sources, coolant, energy output, temperature behavior, and its exact unlock point within the Titanium technology line.
 - Define **Item Phaser**, **Liquid Phaser**, and **Gas Phaser** linking, range, transfer limits, and energy consumption for same-dimension transport. Specify **Universal Phaser** resource channels and cross-dimensional operation.
 - Resolve the older **Rift Anchor** concept in relation to the confirmed Phaser line.
-- Specify **Particle Condenser** output tables, filter recipes, production rates, and energy costs for its Kyarium-stage environmental processing.
+- Playtest **Particle Condenser** yields and costs at Kyarium tier.
 - Balance the Kyarium Matrix's construction recipe and unlock point in Survival. Its construction precedes the components it produces.
 - Validate Singularity costs and per-pack Survival supply routes against the recipe book, including excess material recovery.
 - Test Matrix power loss and restoration, then review equipment durability and the planned generator multipliers.

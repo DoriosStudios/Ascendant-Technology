@@ -1598,6 +1598,42 @@
         "utilitycraft_compactor_on_down": {
             "textures": "textures/blocks/machines/faces/compactor/on/down"
         },
+        "utilitycraft_particle_condenser_off_north": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/off/north"
+        },
+        "utilitycraft_particle_condenser_off_south": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/off/south"
+        },
+        "utilitycraft_particle_condenser_off_east": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/off/east"
+        },
+        "utilitycraft_particle_condenser_off_west": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/off/west"
+        },
+        "utilitycraft_particle_condenser_off_up": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/off/up"
+        },
+        "utilitycraft_particle_condenser_off_down": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/off/down"
+        },
+        "utilitycraft_particle_condenser_on_north": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/on/north"
+        },
+        "utilitycraft_particle_condenser_on_south": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/on/south"
+        },
+        "utilitycraft_particle_condenser_on_east": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/on/east"
+        },
+        "utilitycraft_particle_condenser_on_west": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/on/west"
+        },
+        "utilitycraft_particle_condenser_on_up": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/on/up"
+        },
+        "utilitycraft_particle_condenser_on_down": {
+            "textures": "textures/blocks/machines/faces/particle_condenser/on/down"
+        },
         "utilitycraft_decompactor_off_north": {
             "textures": "textures/blocks/machines/decompactor_off_north"
         },

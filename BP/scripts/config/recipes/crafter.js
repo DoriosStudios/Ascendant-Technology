@@ -226,6 +226,21 @@ export const crafterRecipeAdditions = {
             output: "utilitycraft:cryofluid_synthesizer",
             amount: 1,
         },
+    // BP/recipes/blocks/machinery/machines/particle_condenser.json
+    "reinforced_titanium_glass,pure_thermal_regulator,reinforced_titanium_glass,resonant_casing,kyarium,resonant_casing,pure_containment_matrix,pure_energy_core,pure_containment_matrix":
+        { output: "utilitycraft:particle_condenser", amount: 1 },
+    // BP/recipes/items/machinery/mineral_cartridge.json
+    "iron_nugget,paper,iron_nugget,corrupted_leaves,raw_iron,corrupted_leaves,iron_nugget,paper,iron_nugget":
+        { output: "utilitycraft:mineral_cartridge", amount: 1 },
+    // BP/recipes/items/machinery/sediment_cartridge.json
+    "iron_nugget,paper,iron_nugget,corrupted_leaves,gravel,corrupted_leaves,iron_nugget,paper,iron_nugget":
+        { output: "utilitycraft:sediment_cartridge", amount: 1 },
+    // BP/recipes/items/machinery/aerosol_cartridge.json
+    "iron_nugget,paper,iron_nugget,corrupted_leaves,feather,corrupted_leaves,iron_nugget,paper,iron_nugget":
+        { output: "utilitycraft:aerosol_cartridge", amount: 1 },
+    // BP/recipes/items/machinery/planar_cartridge.json
+    "iron_nugget,paper,iron_nugget,corrupted_leaves,ender_pearl,corrupted_leaves,iron_nugget,paper,iron_nugget":
+        { output: "utilitycraft:planar_cartridge", amount: 1 },
     // BP/recipes/blocks/machinery/machines/decompactor.json
     "steel_ingot,sticky_piston,steel_ingot,basic_chip,machine_case,basic_chip,energized_iron_ingot,steel_ingot,energized_iron_ingot":
         {

@@ -1,0 +1,38 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "utilitycraft:aerosol_cartridge"
+        },
+        "tags": [
+            "utilitycraft_workbench"
+        ],
+        "pattern": [
+            "IPI",
+            "LSL",
+            "IPI"
+        ],
+        "key": {
+            "I": {
+                "item": "minecraft:iron_nugget"
+            },
+            "P": {
+                "item": "minecraft:paper"
+            },
+            "L": {
+                "item": "utilitycraft:corrupted_leaves"
+            },
+            "S": {
+                "item": "minecraft:feather"
+            }
+        },
+        "result": {
+            "item": "utilitycraft:aerosol_cartridge"
+        },
+        "unlock": [
+            {
+                "item": "utilitycraft:corrupted_leaves"
+            }
+        ]
+    }
+}

@@ -92,6 +92,11 @@ export const UPGRADE_PROFILES = {
         fluid_types: 1,
         resource_efficiency: true,
     },
+    "utilitycraft:particle_condenser": {
+        slots: [12, 13, 14, 15],
+        energy_cap: 8192000,
+        resource_efficiency: false,
+    },
     "utilitycraft:decompactor": {
         slots: [12, 13, 14, 15],
         energy_cap: 512000,

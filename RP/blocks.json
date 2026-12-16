@@ -252,6 +252,9 @@
     "utilitycraft:compactor": {
         "sound": "metal"
     },
+    "utilitycraft:particle_condenser": {
+        "sound": "metal"
+    },
     "utilitycraft:decompactor": {
         "sound": "metal"
     },

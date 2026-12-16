@@ -2,6 +2,57 @@
     "resource_pack_name": "UtilityCraft Expanded",
     "texture_name": "atlas.items",
     "texture_data": {
+        "utilitycraft_condensation_00": {
+            "textures": "textures/ui/particle_condenser/condensation_00"
+        },
+        "utilitycraft_condensation_01": {
+            "textures": "textures/ui/particle_condenser/condensation_01"
+        },
+        "utilitycraft_condensation_02": {
+            "textures": "textures/ui/particle_condenser/condensation_02"
+        },
+        "utilitycraft_condensation_03": {
+            "textures": "textures/ui/particle_condenser/condensation_03"
+        },
+        "utilitycraft_condensation_04": {
+            "textures": "textures/ui/particle_condenser/condensation_04"
+        },
+        "utilitycraft_condensation_05": {
+            "textures": "textures/ui/particle_condenser/condensation_05"
+        },
+        "utilitycraft_condensation_06": {
+            "textures": "textures/ui/particle_condenser/condensation_06"
+        },
+        "utilitycraft_condensation_07": {
+            "textures": "textures/ui/particle_condenser/condensation_07"
+        },
+        "utilitycraft_condensation_08": {
+            "textures": "textures/ui/particle_condenser/condensation_08"
+        },
+        "utilitycraft_condensation_09": {
+            "textures": "textures/ui/particle_condenser/condensation_09"
+        },
+        "utilitycraft_condensation_10": {
+            "textures": "textures/ui/particle_condenser/condensation_10"
+        },
+        "utilitycraft_condensation_11": {
+            "textures": "textures/ui/particle_condenser/condensation_11"
+        },
+        "utilitycraft_condensation_12": {
+            "textures": "textures/ui/particle_condenser/condensation_12"
+        },
+        "utilitycraft_condensation_13": {
+            "textures": "textures/ui/particle_condenser/condensation_13"
+        },
+        "utilitycraft_condensation_14": {
+            "textures": "textures/ui/particle_condenser/condensation_14"
+        },
+        "utilitycraft_condensation_15": {
+            "textures": "textures/ui/particle_condenser/condensation_15"
+        },
+        "utilitycraft_condensation_16": {
+            "textures": "textures/ui/particle_condenser/condensation_16"
+        },
         "utilitycraft_raw_void_steak": {
             "textures": "textures/items/food/raw_void_steak"
         },
@@ -22,6 +73,18 @@
         },
         "utilitycraft_absolute_thermal_regulator": {
             "textures": "textures/items/machinery/absolute_thermal_regulator"
+        },
+        "utilitycraft_mineral_cartridge": {
+            "textures": "textures/items/machinery/mineral_cartridge"
+        },
+        "utilitycraft_sediment_cartridge": {
+            "textures": "textures/items/machinery/sediment_cartridge"
+        },
+        "utilitycraft_aerosol_cartridge": {
+            "textures": "textures/items/machinery/aerosol_cartridge"
+        },
+        "utilitycraft_planar_cartridge": {
+            "textures": "textures/items/machinery/planar_cartridge"
         },
         "utilitycraft_pure_thermal_regulator": {
             "textures": "textures/items/machinery/pure_thermal_regulator"

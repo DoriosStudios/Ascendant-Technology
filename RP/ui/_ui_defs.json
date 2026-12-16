@@ -34,6 +34,7 @@
         "ui/reinforcement_anvil.json",
         "ui/energizer.json",
         "ui/compactor.json",
+        "ui/particle_condenser.json",
         "ui/decompactor.json",
         "ui/laser_upgrades.json",
         "ui/laser_barrier.json",

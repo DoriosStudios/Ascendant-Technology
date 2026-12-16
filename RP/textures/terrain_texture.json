@@ -878,6 +878,54 @@
         "utilitycraft_nether_tungsten_ore": {
             "textures": "textures/blocks/ores/nether_tungsten_ore"
         },
+        "utilitycraft_amber_grass_nest": {
+            "textures": "textures/blocks/nature/amber_grass_nest"
+        },
+        "utilitycraft_corrupted_grass_nest": {
+            "textures": "textures/blocks/nature/corrupted_grass_nest"
+        },
+        "utilitycraft_soul_grass_nest": {
+            "textures": "textures/blocks/nature/soul_grass_nest"
+        },
+        "utilitycraft_nacre_stone_nest": {
+            "textures": "textures/blocks/nature/nacre_stone_nest"
+        },
+        "utilitycraft_end_sand_niobium_ore": {
+            "textures": "textures/blocks/ores/end_sand_niobium_ore"
+        },
+        "utilitycraft_duskstone_niobium_ore": {
+            "textures": "textures/blocks/ores/duskstone_niobium_ore"
+        },
+        "utilitycraft_amber_shale_niobium_ore": {
+            "textures": "textures/blocks/ores/amber_shale_niobium_ore"
+        },
+        "utilitycraft_banded_shale_niobium_ore": {
+            "textures": "textures/blocks/ores/banded_shale_niobium_ore"
+        },
+        "utilitycraft_nacre_stone_niobium_ore": {
+            "textures": "textures/blocks/ores/nacre_stone_niobium_ore"
+        },
+        "utilitycraft_pearl_shelf_niobium_ore": {
+            "textures": "textures/blocks/ores/pearl_shelf_niobium_ore"
+        },
+        "utilitycraft_end_sand_aetherium_ore": {
+            "textures": "textures/blocks/ores/end_sand_aetherium_ore"
+        },
+        "utilitycraft_duskstone_aetherium_ore": {
+            "textures": "textures/blocks/ores/duskstone_aetherium_ore"
+        },
+        "utilitycraft_amber_shale_aetherium_ore": {
+            "textures": "textures/blocks/ores/amber_shale_aetherium_ore"
+        },
+        "utilitycraft_banded_shale_aetherium_ore": {
+            "textures": "textures/blocks/ores/banded_shale_aetherium_ore"
+        },
+        "utilitycraft_nacre_stone_aetherium_ore": {
+            "textures": "textures/blocks/ores/nacre_stone_aetherium_ore"
+        },
+        "utilitycraft_pearl_shelf_aetherium_ore": {
+            "textures": "textures/blocks/ores/pearl_shelf_aetherium_ore"
+        },
         "utilitycraft_end_niobium_ore": {
             "textures": "textures/blocks/ores/end_niobium_ore"
         },

@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:peaks_ores"
+        },
+        "places_feature": "utilitycraft:end_local_ores",
+        "distribution": {
+            "iterations": "v.at_sp_active ? 5 : 0",
+            "coordinate_eval_order": "xzy",
+            "x": "v.at_sp_chunk_x - v.worldx + math.random_integer(1,14)",
+            "y": "math.random_integer(52,115) - v.worldy",
+            "z": "v.at_sp_chunk_z - v.worldz + math.random_integer(1,14)"
+        }
+    }
+}

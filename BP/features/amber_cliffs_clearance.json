@@ -4,7 +4,7 @@
         "description": {
             "identifier": "utilitycraft:amber_cliffs_clearance"
         },
-        "places_feature": "utilitycraft:amber_cliffs_formations",
+        "places_feature": "utilitycraft:amber_island",
         "distribution": {
             "iterations": "v.at_ac_kind > 0 ? (q.heightmap(v.worldx + 8 + v.at_ac_dx - v.at_ac_radius, v.worldz + 8 + v.at_ac_dz - v.at_ac_radius) <= v.worldy - 6 && q.heightmap(v.worldx + 8 + v.at_ac_dx - v.at_ac_radius, v.worldz + 8 + v.at_ac_dz) <= v.worldy - 6 && q.heightmap(v.worldx + 8 + v.at_ac_dx - v.at_ac_radius, v.worldz + 8 + v.at_ac_dz + v.at_ac_radius) <= v.worldy - 6 && q.heightmap(v.worldx + 8 + v.at_ac_dx, v.worldz + 8 + v.at_ac_dz - v.at_ac_radius) <= v.worldy - 6 && q.heightmap(v.worldx + 8 + v.at_ac_dx, v.worldz + 8 + v.at_ac_dz) <= v.worldy - 6 && q.heightmap(v.worldx + 8 + v.at_ac_dx, v.worldz + 8 + v.at_ac_dz + v.at_ac_radius) <= v.worldy - 6 && q.heightmap(v.worldx + 8 + v.at_ac_dx + v.at_ac_radius, v.worldz + 8 + v.at_ac_dz - v.at_ac_radius) <= v.worldy - 6 && q.heightmap(v.worldx + 8 + v.at_ac_dx + v.at_ac_radius, v.worldz + 8 + v.at_ac_dz) <= v.worldy - 6 && q.heightmap(v.worldx + 8 + v.at_ac_dx + v.at_ac_radius, v.worldz + 8 + v.at_ac_dz + v.at_ac_radius) <= v.worldy - 6 ? 1 : 0) : 0",
             "coordinate_eval_order": "xyz",

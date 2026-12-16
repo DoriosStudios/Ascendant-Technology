@@ -26,7 +26,9 @@ function expression(source) {
 
 const layout = feature(rule.description.places_feature, "scatter");
 const clearance = feature(layout.places_feature, "scatter");
-const group = feature(clearance.places_feature, "aggregate");
+const island = feature(clearance.places_feature, "sequence");
+assert.equal(island.features[1], "utilitycraft:amber_ores");
+const group = feature(island.features[0], "aggregate");
 const gates = group.features.map(id => {
     const gate = feature(id, "scatter");
     const structure = feature(gate.places_feature, "structure_template");

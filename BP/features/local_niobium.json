@@ -1,0 +1,82 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:ore_feature": {
+        "description": {
+            "identifier": "utilitycraft:local_niobium"
+        },
+        "count": 5,
+        "replace_rules": [
+            {
+                "places_block": {
+                    "name": "utilitycraft:end_niobium_ore",
+                    "states": {
+                        "utilitycraft:host": "end_sand"
+                    }
+                },
+                "may_replace": [
+                    "utilitycraft:end_sand"
+                ]
+            },
+            {
+                "places_block": {
+                    "name": "utilitycraft:end_niobium_ore",
+                    "states": {
+                        "utilitycraft:host": "duskstone"
+                    }
+                },
+                "may_replace": [
+                    "utilitycraft:duskstone"
+                ]
+            },
+            {
+                "places_block": {
+                    "name": "utilitycraft:end_niobium_ore",
+                    "states": {
+                        "utilitycraft:host": "amber_shale"
+                    }
+                },
+                "may_replace": [
+                    "utilitycraft:amber_shale"
+                ]
+            },
+            {
+                "places_block": {
+                    "name": "utilitycraft:end_niobium_ore",
+                    "states": {
+                        "utilitycraft:host": "banded_shale"
+                    }
+                },
+                "may_replace": [
+                    "utilitycraft:banded_shale"
+                ]
+            },
+            {
+                "places_block": {
+                    "name": "utilitycraft:end_niobium_ore",
+                    "states": {
+                        "utilitycraft:host": "nacre_stone"
+                    }
+                },
+                "may_replace": [
+                    {
+                        "name": "utilitycraft:nacre_stone",
+                        "states": {
+                            "utilitycraft:habitat": 0
+                        }
+                    }
+                ]
+            },
+            {
+                "places_block": {
+                    "name": "utilitycraft:end_niobium_ore",
+                    "states": {
+                        "utilitycraft:host": "pearl_shelf"
+                    }
+                },
+                "may_replace": [
+                    "utilitycraft:pearl_shelf"
+                ]
+            }
+        ]
+    }
+}

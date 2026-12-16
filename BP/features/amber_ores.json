@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:amber_ores"
+        },
+        "places_feature": "utilitycraft:end_local_ores",
+        "distribution": {
+            "iterations": "v.at_ac_radius == 6 ? 0 : (v.at_ac_radius == 23 ? 14 : 6)",
+            "coordinate_eval_order": "xzy",
+            "x": "math.random_integer(3 - v.at_ac_radius,v.at_ac_radius - 3)",
+            "y": "math.random_integer(4,v.at_ac_floor)",
+            "z": "math.random_integer(3 - v.at_ac_radius,v.at_ac_radius - 3)"
+        }
+    }
+}

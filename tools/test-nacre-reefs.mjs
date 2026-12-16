@@ -41,7 +41,8 @@ test("Nacre banks follow successful basins within the same three chunks per axis
     assert.equal(existsSync("BP/feature_rules/nacre_banks_rule.json"), false);
     const support = feature("support", "scatter");
     assert.equal(support.places_feature, id("nacre_reef"));
-    assert.deepEqual(feature("reef", "sequence").features, [id("nacre_basins"), id("nacre_bank_chunk")]);
+    assert.deepEqual(feature("reef", "sequence").features, [id("nacre_basins"), id("nacre_finish")]);
+    assert.deepEqual(feature("finish", "aggregate").features, [id("nacre_bank_chunk"), id("reef_ores")]);
     const bank = feature("bank_chunk", "scatter").distribution;
     const count = new Function("v", bank.iterations);
     const dx = new Function("v", "math", bank.x);

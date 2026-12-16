@@ -1,11 +1,22 @@
 {
-  "format_version": "1.20.80",
+  "format_version": "1.21.40",
   "minecraft:block": {
     "description": {
       "identifier": "utilitycraft:end_aetherium_ore",
       "menu_category": {
         "category": "nature",
         "group": "itemGroup.name.ore"
+      },
+      "states": {
+        "utilitycraft:host": [
+          "end_stone",
+          "end_sand",
+          "duskstone",
+          "amber_shale",
+          "banded_shale",
+          "nacre_stone",
+          "pearl_shelf"
+        ]
       }
     },
     "components": {
@@ -23,6 +34,74 @@
       },
       "tag:minecraft:is_pickaxe_item_destructible": {},
       "tag:minecraft:diamond_tier_destructible": {}
-    }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('utilitycraft:host') == 'end_sand'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "utilitycraft_end_sand_aetherium_ore",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('utilitycraft:host') == 'duskstone'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "utilitycraft_duskstone_aetherium_ore",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('utilitycraft:host') == 'amber_shale'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "utilitycraft_amber_shale_aetherium_ore",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('utilitycraft:host') == 'banded_shale'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "utilitycraft_banded_shale_aetherium_ore",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('utilitycraft:host') == 'nacre_stone'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "utilitycraft_nacre_stone_aetherium_ore",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('utilitycraft:host') == 'pearl_shelf'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "utilitycraft_pearl_shelf_aetherium_ore",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
   }
 }

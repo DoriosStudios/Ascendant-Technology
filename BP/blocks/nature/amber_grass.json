@@ -36,8 +36,7 @@
                     "texture": "utilitycraft_amber_shale",
                     "render_method": "opaque"
                 }
-            },
-            "tag:minecraft:is_shovel_item_destructible": {}
+            }
         },
         "permutations": [
             {
@@ -50,7 +49,26 @@
                         ],
                         "looping": true
                     },
-                    "utilitycraft:end_habitat": {}
+                    "utilitycraft:end_habitat": {},
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 120
+                    },
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/blocks/end_nest.json",
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_amber_grass_side",
+                            "render_method": "opaque"
+                        },
+                        "up": {
+                            "texture": "utilitycraft_amber_grass_nest",
+                            "render_method": "opaque"
+                        },
+                        "down": {
+                            "texture": "utilitycraft_amber_shale",
+                            "render_method": "opaque"
+                        }
+                    }
                 }
             },
             {
@@ -63,7 +81,32 @@
                         ],
                         "looping": true
                     },
-                    "utilitycraft:end_habitat": {}
+                    "utilitycraft:end_habitat": {},
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 120
+                    },
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/blocks/end_nest.json",
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_amber_grass_side",
+                            "render_method": "opaque"
+                        },
+                        "up": {
+                            "texture": "utilitycraft_amber_grass_nest",
+                            "render_method": "opaque"
+                        },
+                        "down": {
+                            "texture": "utilitycraft_amber_shale",
+                            "render_method": "opaque"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:habitat') == 0",
+                "components": {
+                    "tag:minecraft:is_shovel_item_destructible": {}
                 }
             }
         ]

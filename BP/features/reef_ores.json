@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:reef_ores"
+        },
+        "places_feature": "utilitycraft:end_local_ores",
+        "distribution": {
+            "iterations": 32,
+            "coordinate_eval_order": "xzy",
+            "x": "math.random_integer(-14,14)",
+            "z": "math.random_integer(-14,14)",
+            "y": "math.random_integer(1,4)"
+        }
+    }
+}

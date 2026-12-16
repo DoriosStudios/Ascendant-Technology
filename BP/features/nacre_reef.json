@@ -6,7 +6,7 @@
         },
         "features": [
             "utilitycraft:nacre_basins",
-            "utilitycraft:nacre_bank_chunk"
+            "utilitycraft:nacre_finish"
         ]
     }
 }

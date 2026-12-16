@@ -6,7 +6,8 @@
         },
         "features": [
             "utilitycraft:soul_peaks_chunk",
-            "utilitycraft:soul_peaks_niobium_veins"
+            "utilitycraft:soul_peaks_niobium_veins",
+            "utilitycraft:peaks_ores"
         ]
     }
 }

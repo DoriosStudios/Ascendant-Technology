@@ -6,7 +6,8 @@
         },
         "features": [
             "utilitycraft:corrupted_end_plains_surface",
-            "utilitycraft:corrupted_end_plains_sand_layers"
+            "utilitycraft:corrupted_end_plains_sand_layers",
+            "utilitycraft:forest_ores"
         ]
     }
 }

@@ -138,7 +138,8 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 The **Bloomling**, **Cragling**, **Hushling**, **Reefling**, **Riftcaller** and **Rime Colossus** are available through Creative spawn eggs. All six also have natural spawn rules in the End.
 
-- Added rare habitat blocks that maintain a pair of local residents in each eligible End region. They check every 30 seconds and replace fallen residents out of sight.
+- Added 12 local Aetherium and Niobium ore textures with randomized veins across the four End regions.
+- Added rare habitat blocks that maintain a pair of local residents in each eligible End region. These camouflaged nests take 120 seconds to break at base speed and drop nothing. They check every 30 seconds and replace fallen residents out of sight.
 - Each Creative spawn egg now shows a feature of its mob, from the Bloomling’s flower to the Hushling’s horns.
 - Added the **Bloomling**. Hold an Enderling Tear or Pure Enderling Tear to lure it closer and interact with it to open its flower.
 - Added the **Cragling**, a hostile creature that seeks shelter from sunlight.

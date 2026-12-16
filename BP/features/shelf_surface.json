@@ -1,0 +1,22 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:shelf_surface"
+        },
+        "features": [
+            [
+                "utilitycraft:nacre_bank",
+                197
+            ],
+            [
+                "utilitycraft:shelf_niobium",
+                2
+            ],
+            [
+                "utilitycraft:shelf_aetherium",
+                1
+            ]
+        ]
+    }
+}

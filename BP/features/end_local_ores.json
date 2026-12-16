@@ -1,0 +1,18 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:end_local_ores"
+        },
+        "features": [
+            [
+                "utilitycraft:local_aetherium",
+                1
+            ],
+            [
+                "utilitycraft:local_niobium",
+                2
+            ]
+        ]
+    }
+}

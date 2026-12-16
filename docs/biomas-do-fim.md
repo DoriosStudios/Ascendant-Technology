@@ -13,11 +13,19 @@ Uma região pode manter um par de residentes além dos spawns naturais. As área
 | Escarpas de Âmbar | Grama de Âmbar | Craglings fora do Pacífico |
 | Recifes de Nácar | Pedra de Nácar | Reeflings até seis blocos da água |
 
-O estado `utilitycraft:habitat` vale 0 no terreno comum. A geração marca candidatos com 1 nas estruturas de Âmbar e Nácar e numa grade de 32 blocos sobre grama elegível nos outros biomas. O primeiro candidato carregado reserva a região e passa ao estado 2. Os demais voltam a 0 quando carregam. O terreno mantém o visual e o saque originais. Blocos colocados manualmente e áreas antigas não recebem candidatos automaticamente.
+O estado `utilitycraft:habitat` vale 0 no terreno comum. A geração marca candidatos com 1 nas estruturas de Âmbar e Nácar e numa grade de 32 blocos sobre grama elegível nos outros biomas. O primeiro candidato carregado reserva a região e passa ao estado 2. Os demais voltam a 0 quando carregam. O ninho tem uma pequena depressão na textura, tempo base de quebra de 120 segundos, nenhuma ferramenta preferencial e nenhum drop. O terreno comum mantém as propriedades originais. Blocos colocados manualmente e áreas antigas não recebem candidatos automaticamente.
 
 Após dez ticks, o candidato tenta criar dois residentes. O [componente do bloco](../BP/scripts/features/blocks/endHabitat.js) usa uma tag por vaga e guarda o ID correspondente no mundo. Cada morte confirmada libera somente a vaga do indivíduo que morreu. A cada 600 ticks de simulação o bloco tenta preencher vagas num raio de até 24 blocos. Respeita a regra de geração de criaturas, o terreno e uma distância mínima de oito blocos dos jogadores. Para reposições, o local precisa ficar atrás da direção de visão de todos os jogadores a até 512 blocos. A câmera em terceira pessoa pode divergir dessa direção.
 
 Um chunk descarregado mantém a reserva. Remover uma entidade sem evento de morte também pode manter a vaga ocupada. Quebrar o bloco interrompe as checagens até que outro candidato da mesma região seja carregado. A disponibilidade de terreno adequado e a visibilidade podem adiar a formação do par.
+
+## Minérios locais
+
+![Aetherium na primeira fila, Nióbio na segunda e ninhos na última](pics/end-habitats.png)
+
+O estado `utilitycraft:host` registra a rocha de origem. As texturas usam as cores dos cristais originais com sombra no encaixe e uma borda clara. Os dois minérios mantêm seus identificadores, ferramentas, receitas e tabelas de saque. Toque Suave entrega o minério padrão do Fim. O Nióbio Denso permanece separado.
+
+Os veios locais escolhem entre Nióbio e Aetherium com pesos 2 e 1. Os seis substratos são End Sand, Duskstone, Amber Shale, Banded Shale, Nacre Stone e Pearl Shelf. A superfície das margens dos recifes também tem 1% de chance de gerar Nióbio e 0,5% de gerar Aetherium por tentativa elegível. As pequenas plataformas de travessia das Escarpas ficam fora da geração de veios. O minério em Pedra de Nácar só substitui o estado comum.
 
 ## Dois recortes de referência anteriores à revisão dos Picos
 

@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:forest_ores"
+        },
+        "places_feature": "utilitycraft:end_local_ores",
+        "distribution": {
+            "iterations": "math.random_integer(1, 180) == 1 ? 1 : 0",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "y": "v.at_cp_height - v.worldy - 2",
+            "z": 0
+        }
+    }
+}

@@ -108,6 +108,40 @@ test("Ordinary terrain does not tick and active sites check every 600 ticks", ()
         const b = JSON.parse(read("blocks/nature/" + name + ".json"))["minecraft:block"];
         assert.equal(b.description.states["utilitycraft:habitat"][0], 0);
         assert.equal(b.components["minecraft:tick"], undefined);
-        assert.deepEqual(b.permutations.map(p => p.components["minecraft:tick"].interval_range), [[10,10],[600,600]]);
+        assert.deepEqual(b.permutations.filter(p => p.components["minecraft:tick"]).map(p => p.components["minecraft:tick"].interval_range), [[10,10],[600,600]]);
+    }
+});
+
+test("Nest candidates and active nests resist mining and never inherit tool tags or loot", () => {
+    for (const name of ["amber_grass","corrupted_grass","soul_grass","nacre_stone"]) {
+        const block = JSON.parse(read("blocks/nature/" + name + ".json"))["minecraft:block"];
+        for (const state of [0,1,2]) {
+            const permutation = block.permutations.find(p => p.condition.endsWith("== " + state));
+            const c = { ...block.components, ...permutation.components };
+            assert.equal(Object.keys(c).some(k => k.startsWith("tag:minecraft:is_")), state === 0);
+            if (state === 0) continue;
+            assert.equal(c["minecraft:destructible_by_mining"].seconds_to_destroy,120);
+            assert.equal(c["minecraft:destructible_by_explosion"],false);
+            assert.deepEqual(JSON.parse(read(c["minecraft:loot"])).pools,[]);
+        }
+    }
+});
+
+test("Each ore inherits its host texture and Nacre nests cannot become ore", () => {
+    const atlas = JSON.parse(readFileSync("RP/textures/terrain_texture.json","utf8")).texture_data;
+    for (const ore of ["niobium","aetherium"]) {
+        const block = JSON.parse(read("blocks/ores/end_" + ore + "_ore.json"))["minecraft:block"];
+        const rules = JSON.parse(read("features/local_" + ore + ".json"))["minecraft:ore_feature"].replace_rules;
+        assert.equal(rules.length,6);
+        for (const {places_block,may_replace} of rules) {
+            const host = places_block.states["utilitycraft:host"];
+            assert.equal(places_block.name,block.description.identifier);
+            assert.deepEqual(may_replace, [host === "nacre_stone" ?
+                {name:"utilitycraft:nacre_stone",states:{"utilitycraft:habitat":0}} : "utilitycraft:" + host]);
+            const perm = block.permutations.find(p => p.condition.endsWith("'" + host + "'"));
+            const key = perm.components["minecraft:material_instances"]["*"].texture;
+            const image = readFileSync("RP/" + atlas[key].textures + ".png");
+            assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [16,16]);
+        }
     }
 });

@@ -45,7 +45,7 @@ test("The grove uses localized, registered 16x16 blocks with matching loot", () 
 });
 
 test("Grass and dirt share the original sand base and trees require corrupted ground", () => {
-    assert.deepEqual(plains("column").features, ["surface", "sand_layers"].map(n => id("corrupted_end_plains_" + n)));
+    assert.deepEqual(plains("column").features, ["corrupted_end_plains_surface", "corrupted_end_plains_sand_layers", "forest_ores"].map(id));
     assert.equal(plains("sand_layers").places_feature, id("outer_end_surface_sand"));
     assert.deepEqual(plains("dirt").may_replace, ["minecraft:end_stone"]);
     assert.deepEqual(plains("root_bed").may_replace, [id("corrupted_grass")]);

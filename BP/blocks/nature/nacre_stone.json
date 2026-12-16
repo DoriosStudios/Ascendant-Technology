@@ -28,8 +28,7 @@
                     "texture": "utilitycraft_nacre_stone",
                     "render_method": "opaque"
                 }
-            },
-            "tag:minecraft:is_pickaxe_item_destructible": {}
+            }
         },
         "permutations": [
             {
@@ -42,7 +41,18 @@
                         ],
                         "looping": true
                     },
-                    "utilitycraft:end_habitat": {}
+                    "utilitycraft:end_habitat": {},
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 120
+                    },
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/blocks/end_nest.json",
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_nacre_stone_nest",
+                            "render_method": "opaque"
+                        }
+                    }
                 }
             },
             {
@@ -55,7 +65,24 @@
                         ],
                         "looping": true
                     },
-                    "utilitycraft:end_habitat": {}
+                    "utilitycraft:end_habitat": {},
+                    "minecraft:destructible_by_mining": {
+                        "seconds_to_destroy": 120
+                    },
+                    "minecraft:destructible_by_explosion": false,
+                    "minecraft:loot": "loot_tables/blocks/end_nest.json",
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_nacre_stone_nest",
+                            "render_method": "opaque"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:habitat') == 0",
+                "components": {
+                    "tag:minecraft:is_pickaxe_item_destructible": {}
                 }
             }
         ]

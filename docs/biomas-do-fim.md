@@ -121,7 +121,7 @@ Simulação com as texturas do AT e distância de renderização de 12 chunks. N
 
 ![Fragmentos flutuando junto a uma formação de cristal fóssil no Ossuário](pics/ossuary-atmosphere.png)
 
-**Ossuário de Aetherium** — A névoa ameixa ocupa os últimos 9% do alcance de renderização. A poeira sobe das cinzas perto do chão. Colunas de pelo menos oito blocos consecutivos de cristal fóssil ou de ponta de cristal liberam pares de fragmentos junto a uma face exposta. Eles giram e desaparecem em 3,8 a 5,4 segundos. Cada jogador vê no máximo uma emissão de cada tipo por segundo. Para testar os efeitos isoladamente, use `/particle utilitycraft:ossuary_fragment ~ ~1 ~` e `/particle utilitycraft:ossuary_dust ~ ~1 ~`.
+**Ossuário de Aetherium** — A névoa ameixa ocupa os últimos 9% do alcance de renderização. A poeira sobe das cinzas e do farelo cristalino perto do chão. Colunas de pelo menos oito blocos consecutivos de cristal fóssil ou de ponta de cristal liberam pares de fragmentos junto a uma face exposta. Eles giram e desaparecem em 3,8 a 5,4 segundos. Cada jogador vê no máximo uma emissão de cada tipo por segundo. Para testar os efeitos isoladamente, use `/particle utilitycraft:ossuary_fragment ~ ~1 ~` e `/particle utilitycraft:ossuary_dust ~ ~1 ~`.
 
 A prévia simula o horizonte e os fragmentos a partir do terreno da seed `87013`, perto de X 3441, Y 80, Z 225. Para conferir no jogo, aproxime-se da formação a oeste e depois se afaste até que os fragmentos desapareçam. A atmosfera também funciona em áreas já geradas.
 
@@ -177,8 +177,14 @@ O [gerador](../BP/feature_rules/ossuary_terrain.json) reserva uma região a cada
 O terreno tem uma base própria de Pedra do Fim, uma camada de Duskstone, manchas de cinzas e frondas, veios de Aetherium e fendas com Dark Matter. A costa oeste recua perto dos Recifes de Nácar. A distribuição das cinzas varia independentemente da altura. Os pontos de interesse mudam de posição nos dois eixos dentro das zonas candidatas e evitam as fendas. O ponto central prioriza uma geoda quando o terreno permite.
 
 - **Ossadas** incluem um leviatã, uma caixa torácica, um crânio e uma sequência de vértebras.
-- **Cristais fósseis** formam agulhas solitárias, leques, coroas, pares inclinados e campos de lascas.
+- **Cristais fósseis** formam lâminas chanfradas, leques, coroas, pares inclinados e campos de lascas. Veios rosados percorrem as laterais dos prismas escuros.
 - **Geodas** têm uma entrada em rampa. A gruta e a variante com claraboia abrigam uma matriz cada. A câmara dupla abriga duas.
+
+### Cobertura do solo
+
+![Frondas, samambaias ósseas e farelo entre as formações do Ossuário](pics/ossuary-ground.jpg)
+
+As samambaias ósseas crescem entre as frondas sobre as cinzas. O farelo cristalino forma manchas de ⅛ de bloco de altura sobre cinzas e Duskstone, longe das fendas úmidas. A camada pode ser recolhida e colocada sobre outras superfícies. As novas formações e a cobertura surgem em chunks novos.
 
 ### Cultivo de Aetherium
 
@@ -204,11 +210,15 @@ As seis espécies surgem naturalmente sobre as Cinzas do Ossuário no Fim. O Oss
 | Cervo de Cristal | `utilitycraft:shardhart` | Neutro e veloz. Siga o rebanho ou atraia os animais com frondas. |
 | Cristalino | `utilitycraft:shardling` | Ofereça fragmentos de Aetherium. Cada tentativa tem 50% de chance de domesticar. Depois, use fragmentos para curar 6 pontos de vida. Pode seguir o dono ou ficar sentado. |
 
+Para reproduzir os Cristalinos, deixe dois adultos domados em pé e próximos. Com a vida cheia, cada um precisa receber um fragmento de Aetherium. O filhote segue os pais e leva 20 minutos para crescer. Oferecer fragmentos acelera o crescimento.
+
 ### Verificação do protótipo
 
 No servidor Bedrock 1.26.70.3, a amostra de 480 × 480 em torno de X 3488, Z 256 na seed `87013` continha quatro matrizes. As cinzas se estendiam por 458 × 427 blocos. A matriz central ficava em X 3492, Y 78, Z 265. Uma busca sobre os blocos coletados encontrou caminhos da superfície até as quatro matrizes com dois blocos de altura livre e degraus de até um bloco. As imagens são reconstruções das camadas do bioma a partir dos blocos lidos no servidor, com iluminação simulada e sem a base de Pedra do Fim.
 
-O [teste automatizado](../tools/test-ossuary.mjs) verifica a reserva das células, o relevo, as ligações entre as regras, as rampas das geodas, o cultivo, os materiais e a localização. O [teste de fauna](../tools/test-ossuary-fauna.mjs) cobre os vínculos entre modelos e animações, os critérios de geração, a domesticação e a esquiva da magia. Ainda falta medir a frequência de encontros e testar a domesticação, a exploração a pé e a colheita no cliente. A instalação de pesquisa abandonada e a comparação com fazendas industriais permanecem em estudo.
+Após a revisão da vegetação, uma nova amostra de 160 × 160 blocos no mesmo centro continha 3.885 camadas de farelo, 1.830 samambaias e 1.514 frondas. Nenhuma tinha ar logo abaixo. O servidor executou os eventos de nascimento e crescimento. A alimentação do casal e o vínculo do filhote com o dono ainda precisam de teste com jogador.
+
+O [teste automatizado](../tools/test-ossuary.mjs) verifica a reserva das células, o relevo, as ligações entre as regras, as rampas das geodas, o cultivo, os materiais e a localização. O [teste de fauna](../tools/test-ossuary-fauna.mjs) cobre os vínculos entre modelos e animações, os critérios de geração, a domesticação, o ciclo de reprodução e a esquiva da magia. Ainda falta medir a frequência de encontros e testar a domesticação, a exploração a pé e a colheita no cliente. A instalação de pesquisa abandonada e a comparação com fazendas industriais permanecem em estudo.
 
 ### Estudo inicial
 

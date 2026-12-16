@@ -596,6 +596,12 @@
     "utilitycraft:fossil_crystal_tip": {
         "sound": "glass"
     },
+    "utilitycraft:bone_fern": {
+        "sound": "grass"
+    },
+    "utilitycraft:crystal_grit": {
+        "sound": "sand"
+    },
     "utilitycraft:ossuary_frond": {
         "sound": "grass"
     },

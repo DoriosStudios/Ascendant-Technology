@@ -31,6 +31,7 @@ const forest = new Set([
 ]);
 
 const ossuary = new Set([
+    "utilitycraft:bone_fern", "utilitycraft:crystal_grit",
     ASH, "utilitycraft:ossuary_nest", "utilitycraft:ossuary_frond",
     "utilitycraft:fossil_bone", "utilitycraft:mineralized_bone",
 ]);
@@ -57,7 +58,7 @@ function sample(dimension, position, angle) {
             // The canopy can be well above a visitor walking between the trunks.
             if (block.y > position.y + (id === "utilitycraft:corrupted_leaves" ? 24 : 12)) continue;
             if (ossuary.has(id)) fossil++;
-            if (!ash && id === ASH && radius && Math.abs(block.y - position.y) <= 8) {
+            if (!ash && (id === ASH || id === "utilitycraft:crystal_grit") && radius && Math.abs(block.y - position.y) <= 8) {
                 ash = { x: x + 0.5, y: block.y + 1.25, z: z + 0.5 };
             }
             if (forest.has(id)) wooded++;

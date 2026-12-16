@@ -302,6 +302,12 @@
         "utilitycraft_fossil_crystal_tip_top": {
             "textures": "textures/blocks/nature/fossil_crystal_tip_top"
         },
+        "utilitycraft_bone_fern": {
+            "textures": "textures/blocks/nature/bone_fern"
+        },
+        "utilitycraft_crystal_grit": {
+            "textures": "textures/blocks/nature/crystal_grit"
+        },
         "utilitycraft_ossuary_frond": {
             "textures": "textures/blocks/nature/ossuary_frond"
         },

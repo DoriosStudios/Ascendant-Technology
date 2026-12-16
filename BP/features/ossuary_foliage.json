@@ -1,0 +1,18 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_foliage"
+        },
+        "features": [
+            [
+                "utilitycraft:ossuary_plant",
+                4
+            ],
+            [
+                "utilitycraft:ossuary_fern",
+                5
+            ]
+        ]
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:single_block_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_crumbs"
+        },
+        "places_block": "utilitycraft:crystal_grit",
+        "enforce_placement_rules": true,
+        "enforce_survivability_rules": true,
+        "may_replace": [
+            "minecraft:air"
+        ],
+        "may_attach_to": {
+            "bottom": [
+                "utilitycraft:ossuary_ash",
+                "utilitycraft:duskstone"
+            ]
+        }
+    }
+}

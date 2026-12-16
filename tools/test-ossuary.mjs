@@ -242,7 +242,7 @@ test("Matrix recovery requires Silk Touch and propagation requires a discovered 
 test("Ossuary blocks have 16px materials and names in every active locale", () => {
     const atlas = read("RP/textures/terrain_texture.json").texture_data;
     const langs = read("RP/texts/languages.json").map(id => text("RP/texts/" + id + ".lang"));
-    for (const name of ["ossuary_ash", "ossuary_frond", "fossil_bone", "mineralized_bone", "fossil_crystal",
+    for (const name of ["ossuary_ash", "ossuary_frond", "bone_fern", "crystal_grit", "fossil_bone", "mineralized_bone", "fossil_crystal",
         "fossil_crystal_tip", "aetherium_budding_matrix", "aetherium_bud"]) {
         const def = block(name);
         for (const lang of langs) assert.ok(lang.includes("tile." + def.description.identifier + ".name="), name);
@@ -273,4 +273,42 @@ test("Landmark offsets vary on both axes and avoid immediate neighbors", () => {
             if (a !== b) assert.ok(Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])) >= 32);
         }
     }
+});
+
+test("Crystal grit forms low connected patches on dry ground without blocking landmarks", () => {
+    const components = block("crystal_grit").components;
+    const geo = read("RP/models/blocks/crystal_grit.geo.json")["minecraft:geometry"][0];
+    assert.equal(components["minecraft:geometry"], geo.description.identifier);
+    assert.deepEqual(geo.bones[0].cubes[0].size, [16, 2, 16]);
+    for (const key of ["minecraft:collision_box", "minecraft:selection_box"]) {
+        assert.deepEqual(components[key].size, geo.bones[0].cubes[0].size);
+    }
+    for (const id of ["fern", "crumbs"]) {
+        const plant = feature(id);
+        assert.deepEqual(plant.may_replace, ["minecraft:air"]);
+        for (const file of readdirSync("BP/features").filter(n => n.startsWith("ossuary_"))) {
+            const template = read("BP/features/" + file)["minecraft:structure_template_feature"];
+            if (template) assert.ok(template.constraints.block_intersection.block_allowlist.includes(plant.places_block), file);
+        }
+    }
+    const drifts = expression(feature("drifts").distribution.iterations);
+    let count = 0, adjacent = 0;
+    const covered = new Set();
+    for (let x = 3408; x < 3568; x += 16) {
+        for (let z = 176; z < 336; z += 16) {
+            const v = { worldx: x, worldz: z };
+            terrain(v);
+            for (let i = 0; i < 256; i++) {
+                v.at_os_i = i;
+                if (!column(v) || !drifts(v)) continue;
+                assert.ok(!v.at_os_wet && v.at_os_fault > 2);
+                const key = v.at_os_x * 512 + v.at_os_z;
+                if (covered.has(key - 1) || covered.has(key - 512)) adjacent++;
+                covered.add(key);
+                count++;
+            }
+        }
+    }
+    assert.ok(count > 2500 && count < 6500, count);
+    assert.ok(adjacent > count * 0.8);
 });

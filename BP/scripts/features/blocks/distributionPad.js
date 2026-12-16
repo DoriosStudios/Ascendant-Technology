@@ -134,9 +134,13 @@ function depositStack(inventory, block, player, slot, item) {
             target.contentExpires = 0;
             continue;
         }
-        const previousAmount = item.amount;
-        const leftover = inventory.transferItem(slot, storage);
-        recordDeposit(deposits, item, previousAmount - (leftover?.amount ?? 0));
+        // transferItem can leave the client showing the old player stack.
+        // Write the exact remainder explicitly, including an empty slot.
+        const leftover = storage.addItem(item.clone());
+        const moved = item.amount - (leftover?.amount ?? 0);
+        if (moved <= 0) continue;
+        inventory.setItem(slot, leftover);
+        recordDeposit(deposits, item, moved);
         item = leftover;
         if (!item) break;
     }

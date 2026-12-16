@@ -4,8 +4,8 @@
         {
             "description": {
                 "identifier": "geometry.utilitycraft.kyarium_boots",
-                "texture_width": 112,
-                "texture_height": 112,
+                "texture_width": 64,
+                "texture_height": 32,
                 "visible_bounds_width": 2,
                 "visible_bounds_height": 2,
                 "visible_bounds_offset": [
@@ -65,8 +65,8 @@
                             "uv": {
                                 "north": {
                                     "uv": [
-                                        63,
-                                        74
+                                        4,
+                                        25
                                     ],
                                     "uv_size": [
                                         4,
@@ -75,8 +75,8 @@
                                 },
                                 "east": {
                                     "uv": [
-                                        59,
-                                        74
+                                        0,
+                                        25
                                     ],
                                     "uv_size": [
                                         4,
@@ -85,8 +85,8 @@
                                 },
                                 "south": {
                                     "uv": [
-                                        71,
-                                        74
+                                        12,
+                                        25
                                     ],
                                     "uv_size": [
                                         4,
@@ -95,8 +95,8 @@
                                 },
                                 "west": {
                                     "uv": [
-                                        67,
-                                        74
+                                        8,
+                                        25
                                     ],
                                     "uv_size": [
                                         4,
@@ -105,21 +105,21 @@
                                 },
                                 "up": {
                                     "uv": [
-                                        63,
-                                        70
+                                        8,
+                                        25
                                     ],
                                     "uv_size": [
-                                        4,
-                                        4
+                                        -4,
+                                        -4
                                     ]
                                 },
                                 "down": {
                                     "uv": [
-                                        67,
-                                        74
+                                        12,
+                                        25
                                     ],
                                     "uv_size": [
-                                        4,
+                                        -4,
                                         -4
                                     ]
                                 }
@@ -165,8 +165,8 @@
                             "uv": {
                                 "north": {
                                     "uv": [
-                                        21,
-                                        76
+                                        20,
+                                        25
                                     ],
                                     "uv_size": [
                                         4,
@@ -175,8 +175,8 @@
                                 },
                                 "east": {
                                     "uv": [
-                                        17,
-                                        76
+                                        16,
+                                        25
                                     ],
                                     "uv_size": [
                                         4,
@@ -185,8 +185,8 @@
                                 },
                                 "south": {
                                     "uv": [
-                                        29,
-                                        76
+                                        28,
+                                        25
                                     ],
                                     "uv_size": [
                                         4,
@@ -195,8 +195,8 @@
                                 },
                                 "west": {
                                     "uv": [
-                                        25,
-                                        76
+                                        24,
+                                        25
                                     ],
                                     "uv_size": [
                                         4,
@@ -205,21 +205,21 @@
                                 },
                                 "up": {
                                     "uv": [
-                                        21,
-                                        72
+                                        24,
+                                        25
                                     ],
                                     "uv_size": [
-                                        4,
-                                        4
+                                        -4,
+                                        -4
                                     ]
                                 },
                                 "down": {
                                     "uv": [
-                                        25,
-                                        76
+                                        28,
+                                        25
                                     ],
                                     "uv_size": [
-                                        4,
+                                        -4,
                                         -4
                                     ]
                                 }

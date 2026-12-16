@@ -70,7 +70,7 @@
           "track_target": true,
           "reach_multiplier": 1.55,
           "attack_duration": 1.2,
-          "hit_delay_pct": 0.5
+          "hit_delay_pct": 0.20833333
         }
       },
       "utilitycraft:still": {

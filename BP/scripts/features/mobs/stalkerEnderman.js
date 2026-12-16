@@ -166,7 +166,7 @@ function attack(hunt, player, now, distance, hasLine) {
     if (now < hunt.nextAttack) return;
     if (distance <= HIT_DISTANCE && hasLine) {
         hunt.nextAttack = now + 16;
-        hunt.strikeAt = now + 7;
+        hunt.strikeAt = now + THINK_TICKS;
         hunt.poseUntil = now + 12;
         stalker.setProperty(STRIKING, true);
         return;

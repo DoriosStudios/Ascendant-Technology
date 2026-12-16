@@ -46,10 +46,15 @@ test("A Stalker redirects a pending strike to the aggressor, then resumes its pl
     for (const damagingEntity of [golem, undefined, stalker]) {
         handlers.entityHurt({ hurtEntity: stalker, damageSource: { damagingEntity } });
     }
-    tick(36); tick(44); tick(52);
+    // The interrupted swing at tick 28 still consumes the original 16-tick cooldown.
+    tick(32); tick(36); tick(40); tick(44);
+    assert.equal(hits.length, 0);
+    tick(48);
+    assert.deepEqual(hits, [["golem", 12, "stalker"]]);
+    tick(52);
     assert.deepEqual(hits, [["golem", 12, "stalker"]]);
     golem.isValid = false;
-    tick(60); tick(68);
+    tick(60); tick(64);
     assert.deepEqual(hits.at(-1), ["player", 12, "stalker"]);
 });
 
@@ -94,4 +99,35 @@ test("Riftcaller spells include recent mob attackers without double-hitting play
     for (const timeout of timers.values()) timeout();
     cast();
     assert.equal(effects.length, 2);
+});
+
+test("Melee damage lands on a contact pose before recovery, including both Colossus phases", () => {
+    // A tick is 50 ms. These are offsets from attack start, independent of pathfinding.
+    const attacks = [
+        ["pitch_lizard", "bite", 3, "jaw"],
+        ["marrowsworn", "strike", 4, "arm_r"],
+        ["geode_caller", "strike", 3, "arm_r"],
+        ["duskback", "strike", 6, "head"],
+        ["shardhart", "strike", 4, "head"],
+        ["hushling", "strike", 5, "right_arm", "utilitycraft:hunting"],
+        ["reefling", "strike", 4, "right_arm"],
+        ["cragling", "strike", 6, "right_arm"],
+        ["riftcaller", "strike", 6, "right_arm", "utilitycraft:combat"],
+        ["rime_colossus", "slam", 9, "right_arm", "utilitycraft:combat"],
+        ["rime_colossus", "crush", 6, "left_arm", "utilitycraft:frenzy"],
+    ];
+    for (const [name, action, ticks, bone, group] of attacks) {
+        const lizard = name === "pitch_lizard";
+        const entity = JSON.parse(read("entities/" + (lizard ? "" : "mobs/") + name + ".json"))["minecraft:entity"];
+        const source = group ? entity.component_groups[group] : entity.components;
+        const hit = source["minecraft:behavior.delayed_attack"];
+        const file = lizard ? "soul_peaks_fauna" : "utilitycraft_" + name;
+        const animations = JSON.parse(readFileSync("RP/animations/" + file + ".animation.json", "utf8")).animations;
+        const clip = animations["animation.utilitycraft_" + name + "." + action];
+        assert.equal(hit.attack_duration, clip.animation_length, name);
+        assert.ok(Math.abs(hit.attack_duration * hit.hit_delay_pct * 20 - ticks) < 0.001, name);
+        const keys = Object.keys(clip.bones[bone].rotation).map(Number);
+        assert.ok(keys.includes(ticks / 20) && keys.at(-1) > ticks / 20, name);
+        assert.ok(hit.hit_delay_pct < 0.35, name);
+    }
 });

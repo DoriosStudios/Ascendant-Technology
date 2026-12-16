@@ -61,7 +61,7 @@
         "minecraft:behavior.delayed_attack": {
           "priority": 3,
           "attack_duration": 1.5,
-          "hit_delay_pct": 0.6,
+          "hit_delay_pct": 0.3,
           "track_target": true,
           "reach_multiplier": 1.05,
           "speed_multiplier": 1
@@ -73,7 +73,7 @@
         "minecraft:behavior.delayed_attack": {
           "priority": 3,
           "attack_duration": 1.2,
-          "hit_delay_pct": 0.625,
+          "hit_delay_pct": 0.25,
           "track_target": true,
           "reach_multiplier": 1.05,
           "speed_multiplier": 1

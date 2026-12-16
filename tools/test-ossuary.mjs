@@ -1,0 +1,256 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+
+const text = file => readFileSync(file, "utf8");
+const read = file => JSON.parse(text(file));
+const feature = name => Object.values(read("BP/features/ossuary_" + name + ".json"))[1];
+const block = name => read("BP/blocks/nature/" + name + ".json")["minecraft:block"];
+const rule = name => read("BP/feature_rules/" + name + ".json")["minecraft:feature_rules"];
+
+// Evaluate the actual Molang placement expressions. Trigonometric arguments are degrees.
+function expression(code) {
+    for (const token of code.match(/[a-z_][a-z_0-9.]*/g) ?? []) {
+        assert.match(token, /^(return|math\.(floor|round|sqrt|mod|abs|sin|cos|min|max)|q\.heightmap|v\.(world[xyz]|at_[a-z_0-9]+))$/);
+    }
+    const fn = Function("v", "math", "q", '"use strict"; ' + code);
+    const math = Object.assign(Object.create(Math), {
+        mod: (a, b) => a % b,
+        sin: a => Math.sin(a * Math.PI / 180),
+        cos: a => Math.cos(a * Math.PI / 180),
+    });
+    return (v, height = 0) => fn(v, math, { heightmap: () => height });
+}
+
+const terrain = expression(rule("ossuary_terrain").distribution.y);
+const landmarks = expression(rule("ossuary_landmarks").distribution.y);
+const column = expression(feature("column").distribution.iterations);
+const site = expression(feature("sites").distribution.iterations);
+
+test("Ossuaries occupy one in 21 distant pairs of End cells and reserve both halves", () => {
+    const others = [
+        ["soul_peaks", "at_sp_active"], ["corrupted_end_plains", "at_cp_active"],
+        ["outer_end_vegetation", "at_end_vegetated"],
+    ].map(([name, key]) => [expression(rule(name + "_rule").distribution.y), key]);
+    for (let i = -3; i <= 2; i++) {
+        for (let j = -4; j <= 3; j++) {
+            const v = { worldx: i * 768 + 416, worldz: j * 512 + 256 };
+            terrain(v);
+            if (Math.hypot(v.worldx, v.worldz) <= 2500) assert.ok(!v.at_os_active);
+        }
+    }
+    for (const offset of [-42, 21]) {
+        let active = 0;
+        for (let i = offset; i < offset + 21; i++) {
+            for (let j = 0; j < 21; j++) {
+                const v = { worldx: i * 768 + 416, worldz: j * 512 + 256 };
+                terrain(v);
+                landmarks(v);
+                if (!v.at_os_active) continue;
+                active++;
+                assert.equal(site(v), 1);
+                assert.ok(v.at_os_core);
+                assert.equal(site(v, 125), 0);
+                for (const dz of [-128, 128]) {
+                    for (const [activate, key] of others) {
+                        const cell = { worldx: v.worldx, worldz: v.worldz + dz };
+                        activate(cell);
+                        assert.equal(cell[key], false);
+                    }
+                }
+            }
+        }
+        assert.equal(active, 21);
+    }
+});
+
+test("Large connected terrain tapers inside the window and sites match their ground", () => {
+    for (const [x, z] of [[3488, 256], [-2656, -256], [1952, 2816]]) {
+        let area = 0, sites = 0;
+        for (let dx = -256; dx <= 240; dx += 16) {
+            for (let dz = -240; dz <= 224; dz += 16) {
+                const v = { worldx: x + dx, worldz: z + dz };
+                terrain(v);
+                const active = v.at_os_active;
+                landmarks(v);
+                assert.equal(v.at_os_active, active);
+                const placed = site(v);
+                const top = v.at_os_top;
+                for (const i of [0, 15, 240, 255, 136]) {
+                    v.at_os_i = i;
+                    const inside = column(v);
+                    if (placed && i === 136) {
+                        sites++;
+                        assert.equal(top, v.at_os_top);
+                        assert.ok(inside);
+                    }
+                    if (Math.max(Math.abs(v.at_os_x), Math.abs(v.at_os_z)) < 110) assert.ok(inside);
+                    if (!inside) continue;
+                    assert.ok(active);
+                    assert.ok(v.at_os_top - v.at_os_thickness >= 12);
+                    if (i === 136) area += 256;
+                }
+            }
+        }
+        assert.ok(area > 130000 && sites >= 36, [area, sites].join(", "));
+    }
+});
+
+test("Both placement passes resolve all variants without cycles or orphaned features", () => {
+    const visited = new Set(), stack = new Set(), templates = new Set();
+    function visit(id) {
+        if (id === "utilitycraft:local_aetherium") return;
+        assert.ok(!stack.has(id), id);
+        if (visited.has(id)) return;
+        stack.add(id);
+        const entry = feature(id.replace("utilitycraft:ossuary_", ""));
+        assert.equal(entry.description.identifier, id);
+        if (entry.structure_name) {
+            assert.equal(entry.structure_name, id);
+            assert.equal(entry.facing_direction, "random");
+            templates.add(id);
+        }
+        if (entry.places_feature) visit(entry.places_feature);
+        for (const child of entry.features ?? []) visit(Array.isArray(child) ? child[0] : child);
+        stack.delete(id);
+        visited.add(id);
+    }
+    for (const pass of ["ossuary_terrain", "ossuary_landmarks"]) visit(rule(pass).description.places_feature);
+    assert.equal(visited.size, readdirSync("BP/features").filter(name => name.startsWith("ossuary_")).length);
+    assert.equal(templates.size, 12);
+    assert.equal(feature("heart").places_feature, "utilitycraft:ossuary_geodes");
+});
+
+test("Only geodes contain matrices, each with one mature bud and clearance above it", () => {
+    const dir = "BP/structures/utilitycraft/";
+    const counts = { grotto: 1, skylight: 1, vault: 2 };
+    for (const file of readdirSync(dir).filter(name => name.startsWith("ossuary_"))) {
+        const name = file.slice(8, -12);
+        const buf = readFileSync(dir + file);
+        const size = buf.indexOf(Buffer.from("\x09\x04\x00size\x03")) + 8;
+        const [w, h, d] = [4, 8, 12].map(i => buf.readInt32LE(size + i));
+        assert.ok(w <= 47 && d <= 47 && w === d && w % 2, file);
+        const indices = buf.indexOf(Buffer.from("\x09\x0d\x00block_indices\x09")) + 17;
+        const at = i => buf.readInt32LE(indices + 9 + 4 * i);
+        let matrices = 0, buds = 0;
+        for (let i = 0; i < w * h * d; i++) {
+            if (at(i) === 8) buds++;
+            if (at(i) !== 7) continue;
+            matrices++;
+            assert.equal(at(i + d), 8);
+            assert.equal(at(i + 2 * d), 0);
+        }
+        assert.equal(matrices, counts[name] ?? 0, file);
+        assert.equal(buds, matrices);
+        if (matrices) {
+            // Walk from the open end of the ramp down to the chamber. Require explicit
+            // carved air for both feet and head, since untouched cells may contain terrain.
+            const cell = (x, y, z) => at((x * h + y) * d + z);
+            let reachable = [];
+            for (let z = 1; z <= (d >> 1); z++) {
+                const next = [];
+                for (let x = 1; x < w - 1; x++) {
+                    for (let y = 1; y < h - 2; y++) {
+                        if (cell(x, y, z) <= 0 || cell(x, y + 1, z) || cell(x, y + 2, z)) continue;
+                        if (z === 1 ? y >= 16 : reachable.some(([i, j]) => Math.abs(x - i) <= 1 && Math.abs(y - j) <= 1)) {
+                            next.push([x, y]);
+                        }
+                    }
+                }
+                assert.ok(next.length, file + " ramp blocked at " + z);
+                reachable = next;
+            }
+        }
+    }
+});
+
+test("Only a ripe bud pays out, failed harvests roll back and obstructions survive", () => {
+    const hooks = {};
+    const registry = { blockComponent(id, handler) { hooks[id] = handler; } };
+    class ItemStack {
+        constructor(typeId, amount) { Object.assign(this, { typeId, amount }); }
+    }
+    runInNewContext(text("BP/scripts/features/blocks/aetheriumMatrix.js").replace(/^import .*$/gm, ""), {
+        DoriosLib: { registry }, ItemStack,
+    });
+    const drops = [];
+    const dimension = { heightRange: { max: 256 }, spawnItem(item) { drops.push(item); } };
+    const matrix = { dimension, typeId: "utilitycraft:aetherium_budding_matrix", y: 66, above: () => bud };
+    const bud = {
+        dimension, below: () => matrix, center: () => ({}),
+        get isAir() { return this.typeId === "minecraft:air"; },
+        setType(id) { this.typeId = id; this.age = 0; },
+        get permutation() {
+            const { typeId, age } = this;
+            return {
+                typeId, age, getState: key => key === "utilitycraft:age" ? age : undefined,
+                withState: (key, value) => ({ typeId, age: value }),
+            };
+        },
+        setPermutation(p) { this.typeId = p.typeId; this.age = p.age; },
+    };
+    const tick = () => hooks["utilitycraft:aetherium_growth"].onTick({ block: matrix });
+    const harvest = (isSneaking = false) =>
+        hooks["utilitycraft:aetherium_harvest"].onPlayerInteract({ block: bud, player: { isSneaking } });
+    bud.setType("minecraft:stone");
+    tick();
+    assert.equal(bud.typeId, "minecraft:stone");
+    bud.setType("minecraft:air");
+    matrix.y = 255;
+    tick();
+    assert.ok(bud.isAir);
+    matrix.y = 66;
+    for (const age of [0, 1, 2, 2]) {
+        tick();
+        harvest(age === 2);
+        assert.equal(bud.typeId, "utilitycraft:aetherium_bud");
+        assert.equal(bud.age, age);
+        assert.equal(drops.length, 0);
+    }
+    const spawn = dimension.spawnItem;
+    dimension.spawnItem = () => { throw Error("Unloaded"); };
+    harvest();
+    assert.equal(bud.age, 2);
+    dimension.spawnItem = spawn;
+    harvest();
+    harvest();
+    assert.deepEqual(drops, [new ItemStack("utilitycraft:aetherium_shard", 1)]);
+    assert.ok(bud.isAir);
+    tick();
+    assert.equal(bud.age, 0);
+});
+
+test("Matrix recovery requires Silk Touch and propagation requires a discovered matrix", () => {
+    const matrix = block("aetherium_budding_matrix");
+    const loot = def => read("BP/" + def.components["minecraft:loot"]).pools;
+    assert.deepEqual(matrix.components["minecraft:tick"].interval_range, [1200, 1600]);
+    const [pool] = loot(matrix);
+    assert.equal(pool.entries[0].name, matrix.description.identifier);
+    assert.deepEqual(pool.conditions[0]["minecraft:match_tool_filter_any"], ["minecraft:is_pickaxe"]);
+    assert.equal(pool.conditions[1].enchantments[0].enchantment, "silk_touch");
+    const bud = block("aetherium_bud");
+    assert.deepEqual(loot(bud), []);
+    assert.equal(loot(bud.permutations[1])[0].entries[0].name, "utilitycraft:aetherium_shard");
+    const recipe = read("BP/recipes/blocks/general/aetherium_budding_matrix.json")["minecraft:recipe_shapeless"];
+    assert.deepEqual(recipe.ingredients.map(i => i.item).sort(), [
+        matrix.description.identifier, "minecraft:amethyst_block", ...Array(4).fill("utilitycraft:aetherium_crystal"),
+    ].sort());
+    assert.deepEqual(recipe.result, { item: matrix.description.identifier, count: 2 });
+});
+
+test("Ossuary blocks have 16px materials and names in every active locale", () => {
+    const atlas = read("RP/textures/terrain_texture.json").texture_data;
+    const langs = read("RP/texts/languages.json").map(id => text("RP/texts/" + id + ".lang"));
+    for (const name of ["ossuary_ash", "ossuary_frond", "fossil_bone", "mineralized_bone", "fossil_crystal",
+        "fossil_crystal_tip", "aetherium_budding_matrix", "aetherium_bud"]) {
+        const def = block(name);
+        for (const lang of langs) assert.ok(lang.includes("tile." + def.description.identifier + ".name="), name);
+        for (const { components } of [def, ...def.permutations ?? []]) {
+            for (const material of Object.values(components["minecraft:material_instances"] ?? {})) {
+                const png = readFileSync("RP/" + atlas[material.texture].textures + ".png");
+                assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [16, 16]);
+            }
+        }
+    }
+});

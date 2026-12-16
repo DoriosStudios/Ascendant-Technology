@@ -1,6 +1,6 @@
 # Biomas do Fim · estudos para a 1.0
 
-O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Os Recifes de Nácar estão em prototipagem. Os quatro ambientes seguintes ainda são estudos conceituais. Os nomes em português são provisórios. Valores de frequência, receitas e dimensões aqui descritos são hipóteses de teste.
+O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Os Recifes de Nácar e o Ossuário de Aetherium estão em prototipagem. Os três ambientes seguintes ainda são estudos conceituais. Os nomes em português são provisórios. Valores de frequência, receitas e dimensões aqui descritos são hipóteses de teste.
 
 ## População residente
 
@@ -157,11 +157,38 @@ Colocar a Colônia de Nácar sobre Pedra de Nácar com água ao lado da pedra, n
 
 **Teste no Bedrock.** Entrar pelos quatro lados em chunks novos e observar as emendas após recarregar. Verificar a retenção da água e o retorno de grupos de dois a cinco Reeflings aos canais. O spawn natural exige Pedra de Nácar com água a até seis blocos na mesma altura. Retirar a água de uma colônia isolada e confirmar que a maturação para. Repetir com matéria escura e com o cultivador.
 
-## Próximos protótipos
+## Ossuário de Aetherium
 
-### 2. Aetherium Fields · Campos de Aetherium
+![Vista geral da superfície do Ossuário na seed 87013](pics/ossuary-region.png)
 
-#### Alternativa visual em estudo · Ossuário de Aetherium
+Entre as costelas claras e as agulhas de pontas rosadas, procure uma abertura na encosta de uma elevação coberta de cinzas. Ela leva a uma geoda. A rocha das agulhas é decorativa. As matrizes no interior das geodas são a fonte renovável de fragmentos.
+
+### Distribuição no Fim
+
+O [gerador](../BP/feature_rules/ossuary_terrain.json) reserva uma região a cada 21 pares de células de 768 × 256 blocos, com centros a mais de 2.500 blocos da origem. A seleção por coordenadas mantém a posição dos centros entre seeds. A orientação e a escolha das [formações](../BP/features/ossuary_formations.json) podem mudar. A reserva substitui as tentativas de Floresta Corrompida e Picos das Almas no par escolhido. Só afeta chunks novos.
+
+O terreno tem uma base própria de Pedra do Fim, uma camada de Duskstone, manchas de cinzas e frondas, veios de Aetherium e fendas com Dark Matter. A costa oeste recua perto dos Recifes de Nácar. Os pontos de interesse ficam no interior e evitam as fendas. O ponto central prioriza uma geoda quando o terreno permite.
+
+- **Ossadas** incluem um leviatã, uma caixa torácica, um crânio e uma sequência de vértebras.
+- **Cristais fósseis** formam agulhas solitárias, leques, coroas, pares inclinados e campos de lascas.
+- **Geodas** têm uma entrada em rampa. A gruta e a variante com claraboia abrigam uma matriz cada. A câmara dupla abriga duas.
+
+### Cultivo de Aetherium
+
+![Broto maduro na matriz da geoda central](pics/ossuary-matrix.png)
+
+1. Use uma picareta com Toque Suave para recuperar a matriz. Quebrá-la sem esse encantamento destrói o bloco.
+2. Deixe livre o bloco acima dela. A [matriz](../BP/scripts/features/blocks/aetheriumMatrix.js) cria o broto e avança por três estágios visuais, com um intervalo de 60 a 80 segundos por etapa a 20 ticks por segundo. Uma face vazia leva de três a quatro minutos para produzir um broto maduro em área ativa.
+3. Interaja com o broto maduro sem se agachar ou quebre o broto para obter um fragmento. A matriz permanece. Brotos jovens não soltam fragmentos.
+4. Na bancada, combine [uma matriz, quatro cristais de Aetherium e um bloco de ametista](../BP/recipes/blocks/general/aetherium_budding_matrix.json) para obter duas matrizes.
+
+### Verificação do protótipo
+
+No servidor Bedrock 1.26.70.3, a amostra de 480 × 480 em torno de X 3488, Z 256 na seed `87013` continha cinco matrizes. As cinzas se estendiam por 464 × 426 blocos. A matriz central ficava em X 3492, Y 76, Z 265. Uma busca sobre os blocos coletados encontrou caminhos da superfície até as cinco matrizes com dois blocos de altura livre e degraus de até um bloco. As imagens são reconstruções das camadas do bioma a partir dos blocos lidos no servidor, com iluminação simulada e sem a base de Pedra do Fim.
+
+O [teste automatizado](../tools/test-ossuary.mjs) verifica a reserva das células, o relevo, as ligações entre as regras, as rampas das geodas, o cultivo, os materiais e a localização. Ainda falta testar a exploração a pé e a colheita no cliente, comparar a produção com fazendas industriais e avaliar o Shardling e a instalação de pesquisa abandonada.
+
+### Estudo inicial
 
 ![Estudo de 96 × 96 × 96 blocos com costelas fossilizadas entre duas geodas](pics/aetherium-ossuary.png)
 
@@ -171,19 +198,7 @@ O recorte usa as texturas do pacote para Duskstone, minério, bloco cristalino e
 
 ![Vista do alto da margem, na altura do jogador](pics/aetherium-ribs.png)
 
-- Deixar a ossada completa para encontros raros. Alternar com vértebras isoladas, mandíbulas semienterradas e trilhas de lascas entre as fendas.
-- Usar as costelas como arcos e as fraturas rosadas como pistas. A primeira geoda se abre na encosta. A segunda aparece na face inferior da ilha, como desvio opcional.
-- Reservar o cultivo para as matrizes nas geodas. Testar as grandes agulhas como rocha decorativa para evitar que uma única formação forneça toda a produção de uma fazenda.
-- Fazer o Shardling procurar brotos e se abrigar entre os ossos ao perceber perigo.
-
-O nome é provisório. A geração, a fauna e a matriz continuam em planejamento.
-
-#### Conceito inicial e critérios de progressão
-
-- Distribuir cristais cianos sobre Crystalstone azul-acinzentada. Usar grupos inclinados como pistas de uma geoda parcialmente aberta. Manter espaço livre junto à matriz para crescimento e acesso por uma caverna rasa.
-- Permitir recuperar a Budding Matrix com Toque Suave. Fragmentos vêm do cristal maduro. Testar uma matriz, quatro Aetherium Crystals e um bloco de ametista para produzir duas matrizes. Manter as rotas do Catalyst Weaver e do Liquifier.
-- O Shardling busca aglomerados e se retrai ao sentir perigo. Preservar os cristais ao mover-se.
-- **Aceite.** Alcançar a primeira matriz a pé e colher sem quebrá-la. Comparar a produção por hora com as máquinas. A fazenda passiva deve render menos. Testar a instalação de pesquisa abandonada depois de validar a área livre.
+## Próximos protótipos
 
 ### 3. Obsidian Barrens · Ermos de Obsidiana
 

@@ -1,0 +1,50 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_formations"
+        },
+        "features": [
+            [
+                "utilitycraft:ossuary_geodes",
+                4
+            ],
+            [
+                "utilitycraft:ossuary_leviathan",
+                3
+            ],
+            [
+                "utilitycraft:ossuary_cage",
+                5
+            ],
+            [
+                "utilitycraft:ossuary_skull",
+                6
+            ],
+            [
+                "utilitycraft:ossuary_vertebrae",
+                6
+            ],
+            [
+                "utilitycraft:ossuary_spire",
+                9
+            ],
+            [
+                "utilitycraft:ossuary_fan",
+                10
+            ],
+            [
+                "utilitycraft:ossuary_crown",
+                9
+            ],
+            [
+                "utilitycraft:ossuary_shards",
+                15
+            ],
+            [
+                "utilitycraft:ossuary_twins",
+                7
+            ]
+        ]
+    }
+}

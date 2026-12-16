@@ -227,6 +227,45 @@
         "utilitycraft_corrupted_plume": {
             "textures": "textures/blocks/nature/corrupted_plume"
         },
+        "utilitycraft_aetherium_budding_matrix": {
+            "textures": "textures/blocks/nature/aetherium_budding_matrix"
+        },
+        "utilitycraft_aetherium_budding_matrix_top": {
+            "textures": "textures/blocks/nature/aetherium_budding_matrix_top"
+        },
+        "utilitycraft_aetherium_bud_0": {
+            "textures": "textures/blocks/nature/aetherium_bud_0"
+        },
+        "utilitycraft_aetherium_bud_1": {
+            "textures": "textures/blocks/nature/aetherium_bud_1"
+        },
+        "utilitycraft_aetherium_bud_2": {
+            "textures": "textures/blocks/nature/aetherium_bud_2"
+        },
+        "utilitycraft_ossuary_ash": {
+            "textures": "textures/blocks/nature/ossuary_ash"
+        },
+        "utilitycraft_mineralized_bone": {
+            "textures": "textures/blocks/nature/mineralized_bone"
+        },
+        "utilitycraft_fossil_bone": {
+            "textures": "textures/blocks/nature/fossil_bone"
+        },
+        "utilitycraft_fossil_crystal": {
+            "textures": "textures/blocks/nature/fossil_crystal"
+        },
+        "utilitycraft_fossil_crystal_top": {
+            "textures": "textures/blocks/nature/fossil_crystal_top"
+        },
+        "utilitycraft_fossil_crystal_tip": {
+            "textures": "textures/blocks/nature/fossil_crystal_tip"
+        },
+        "utilitycraft_fossil_crystal_tip_top": {
+            "textures": "textures/blocks/nature/fossil_crystal_tip_top"
+        },
+        "utilitycraft_ossuary_frond": {
+            "textures": "textures/blocks/nature/ossuary_frond"
+        },
         "utilitycraft_nacre_stone": {
             "textures": "textures/blocks/nature/nacre_stone"
         },

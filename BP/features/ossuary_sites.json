@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_sites"
+        },
+        "places_feature": "utilitycraft:ossuary_landmark",
+        "distribution": {
+            "iterations": "v.at_os_u = v.at_os_x + 11 * math.sin(v.at_os_z * 2.1 + v.at_os_phase) + 5 * math.cos(v.at_os_z * 6 - v.at_os_phase); v.at_os_v = v.at_os_z + 9 * math.sin(v.at_os_x * 2.5 + v.at_os_phase) + 4 * math.cos(v.at_os_x * 5 + v.at_os_z); v.at_os_fold = math.sin(v.at_os_x * 3 + v.at_os_z * 1.7 + v.at_os_phase); v.at_os_roll = math.cos(v.at_os_z * 3.8 - v.at_os_x * 1.2 + v.at_os_phase); v.at_os_fine = math.sin(v.at_os_z * 12 + v.at_os_x * 7) * math.cos(v.at_os_x * 9 - v.at_os_z * 5); v.at_os_edge = math.min(218 - math.abs(v.at_os_u), 201 - math.abs(v.at_os_v)); v.at_os_edge = math.min(v.at_os_edge, (313 - math.abs(v.at_os_u) - math.abs(v.at_os_v)) * 0.72); v.at_os_west = 119 + v.at_os_x + 6 * math.sin(4 * v.at_os_z + v.at_os_phase); v.at_os_inlet = 124 - math.abs(v.at_os_z) + 6 * math.sin(6 * v.at_os_x - v.at_os_phase); v.at_os_edge = math.min(v.at_os_edge, math.max(v.at_os_west, v.at_os_inlet) - math.max(0, 19 - math.abs(v.at_os_west - v.at_os_inlet)) * 0.5); v.at_os_fault = math.abs(v.at_os_z - 38 * math.sin(v.at_os_x * 1.7 + v.at_os_phase) - 7 * math.sin(v.at_os_x * 7) - 23); v.at_os_radius = math.sqrt((v.at_os_x - 8) * (v.at_os_x - 8) + (v.at_os_z - 8) * (v.at_os_z - 8)); v.at_os_fault = math.max(v.at_os_fault, 28 - v.at_os_radius); v.at_os_bed = 77 + 4 * v.at_os_fold + 3 * v.at_os_roll + 0.85 * v.at_os_fine + 6 * math.max(0, 1 - math.abs(v.at_os_edge - 50) / 31); v.at_os_top = math.floor(math.min(56 + 0.76 * v.at_os_edge, math.max(78 - 0.35 * v.at_os_radius, math.min(v.at_os_bed, 69 + 0.62 * v.at_os_fault)))); v.at_os_core = v.at_os_ox == 0 && v.at_os_oz == 0; return v.at_os_anchor && v.at_os_edge > 30 && (v.at_os_core || v.at_os_fault > 8) && q.heightmap(v.worldx + 8, v.worldz + 8) <= v.at_os_top + 5 ? 1 : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": 8,
+            "z": 8,
+            "y": "v.at_os_top - 10"
+        }
+    }
+}

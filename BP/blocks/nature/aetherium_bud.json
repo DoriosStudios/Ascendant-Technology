@@ -1,0 +1,119 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:aetherium_bud",
+            "menu_category": {
+                "category": "none"
+            },
+            "states": {
+                "utilitycraft:age": [
+                    0,
+                    1,
+                    2
+                ]
+            }
+        },
+        "components": {
+            "minecraft:collision_box": false,
+            "minecraft:selection_box": {
+                "origin": [
+                    -7,
+                    0,
+                    -7
+                ],
+                "size": [
+                    14,
+                    6,
+                    14
+                ]
+            },
+            "minecraft:geometry": "geometry.utilitycraft_soul_tuft",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "utilitycraft_aetherium_bud_0",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": false,
+                    "face_dimming": false
+                }
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0.1
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 0
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:loot": "loot_tables/blocks/aetherium_bud.json",
+            "minecraft:placement_filter": {
+                "conditions": [
+                    {
+                        "allowed_faces": [
+                            "up"
+                        ],
+                        "block_filter": [
+                            "utilitycraft:aetherium_budding_matrix"
+                        ]
+                    }
+                ]
+            },
+            "minecraft:light_emission": 3
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('utilitycraft:age') == 1",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_aetherium_bud_1",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": false,
+                            "face_dimming": false
+                        }
+                    },
+                    "minecraft:light_emission": 8,
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -7,
+                            0,
+                            -7
+                        ],
+                        "size": [
+                            14,
+                            10,
+                            14
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:age') == 2",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_aetherium_bud_2",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": false,
+                            "face_dimming": false
+                        }
+                    },
+                    "minecraft:light_emission": 12,
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -7,
+                            0,
+                            -7
+                        ],
+                        "size": [
+                            14,
+                            14,
+                            14
+                        ]
+                    },
+                    "minecraft:loot": "loot_tables/blocks/mature_aetherium_bud.json",
+                    "utilitycraft:aetherium_harvest": {}
+                }
+            }
+        ]
+    }
+}

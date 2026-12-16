@@ -1,0 +1,31 @@
+{
+    "format_version": "1.26.30",
+    "minecraft:structure_template_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_spire"
+        },
+        "structure_name": "utilitycraft:ossuary_spire",
+        "adjustment_radius": 0,
+        "facing_direction": "random",
+        "rotate_around_center": true,
+        "constraints": {
+            "block_intersection": {
+                "block_allowlist": [
+                    "minecraft:air",
+                    "minecraft:end_stone",
+                    "minecraft:chorus_flower",
+                    "minecraft:chorus_plant",
+                    "utilitycraft:duskstone",
+                    "utilitycraft:ossuary_ash",
+                    "utilitycraft:ossuary_frond",
+                    "utilitycraft:fossil_crystal_tip",
+                    "utilitycraft:end_aetherium_ore",
+                    "utilitycraft:end_dense_niobium_ore",
+                    "utilitycraft:end_niobium_ore",
+                    "utilitycraft:dark_matter_liquid"
+                ],
+                "only_check_intersection_for_motion_blocking_blocks": false
+            }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_landmark"
+        },
+        "features": [
+            "utilitycraft:ossuary_heart",
+            "utilitycraft:ossuary_outer"
+        ],
+        "early_out": "none"
+    }
+}

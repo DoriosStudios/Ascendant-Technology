@@ -1,0 +1,18 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_layers"
+        },
+        "features": [
+            "utilitycraft:ossuary_interior",
+            "utilitycraft:ossuary_mantle",
+            "utilitycraft:ossuary_surface",
+            "utilitycraft:ossuary_pools",
+            "utilitycraft:ossuary_sprouts",
+            "utilitycraft:ossuary_flecks",
+            "utilitycraft:ossuary_veins"
+        ],
+        "early_out": "none"
+    }
+}

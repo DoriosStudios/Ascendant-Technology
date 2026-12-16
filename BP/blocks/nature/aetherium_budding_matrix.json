@@ -1,0 +1,41 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:aetherium_budding_matrix",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 2.5
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 5
+            },
+            "minecraft:loot": "loot_tables/blocks/aetherium_budding_matrix.json",
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "utilitycraft_aetherium_budding_matrix",
+                    "render_method": "opaque"
+                },
+                "up": {
+                    "texture": "utilitycraft_aetherium_budding_matrix_top",
+                    "render_method": "opaque"
+                }
+            },
+            "tag:minecraft:is_pickaxe_item_destructible": {},
+            "minecraft:light_emission": 7,
+            "minecraft:tick": {
+                "interval_range": [
+                    1200,
+                    1600
+                ],
+                "looping": true
+            },
+            "utilitycraft:aetherium_growth": {}
+        }
+    }
+}

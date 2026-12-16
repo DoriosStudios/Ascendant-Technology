@@ -1,0 +1,22 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_geodes"
+        },
+        "features": [
+            [
+                "utilitycraft:ossuary_grotto",
+                4
+            ],
+            [
+                "utilitycraft:ossuary_skylight",
+                4
+            ],
+            [
+                "utilitycraft:ossuary_vault",
+                2
+            ]
+        ]
+    }
+}

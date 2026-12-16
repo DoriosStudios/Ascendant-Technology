@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_surface"
+        },
+        "places_feature": "utilitycraft:ossuary_ash_patch",
+        "distribution": {
+            "iterations": "v.at_os_ash ? 1 : 0",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": 0
+        }
+    }
+}

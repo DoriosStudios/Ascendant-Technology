@@ -578,6 +578,30 @@
     "utilitycraft:nacre_nest": {
         "sound": "stone"
     },
+    "utilitycraft:ossuary_ash": {
+        "sound": "stone"
+    },
+    "utilitycraft:mineralized_bone": {
+        "sound": "stone"
+    },
+    "utilitycraft:fossil_bone": {
+        "sound": "stone"
+    },
+    "utilitycraft:fossil_crystal": {
+        "sound": "glass"
+    },
+    "utilitycraft:fossil_crystal_tip": {
+        "sound": "glass"
+    },
+    "utilitycraft:ossuary_frond": {
+        "sound": "grass"
+    },
+    "utilitycraft:aetherium_budding_matrix": {
+        "sound": "glass"
+    },
+    "utilitycraft:aetherium_bud": {
+        "sound": "glass"
+    },
     "utilitycraft:nacre_stone": {
         "sound": "stone"
     },

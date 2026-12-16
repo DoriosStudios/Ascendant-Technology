@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_veins"
+        },
+        "places_feature": "utilitycraft:local_aetherium",
+        "distribution": {
+            "iterations": "v.at_os_edge > 8 && math.random_integer(0, 121) == 0 ? 1 : 0",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "math.random_integer(-4, -1)"
+        }
+    }
+}

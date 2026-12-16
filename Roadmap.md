@@ -92,7 +92,7 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | **Rime Colossus** | 🟢 Implemented | Soul Peaks elite. Hunts players and Wardens, guards against melee hits and marks ice fissures under ranged attackers. At half health it strikes faster, adds a delayed echo and branches the fissures. |
 | **Soul Goat** | 🟢 Implemented | Natural End spawns. Can be bred with wheat. |
 | **Stalker Enderman** | 🟢 Implemented | Natural End spawns. Approaches unseen and vanishes under a sustained gaze. |
-| **Shardling** | ⚪ Proposed | Aetherium Fields. Seeks crystal clusters and retracts when threatened. Leave growing crystals intact. |
+| **Shardling** | ⚪ Proposed | Aetherium Ossuary. Seeks crystal clusters and retracts when threatened. Leave growing crystals intact. |
 | **Cinderback** | ⚪ Proposed | Obsidian Barrens. A visible heat buildup warns of a short straight charge. |
 | **Pallid Skitter** | ⚪ Proposed | Pale Wastes. Hides among outcrops, then flees in bursts when approached. |
 | **Drift Ray** | ⚪ Proposed | Fractured Expanse. Glides between islands and flees attacks. No riding in the first design. |
@@ -135,7 +135,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 | **Soul Peaks** | 🟢 Implemented | Independent islands with gentle teal slopes, Dark Matter glaciers, Frostbells, deadwood and dense Niobium | Collect Liquid Dark Matter for industry |
 | **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
 | **[Nacre Reefs](docs/biomas-do-fim.md#recifes-de-nácar)** | 🟡 Prototype | Pearl shelves, shallow water channels and coral branches | Farm End Nacre and propagate colonies. Cryo Reservoir integration is planned. |
-| **Aetherium Fields** | ⚪ Proposed | Cyan clusters, shallow caves and geodes | Aetherium Budding Matrix for shard cultivation |
+| **[Aetherium Ossuary](docs/biomas-do-fim.md#ossuário-de-aetherium)** | 🟡 Prototype | Rare, expansive ash basins with fossil arches, pink crystal spires and geodes | Aetherium Budding Matrix for shard cultivation |
 | **Obsidian Barrens** | ⚪ Proposed | Black pillars and red fissures | Vitrified Slag for refractory structures |
 | **Pale Wastes** | ⚪ Proposed | Lilac ridges, pale mineral columns and cavities | Resonant Quartz for probe efficiency |
 | **Fractured Expanse** | ⚪ Proposed | Indigo islands, broken bridges and suspended fragments | Gravitic Shards for grapple range |
@@ -148,7 +148,7 @@ Keep the seven eras. Every environmental material must have a use and a route in
 - **Soul Peaks** — Tap liquid pockets beneath thick ice. Consume one liquid block per 1,000 mB collected into an existing capsule, up to 8,000 mB. Test against the renewable Void Essence route (100 mB plus a bottle and Crushed Endstone yields essence worth 500 mB). Consider optional Pitch Lizard drops. Keep Niobium available outside the peaks.
 - **Amber Cliffs** — Replace the current self-drop with one raw Sunamber per ore unless mined with Silk Touch. Press four into one Sunamber Lens in either press. Allow raw duplication after discovery. Use lenses in the Probe and future Aurora's Lance optics. Keep existing laser recipes intact.
 - **Nacre Reefs** — Harvest one Nacre from a mature colony without destroying its base. Move the base by breaking it. One colony and four Nacres produce two colonies. Grow on the correct substrate beside water. Target one Nacre per minute and reset age on Verdant Cultivator harvest. Validate colonies, Reefling spawns and the planned Cryo Reservoir together before release.
-- **Aetherium Fields** — Silk Touch recovers a Budding Matrix from a geode. Mature adjacent crystals yield shards. Test one matrix, four Aetherium Crystals and one Amethyst Block for two matrices. Keep passive production slower than industrial farms.
+- **Aetherium Ossuary** — Recover a Budding Matrix from a geode with a Silk Touch pickaxe. Keep the space above it clear. A mature bud yields one shard every three to four minutes while loaded. Craft two matrices from one matrix, four Aetherium Crystals and one Amethyst Block. Compare passive yields with industrial farms.
 - **Obsidian Barrens** — Process four Vitrified Slag into four Refractory Bricks in the Industrial Burner or Crucible. Test renewal from Obsidian and a verified mineral residue with heat and energy costs. Use bricks for high-temperature structures. Avoid global temperature tracking.
 - **Pale Wastes** — Combine four fragments into a Resonant Quartz crystal in the Workbench or Compactor. Duplicate raw fragments only. One crystal and one Niobium make the optional Probe adapter. Preserve ordinary Niobium deposits here and dense mining incentives in Soul Peaks.
 - **Fractured Expanse** — Mine floating cores with an Aetherium Pickaxe from reachable platforms. Evaluate raw duplication after discovery. Four shards, two Niobium and a Basic Containment Cell make the Gravitic Anchor. Verify first access with ordinary bridges before adding mobility bonuses.
@@ -164,7 +164,7 @@ Keep the seven eras. Every environmental material must have a use and a route in
 - Expand Corrupted Wood, Emberwood and Soul Deadwood into stripped logs, wood, planks, stairs, slabs, fences, gates, trapdoors and doors. Propagate the first two, evaluate Deadwood duplication and include Emberwood in Wood Singularity equivalents.
 - Extend Duskstone, Amber and Banded Shale, Nacre Stone, Crystalstone, Vitrified Stone, Pale Stone and Fractured Stone with polished, brick, chiseled, stair, slab and wall variants. Use pillars and tiles selectively.
 - Reuse existing casings, glass, ports and panels. Consider Tungsten refractories, Niobium panels and Kyarium lighting.
-- Place an Abandoned Research Facility in Aetherium Fields or Corrupted Forest, a Broken Containment Vault and Extinct Creature Remains in Soul Peaks, and Solar Obelisks in Amber Cliffs. Reward exploration with materials, damaged components and clues about Aetherium. Keep advanced machines craftable through normal progression.
+- Place an Abandoned Research Facility in Aetherium Ossuary or Corrupted Forest, a Broken Containment Vault and Extinct Creature Remains in Soul Peaks, and Solar Obelisks in Amber Cliffs. Reward exploration with materials, damaged components and clues about Aetherium. Keep advanced machines craftable through normal progression.
 
 ---
 

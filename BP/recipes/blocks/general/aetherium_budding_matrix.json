@@ -1,0 +1,40 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "utilitycraft:aetherium_budding_matrix"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "ingredients": [
+            {
+                "item": "utilitycraft:aetherium_budding_matrix"
+            },
+            {
+                "item": "minecraft:amethyst_block"
+            },
+            {
+                "item": "utilitycraft:aetherium_crystal"
+            },
+            {
+                "item": "utilitycraft:aetherium_crystal"
+            },
+            {
+                "item": "utilitycraft:aetherium_crystal"
+            },
+            {
+                "item": "utilitycraft:aetherium_crystal"
+            }
+        ],
+        "unlock": [
+            {
+                "item": "utilitycraft:aetherium_budding_matrix"
+            }
+        ],
+        "result": {
+            "item": "utilitycraft:aetherium_budding_matrix",
+            "count": 2
+        }
+    }
+}

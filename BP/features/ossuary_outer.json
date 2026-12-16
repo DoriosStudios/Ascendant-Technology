@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_outer"
+        },
+        "places_feature": "utilitycraft:ossuary_formations",
+        "distribution": {
+            "iterations": "v.at_os_core ? 0 : 1",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": 0
+        }
+    }
+}

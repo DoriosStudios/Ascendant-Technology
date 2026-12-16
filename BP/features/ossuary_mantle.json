@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_mantle"
+        },
+        "places_feature": "utilitycraft:ossuary_duskstone",
+        "distribution": {
+            "iterations": "v.at_os_d = -1; return math.min(5, v.at_os_thickness);",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_os_d = v.at_os_d + 1; return 0 - v.at_os_d;"
+        }
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_landmarks",
+            "places_feature": "utilitycraft:ossuary_sites"
+        },
+        "conditions": {
+            "placement_pass": "final_pass",
+            "minecraft:biome_filter": [
+                {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "the_end"
+                }
+            ]
+        },
+        "distribution": {
+            "iterations": 1,
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_end_cell_x = math.floor(v.worldx / 768); v.at_end_pair = math.floor(v.worldz / 512); v.at_end_center_x = v.at_end_cell_x * 768 + 416; v.at_end_center_z = v.at_end_pair * 512 + 256; v.at_end_ossuary = math.mod(math.abs(11 * v.at_end_cell_x + 14 * v.at_end_pair + 7), 3) == 0 && math.mod(math.abs(5 * v.at_end_cell_x + 2 * v.at_end_pair + 1), 7) == 0 && v.at_end_center_x * v.at_end_center_x + v.at_end_center_z * v.at_end_center_z > 6250000; v.at_os_ox = v.worldx - v.at_end_center_x; v.at_os_oz = v.worldz - v.at_end_center_z; v.at_os_phase = math.mod(v.at_end_cell_x * 79 + v.at_end_pair * 137, 360); v.at_os_active = v.at_end_ossuary && math.abs(v.at_os_ox + 8) <= 240 && math.abs(v.at_os_oz + 8) <= 224; v.at_os_x = v.at_os_ox + 8; v.at_os_z = v.at_os_oz + 8; v.at_os_row = math.floor(v.at_os_oz / 48); v.at_os_anchor = v.at_os_active && math.mod(math.abs(v.at_os_oz), 48) == 0 && math.mod(math.abs(v.at_os_ox - 16 * math.round(1.35 * math.sin(v.at_os_row * 109 + math.sin(v.at_os_phase) * 14))), 48) == 0; return 0;"
+        }
+    }
+}

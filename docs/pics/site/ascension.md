@@ -1,10 +1,10 @@
 # Ascension · estudos de capa da 1.0
 
-## A · Ossuário de Aetherium
+## A · Quatro biomas do Fim
 
-![Jogador em Kyarium e Cristalino perto de uma ossada no Ossuário](ascension-capa.jpg)
+![Jogador em Kyarium e Cristalino diante das Escarpas de Âmbar, com os Picos das Almas ao fundo](ascension-capa.jpg)
 
-O jogador e seu Cristalino observam os Fantasmas sobre as costelas fossilizadas. A capa e as cenas de equipamentos usam blocos de tamanho uniforme e rotações em múltiplos de 90°. O terreno foi montado para as câmeras no Blender, com as texturas e formações do addon.
+Do Ossuário de Aetherium, o jogador e seu Cristalino olham juntos para as Escarpas de Âmbar. A Floresta Corrompida ocupa a esquerda da cena e os Picos das Almas fecham o horizonte à direita. A capa e as cenas de equipamentos usam blocos de tamanho uniforme e rotações em múltiplos de 90°. O terreno foi montado para as câmeras no Blender, com as texturas e formações do addon.
 
 ## Destaques da 1.0
 
@@ -12,7 +12,7 @@ O jogador e seu Cristalino observam os Fantasmas sobre as costelas fossilizadas.
 
 ![O Colosso avança sobre o jogador enquanto o Litomante invoca um cristal](ascension-criaturas.jpg)
 
-Os Fantasmas mergulham sobre o jogador. O Colosso ergue o punho e o Litomante invoca um cristal em queda. A luz sobre o jogador destaca o ponto de encontro das criaturas. Os recortes de cinco biomas e as trajetórias luminosas são uma composição promocional.
+Os Fantasmas mergulham sobre o jogador. O Colosso ergue o punho e o Litomante invoca um cristal em queda. A luz sobre o jogador destaca o ponto de encontro das criaturas. O brilho dos olhos foi ajustado apenas para os renders, com mais intensidade nos olhos menores. Os recortes de cinco biomas e as trajetórias luminosas são uma composição promocional.
 
 ### Catálogo de máquinas · Escarpas de Âmbar
 

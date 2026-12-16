@@ -512,6 +512,9 @@
         "utilitycraft:reefling": {
             "textures": "textures/items/mobs/reefling"
         },
+        "utilitycraft:end_phantom": {
+            "textures": "textures/items/mobs/end_phantom"
+        },
         "utilitycraft:cragling": {
             "textures": "textures/items/mobs/cragling"
         },

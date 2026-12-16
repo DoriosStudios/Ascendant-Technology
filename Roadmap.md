@@ -83,6 +83,7 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | **Bloomling** | 🟢 Implemented | Corrupted Forest. Interact with an Enderling Tear or Pure Enderling Tear to open its flower. |
 | **Cragling** | 🟢 Implemented | Amber Cliffs. Attacks players and seeks shade in daylight. |
 | **End Cow** | 🟢 Implemented | Natural End spawns. Drops Raw Void Steak. |
+| **End Phantom** | 🟢 Implemented | Circles exposed explorers in the End and dives at its target. [Ascent risk](docs/biomas-do-fim.md#risco-de-ascensão) starts at Y 120 and increases with altitude. |
 | **End Pig** | 🟢 Implemented | Natural End spawns. |
 | **Hushling** | 🟢 Implemented | Corrupted Forest. Freezes under a player's gaze and resumes moving when the player looks away. |
 | **Pitch Lizard** | 🟢 Implemented | Natural End spawns. Hunts players and Soul Goats. |

@@ -19,6 +19,21 @@ Após dez ticks, o candidato tenta criar dois residentes. O [componente do bloco
 
 Um chunk descarregado mantém a reserva. Remover uma entidade sem evento de morte também pode manter a vaga ocupada. Quebrar o bloco interrompe as checagens até que outro candidato do mesmo setor seja carregado. A disponibilidade de terreno adequado e a visibilidade podem adiar a formação do par.
 
+## Risco de ascensão
+
+No Fim, jogadores em Sobrevivência ou Aventura atraem Fantasmas do Fim quando passam tempo em altura e a céu aberto. A cada dois segundos, o [script](../BP/scripts/features/mobs/ascentRisk.js) acumula uma fração do tempo da faixa atual. Subir de faixa conserva a fração acumulada. Cada tentativa bem-sucedida atrai um único fantasma.
+
+| Altura dos pés | Tempo para atrair um fantasma na mesma faixa | Limite em um raio de 80 blocos |
+| --- | ---: | ---: |
+| Y 120–159 | 60 s | 1 |
+| Y 160–199 | 36 s | 2 |
+| Y 200–224 | 22 s | 3 |
+| Y 225–276 | 14 s | 4 |
+
+O limite inclui os fantasmas que já estiverem perto de outros jogadores. O ponto de chegada precisa de espaço livre, linha de visão e um chunk carregado. Os fantasmas circulam, atacam em mergulho e podem revidar contra outros agressores. A caçada termina após cerca de 100 segundos de simulação. O temporizador só se aplica aos fantasmas atraídos pela altitude.
+
+Descer abaixo de Y 120, ficar sob cobertura a até 12 blocos da cabeça, renascer ou mudar de dimensão zera a exposição. Isso não remove os perseguidores existentes. O risco continua por até 20 blocos acima do limite de construção durante um salto. A checagem fica desativada no Pacífico e com `doMobSpawning` desligado.
+
 ## Minérios locais
 
 ![Aetherium na primeira fila, Nióbio na segunda e ninhos na última](pics/end-habitats.png)

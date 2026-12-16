@@ -14,6 +14,7 @@ import "./mobs/stalkerEnderman.js";
 import "./mobs/riftcallerSpawn.js";
 import "./mobs/riftcallerDefense.js";
 import "./mobs/reeflingSpawn.js";
+import "./mobs/ascentRisk.js";
 import "./mobs/rimeColossus.js";
 import "./tools/kyariumMining.js";
 import "./tools/kyariumCombat.js";

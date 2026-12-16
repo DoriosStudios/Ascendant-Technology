@@ -1,0 +1,19 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:end_phantom",
+      "materials": { "default": "entity_alphatest" },
+      "geometry": { "default": "geometry.utilitycraft_end_phantom" },
+      "textures": { "default": "textures/entity/mobs/end_phantom" },
+      "animations": {
+        "flight": "animation.utilitycraft_end_phantom.flight",
+        "dive": "animation.utilitycraft_end_phantom.dive",
+        "action": "controller.animation.utilitycraft_end_phantom.action"
+      },
+      "scripts": { "animate": ["action"] },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": { "texture": "utilitycraft:end_phantom", "texture_index": 0 }
+    }
+  }
+}

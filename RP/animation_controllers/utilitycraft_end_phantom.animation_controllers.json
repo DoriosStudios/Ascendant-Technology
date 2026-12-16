@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.utilitycraft_end_phantom.action": {
+      "initial_state": "flight",
+      "states": {
+        "flight": {
+          "animations": ["flight"],
+          "transitions": [{ "dive": "query.vertical_speed < -2.2" }],
+          "blend_transition": 0.2
+        },
+        "dive": {
+          "animations": ["dive"],
+          "transitions": [{ "flight": "query.vertical_speed > -0.8" }],
+          "blend_transition": 0.15
+        }
+      }
+    }
+  }
+}

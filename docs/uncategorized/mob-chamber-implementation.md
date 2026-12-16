@@ -9,7 +9,7 @@ Atualizado em 18/10/2026. A transferência dos componentes compartilháveis pass
 | 1 | Componentes no UtilityCraft, família de titânio no AT e invalidação compartilhada | Implementada; teste no Bedrock pendente |
 | 2 | Controller, Core, Essence Module e validação específica da estrutura | Implementada; casco retangular fechado com dimensões variáveis e posicionamento livre dos componentes |
 | 3 | Operações em lote, energia, loot, XP, bloqueio e persistência | Implementada; teste de operação no Bedrock pendente |
-| 4 | UI com placeholder, assets exclusivos, guia e teste no Bedrock | UI e guia implementados; arte frontal exclusiva e validação nativa pendentes |
+| 4 | UI com placeholder, assets exclusivos, guia e teste no Bedrock | UI, guia e arte dos blocos implementados. Validação nativa pendente |
 
 ## Responsabilidades e dependências
 
@@ -51,7 +51,7 @@ Quebrar qualquer módulo/célula/componente ou parte necessária do casco desati
 ## Etapa 2 implementada
 
 - Blocos `utilitycraft:mob_chamber_controller`, `utilitycraft:mob_chamber_core` e `utilitycraft:essence_module`, com catálogo, nomes em dez idiomas e três receitas iniciais no workbench e no Crafter.
-- Corpo dos três blocos em titânio. As faces frontais usam aliases de assets existentes do UtilityCraft, explicitamente provisórios (`*_preview`). Não são a arte final exclusiva.
+- O painel laranja identifica o controlador, o azul identifica o núcleo e o verde identifica o módulo de essência. Cada bloco usa quatro texturas de 16 × 16 pixels para a frente, as laterais, as tampas e a traseira.
 - Interação com wrench reutiliza criação da entidade e descoberta de bounds do Dorios Core. Um scan final síncrono valida novamente todo o volume detectado depois dos passos assíncronos de detecção/partículas, antes de ativar ports ou alterar capacidades.
 - O scan exige um Core e as três categorias mínimas de componentes. Rejeita água, Gas Cells, Power Condenser Units, componentes de outras máquinas e Controllers adicionais. Essence Modules excedentes não invalidam a máquina. Os componentes permitidos podem ocupar qualquer posição interna, independentemente das dimensões do casco.
 - Atributos em `at:mob_chamber_stats`: contagens brutas, slots de essência, capacidade simultânea, intervalo, eficiência e capacidade do tanque. Não usa `computeMachineStats` nem `processFactory` genéricos, e não há multiplicador de XP.
@@ -122,9 +122,10 @@ Os slots de UI e qualquer armazenamento pendente ficam fora do I/O. Ports de ent
 
 As dez texturas da família de titânio foram reaproveitadas. Módulos genéricos e células agora vêm do UtilityCraft.
 
-Ainda precisam ser produzidas/aprovadas as faces exclusivas do Mob Chamber Controller, Mob Chamber Core e Essence Module; estados ativos/flipbooks são opcionais. A UI funcional reutiliza molduras, slots e indicadores existentes, sem exigir PNG novo. Guia mínimo de montagem está neste documento. Não tratar a frente provisória como arte final desses componentes. Essências e placeholder já possuem assets no UtilityCraft.
+Os materiais ficam em `RP/textures/blocks/multiblock`. Para conferir as seis faces e o atlas, execute `node --test tools/test-multiblock-art.mjs`. A revisão visual no Bedrock continua pendente.
 
-No preview da etapa 2, as faces frontais ainda usam aliases provisórios; `processing_module_north` e `efficiency_module_north` vêm do UtilityCraft. O Controller aponta temporariamente para o `titanium_case` do AT, sem depender da textura do Heavy Machinery. Os corpos usam o casing/bloco de placas de titânio existente.
+![Frente, lateral, tampa e traseira do controlador, núcleo, módulo de essência e Cristalizador de Fluidos](../pics/site/ascension-faces.png)
+
 
 ## Verificação
 

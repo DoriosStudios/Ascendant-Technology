@@ -363,7 +363,7 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
   - Supports vanilla storage and Better Containers, including drawers. Dorios' Insight can display deposit feedback.
 
 - 🔵 **Fluid Crystallizer**
-  - [Aetherium Metal multiblock](docs/machines/fluid-crystallizer.md) with a variable-size rectangular shell, 128,000 mB per tank per Fluid Cell and two independent outputs. The controller uses the existing Aetherium panel art.
+  - [Aetherium Metal multiblock](docs/machines/fluid-crystallizer.md) with a variable-size rectangular shell, 128,000 mB per tank per Fluid Cell and two independent outputs. The controller has a pink crystal display and dedicated casing textures.
   - Additional crystallization recipes may use Vanilla and AT resources.
   - Base rates are one Aetherium Crystal per 100 mB of Liquified Aetherium, 16,000 DE and 4 seconds, or one Dark Matter Crystal per 4,000 mB of Dark Matter, 160,000 DE and 10 seconds. Both lines can operate simultaneously. Native Survival verification is pending.
 
@@ -807,7 +807,7 @@ The relationship between the Kyarium AIOT and Ascendant Omni-Tool is open. One o
   - Essence Modules unlock slots; Processing Modules provide simultaneous capacity.
   - Consumes energy once per operation and outputs loot to 27 slots plus vanilla XP directly to a fluid tank.
   - Implementation stages: [Mob Chamber plan](docs/uncategorized/mob-chamber-implementation.md).
-  - Runtime and placeholder-driven UI implemented: Controller anywhere on the shell, independent batch deaths, single energy payment, persistent clog and 27 loot outputs. Native acceptance and exclusive front textures remain pending.
+  - Runtime and placeholder-driven UI implemented: Controller anywhere on the shell, independent batch deaths, single energy payment, persistent clog and 27 loot outputs. The controller, core and essence module have dedicated textures. Native acceptance remains pending.
 
 - 🟡 **Portable Power Cell**
   - Carryable DE storage tiers.

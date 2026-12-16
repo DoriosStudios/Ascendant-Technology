@@ -254,3 +254,23 @@ test("Ossuary blocks have 16px materials and names in every active locale", () =
         }
     }
 });
+
+test("Landmark offsets vary on both axes and avoid immediate neighbors", () => {
+    const anchors = [];
+    for (let x = -224; x <= 224; x += 16) {
+        for (let z = -208; z <= 208; z += 16) {
+            const v = { worldx: 3488 + x, worldz: 256 + z };
+            landmarks(v);
+            if (site(v)) anchors.push([x, z]);
+        }
+    }
+    for (const axis of [0, 1]) {
+        const offsets = new Set(anchors.map(a => (a[axis] + 240) % 48));
+        assert.ok(offsets.size > 1);
+    }
+    for (const a of anchors) {
+        for (const b of anchors) {
+            if (a !== b) assert.ok(Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])) >= 32);
+        }
+    }
+});

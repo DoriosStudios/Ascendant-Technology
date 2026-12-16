@@ -167,7 +167,7 @@ Entre as costelas claras e as agulhas de pontas rosadas, procure uma abertura na
 
 O [gerador](../BP/feature_rules/ossuary_terrain.json) reserva uma região a cada 21 pares de células de 768 × 256 blocos, com centros a mais de 2.500 blocos da origem. A seleção por coordenadas mantém a posição dos centros entre seeds. A orientação e a escolha das [formações](../BP/features/ossuary_formations.json) podem mudar. A reserva substitui as tentativas de Floresta Corrompida e Picos das Almas no par escolhido. Só afeta chunks novos.
 
-O terreno tem uma base própria de Pedra do Fim, uma camada de Duskstone, manchas de cinzas e frondas, veios de Aetherium e fendas com Dark Matter. A costa oeste recua perto dos Recifes de Nácar. Os pontos de interesse ficam no interior e evitam as fendas. O ponto central prioriza uma geoda quando o terreno permite.
+O terreno tem uma base própria de Pedra do Fim, uma camada de Duskstone, manchas de cinzas e frondas, veios de Aetherium e fendas com Dark Matter. A costa oeste recua perto dos Recifes de Nácar. A distribuição das cinzas varia independentemente da altura. Os pontos de interesse mudam de posição nos dois eixos dentro das zonas candidatas e evitam as fendas. O ponto central prioriza uma geoda quando o terreno permite.
 
 - **Ossadas** incluem um leviatã, uma caixa torácica, um crânio e uma sequência de vértebras.
 - **Cristais fósseis** formam agulhas solitárias, leques, coroas, pares inclinados e campos de lascas.
@@ -184,7 +184,7 @@ O terreno tem uma base própria de Pedra do Fim, uma camada de Duskstone, mancha
 
 ### Verificação do protótipo
 
-No servidor Bedrock 1.26.70.3, a amostra de 480 × 480 em torno de X 3488, Z 256 na seed `87013` continha cinco matrizes. As cinzas se estendiam por 464 × 426 blocos. A matriz central ficava em X 3492, Y 76, Z 265. Uma busca sobre os blocos coletados encontrou caminhos da superfície até as cinco matrizes com dois blocos de altura livre e degraus de até um bloco. As imagens são reconstruções das camadas do bioma a partir dos blocos lidos no servidor, com iluminação simulada e sem a base de Pedra do Fim.
+No servidor Bedrock 1.26.70.3, a amostra de 480 × 480 em torno de X 3488, Z 256 na seed `87013` continha quatro matrizes. As cinzas se estendiam por 458 × 427 blocos. A matriz central ficava em X 3492, Y 78, Z 265. Uma busca sobre os blocos coletados encontrou caminhos da superfície até as quatro matrizes com dois blocos de altura livre e degraus de até um bloco. As imagens são reconstruções das camadas do bioma a partir dos blocos lidos no servidor, com iluminação simulada e sem a base de Pedra do Fim.
 
 O [teste automatizado](../tools/test-ossuary.mjs) verifica a reserva das células, o relevo, as ligações entre as regras, as rampas das geodas, o cultivo, os materiais e a localização. Ainda falta testar a exploração a pé e a colheita no cliente, comparar a produção com fazendas industriais e avaliar o Shardling e a instalação de pesquisa abandonada.
 

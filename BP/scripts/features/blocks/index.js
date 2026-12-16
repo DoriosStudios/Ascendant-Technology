@@ -10,3 +10,4 @@ import "./nacreColony.js";
 import "./aetheriumMatrix.js";
 import "./endWood.js";
 import "./endHabitat.js";
+import "./corruptedVine.js";

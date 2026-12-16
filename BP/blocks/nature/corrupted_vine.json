@@ -5,6 +5,17 @@
             "identifier": "utilitycraft:corrupted_vine",
             "menu_category": {
                 "category": "nature"
+            },
+            "states": {
+                "utilitycraft:vine_part": [
+                    "auto",
+                    "base",
+                    "middle_0",
+                    "middle_1",
+                    "middle_2",
+                    "tip",
+                    "single"
+                ]
             }
         },
         "components": {
@@ -21,7 +32,7 @@
                     8
                 ]
             },
-            "minecraft:geometry": "geometry.utilitycraft_soul_tuft",
+            "minecraft:geometry": "geometry.utilitycraft_corrupted_vine",
             "minecraft:material_instances": {
                 "*": {
                     "texture": "utilitycraft_corrupted_vine",
@@ -50,7 +61,88 @@
                         ]
                     }
                 ]
+            },
+            "utilitycraft:corrupted_vine": {}
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('utilitycraft:vine_part') == 'base'",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_corrupted_vine_base",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": false,
+                            "face_dimming": false
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:vine_part') == 'middle_0'",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_corrupted_vine_middle_0",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": false,
+                            "face_dimming": false
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:vine_part') == 'middle_1'",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_corrupted_vine_middle_1",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": false,
+                            "face_dimming": false
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:vine_part') == 'middle_2'",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_corrupted_vine_middle_2",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": false,
+                            "face_dimming": false
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:vine_part') == 'tip'",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_corrupted_vine_tip",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": false,
+                            "face_dimming": false
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:vine_part') == 'auto'",
+                "components": {
+                    "utilitycraft:vine_init": {},
+                    "minecraft:tick": {
+                        "interval_range": [
+                            2,
+                            8
+                        ],
+                        "looping": false
+                    }
+                }
             }
-        }
+        ]
     }
 }

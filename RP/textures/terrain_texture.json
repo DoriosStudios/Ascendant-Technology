@@ -302,6 +302,21 @@
         "utilitycraft_veil_orchid": {
             "textures": "textures/blocks/nature/veil_orchid"
         },
+        "utilitycraft_corrupted_vine_base": {
+            "textures": "textures/blocks/nature/corrupted_vine_base"
+        },
+        "utilitycraft_corrupted_vine_middle_0": {
+            "textures": "textures/blocks/nature/corrupted_vine_middle_0"
+        },
+        "utilitycraft_corrupted_vine_middle_1": {
+            "textures": "textures/blocks/nature/corrupted_vine_middle_1"
+        },
+        "utilitycraft_corrupted_vine_middle_2": {
+            "textures": "textures/blocks/nature/corrupted_vine_middle_2"
+        },
+        "utilitycraft_corrupted_vine_tip": {
+            "textures": "textures/blocks/nature/corrupted_vine_tip"
+        },
         "utilitycraft_corrupted_vine": {
             "textures": "textures/blocks/nature/corrupted_vine"
         },

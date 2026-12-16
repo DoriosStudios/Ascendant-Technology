@@ -46,14 +46,41 @@
         "utilitycraft_resonant_casing_base": {
             "textures": "textures/blocks/machines/resonant_casing_base"
         },
-        "utilitycraft_mob_chamber_controller_preview": {
-            "textures": "textures/blocks/multiblock/titanium_case"
+        "utilitycraft_mob_chamber_controller_front": {
+            "textures": "textures/blocks/multiblock/mob_chamber_controller_front"
         },
-        "utilitycraft_mob_chamber_core_preview": {
-            "textures": "textures/blocks/multiblock/processing_module_north"
+        "utilitycraft_mob_chamber_controller_side": {
+            "textures": "textures/blocks/multiblock/mob_chamber_controller_side"
         },
-        "utilitycraft_essence_module_preview": {
-            "textures": "textures/blocks/multiblock/efficiency_module_north"
+        "utilitycraft_mob_chamber_controller_cap": {
+            "textures": "textures/blocks/multiblock/mob_chamber_controller_cap"
+        },
+        "utilitycraft_mob_chamber_controller_back": {
+            "textures": "textures/blocks/multiblock/mob_chamber_controller_back"
+        },
+        "utilitycraft_mob_chamber_core_front": {
+            "textures": "textures/blocks/multiblock/mob_chamber_core_front"
+        },
+        "utilitycraft_mob_chamber_core_side": {
+            "textures": "textures/blocks/multiblock/mob_chamber_core_side"
+        },
+        "utilitycraft_mob_chamber_core_cap": {
+            "textures": "textures/blocks/multiblock/mob_chamber_core_cap"
+        },
+        "utilitycraft_mob_chamber_core_back": {
+            "textures": "textures/blocks/multiblock/mob_chamber_core_back"
+        },
+        "utilitycraft_essence_module_front": {
+            "textures": "textures/blocks/multiblock/essence_module_front"
+        },
+        "utilitycraft_essence_module_side": {
+            "textures": "textures/blocks/multiblock/essence_module_side"
+        },
+        "utilitycraft_essence_module_cap": {
+            "textures": "textures/blocks/multiblock/essence_module_cap"
+        },
+        "utilitycraft_essence_module_back": {
+            "textures": "textures/blocks/multiblock/essence_module_back"
         },
         "utilitycraft_aetherium_case": {
             "textures": "textures/blocks/multiblock/aetherium_case"
@@ -76,8 +103,17 @@
         "utilitycraft_aetherium_vent_panel": {
             "textures": "textures/blocks/multiblock/aetherium_vent"
         },
-        "utilitycraft_fluid_crystallizer": {
-            "textures": "textures/blocks/multiblock/block_of_aetherium"
+        "utilitycraft_fluid_crystallizer_front": {
+            "textures": "textures/blocks/multiblock/fluid_crystallizer_front"
+        },
+        "utilitycraft_fluid_crystallizer_side": {
+            "textures": "textures/blocks/multiblock/fluid_crystallizer_side"
+        },
+        "utilitycraft_fluid_crystallizer_cap": {
+            "textures": "textures/blocks/multiblock/fluid_crystallizer_cap"
+        },
+        "utilitycraft_fluid_crystallizer_back": {
+            "textures": "textures/blocks/multiblock/fluid_crystallizer_back"
         },
         "utilitycraft_aetherium_energy_port": {
             "textures": "textures/blocks/multiblock/aetherium_energy_port"

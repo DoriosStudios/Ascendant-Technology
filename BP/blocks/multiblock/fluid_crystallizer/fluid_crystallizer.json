@@ -31,12 +31,24 @@
             "minecraft:geometry": "minecraft:geometry.full_block",
             "minecraft:material_instances": {
                 "*": {
-                    "texture": "utilitycraft_aetherium_case",
-                    "render_method": "alpha_test"
+                    "texture": "utilitycraft_fluid_crystallizer_side",
+                    "render_method": "opaque"
                 },
                 "north": {
-                    "texture": "utilitycraft_fluid_crystallizer",
-                    "render_method": "alpha_test"
+                    "texture": "utilitycraft_fluid_crystallizer_front",
+                    "render_method": "opaque"
+                },
+                "south": {
+                    "texture": "utilitycraft_fluid_crystallizer_back",
+                    "render_method": "opaque"
+                },
+                "up": {
+                    "texture": "utilitycraft_fluid_crystallizer_cap",
+                    "render_method": "opaque"
+                },
+                "down": {
+                    "texture": "utilitycraft_fluid_crystallizer_cap",
+                    "render_method": "opaque"
                 }
             },
             "minecraft:destructible_by_mining": {

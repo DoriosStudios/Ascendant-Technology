@@ -11,12 +11,24 @@
             "minecraft:geometry": "minecraft:geometry.full_block",
             "minecraft:material_instances": {
                 "*": {
-                    "texture": "utilitycraft_titanium_plated_block",
-                    "render_method": "alpha_test"
+                    "texture": "utilitycraft_essence_module_side",
+                    "render_method": "opaque"
                 },
                 "north": {
-                    "texture": "utilitycraft_essence_module_preview",
-                    "render_method": "alpha_test"
+                    "texture": "utilitycraft_essence_module_front",
+                    "render_method": "opaque"
+                },
+                "south": {
+                    "texture": "utilitycraft_essence_module_back",
+                    "render_method": "opaque"
+                },
+                "up": {
+                    "texture": "utilitycraft_essence_module_cap",
+                    "render_method": "opaque"
+                },
+                "down": {
+                    "texture": "utilitycraft_essence_module_cap",
+                    "render_method": "opaque"
                 }
             },
             "minecraft:destructible_by_mining": {

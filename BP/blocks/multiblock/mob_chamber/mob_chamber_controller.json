@@ -21,12 +21,24 @@
             "minecraft:geometry": "minecraft:geometry.full_block",
             "minecraft:material_instances": {
                 "*": {
-                    "texture": "utilitycraft_titanium_case",
-                    "render_method": "alpha_test"
+                    "texture": "utilitycraft_mob_chamber_controller_side",
+                    "render_method": "opaque"
                 },
                 "north": {
-                    "texture": "utilitycraft_mob_chamber_controller_preview",
-                    "render_method": "alpha_test"
+                    "texture": "utilitycraft_mob_chamber_controller_front",
+                    "render_method": "opaque"
+                },
+                "south": {
+                    "texture": "utilitycraft_mob_chamber_controller_back",
+                    "render_method": "opaque"
+                },
+                "up": {
+                    "texture": "utilitycraft_mob_chamber_controller_cap",
+                    "render_method": "opaque"
+                },
+                "down": {
+                    "texture": "utilitycraft_mob_chamber_controller_cap",
+                    "render_method": "opaque"
                 }
             },
             "minecraft:destructible_by_mining": {

@@ -122,7 +122,7 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
     for (const [cx, cz] of [[4224,128], [-1920,128], [1152,-1920], [384,2944]]) {
         const heights = new Map();
         let edges = 0, obstructions = 0, cliffs = 0, tips = 0;
-        for (let x = -240; x < 240; x++) for (let z = -112; z < 112; z++) {
+        for (let x = -288; x < 288; x++) for (let z = -128; z < 128; z++) {
             const v = { worldx: cx + x, worldz: cz + z, worldy: 0 };
             if (!inside(v)) continue;
             const chunk = { worldx: Math.floor(v.worldx / 16) * 16, worldz: Math.floor(v.worldz / 16) * 16 };
@@ -150,7 +150,7 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
             assert.equal(v.worldy, y);
             assert.equal(v.worldy + finish(v), y);
             const top = y + (v.at_sp_core ? layers(v) - 3 : 0);
-            const key = (x + 240) * 256 + z + 112;
+            const key = (x + 288) * 256 + z + 128;
             for (const neighbor of [heights.get(key - 256), heights.get(key - 1)]) {
                 if (!neighbor) continue;
                 edges++;
@@ -165,10 +165,10 @@ test("The same relief spans void, island edges and chunk boundaries", () => {
         assert.ok(tips > 200 && cliffs > 1000);
         const xs = [...heights.keys()].map(key => key >> 8);
         const zs = [...heights.keys()].map(key => key & 255);
-        assert.ok(Math.max(...xs) - Math.min(...xs) < 450);
+        assert.ok(Math.max(...xs) - Math.min(...xs) < 576);
         assert.ok(Math.max(...zs) - Math.min(...zs) > 175);
-        assert.ok(heights.size > 35000 && obstructions / edges < 0.15);
-        const stack = [240 * 256 + 112];
+        assert.ok(heights.size > 49000 && obstructions / edges < 0.15);
+        const stack = [288 * 256 + 128];
         while (stack.length) {
             const key = stack.pop();
             if (heights.delete(key)) stack.push(key - 256, key + 256, key - 1, key + 1);

@@ -26,7 +26,7 @@ test("Nacre reefs span up to ten basins, including supported shelves above void"
             const target = place(x+i,z+j);
             if (target) hits.push(target);
         }
-        if (Math.hypot(x,z) <= 1550 || Math.abs(11*col + 7*row) % 3 === 0) {
+        if (Math.hypot(x,z) <= 1550 || Math.abs(11*col + 7*row) % 5 !== 0) {
             assert.equal(hits.length, 0);
             continue;
         }
@@ -211,7 +211,7 @@ test("End Stone tapers under the connected reef before the basins are placed", (
     assert.equal(feature("crust","single_block").places_block, id("pearl_shelf"));
     for (const col of [-6, -4, 0, 3, 5]) for (const row of [-2, 0, 1, 3]) {
         const center = 768 * col + 192, z = row * 256;
-        const active = Math.hypot(center,z) > 1550 && Math.abs(11*col + 7*row) % 3 !== 0;
+        const active = Math.hypot(center,z) > 1550 && Math.abs(11*col + 7*row) % 5 === 0;
         let count = 0;
         for (let x = center-112; x < center+112; x+=16) for (let j=z-128; j<z+128; j+=16) {
             const v = { worldx:x, worldz:j };

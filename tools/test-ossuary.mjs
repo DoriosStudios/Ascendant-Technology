@@ -228,7 +228,7 @@ test("Both placement passes resolve all variants without cycles or orphaned feat
         stack.delete(id);
         visited.add(id);
     }
-    for (const pass of ["ossuary_terrain", "ossuary_landmarks"]) visit(rule(pass).description.places_feature);
+    for (const pass of ["ossuary_terrain", "ossuary_landmarks", "ossuary_caves"]) visit(rule(pass).description.places_feature);
     assert.equal(visited.size, readdirSync("BP/features").filter(name => name.startsWith("ossuary_")).length);
     assert.equal(templates.size, 12);
     assert.equal(feature("heart").places_feature, "utilitycraft:ossuary_geodes");

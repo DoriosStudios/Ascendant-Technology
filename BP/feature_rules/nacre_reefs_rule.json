@@ -20,7 +20,7 @@
             "coordinate_eval_order": "xzy",
             "x": 0,
             "z": 0,
-            "y": "v.at_nr_col = math.floor(v.worldx / 768); v.at_nr_row = math.floor((v.worldz + 128) / 256); v.at_nr_cx = 768 * v.at_nr_col + 192; v.at_nr_cz = 256 * v.at_nr_row; v.at_nr_seed = math.abs(11 * v.at_nr_col + 7 * v.at_nr_row); v.at_nr_x = v.worldx + 8 - v.at_nr_cx + (math.mod(v.at_nr_seed, 2) == 0 ? 8 : -8); v.at_nr_z = v.worldz + 8 - v.at_nr_cz; v.at_nr_arm = v.at_nr_x == 0 || v.at_nr_x * v.at_nr_z * (math.mod(v.at_nr_seed, 4) < 2 ? 1 : -1) > 0; v.at_nr_candidate = v.at_nr_cx * v.at_nr_cx + v.at_nr_cz * v.at_nr_cz > 2402500 && math.mod(v.at_nr_seed, 3) != 0 && (v.at_nr_x == 0 || math.abs(v.at_nr_x) == 48) && (math.abs(v.at_nr_z) == 24 || (math.abs(v.at_nr_z) == 72 && v.at_nr_arm)); v.at_nr_y = v.at_nr_candidate ? 67 + math.mod(v.at_nr_seed, 4) : 0; return v.at_nr_y;"
+            "y": "v.at_nr_col = math.floor(v.worldx / 768); v.at_nr_row = math.floor((v.worldz + 128) / 256); v.at_nr_cx = 768 * v.at_nr_col + 192; v.at_nr_cz = 256 * v.at_nr_row; v.at_nr_seed = math.abs(11 * v.at_nr_col + 7 * v.at_nr_row); v.at_nr_x = v.worldx + 8 - v.at_nr_cx + (math.mod(v.at_nr_seed, 2) == 0 ? 8 : -8); v.at_nr_z = v.worldz + 8 - v.at_nr_cz; v.at_nr_arm = v.at_nr_x == 0 || v.at_nr_x * v.at_nr_z * (math.mod(v.at_nr_seed, 4) < 2 ? 1 : -1) > 0; v.at_nr_candidate = v.at_nr_cx * v.at_nr_cx + v.at_nr_cz * v.at_nr_cz > 2402500 && math.mod(v.at_nr_seed, 5) == 0 && (v.at_nr_x == 0 || math.abs(v.at_nr_x) == 48) && (math.abs(v.at_nr_z) == 24 || (math.abs(v.at_nr_z) == 72 && v.at_nr_arm)); v.at_nr_y = v.at_nr_candidate ? 67 + math.mod(v.at_nr_seed, 4) : 0; return v.at_nr_y;"
         }
     }
 }

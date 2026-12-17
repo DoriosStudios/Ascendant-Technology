@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_cave_chunk"
+        },
+        "places_feature": "utilitycraft:ossuary_cave_column",
+        "distribution": {
+            "iterations": "v.at_os_i = -1; return v.at_os_active ? 256 : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": "v.at_os_i = v.at_os_i + 1; return math.mod(v.at_os_i, 16);",
+            "z": "math.floor(v.at_os_i / 16)",
+            "y": 0
+        }
+    }
+}

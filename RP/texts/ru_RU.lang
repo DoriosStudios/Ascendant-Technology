@@ -4077,3 +4077,7 @@ ui.ascendant:recipe_book.industrial_crucible.10.input=Стекловидный �
 ui.ascendant:recipe_book.industrial_crucible.10.output=Огнеупорные кирпичи
 entity.utilitycraft:cinderback.name=Жароспин
 item.spawn_egg.entity.utilitycraft:cinderback.name=Яйцо призыва «Жароспин»
+entity.utilitycraft:fallen.name=Падший
+item.spawn_egg.entity.utilitycraft:fallen.name=Яйцо призыва «Падший»
+entity.utilitycraft:fallen_champion.name=Чемпион падших
+item.spawn_egg.entity.utilitycraft:fallen_champion.name=Яйцо призыва «Чемпион падших»

@@ -99,6 +99,7 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | **Shardhart** | 🟢 Implemented | Aetherium Ossuary. Neutral herd animal with mineralized antlers. |
 | **Shardling** | 🟢 Implemented | Aetherium Ossuary. Tame and heal with Aetherium Shards. Can follow its owner or sit. |
 | **Cinderback** | 🟡 Prototype | Obsidian Barrens. Raises its shell and lowers its head to ram. Drops Vitrified Slag. |
+| **The Fallen** | 🟡 Prototype | Abandoned by the Sift after failed Ascension. Six residents occupy a village. Champions defend four training floors and a rooftop cache. |
 | **Barrens Jailer** | ⚪ Proposed | Obsidian Barrens. Guards a Sealed Foundry beneath a natural arch. Dodge heated floor lanes to flank its shield. Test 160 XP and one local End resource vault per foundry. |
 | **Pallid Skitter** | ⚪ Proposed | Pale Wastes. Hides among outcrops, then flees in bursts when approached. |
 | **Drift Ray** | ⚪ Proposed | Fractured Expanse. Glides between islands and flees attacks. No riding in the first design. |
@@ -142,7 +143,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 | **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
 | **[Nacre Reefs](docs/biomas-do-fim.md#recifes-de-nácar)** | 🟡 Prototype | Pearl shelves, shallow water channels and coral branches | Farm End Nacre and propagate colonies. Cryo Reservoir integration is planned. |
 | **[Aetherium Ossuary](docs/biomas-do-fim.md#ossuário-de-aetherium)** | 🟡 Prototype | Broad ash basins with branching Dark Matter rivers, fossil arches, pink crystal spires and geodes | Aetherium Budding Matrix for shard cultivation |
-| **[Obsidian Barrens](docs/biomas-do-fim.md#3-obsidian-barrens--ermos-de-obsidiana)** | 🟡 Prototype | Fractured obsidian columns, natural arches and solid red fissures | Vitrified Slag for Refractory Bricks. Guarded vaults proposed |
+| **[Obsidian Barrens](docs/biomas-do-fim.md#3-obsidian-barrens--ermos-de-obsidiana)** | 🟡 Prototype | Fallen villages, training towers, fractured ridges and heated seams | Tower loot and Vitrified Slag for Refractory Bricks. Hotter lava proposed |
 | **Pale Wastes** | ⚪ Proposed | Lilac ridges, pale mineral columns and cavities | Resonant Quartz for probe efficiency |
 | **Fractured Expanse** | ⚪ Proposed | Indigo islands, broken bridges and suspended fragments | Gravitic Shards for grapple range |
 

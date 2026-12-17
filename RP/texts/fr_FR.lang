@@ -4078,3 +4078,7 @@ ui.ascendant:recipe_book.industrial_crucible.10.input=Scorie vitrifiée
 ui.ascendant:recipe_book.industrial_crucible.10.output=Briques réfractaires
 entity.utilitycraft:cinderback.name=Dos de braise
 item.spawn_egg.entity.utilitycraft:cinderback.name=Œuf de Dos de braise
+entity.utilitycraft:fallen.name=Déchu
+item.spawn_egg.entity.utilitycraft:fallen.name=Œuf de Déchu
+entity.utilitycraft:fallen_champion.name=Champion déchu
+item.spawn_egg.entity.utilitycraft:fallen_champion.name=Œuf de Champion déchu

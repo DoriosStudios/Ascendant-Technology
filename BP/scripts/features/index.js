@@ -17,6 +17,8 @@ import "./mobs/geodeCaller.js";
 import "./mobs/prismBolt.js";
 import "./mobs/reeflingSpawn.js";
 import "./mobs/ascentRisk.js";
+import "./mobs/fallen.js";
+import "./mobs/endWildlife.js";
 import "./mobs/rimeColossus.js";
 import "./tools/kyariumMining.js";
 import "./tools/kyariumCombat.js";

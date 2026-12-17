@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:fallen",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/fallen"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_fallen"
+      },
+      "animations": {
+        "idle": "animation.utilitycraft_marrowsworn.idle",
+        "walk": "animation.utilitycraft_marrowsworn.walk",
+        "strike": "animation.utilitycraft_marrowsworn.strike",
+        "action": "controller.animation.utilitycraft_marrowsworn.action"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "utilitycraft:fallen",
+        "texture_index": 0
+      },
+      "scripts": {
+        "animate": [
+          "action"
+        ]
+      }
+    }
+  }
+}

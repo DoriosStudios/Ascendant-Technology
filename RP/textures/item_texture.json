@@ -605,6 +605,8 @@
         "utilitycraft:end_phantom": {
             "textures": "textures/items/mobs/end_phantom"
         },
+        "utilitycraft:fallen": { "textures": "textures/items/mobs/fallen" },
+        "utilitycraft:fallen_champion": { "textures": "textures/items/mobs/fallen_champion" },
         "utilitycraft:marrowsworn": {
             "textures": "textures/items/mobs/marrowsworn"
         },

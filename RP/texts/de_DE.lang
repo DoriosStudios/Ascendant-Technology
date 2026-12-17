@@ -4077,3 +4077,7 @@ ui.ascendant:recipe_book.industrial_crucible.10.input=Verglaste Schlacke
 ui.ascendant:recipe_book.industrial_crucible.10.output=Feuerfeste Ziegel
 entity.utilitycraft:cinderback.name=Glutrücken
 item.spawn_egg.entity.utilitycraft:cinderback.name=Glutrücken-Spawn-Ei
+entity.utilitycraft:fallen.name=Gefallener
+item.spawn_egg.entity.utilitycraft:fallen.name=Gefallener-Spawn-Ei
+entity.utilitycraft:fallen_champion.name=Champion der Gefallenen
+item.spawn_egg.entity.utilitycraft:fallen_champion.name=Champion der Gefallenen-Spawn-Ei

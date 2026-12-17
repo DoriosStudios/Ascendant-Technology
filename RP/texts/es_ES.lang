@@ -2571,3 +2571,7 @@ ui.ascendant:recipe_book.industrial_crucible.10.input=Escoria vitrificada
 ui.ascendant:recipe_book.industrial_crucible.10.output=Ladrillos refractarios
 entity.utilitycraft:cinderback.name=Lomo de ascuas
 item.spawn_egg.entity.utilitycraft:cinderback.name=Generar Lomo de ascuas
+entity.utilitycraft:fallen.name=Caído
+item.spawn_egg.entity.utilitycraft:fallen.name=Generar Caído
+entity.utilitycraft:fallen_champion.name=Campeón de los caídos
+item.spawn_egg.entity.utilitycraft:fallen_champion.name=Generar Campeón de los caídos

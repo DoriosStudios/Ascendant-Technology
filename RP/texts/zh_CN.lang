@@ -4077,3 +4077,7 @@ ui.ascendant:recipe_book.industrial_crucible.10.input=玻化矿渣
 ui.ascendant:recipe_book.industrial_crucible.10.output=耐火砖
 entity.utilitycraft:cinderback.name=烬背兽
 item.spawn_egg.entity.utilitycraft:cinderback.name=烬背兽刷怪蛋
+entity.utilitycraft:fallen.name=堕落者
+item.spawn_egg.entity.utilitycraft:fallen.name=堕落者刷怪蛋
+entity.utilitycraft:fallen_champion.name=堕落勇士
+item.spawn_egg.entity.utilitycraft:fallen_champion.name=堕落勇士刷怪蛋

@@ -4267,3 +4267,7 @@ ui.ascendant:recipe_book.industrial_crucible.10.input=Vitrified Slag
 ui.ascendant:recipe_book.industrial_crucible.10.output=Refractory Bricks
 entity.utilitycraft:cinderback.name=Cinderback
 item.spawn_egg.entity.utilitycraft:cinderback.name=Cinderback Spawn Egg
+entity.utilitycraft:fallen.name=Fallen
+item.spawn_egg.entity.utilitycraft:fallen.name=Fallen Spawn Egg
+entity.utilitycraft:fallen_champion.name=Fallen Champion
+item.spawn_egg.entity.utilitycraft:fallen_champion.name=Fallen Champion Spawn Egg

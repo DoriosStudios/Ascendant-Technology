@@ -4077,3 +4077,7 @@ ui.ascendant:recipe_book.industrial_crucible.10.input=ガラス質の鉱滓
 ui.ascendant:recipe_book.industrial_crucible.10.output=耐火レンガ
 entity.utilitycraft:cinderback.name=火背獣
 item.spawn_egg.entity.utilitycraft:cinderback.name=火背獣のスポーンエッグ
+entity.utilitycraft:fallen.name=堕ちた者
+item.spawn_egg.entity.utilitycraft:fallen.name=堕ちた者のスポーンエッグ
+entity.utilitycraft:fallen_champion.name=堕ちた勇士
+item.spawn_egg.entity.utilitycraft:fallen_champion.name=堕ちた勇士のスポーンエッグ

@@ -10,6 +10,12 @@ A cena reúne os seis ambientes em uma composição para o menu. As distâncias 
 
 O menu principal usa os Recursos Globais antes de carregar o mundo. Para aplicar só o fundo, execute `python tools/build_end_panorama.py AT-Panorama.mcpack`, importe o arquivo e ative **Ascendant Technology • End Panorama** em **Configurações → Recursos Globais** acima de outros pacotes que substituam o panorama.
 
+## Atualização de terreno e população
+
+A janela dos Picos das Almas passou de 480 × 224 para 576 × 256 blocos. As encostas agora se estendem mais nos dois eixos. A seleção dos Recifes caiu de duas em três células elegíveis para uma em cinco. A fundação segue a mesma seleção que os recifes. O Ossuário ganhou até 17 blocos de profundidade e galerias onduladas próximas de Y 44. Na seed de laboratório, a área de X 3488 Z 256 tem cavidades a Y 47.
+
+A [reposição de fauna](../BP/scripts/features/mobs/endWildlife.js) complementa as regras nativas e os ninhos. A cada 15 segundos, tenta colocar até uma criatura por jogador em terreno compatível a 26–39 blocos, fora da vista dos jogadores próximos. Para ao encontrar seis criaturas das espécies monitoradas em 56 blocos ou três daquela espécie. Os moradores da vila seguem regras próprias.
+
 ## População residente
 
 Cada setor com terreno elegível pode manter um ninho com dois moradores da mesma espécie, além dos spawns naturais. A geração usa áreas de referência de 768 × 256 blocos. A Floresta e os Picos usam setores de 96 × 128 blocos. Os Recifes usam quatro quadrantes e as Escarpas dividem cada metade do arquipélago em três faixas de altura. O Ossuário ocupa duas áreas adjacentes. Sua região central tem 12 setores de 96 × 112 blocos, dois por espécie, com até 24 moradores ao todo.
@@ -289,6 +295,12 @@ Prévia em Blender com os modelos e as texturas do pacote. A posição das part�
 ## Próximos protótipos
 
 ### 3. Obsidian Barrens · Ermos de Obsidiana
+
+#### Os Caídos e a Torre de Treinamento
+
+Os Caídos falharam ao Ascender. O Sift os abandonou no Fim. Alguns construíram uma vila em torno das fornalhas, recuperando a escória das fendas para erguer paredes e pavimentar as ruas. Os Campeões continuam a treinar como se ainda pudessem conquistar outra tentativa. A auréola partida é comum aos dois grupos.
+
+Cada região reserva um terraço para uma de três plantas de vila, com rotação aleatória. Seis moradores neutros aparecem uma única vez. Na seed `-6774901353740565295`, as torres testadas ficam em X 2072 Z 136 e X -1768 Z 1416. A entrada fica em Y 78. Em Sobrevivência ou Aventura, enfrente os Campeões em ordem nos quatro andares (1, 2, 2 e 3). A obsidiana chorona marca o centro. Mantenha livre o espaço acima do selo no terraço. Após a última vitória, subir até Y 106 libera um baú por torre, compartilhado entre os jogadores. Contém escória, fragmentos de Aetherium e Dark Matter Congelados, pérolas e frascos de experiência. A lava de maior temperatura ainda é uma proposta industrial.
 
 #### Protótipo no Bedrock
 

@@ -1,0 +1,73 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "utilitycraft:fallen",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "fallen",
+          "mob",
+          "villager"
+        ]
+      },
+      "minecraft:health": {
+        "value": 26,
+        "max": 26
+      },
+      "minecraft:collision_box": {
+        "width": 0.7,
+        "height": 1.96
+      },
+      "minecraft:physics": {},
+      "minecraft:nameable": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:movement": {
+        "value": 0.245
+      },
+      "minecraft:jump.static": {},
+      "minecraft:attack": {
+        "damage": 5
+      },
+      "minecraft:behavior.delayed_attack": {
+        "priority": 3,
+        "attack_duration": 1.1,
+        "hit_delay_pct": 0.18181818,
+        "track_target": true,
+        "reach_multiplier": 1.35,
+        "speed_multiplier": 1.18
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 7,
+        "speed_multiplier": 0.78
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 8
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_water": true
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1,
+        "alert_same_type": false
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/cinderback.json"
+      },
+      "minecraft:experience_reward": {
+        "on_death": "0"
+      },
+      "minecraft:persistent": {}
+    }
+  }
+}

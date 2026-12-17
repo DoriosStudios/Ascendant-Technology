@@ -4258,6 +4258,7 @@ tile.utilitycraft:soul_deadwood_stairs.name=Soul Deadwood Stairs
 tile.utilitycraft:soul_deadwood_door.name=Soul Deadwood Door
 tile.utilitycraft:soul_deadwood_trapdoor.name=Soul Deadwood Trapdoor
 tile.utilitycraft:vitrified_stone.name=Vitrified Stone
+tile.utilitycraft:fallen_anchor.name=Vitrified Stone
 tile.utilitycraft:fluted_obsidian.name=Fluted Obsidian
 tile.utilitycraft:scorched_crust.name=Scorched Crust
 tile.utilitycraft:incandescent_crust.name=Incandescent Crust

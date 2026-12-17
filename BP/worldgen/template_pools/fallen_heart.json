@@ -1,0 +1,18 @@
+{
+    "format_version": "1.21.20",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "utilitycraft:fallen_heart"
+        },
+        "elements": [
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/vigil",
+                    "processors": "minecraft:empty"
+                },
+                "weight": 1
+            }
+        ]
+    }
+}

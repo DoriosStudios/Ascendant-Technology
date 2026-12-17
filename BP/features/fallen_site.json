@@ -4,7 +4,7 @@
         "description": {
             "identifier": "utilitycraft:fallen_site"
         },
-        "places_feature": "utilitycraft:fallen_plans",
+        "places_feature": "utilitycraft:fallen_anchor",
         "distribution": {
             "iterations": "v.at_ob_active && v.at_ob_ox == 80 && v.at_ob_oz == 0 ? 1 : 0",
             "coordinate_eval_order": "xzy",

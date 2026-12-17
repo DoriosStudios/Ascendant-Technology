@@ -20,7 +20,7 @@ test("Tower slots survive repeated visits and award only one chest", () => {
         afterEvents: { entityDie: { subscribe(fn) { die = fn; } } },
     };
     const dimension = {
-        id: "minecraft:the_end",
+        id: "minecraft:the_end", isChunkLoaded: () => true,
         getBlock: ({y}) => ({
             typeId: y === 77 || y === 105 ? "minecraft:crying_obsidian" : "minecraft:air",
             isAir: true, setType() {},
@@ -28,7 +28,7 @@ test("Tower slots survive repeated visits and award only one chest", () => {
         }),
         spawnEntity(typeId) {
             const id = String(++count);
-            const e = { typeId, id, setDynamicProperty(k,v) { this[k] = v; }, getDynamicProperty(k) { return this[k]; } };
+            const e = { typeId, id, addEffect() {}, setDynamicProperty(k,v) { this[k] = v; }, getDynamicProperty(k) { return this[k]; } };
             entities.set(id,e);
             return e;
         },
@@ -74,4 +74,52 @@ test("Wilderness fills gaps only behind players and respects population and diff
     world.gameRules.doMobSpawning = true;
     for (let i=0;i<8;i++) replenish(player);
     assert.equal(mobs.length,3);
+});
+
+test("Only an intact generation marker can assemble a loaded village", () => {
+    let loaded = false, calls = 0, marker = "utilitycraft:fallen_anchor";
+    const world = {
+        gameRules: {doMobSpawning: false}, afterEvents: {entityDie: {subscribe() {}}},
+        structureManager: {placeJigsaw(pool, origin, depth, d, pos) {
+            assert.equal(pool, "utilitycraft:fallen_heart");
+            assert.equal(origin, "utilitycraft:origin");
+            assert.equal(depth, 4);
+            assert.deepEqual([pos.x,pos.y,pos.z], [-1768,78,1416]);
+            marker = "minecraft:crying_obsidian";
+            calls++;
+        }},
+    };
+    const { visitVillage } = script("fallen", {world});
+    const player = {location: {x:-1750,y:78,z:1416},dimension:{
+        id:"minecraft:the_end", isChunkLoaded: ({x}) => loaded || x !== -1752,
+        getBlock: () => ({typeId:marker}),
+    }};
+    visitVillage(player);
+    assert.equal(calls,0);
+    loaded = true;
+    visitVillage(player);
+    visitVillage(player);
+    assert.equal(calls,1);
+});
+
+test("The Fallen have dedicated animation tracks and valid atlas rectangles", () => {
+    const read = p => JSON.parse(readFileSync("RP/" + p, "utf8"));
+    for (const name of ["fallen","fallen_champion"]) {
+        const id = "utilitycraft_" + name;
+        const geo = read("models/entity/"+id+".geo.json")["minecraft:geometry"][0];
+        const client = read("entity/"+id+".json")["minecraft:client_entity"].description;
+        const animations = read("animations/"+id+".animation.json").animations;
+        const bones = new Set(geo.bones.map(b => b.name));
+        assert.ok(bones.has("halo") && bones.has(name === "fallen" ? "censer" : "gavel"));
+        for (const track of ["idle","walk","strike"]) {
+            const anim = animations[client.animations[track]];
+            for (const b of Object.keys(anim.bones)) assert.ok(bones.has(b));
+        }
+        for (const b of geo.bones) for (const cube of b.cubes ?? []) {
+            for (const {uv,uv_size} of Object.values(cube.uv)) {
+                assert.ok(uv[0]+uv_size[0] <= geo.description.texture_width);
+                assert.ok(uv[1]+uv_size[1] <= geo.description.texture_height);
+            }
+        }
+    }
 });

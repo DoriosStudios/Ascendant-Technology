@@ -554,6 +554,7 @@
     "utilitycraft:vitrified_stone": {
         "sound": "stone"
     },
+    "utilitycraft:fallen_anchor": { "sound": "stone" },
     "utilitycraft:fluted_obsidian": {
         "sound": "stone"
     },

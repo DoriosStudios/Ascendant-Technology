@@ -99,7 +99,7 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | **Shardhart** | 🟢 Implemented | Aetherium Ossuary. Neutral herd animal with mineralized antlers. |
 | **Shardling** | 🟢 Implemented | Aetherium Ossuary. Tame and heal with Aetherium Shards. Can follow its owner or sit. |
 | **Cinderback** | 🟡 Prototype | Obsidian Barrens. Raises its shell and lowers its head to ram. Drops Vitrified Slag. |
-| **The Fallen** | 🟡 Prototype | Abandoned by the Sift after failed Ascension. Six residents occupy a village. Champions defend four training floors and a rooftop cache. |
+| **The Fallen** | 🟡 Prototype | Abandoned by the Sift after failed Ascension. Six masked residents occupy a village assembled from four Bedrock jigsaw pools. Champions defend four trials beneath a broken halo and a rooftop cache. |
 | **Barrens Jailer** | ⚪ Proposed | Obsidian Barrens. Guards a Sealed Foundry beneath a natural arch. Dodge heated floor lanes to flank its shield. Test 160 XP and one local End resource vault per foundry. |
 | **Pallid Skitter** | ⚪ Proposed | Pale Wastes. Hides among outcrops, then flees in bursts when approached. |
 | **Drift Ray** | ⚪ Proposed | Fractured Expanse. Glides between islands and flees attacks. No riding in the first design. |

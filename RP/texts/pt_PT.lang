@@ -2599,6 +2599,7 @@ item.utilitycraft:kyarium_aiot=AIOT de Kyarium
 tile.utilitycraft:distribution_pad.name=Placa de Distribuição
 tile.utilitycraft:distribution_pad.tooltip=§r§7Agacha-te na placa para guardar itens iguais.
 tile.utilitycraft:vitrified_stone.name=Pedra Vitrificada
+tile.utilitycraft:fallen_anchor.name=Pedra Vitrificada
 tile.utilitycraft:fluted_obsidian.name=Obsidiana Estriada
 tile.utilitycraft:scorched_crust.name=Crosta Queimada
 tile.utilitycraft:incandescent_crust.name=Crosta Incandescente

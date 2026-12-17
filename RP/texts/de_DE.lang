@@ -4068,6 +4068,7 @@ tile.utilitycraft:soul_deadwood_stairs.name=Seelentotholztreppe
 tile.utilitycraft:soul_deadwood_door.name=Seelentotholztür
 tile.utilitycraft:soul_deadwood_trapdoor.name=Seelentotholzfalltür
 tile.utilitycraft:vitrified_stone.name=Verglaster Stein
+tile.utilitycraft:fallen_anchor.name=Verglaster Stein
 tile.utilitycraft:fluted_obsidian.name=Gerillter Obsidian
 tile.utilitycraft:scorched_crust.name=Verbrannte Kruste
 tile.utilitycraft:incandescent_crust.name=Glühende Kruste

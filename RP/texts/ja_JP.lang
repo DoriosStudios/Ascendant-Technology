@@ -4068,6 +4068,7 @@ tile.utilitycraft:soul_deadwood_stairs.name=魂の枯れ木の階段
 tile.utilitycraft:soul_deadwood_door.name=魂の枯れ木のドア
 tile.utilitycraft:soul_deadwood_trapdoor.name=魂の枯れ木のトラップドア
 tile.utilitycraft:vitrified_stone.name=ガラス化した石
+tile.utilitycraft:fallen_anchor.name=ガラス化した石
 tile.utilitycraft:fluted_obsidian.name=縞模様の黒曜石
 tile.utilitycraft:scorched_crust.name=焦げた地殻
 tile.utilitycraft:incandescent_crust.name=白熱した地殻

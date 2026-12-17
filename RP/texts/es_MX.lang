@@ -4101,6 +4101,7 @@ tile.utilitycraft:soul_deadwood_stairs.name=Escaleras de madera seca de las alma
 tile.utilitycraft:soul_deadwood_door.name=Puerta de madera seca de las almas
 tile.utilitycraft:soul_deadwood_trapdoor.name=Trampilla de madera seca de las almas
 tile.utilitycraft:vitrified_stone.name=Piedra vitrificada
+tile.utilitycraft:fallen_anchor.name=Piedra vitrificada
 tile.utilitycraft:fluted_obsidian.name=Obsidiana estriada
 tile.utilitycraft:scorched_crust.name=Corteza quemada
 tile.utilitycraft:incandescent_crust.name=Corteza incandescente

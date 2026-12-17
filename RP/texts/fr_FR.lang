@@ -4069,6 +4069,7 @@ tile.utilitycraft:soul_deadwood_stairs.name=Escalier en bois mort des âmes
 tile.utilitycraft:soul_deadwood_door.name=Porte en bois mort des âmes
 tile.utilitycraft:soul_deadwood_trapdoor.name=Trappe en bois mort des âmes
 tile.utilitycraft:vitrified_stone.name=Pierre vitrifiée
+tile.utilitycraft:fallen_anchor.name=Pierre vitrifiée
 tile.utilitycraft:fluted_obsidian.name=Obsidienne striée
 tile.utilitycraft:scorched_crust.name=Croûte brûlée
 tile.utilitycraft:incandescent_crust.name=Croûte incandescente

@@ -2562,6 +2562,7 @@ tile.utilitycraft:soul_deadwood.tooltip=§r§o§9@UC: Ascendant Technology
 tile.utilitycraft:distribution_pad.name=Plataforma de distribución
 tile.utilitycraft:distribution_pad.tooltip=§r§7Agáchate sobre la placa para guardar objetos iguales.
 tile.utilitycraft:vitrified_stone.name=Piedra vitrificada
+tile.utilitycraft:fallen_anchor.name=Piedra vitrificada
 tile.utilitycraft:fluted_obsidian.name=Obsidiana estriada
 tile.utilitycraft:scorched_crust.name=Corteza quemada
 tile.utilitycraft:incandescent_crust.name=Corteza incandescente

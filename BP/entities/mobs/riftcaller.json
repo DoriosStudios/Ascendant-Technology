@@ -22,6 +22,8 @@
       "minecraft:type_family": {
         "family": ["riftcaller", "enderling", "elite", "monster", "mob"]
       },
+      "minecraft:loot": { "table": "loot_tables/entities/riftcaller.json" },
+      "minecraft:experience_reward": { "on_death": "query.last_hit_by_player ? 25 : 0" },
       "minecraft:health": {
         "value": 110,
         "max": 110

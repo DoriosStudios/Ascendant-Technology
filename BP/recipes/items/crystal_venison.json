@@ -1,0 +1,21 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_furnace": {
+        "description": {
+            "identifier": "utilitycraft:cook_crystal_venison"
+        },
+        "tags": [
+            "furnace",
+            "smoker",
+            "campfire",
+            "soul_campfire"
+        ],
+        "unlock": [
+            {
+                "item": "utilitycraft:raw_crystal_venison"
+            }
+        ],
+        "input": "utilitycraft:raw_crystal_venison",
+        "output": "utilitycraft:crystal_venison"
+    }
+}

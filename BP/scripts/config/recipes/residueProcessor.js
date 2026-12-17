@@ -46,6 +46,12 @@ export const residueProcessorRecipes = {
         amount: 9,
         cost: 2600,
     },
+    "utilitycraft:corrupted_flesh": {
+        required: 1,
+        output: "minecraft:leather",
+        amount: 1,
+        cost: 3400,
+    },
     "minecraft:rotten_flesh": {
         required: 4,
         output: "minecraft:leather",

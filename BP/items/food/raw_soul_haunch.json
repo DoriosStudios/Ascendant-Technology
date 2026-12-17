@@ -1,0 +1,24 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:item": {
+        "description": {
+            "identifier": "utilitycraft:raw_soul_haunch",
+            "menu_category": {
+                "category": "nature",
+                "group": "minecraft:itemGroup.name.rawFood"
+            }
+        },
+        "components": {
+            "minecraft:icon": "utilitycraft_raw_soul_haunch",
+            "minecraft:use_animation": "eat",
+            "minecraft:use_modifiers": {
+                "use_duration": 1.6,
+                "movement_modifier": 0.35
+            },
+            "minecraft:food": {
+                "nutrition": 2,
+                "saturation_modifier": 0.25
+            }
+        }
+    }
+}

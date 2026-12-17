@@ -53,6 +53,33 @@
         "utilitycraft_condensation_16": {
             "textures": "textures/ui/particle_condenser/condensation_16"
         },
+        "utilitycraft_corrupted_flesh": {
+            "textures": "textures/items/food/corrupted_flesh"
+        },
+        "utilitycraft_raw_end_chop": {
+            "textures": "textures/items/food/raw_end_chop"
+        },
+        "utilitycraft_end_chop": {
+            "textures": "textures/items/food/end_chop"
+        },
+        "utilitycraft_raw_soul_haunch": {
+            "textures": "textures/items/food/raw_soul_haunch"
+        },
+        "utilitycraft_soul_haunch": {
+            "textures": "textures/items/food/soul_haunch"
+        },
+        "utilitycraft_raw_crystal_venison": {
+            "textures": "textures/items/food/raw_crystal_venison"
+        },
+        "utilitycraft_crystal_venison": {
+            "textures": "textures/items/food/crystal_venison"
+        },
+        "utilitycraft_raw_dusk_ribs": {
+            "textures": "textures/items/food/raw_dusk_ribs"
+        },
+        "utilitycraft_dusk_ribs": {
+            "textures": "textures/items/food/dusk_ribs"
+        },
         "utilitycraft_raw_void_steak": {
             "textures": "textures/items/food/raw_void_steak"
         },

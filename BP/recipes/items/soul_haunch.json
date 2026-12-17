@@ -1,0 +1,21 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_furnace": {
+        "description": {
+            "identifier": "utilitycraft:cook_soul_haunch"
+        },
+        "tags": [
+            "furnace",
+            "smoker",
+            "campfire",
+            "soul_campfire"
+        ],
+        "unlock": [
+            {
+                "item": "utilitycraft:raw_soul_haunch"
+            }
+        ],
+        "input": "utilitycraft:raw_soul_haunch",
+        "output": "utilitycraft:soul_haunch"
+    }
+}

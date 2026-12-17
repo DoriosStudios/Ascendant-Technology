@@ -18,6 +18,7 @@
     },
     "components": {
       "minecraft:type_family": { "family": ["end_phantom", "enderling", "monster", "mob"] },
+      "minecraft:loot": { "table": "loot_tables/entities/end_phantom.json" },
       "minecraft:health": { "value": 24, "max": 24 },
       "minecraft:collision_box": { "width": 1.15, "height": 0.65 },
       "minecraft:physics": { "has_gravity": false },

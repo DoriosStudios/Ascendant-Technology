@@ -1,0 +1,24 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:item": {
+        "description": {
+            "identifier": "utilitycraft:dusk_ribs",
+            "menu_category": {
+                "category": "nature",
+                "group": "minecraft:itemGroup.name.cookedFood"
+            }
+        },
+        "components": {
+            "minecraft:icon": "utilitycraft_dusk_ribs",
+            "minecraft:use_animation": "eat",
+            "minecraft:use_modifiers": {
+                "use_duration": 2,
+                "movement_modifier": 0.35
+            },
+            "minecraft:food": {
+                "nutrition": 13,
+                "saturation_modifier": 1
+            }
+        }
+    }
+}

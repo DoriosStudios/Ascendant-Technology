@@ -250,6 +250,24 @@ O recorte usa as texturas do pacote para Duskstone, minério, bloco cristalino e
 
 ![Vista do alto da margem, na altura do jogador](pics/aetherium-ribs.png)
 
+## Saque das criaturas do Fim
+
+![Cortes crus e assados, Carne Corrompida e Haste Divina Bruta](pics/end-drops.png)
+
+| Origem | Corte | Fome recuperada após o preparo | Tempo de consumo |
+|---|---|---:|---:|
+| Porco do Fim | Bisteca do Fim | 10 | 1,6 s |
+| Cabra das Almas | Pernil das Almas | 8 | 1,2 s |
+| Cervo de Cristal | Filé de Cervo de Cristal | 7 | 0,9 s |
+| Couraçado do Ocaso | Costela do Ocaso | 13 | 2 s |
+
+Use fornalha, defumador ou uma das duas fogueiras. A vaca mantém o Bife do Vazio e sua variante dourada. Filhotes de porco e cabra não fornecem carne.
+
+- **Ossificado.** Além de ossos, deixa uma ou duas Carnes Corrompidas. O Processador de Resíduos transforma uma em um couro por 3.400 DE. A carne podre comum continua exigindo quatro unidades.
+- **Flama Prismática.** Cada abate fornece uma Haste Divina Bruta além das pontas de cristal. Junte quatro hastes e seis nióbios incandescentes aos demais componentes indicados na Matriz de Kyarium para polir oito Hastes Divinas. O Duplicador rejeita as duas hastes. Essa etapa pertence às ferramentas e armas. A barra e a armadura mantêm as receitas anteriores.
+- **Arauto da Fenda.** Deixa duas a quatro pérolas do Ender e concede 25 pontos de experiência quando abatido pelo jogador.
+- **Fantasma do Fim.** Deixa uma membrana de fantasma ao morrer. A retirada natural por tempo esgotado não é um abate.
+
 ## Ataques especiais do Fim
 
 ![Guarda e varredura do Colosso, selo do Arauto e ataques do Litomante e da Flama Prismática](pics/end-spells.jpg)

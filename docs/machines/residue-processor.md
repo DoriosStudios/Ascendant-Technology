@@ -17,6 +17,7 @@ The upper-left output is the main product. The remaining three slots hold indepe
 | Void Essence x1 | Aetherium Shard x2 | Iron Nugget x2 (35%) | 6400 |
 | Podzol x1 | Bone Meal x2 | Rotten Flesh x1 (65%) | 2200 |
 | Bone Block x1 | Bone Meal x9 | None | 2600 |
+| Corrupted Flesh x1 | Leather x1 | None | 3400 |
 | Rotten Flesh x4 | Leather x1 | Bone Meal x1 (35%) | 3400 |
 | Ender Pearl Dust x2 | Ender Pearl x1 | Gravel x1 (50%) | 4200 |
 | String x9 | Cobweb x1 | None | 6400 |

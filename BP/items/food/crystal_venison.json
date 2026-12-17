@@ -1,0 +1,24 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:item": {
+        "description": {
+            "identifier": "utilitycraft:crystal_venison",
+            "menu_category": {
+                "category": "nature",
+                "group": "minecraft:itemGroup.name.cookedFood"
+            }
+        },
+        "components": {
+            "minecraft:icon": "utilitycraft_crystal_venison",
+            "minecraft:use_animation": "eat",
+            "minecraft:use_modifiers": {
+                "use_duration": 0.9,
+                "movement_modifier": 0.35
+            },
+            "minecraft:food": {
+                "nutrition": 7,
+                "saturation_modifier": 0.8
+            }
+        }
+    }
+}

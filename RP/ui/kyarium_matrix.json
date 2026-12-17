@@ -202,47 +202,6 @@
             {"ghost_69":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,112],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_L","$slot_control":"matrix_input_69"}}]}}
         ]
     },
-    "divine_rod_blank_guide": {
-        "type": "panel",
-        "size": [
-            144,
-            144
-        ],
-        "$guide_A|default": "",
-        "$guide_L|default": "",
-        "$guide_I|default": "",
-        "$guide_T|default": "",
-        "$guide_C|default": "",
-        "controls": [
-            {"ghost_4":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,0],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_4"}}]}},
-            {"ghost_12":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[48,16],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_12"}}]}},
-            {"ghost_13":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,16],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_L","$slot_control":"matrix_input_13"}}]}},
-            {"ghost_14":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[80,16],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_14"}}]}},
-            {"ghost_20":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_20"}}]}},
-            {"ghost_22":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_22"}}]}},
-            {"ghost_24":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_24"}}]}},
-            {"ghost_28":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[16,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_28"}}]}},
-            {"ghost_31":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_31"}}]}},
-            {"ghost_34":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[112,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_34"}}]}},
-            {"ghost_36":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[0,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_36"}}]}},
-            {"ghost_37":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[16,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_T","$slot_control":"matrix_input_37"}}]}},
-            {"ghost_39":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[48,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_39"}}]}},
-            {"ghost_40":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_C","$slot_control":"matrix_input_40"}}]}},
-            {"ghost_41":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[80,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_41"}}]}},
-            {"ghost_43":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[112,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_T","$slot_control":"matrix_input_43"}}]}},
-            {"ghost_44":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[128,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_44"}}]}},
-            {"ghost_46":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[16,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_46"}}]}},
-            {"ghost_49":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_49"}}]}},
-            {"ghost_52":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[112,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_52"}}]}},
-            {"ghost_56":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,96],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_56"}}]}},
-            {"ghost_58":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,96],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_58"}}]}},
-            {"ghost_60":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,96],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_60"}}]}},
-            {"ghost_66":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[48,112],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_66"}}]}},
-            {"ghost_67":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,112],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_L","$slot_control":"matrix_input_67"}}]}},
-            {"ghost_68":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[80,112],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_68"}}]}},
-            {"ghost_76":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,128],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_76"}}]}}
-        ]
-    },
     "divine_rod_guide": {
         "type": "panel",
         "size": [
@@ -252,7 +211,7 @@
         "$guide_L|default": "",
         "$guide_T|default": "",
         "$guide_B|default": "",
-        "$guide_N|default": "",
+        "$guide_I|default": "",
         "$guide_M|default": "",
         "$guide_E|default": "",
         "controls": [
@@ -268,19 +227,19 @@
             {"ghost_22":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_B","$slot_control":"matrix_input_22"}}]}},
             {"ghost_26":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[128,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_L","$slot_control":"matrix_input_26"}}]}},
             {"ghost_27":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[0,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_L","$slot_control":"matrix_input_27"}}]}},
-            {"ghost_29":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_N","$slot_control":"matrix_input_29"}}]}},
+            {"ghost_29":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_29"}}]}},
             {"ghost_31":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_B","$slot_control":"matrix_input_31"}}]}},
-            {"ghost_33":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_N","$slot_control":"matrix_input_33"}}]}},
+            {"ghost_33":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_33"}}]}},
             {"ghost_35":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[128,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_L","$slot_control":"matrix_input_35"}}]}},
             {"ghost_36":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[0,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_L","$slot_control":"matrix_input_36"}}]}},
-            {"ghost_38":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_N","$slot_control":"matrix_input_38"}}]}},
+            {"ghost_38":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_38"}}]}},
             {"ghost_40":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_M","$slot_control":"matrix_input_40"}}]}},
-            {"ghost_42":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_N","$slot_control":"matrix_input_42"}}]}},
+            {"ghost_42":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_42"}}]}},
             {"ghost_44":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[128,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_L","$slot_control":"matrix_input_44"}}]}},
             {"ghost_45":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[0,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_L","$slot_control":"matrix_input_45"}}]}},
-            {"ghost_47":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_N","$slot_control":"matrix_input_47"}}]}},
+            {"ghost_47":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_47"}}]}},
             {"ghost_49":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_B","$slot_control":"matrix_input_49"}}]}},
-            {"ghost_51":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_N","$slot_control":"matrix_input_51"}}]}},
+            {"ghost_51":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_I","$slot_control":"matrix_input_51"}}]}},
             {"ghost_53":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[128,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_L","$slot_control":"matrix_input_53"}}]}},
             {"ghost_54":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[0,96],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_L","$slot_control":"matrix_input_54"}}]}},
             {"ghost_58":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,96],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_B","$slot_control":"matrix_input_58"}}]}},
@@ -2341,13 +2300,13 @@
                                 "$toggle_index": 20,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_20",
-                                "$recipe_icon": "textures/items/ores/divine_rod_blank",
+                                "$recipe_icon": "textures/items/ores/divine_rod",
                                 "$toggle_icon_uv_size": [
                                     16,
                                     16
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:divine_rod_blank",
-                                "$toggle_tts_name": "item.utilitycraft:divine_rod_blank"
+                                "$toggle_hover_text": "item.utilitycraft:divine_rod",
+                                "$toggle_tts_name": "item.utilitycraft:divine_rod"
                             }
                         }
                     ]
@@ -2386,13 +2345,13 @@
                                 "$toggle_index": 21,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_21",
-                                "$recipe_icon": "textures/items/ores/divine_rod",
+                                "$recipe_icon": "textures/items/tools/kyarium_sword",
                                 "$toggle_icon_uv_size": [
                                     16,
                                     16
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:divine_rod",
-                                "$toggle_tts_name": "item.utilitycraft:divine_rod"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_sword",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_sword"
                             }
                         }
                     ]
@@ -2431,13 +2390,13 @@
                                 "$toggle_index": 22,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_22",
-                                "$recipe_icon": "textures/items/tools/kyarium_sword",
+                                "$recipe_icon": "textures/items/tools/kyarium_pickaxe",
                                 "$toggle_icon_uv_size": [
                                     16,
                                     16
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_sword",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_sword"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_pickaxe",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_pickaxe"
                             }
                         }
                     ]
@@ -2476,13 +2435,13 @@
                                 "$toggle_index": 23,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_23",
-                                "$recipe_icon": "textures/items/tools/kyarium_pickaxe",
+                                "$recipe_icon": "textures/items/tools/kyarium_axe",
                                 "$toggle_icon_uv_size": [
                                     16,
                                     16
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_pickaxe",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_pickaxe"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_axe",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_axe"
                             }
                         }
                     ]
@@ -2521,13 +2480,13 @@
                                 "$toggle_index": 24,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_24",
-                                "$recipe_icon": "textures/items/tools/kyarium_axe",
+                                "$recipe_icon": "textures/items/tools/kyarium_shovel",
                                 "$toggle_icon_uv_size": [
                                     16,
                                     16
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_axe",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_axe"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_shovel",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_shovel"
                             }
                         }
                     ]
@@ -2566,13 +2525,13 @@
                                 "$toggle_index": 25,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_25",
-                                "$recipe_icon": "textures/items/tools/kyarium_shovel",
+                                "$recipe_icon": "textures/items/tools/kyarium_hoe",
                                 "$toggle_icon_uv_size": [
                                     16,
                                     16
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_shovel",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_shovel"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_hoe",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_hoe"
                             }
                         }
                     ]
@@ -2611,13 +2570,13 @@
                                 "$toggle_index": 26,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_26",
-                                "$recipe_icon": "textures/items/tools/kyarium_hoe",
+                                "$recipe_icon": "textures/items/tools/kyarium_hammer",
                                 "$toggle_icon_uv_size": [
                                     16,
                                     16
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_hoe",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_hoe"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_hammer",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_hammer"
                             }
                         }
                     ]
@@ -2656,13 +2615,13 @@
                                 "$toggle_index": 27,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_27",
-                                "$recipe_icon": "textures/items/tools/kyarium_hammer",
+                                "$recipe_icon": "textures/items/tools/kyarium_paxel",
                                 "$toggle_icon_uv_size": [
                                     16,
                                     16
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_hammer",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_hammer"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_paxel",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_paxel"
                             }
                         }
                     ]
@@ -2701,13 +2660,13 @@
                                 "$toggle_index": 28,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_28",
-                                "$recipe_icon": "textures/items/tools/kyarium_paxel",
+                                "$recipe_icon": "textures/items/tools/kyarium_aiot",
                                 "$toggle_icon_uv_size": [
-                                    16,
-                                    16
+                                    18,
+                                    18
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_paxel",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_paxel"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_aiot",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_aiot"
                             }
                         }
                     ]
@@ -2746,13 +2705,13 @@
                                 "$toggle_index": 29,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_29",
-                                "$recipe_icon": "textures/items/tools/kyarium_aiot",
+                                "$recipe_icon": "textures/items/armor/kyarium_helmet",
                                 "$toggle_icon_uv_size": [
-                                    18,
-                                    18
+                                    90,
+                                    90
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_aiot",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_aiot"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_helmet",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_helmet"
                             }
                         }
                     ]
@@ -2791,13 +2750,13 @@
                                 "$toggle_index": 30,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_30",
-                                "$recipe_icon": "textures/items/armor/kyarium_helmet",
+                                "$recipe_icon": "textures/items/armor/kyarium_chestplate",
                                 "$toggle_icon_uv_size": [
-                                    90,
-                                    90
+                                    80,
+                                    80
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_helmet",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_helmet"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_chestplate",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_chestplate"
                             }
                         }
                     ]
@@ -2836,13 +2795,13 @@
                                 "$toggle_index": 31,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_31",
-                                "$recipe_icon": "textures/items/armor/kyarium_chestplate",
+                                "$recipe_icon": "textures/items/armor/kyarium_leggings",
                                 "$toggle_icon_uv_size": [
-                                    80,
-                                    80
+                                    60,
+                                    60
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_chestplate",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_chestplate"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_leggings",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_leggings"
                             }
                         }
                     ]
@@ -2881,13 +2840,13 @@
                                 "$toggle_index": 32,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_32",
-                                "$recipe_icon": "textures/items/armor/kyarium_leggings",
+                                "$recipe_icon": "textures/items/armor/kyarium_boots",
                                 "$toggle_icon_uv_size": [
-                                    60,
-                                    60
+                                    100,
+                                    100
                                 ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_leggings",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_leggings"
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_boots",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_boots"
                             }
                         }
                     ]
@@ -2926,51 +2885,6 @@
                                 "$toggle_index": 33,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_33",
-                                "$recipe_icon": "textures/items/armor/kyarium_boots",
-                                "$toggle_icon_uv_size": [
-                                    100,
-                                    100
-                                ],
-                                "$toggle_hover_text": "item.utilitycraft:kyarium_boots",
-                                "$toggle_tts_name": "item.utilitycraft:kyarium_boots"
-                            }
-                        }
-                    ]
-                }
-            },
-            {
-                "option_34": {
-                    "type": "panel",
-                    "anchor_from": "top_left",
-                    "anchor_to": "top_left",
-                    "offset": [
-                        63,
-                        166
-                    ],
-                    "size": [
-                        18,
-                        18
-                    ],
-                    "layer": 2,
-                    "bindings": [
-                        {
-                            "binding_type": "view",
-                            "source_control_name": "matrix_state",
-                            "resolve_sibling_scope": false,
-                            "source_property_name": "(not ((#matrix_state - '|ry|') = #matrix_state))",
-                            "target_property_name": "#visible"
-                        }
-                    ],
-                    "controls": [
-                        {
-                            "button@kyarium_matrix.recipe_toggle": {
-                                "size": [
-                                    18,
-                                    18
-                                ],
-                                "$toggle_index": 34,
-                                "$toggle_default_state": false,
-                                "$toggle_control_name": "recipe_34",
                                 "$recipe_icon": "textures/items/ores/kyarium",
                                 "$toggle_icon_uv_size": [
                                     16,
@@ -4039,7 +3953,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:divine_rod_blank",
+                                "text": "item.utilitycraft:divine_rod",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4090,7 +4004,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:divine_rod",
+                                "text": "item.utilitycraft:kyarium_sword",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4141,7 +4055,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:kyarium_sword",
+                                "text": "item.utilitycraft:kyarium_pickaxe",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4192,7 +4106,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:kyarium_pickaxe",
+                                "text": "item.utilitycraft:kyarium_axe",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4243,7 +4157,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:kyarium_axe",
+                                "text": "item.utilitycraft:kyarium_shovel",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4294,7 +4208,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:kyarium_shovel",
+                                "text": "item.utilitycraft:kyarium_hoe",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4345,7 +4259,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:kyarium_hoe",
+                                "text": "item.utilitycraft:kyarium_hammer",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4396,7 +4310,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:kyarium_hammer",
+                                "text": "item.utilitycraft:kyarium_paxel",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4447,7 +4361,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:kyarium_paxel",
+                                "text": "item.utilitycraft:kyarium_aiot",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4498,7 +4412,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:kyarium_aiot",
+                                "text": "item.utilitycraft:kyarium_helmet",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4549,7 +4463,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:kyarium_helmet",
+                                "text": "item.utilitycraft:kyarium_chestplate",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4600,7 +4514,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:kyarium_chestplate",
+                                "text": "item.utilitycraft:kyarium_leggings",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4651,7 +4565,7 @@
                                     112,
                                     20
                                 ],
-                                "text": "item.utilitycraft:kyarium_leggings",
+                                "text": "item.utilitycraft:kyarium_boots",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
                                 "color": [
@@ -4683,57 +4597,6 @@
                         {
                             "binding_type": "view",
                             "source_control_name": "recipe_33",
-                            "resolve_sibling_scope": false,
-                            "source_property_name": "#toggle_state",
-                            "target_property_name": "#visible"
-                        }
-                    ],
-                    "controls": [
-                        {
-                            "name": {
-                                "type": "label",
-                                "anchor_from": "top_left",
-                                "anchor_to": "top_left",
-                                "offset": [
-                                    7,
-                                    2
-                                ],
-                                "size": [
-                                    112,
-                                    20
-                                ],
-                                "text": "item.utilitycraft:kyarium_boots",
-                                "font_scale_factor": 0.88,
-                                "localize": true,
-                                "color": [
-                                    0.23,
-                                    0.23,
-                                    0.23
-                                ],
-                                "layer": 3,
-                                "text_alignment": "center"
-                            }
-                        }
-                    ]
-                }
-            },
-            {
-                "caption_34": {
-                    "type": "panel",
-                    "anchor_from": "top_left",
-                    "anchor_to": "top_left",
-                    "offset": [
-                        0,
-                        205
-                    ],
-                    "size": [
-                        126,
-                        24
-                    ],
-                    "bindings": [
-                        {
-                            "binding_type": "view",
-                            "source_control_name": "recipe_34",
                             "resolve_sibling_scope": false,
                             "source_property_name": "#toggle_state",
                             "target_property_name": "#visible"
@@ -5772,7 +5635,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.divine_rod_blank_guide": {
+                                        "available@kyarium_matrix.divine_rod_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -5782,11 +5645,12 @@
                                                     "target_property_name": "#visible"
                                                 }
                                             ],
-                                            "$guide_A": "textures/items/ores/aetherium_plate",
                                             "$guide_L": "textures/items/glowstone_dust",
-                                            "$guide_I": "textures/items/ores/incandescent_niobium",
                                             "$guide_T": "textures/items/machinery/advanced_thermal_regulator",
-                                            "$guide_C": "textures/blocks/machines/resonant_casing_side"
+                                            "$guide_B": "textures/items/ores/divine_rod_blank",
+                                            "$guide_I": "textures/items/ores/incandescent_niobium",
+                                            "$guide_M": "textures/items/machinery/advanced_containment_matrix",
+                                            "$guide_E": "textures/items/machinery/advanced_energy_core"
                                         }
                                     }
                                 ]
@@ -5810,7 +5674,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.divine_rod_guide": {
+                                        "available@kyarium_matrix.kyarium_sword_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -5820,12 +5684,13 @@
                                                     "target_property_name": "#visible"
                                                 }
                                             ],
-                                            "$guide_L": "textures/items/glowstone_dust",
+                                            "$guide_A": "textures/items/ores/aetherium_plate",
                                             "$guide_T": "textures/items/machinery/advanced_thermal_regulator",
-                                            "$guide_B": "textures/items/ores/divine_rod_blank",
+                                            "$guide_K": "textures/items/ores/kyarium",
                                             "$guide_N": "textures/items/ores/niobium_ingot",
-                                            "$guide_M": "textures/items/machinery/advanced_containment_matrix",
-                                            "$guide_E": "textures/items/machinery/advanced_energy_core"
+                                            "$guide_R": "textures/items/ores/divine_rod",
+                                            "$guide_E": "textures/items/machinery/advanced_energy_core",
+                                            "$guide_C": "textures/blocks/machines/resonant_casing_side"
                                         }
                                     }
                                 ]
@@ -5849,7 +5714,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_sword_guide": {
+                                        "available@kyarium_matrix.kyarium_pickaxe_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -5861,8 +5726,8 @@
                                             ],
                                             "$guide_A": "textures/items/ores/aetherium_plate",
                                             "$guide_T": "textures/items/machinery/advanced_thermal_regulator",
-                                            "$guide_K": "textures/items/ores/kyarium",
                                             "$guide_N": "textures/items/ores/niobium_ingot",
+                                            "$guide_K": "textures/items/ores/kyarium",
                                             "$guide_R": "textures/items/ores/divine_rod",
                                             "$guide_E": "textures/items/machinery/advanced_energy_core",
                                             "$guide_C": "textures/blocks/machines/resonant_casing_side"
@@ -5889,7 +5754,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_pickaxe_guide": {
+                                        "available@kyarium_matrix.kyarium_axe_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -5929,7 +5794,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_axe_guide": {
+                                        "available@kyarium_matrix.kyarium_shovel_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -5969,7 +5834,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_shovel_guide": {
+                                        "available@kyarium_matrix.kyarium_hoe_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -6009,7 +5874,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_hoe_guide": {
+                                        "available@kyarium_matrix.kyarium_hammer_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -6049,7 +5914,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_hammer_guide": {
+                                        "available@kyarium_matrix.kyarium_paxel_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -6062,8 +5927,11 @@
                                             "$guide_A": "textures/items/ores/aetherium_plate",
                                             "$guide_T": "textures/items/machinery/advanced_thermal_regulator",
                                             "$guide_N": "textures/items/ores/niobium_ingot",
+                                            "$guide_P": "textures/items/tools/kyarium_pickaxe",
+                                            "$guide_X": "textures/items/tools/kyarium_axe",
                                             "$guide_K": "textures/items/ores/kyarium",
                                             "$guide_R": "textures/items/ores/divine_rod",
+                                            "$guide_S": "textures/items/tools/kyarium_shovel",
                                             "$guide_E": "textures/items/machinery/advanced_energy_core",
                                             "$guide_C": "textures/blocks/machines/resonant_casing_side"
                                         }
@@ -6089,7 +5957,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_paxel_guide": {
+                                        "available@kyarium_matrix.kyarium_aiot_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -6102,11 +5970,11 @@
                                             "$guide_A": "textures/items/ores/aetherium_plate",
                                             "$guide_T": "textures/items/machinery/advanced_thermal_regulator",
                                             "$guide_N": "textures/items/ores/niobium_ingot",
-                                            "$guide_P": "textures/items/tools/kyarium_pickaxe",
-                                            "$guide_X": "textures/items/tools/kyarium_axe",
+                                            "$guide_W": "textures/items/tools/kyarium_sword",
+                                            "$guide_H": "textures/items/tools/kyarium_hoe",
+                                            "$guide_F": "textures/items/tools/kyarium_paxel",
                                             "$guide_K": "textures/items/ores/kyarium",
                                             "$guide_R": "textures/items/ores/divine_rod",
-                                            "$guide_S": "textures/items/tools/kyarium_shovel",
                                             "$guide_E": "textures/items/machinery/advanced_energy_core",
                                             "$guide_C": "textures/blocks/machines/resonant_casing_side"
                                         }
@@ -6132,7 +6000,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_aiot_guide": {
+                                        "available@kyarium_matrix.kyarium_helmet_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -6145,11 +6013,8 @@
                                             "$guide_A": "textures/items/ores/aetherium_plate",
                                             "$guide_T": "textures/items/machinery/advanced_thermal_regulator",
                                             "$guide_N": "textures/items/ores/niobium_ingot",
-                                            "$guide_W": "textures/items/tools/kyarium_sword",
-                                            "$guide_H": "textures/items/tools/kyarium_hoe",
-                                            "$guide_F": "textures/items/tools/kyarium_paxel",
                                             "$guide_K": "textures/items/ores/kyarium",
-                                            "$guide_R": "textures/items/ores/divine_rod",
+                                            "$guide_M": "textures/items/machinery/advanced_containment_matrix",
                                             "$guide_E": "textures/items/machinery/advanced_energy_core",
                                             "$guide_C": "textures/blocks/machines/resonant_casing_side"
                                         }
@@ -6175,7 +6040,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_helmet_guide": {
+                                        "available@kyarium_matrix.kyarium_chestplate_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -6187,8 +6052,8 @@
                                             ],
                                             "$guide_A": "textures/items/ores/aetherium_plate",
                                             "$guide_T": "textures/items/machinery/advanced_thermal_regulator",
-                                            "$guide_N": "textures/items/ores/niobium_ingot",
                                             "$guide_K": "textures/items/ores/kyarium",
+                                            "$guide_N": "textures/items/ores/niobium_ingot",
                                             "$guide_M": "textures/items/machinery/advanced_containment_matrix",
                                             "$guide_E": "textures/items/machinery/advanced_energy_core",
                                             "$guide_C": "textures/blocks/machines/resonant_casing_side"
@@ -6215,7 +6080,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_chestplate_guide": {
+                                        "available@kyarium_matrix.kyarium_leggings_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -6227,8 +6092,8 @@
                                             ],
                                             "$guide_A": "textures/items/ores/aetherium_plate",
                                             "$guide_T": "textures/items/machinery/advanced_thermal_regulator",
-                                            "$guide_K": "textures/items/ores/kyarium",
                                             "$guide_N": "textures/items/ores/niobium_ingot",
+                                            "$guide_K": "textures/items/ores/kyarium",
                                             "$guide_M": "textures/items/machinery/advanced_containment_matrix",
                                             "$guide_E": "textures/items/machinery/advanced_energy_core",
                                             "$guide_C": "textures/blocks/machines/resonant_casing_side"
@@ -6255,7 +6120,7 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_leggings_guide": {
+                                        "available@kyarium_matrix.kyarium_boots_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
@@ -6295,53 +6160,13 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_boots_guide": {
-                                            "bindings": [
-                                                {
-                                                    "binding_type": "view",
-                                                    "source_control_name": "matrix_state",
-                                                    "resolve_sibling_scope": false,
-                                                    "source_property_name": "(not ((#matrix_state - '|rx|') = #matrix_state))",
-                                                    "target_property_name": "#visible"
-                                                }
-                                            ],
-                                            "$guide_A": "textures/items/ores/aetherium_plate",
-                                            "$guide_T": "textures/items/machinery/advanced_thermal_regulator",
-                                            "$guide_N": "textures/items/ores/niobium_ingot",
-                                            "$guide_K": "textures/items/ores/kyarium",
-                                            "$guide_M": "textures/items/machinery/advanced_containment_matrix",
-                                            "$guide_E": "textures/items/machinery/advanced_energy_core",
-                                            "$guide_C": "textures/blocks/machines/resonant_casing_side"
-                                        }
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "recipe_guide_34": {
-                                "type": "panel",
-                                "size": [
-                                    144,
-                                    144
-                                ],
-                                "bindings": [
-                                    {
-                                        "binding_type": "view",
-                                        "source_control_name": "recipe_34",
-                                        "resolve_sibling_scope": false,
-                                        "source_property_name": "#toggle_state",
-                                        "target_property_name": "#visible"
-                                    }
-                                ],
-                                "controls": [
-                                    {
                                         "available@kyarium_matrix.kyarium_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
                                                     "source_control_name": "matrix_state",
                                                     "resolve_sibling_scope": false,
-                                                    "source_property_name": "(not ((#matrix_state - '|ry|') = #matrix_state))",
+                                                    "source_property_name": "(not ((#matrix_state - '|rx|') = #matrix_state))",
                                                     "target_property_name": "#visible"
                                                 }
                                             ]
@@ -7062,9 +6887,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/ores/divine_rod_blank",
-                    "$output_count": "4",
-                    "$output_name": "item.utilitycraft:divine_rod_blank"
+                    "$output_icon": "textures/items/ores/divine_rod",
+                    "$output_count": "8",
+                    "$output_name": "item.utilitycraft:divine_rod"
                 }
             },
             {
@@ -7089,9 +6914,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/ores/divine_rod",
-                    "$output_count": "8",
-                    "$output_name": "item.utilitycraft:divine_rod"
+                    "$output_icon": "textures/items/tools/kyarium_sword",
+                    "$output_count": "",
+                    "$output_name": "item.utilitycraft:kyarium_sword"
                 }
             },
             {
@@ -7116,9 +6941,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/tools/kyarium_sword",
+                    "$output_icon": "textures/items/tools/kyarium_pickaxe",
                     "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_sword"
+                    "$output_name": "item.utilitycraft:kyarium_pickaxe"
                 }
             },
             {
@@ -7143,9 +6968,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/tools/kyarium_pickaxe",
+                    "$output_icon": "textures/items/tools/kyarium_axe",
                     "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_pickaxe"
+                    "$output_name": "item.utilitycraft:kyarium_axe"
                 }
             },
             {
@@ -7170,9 +6995,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/tools/kyarium_axe",
+                    "$output_icon": "textures/items/tools/kyarium_shovel",
                     "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_axe"
+                    "$output_name": "item.utilitycraft:kyarium_shovel"
                 }
             },
             {
@@ -7197,9 +7022,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/tools/kyarium_shovel",
+                    "$output_icon": "textures/items/tools/kyarium_hoe",
                     "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_shovel"
+                    "$output_name": "item.utilitycraft:kyarium_hoe"
                 }
             },
             {
@@ -7224,9 +7049,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/tools/kyarium_hoe",
+                    "$output_icon": "textures/items/tools/kyarium_hammer",
                     "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_hoe"
+                    "$output_name": "item.utilitycraft:kyarium_hammer"
                 }
             },
             {
@@ -7251,9 +7076,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/tools/kyarium_hammer",
+                    "$output_icon": "textures/items/tools/kyarium_paxel",
                     "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_hammer"
+                    "$output_name": "item.utilitycraft:kyarium_paxel"
                 }
             },
             {
@@ -7278,9 +7103,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/tools/kyarium_paxel",
+                    "$output_icon": "textures/items/tools/kyarium_aiot",
                     "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_paxel"
+                    "$output_name": "item.utilitycraft:kyarium_aiot"
                 }
             },
             {
@@ -7305,9 +7130,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/tools/kyarium_aiot",
+                    "$output_icon": "textures/items/armor/kyarium_helmet",
                     "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_aiot"
+                    "$output_name": "item.utilitycraft:kyarium_helmet"
                 }
             },
             {
@@ -7332,9 +7157,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/armor/kyarium_helmet",
+                    "$output_icon": "textures/items/armor/kyarium_chestplate",
                     "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_helmet"
+                    "$output_name": "item.utilitycraft:kyarium_chestplate"
                 }
             },
             {
@@ -7359,9 +7184,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/armor/kyarium_chestplate",
+                    "$output_icon": "textures/items/armor/kyarium_leggings",
                     "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_chestplate"
+                    "$output_name": "item.utilitycraft:kyarium_leggings"
                 }
             },
             {
@@ -7386,9 +7211,9 @@
                             "target_property_name": "#visible"
                         }
                     ],
-                    "$output_icon": "textures/items/armor/kyarium_leggings",
+                    "$output_icon": "textures/items/armor/kyarium_boots",
                     "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_leggings"
+                    "$output_name": "item.utilitycraft:kyarium_boots"
                 }
             },
             {
@@ -7410,33 +7235,6 @@
                             "source_control_name": "matrix_state",
                             "resolve_sibling_scope": false,
                             "source_property_name": "(not ((#matrix_state - '|px|') = #matrix_state))",
-                            "target_property_name": "#visible"
-                        }
-                    ],
-                    "$output_icon": "textures/items/armor/kyarium_boots",
-                    "$output_count": "",
-                    "$output_name": "item.utilitycraft:kyarium_boots"
-                }
-            },
-            {
-                "result_34@kyarium_matrix.result_button": {
-                    "anchor_from": "top_left",
-                    "anchor_to": "top_left",
-                    "offset": [
-                        165,
-                        93
-                    ],
-                    "size": [
-                        24,
-                        24
-                    ],
-                    "layer": 5,
-                    "bindings": [
-                        {
-                            "binding_type": "view",
-                            "source_control_name": "matrix_state",
-                            "resolve_sibling_scope": false,
-                            "source_property_name": "(not ((#matrix_state - '|py|') = #matrix_state))",
                             "target_property_name": "#visible"
                         }
                     ],

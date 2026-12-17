@@ -57,7 +57,7 @@ Sources include UtilityCraft's `BP/scripts/config/recipes/infuser.js`, `sieve.js
 | Refined Aetherium Crystal | Refined Aetherium Crystal | 4,096 | Catalyst Weaver uses one Crystal, one Amethyst Shard and 800 mB Dark Matter per unit. All three inputs need supply. |
 | Aetherium Metal | Aetherium Ingot | 4,096 | Catalyst Weaver uses one Netherite Ingot, metal powders, Ender Pearl Dust, Crystal or Shards, and 1,600 mB Cryofluid per ingot. |
 | Niobium | Finished Niobium | 4,096 | End mining, Energizer activation, Catalyst Weaver conditioning and cryogenic stabilization. |
-| Incandescent Niobium | Finished Incandescent Niobium | 1,024 | Made in batches of four in the Matrix. It is also the first stage of the Divine Rod. |
+| Incandescent Niobium | Finished Incandescent Niobium | 1,024 | Made in batches of four in the Matrix. It is also used to polish Divine Rod Blanks from Prism Flares. |
 | Dark Matter Crystal | Dark Matter Crystal | 1,024 | [Fluid Crystallizer](machines/fluid-crystallizer.md) output. Each crystal needs 4,000 mB of Dark Matter. |
 | Kyarium | Kyarium Gem | 16 | Post-Kyarium family. Each gem comes from the Matrix and consumes upstream Singularities. Unlock its compression after the first gem. |
 

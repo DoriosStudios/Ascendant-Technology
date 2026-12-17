@@ -15,6 +15,8 @@ import { singularityFabricatorRecipeDefinitions } from "./singularityFabricator.
  */
 export const duplicatorExclusions = new Map([
     ["utilitycraft:duplicator", "Cannot Duplicate Itself"],
+    ["utilitycraft:divine_rod_blank", "Cannot Duplicate Divine Rods"],
+    ["utilitycraft:divine_rod", "Cannot Duplicate Divine Rods"],
     ["utilitycraft:singularity_fabricator", "Cannot Duplicate \nSingularity Machinery"],
     ["utilitycraft:frozen_dark_matter_shard", "Cannot Duplicate Dark Matter"],
     ["utilitycraft:dark_matter_ice", "Cannot Duplicate Dark Matter"],

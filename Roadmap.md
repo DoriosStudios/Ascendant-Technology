@@ -680,7 +680,7 @@ Unless explicitly stated otherwise, Superior Machines use a **single operating p
   - The Matrix produces four per craft. It feeds the Divine Rod chain, the Pure and Kyarium Decay Generators and its own Singularity.
 
 - 🟢 **Divine Rod Blank and Divine Rod**
-  - Shape blanks in the Matrix, then finish them into the ivory handles used by Kyarium tools.
+  - Prism Flares in the Aetherium Ossuary drop one blank each. Polish four blanks in the Matrix with six Incandescent Niobium and the other reagents for eight Divine Rods.
 
 - 🟢 **Kyarium**
   - The **Kyarium Ingot** is the final material of the standard progression. Assemble the active set of Singularities in the powered Matrix.
@@ -782,7 +782,7 @@ The tool recipes are available in the Kyarium Matrix book.
 | **AIOT (All-In-One Tool)** | Combines the Paxel's functions with 3×3 tilling and harvesting and can serve as a sword. |
 | **Armor** | The four pieces provide native armor protection. Individual non-physical damage immunities remain a proposal. |
 
-The ivory handles use the **Divine Rod**. The Matrix first makes Incandescent Niobium, then shapes Divine Rod Blanks and polishes them into Divine Rods.
+The ivory handles use the **Divine Rod**. Hunt Prism Flares for Divine Rod Blanks. The Matrix uses Incandescent Niobium to polish the blanks into Divine Rods.
 
 UtilityCraft's AIOT can displace specialized tools by combining their functions in a single hotbar slot. In Ascendant Technology, each specialized tool should offer distinct advantages that remain worthwhile even after players acquire the Paxel or AIOT.
 

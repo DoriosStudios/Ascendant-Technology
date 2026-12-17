@@ -42,13 +42,9 @@ export const kyariumEquipmentRecipes = [
         ".........", "..L.L.L..", ".LAN.NAL.", ".A.NLN.A.", ".LNLELNL.",
         ".A.NLN.A.", ".LAN.NAL.", "..L.L.L..", ".........",
     ], 4),
-    matrixRecipe("divine_rod_blank", [
-        "....A....", "...ALA...", "..A.I.A..", ".A..I..A.", "AT.ICI.TA",
-        ".A..I..A.", "..A.I.A..", "...ALA...", "....A....",
-    ], 4),
     matrixRecipe("divine_rod", [
-        "..LLLLL..", ".L..T..L.", "L...B...L", "L.N.B.N.L", "L.N.M.N.L",
-        "L.N.B.N.L", "L...B...L", ".L..E..L.", "..LLLLL..",
+        "..LLLLL..", ".L..T..L.", "L...B...L", "L.I.B.I.L", "L.I.M.I.L",
+        "L.I.B.I.L", "L...B...L", ".L..E..L.", "..LLLLL..",
     ], 8),
     equipment("sword", ["...K...", "..ANA..", "...K..."], [".NNRNN.", "...R..."]),
     equipment("pickaxe", [".ANKNA.", ".K.R.N.", "...R..."], ["..NRN..", "...R..."]),

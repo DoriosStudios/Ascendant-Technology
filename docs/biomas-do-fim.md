@@ -214,7 +214,7 @@ As seis espécies surgem naturalmente sobre as Cinzas do Ossuário no Fim. O Oss
 | Criatura | Identificador | Encontro |
 |---|---|---|
 | Ossificado | `utilitycraft:marrowsworn` | Morto-vivo com costelas expostas. O golpe causa lentidão. |
-| Flama Prismática | `utilitycraft:prism_flare` | Dispara rajadas de três dardos. Cada um deixa um rastro e se estilhaça no primeiro impacto com um bloco ou uma criatura. |
+| Flama Prismática | `utilitycraft:prism_flare` | Única fonte da Haste Divina Bruta, uma por abate. Dispara rajadas de três dardos. Cada um deixa um rastro e se estilhaça no primeiro impacto com um bloco ou uma criatura. |
 | Litomante | `utilitycraft:geode_caller` | Conjura a até 32 blocos e tenta manter distância. Só luta corpo a corpo durante a recarga, se o alvo estiver a até três blocos. |
 | Couraçado do Ocaso | `utilitycraft:duskback` | Neutro, resistente a repulsão. Aceita a aproximação de quem segura uma fronda. |
 | Cervo de Cristal | `utilitycraft:shardhart` | Neutro e veloz. Siga o rebanho ou atraia os animais com frondas. |

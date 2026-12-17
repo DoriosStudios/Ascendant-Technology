@@ -293,12 +293,20 @@ Prévia em Blender com os modelos e as texturas do pacote. A posição das part�
 ![Corredor junto ao arco e depósito de escória na margem da fratura](pics/obsidian-barrens-path.jpg)
 
 - **Orla fria.** A Pedra do Fim sobe sob as placas de Pedra do Crepúsculo. A cobertura escurece aos poucos. Costelas baixas de Pedra Vitrificada oferecem as primeiras coberturas. O jogador pode recolher escória nos veios periféricos antes de entrar no corredor principal.
-- **Paliçadas.** Alternar feixes altos com colunas partidas, degraus e arcos incompletos. Usar um núcleo de obsidiana e faces de Pedra Vitrificada estriada para que só parte da formação exija a mineração lenta da obsidiana. Reservar pelo menos uma passagem lateral a cada encontro de paredes.
+- **Paliçadas.** Agrupar as colunas em paredões largos e assimétricos. Cortar o topo em planos diagonais deslocados, com degraus, entalhes e arcos incompletos. Estender os veios escuros pelas laterais para evitar uma ponta arredondada de cor diferente. Usar um núcleo de obsidiana e faces de Pedra Vitrificada estriada para que só parte da formação exija a mineração lenta da obsidiana. Reservar pelo menos uma passagem lateral a cada encontro de paredes.
 - **Fraturas.** O vermelho marca uma crosta sólida. O calor aparece em linhas finas, sobe por algumas colunas e se apaga nos pontos onde é possível cruzar. Testar dano apenas pelo contato prolongado com o bloco aceso. A escória cobreada fica na rocha fria ao lado. Concentrar as partículas de brasa nas junções e manter a neblina vinho fraca o bastante para enxergar as saídas.
 
 #### Encontro com o Cinderback
 
 Um quadrúpede baixo e largo, com placas de vidro negro sobrepostas. Em repouso, as juntas do dorso parecem sulcos frios. Ao avistar o jogador, ele baixa a cabeça e as juntas se acendem da cauda até a nuca. No último pulso, fixa a direção e dispara em linha reta. A investida termina quando bate em um pilar. As placas se abrem por um instante enquanto ele esfria, dando tempo de contra-atacar ou passar. Preservar os blocos atingidos. Testar o primeiro encontro com um segundo de aviso, oito blocos de avanço e duas saídas laterais visíveis. A pose deve comunicar o ataque mesmo com partículas mínimas.
+
+#### Fundição Lacrada e Carcereiro dos Ermos · proposta
+
+Nas ocorrências maiores, um par de sulcos incandescentes sob o arco conduz à porta da Fundição Lacrada. Pelas grades, o jogador vê o cofre e o Carcereiro de pé entre duas fileiras de fornalhas. A estrutura e o elite ainda não aparecem no estudo de terreno.
+
+O Carcereiro arrasta uma laje de obsidiana como escudo. Ao fincá-la no chão, acende as juntas de duas faixas do piso antes de liberar uma onda de calor. A faixa fria dá acesso ao flanco. Quem preferir ficar longe pode usar os pilares como cobertura e mirar nas costas expostas quando o elite erguer a laje. A cada golpe, alternar a direção das faixas e preservar uma rota de fuga.
+
+Testar **160 pontos de experiência** por vitória atribuída ao jogador. A derrota destranca apenas o cofre daquela fundição. Persistir a vitória e o saque por estrutura para que recarregar a área não recrie o guardião nem reponha o conteúdo. O primeiro lote de teste inclui 8–12 Escórias Vitrificadas, 4–8 pérolas do End, 2–4 fragmentos de Dark Matter Congelados e um sorteio entre nióbio e fragmentos de Aetherium. A Haste Divina Bruta continua exclusiva da Flama Prismática.
 
 #### Primeira aplicação industrial
 
@@ -308,7 +316,7 @@ Testar quatro Escórias Vitrificadas para quatro Tijolos Refratários no [Indust
 
 ![Vistas superior e laterais do mesmo volume dos Ermos](pics/obsidian-barrens-views.jpg)
 
-A partir do canto de Pedra do Fim, uma busca em três dimensões alcançou as quatro bordas, a passagem sob o arco e 104 dos 114 blocos de escória com espaço para ficar em pé. A busca exige dois blocos livres, passos de até um bloco de altura e movimentos nas quatro direções, sem pisar na crosta acesa. Não simula combate nem a movimentação de um jogador no cliente. A quantidade de escória serve ao estudo de visibilidade. Ajustar o rendimento depois de medir a coleta no jogo.
+A partir do canto de Pedra do Fim, uma busca em três dimensões alcançou as quatro bordas, a passagem sob o arco e 83 dos 98 blocos de escória com espaço para ficar em pé. A busca exige dois blocos livres, passos de até um bloco de altura e movimentos nas quatro direções, sem pisar na crosta acesa. Não simula combate nem a movimentação de um jogador no cliente. A quantidade de escória serve ao estudo de visibilidade. Ajustar o rendimento depois de medir a coleta no jogo.
 
 1. Calcular a fundação contínua e as fraturas em coordenadas de mundo. Afinar a Pedra do Fim na borda, como nos Recifes e no Ossuário. Evitar preencher a área entre ilhas distantes.
 2. Reservar as passagens antes de posicionar os pilares. Variar os agrupamentos com âncoras deslocadas nos dois eixos. Separar o arco das colunas de fundo e manter cada peça dentro do limite usado pelos modelos de 47 × 47. Quando faltar apoio para um arco, deixar duas colunas partidas.

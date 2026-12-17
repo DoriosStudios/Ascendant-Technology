@@ -4108,3 +4108,5 @@ tile.utilitycraft:vitrified_slag.name=Escoria vitrificada
 tile.utilitycraft:refractory_bricks.name=Ladrillos refractarios
 ui.ascendant:recipe_book.industrial_crucible.10.input=Escoria vitrificada
 ui.ascendant:recipe_book.industrial_crucible.10.output=Ladrillos refractarios
+entity.utilitycraft:cinderback.name=Lomo de ascuas
+item.spawn_egg.entity.utilitycraft:cinderback.name=Generar Lomo de ascuas

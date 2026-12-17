@@ -4075,3 +4075,5 @@ tile.utilitycraft:vitrified_slag.name=Стекловидный шлак
 tile.utilitycraft:refractory_bricks.name=Огнеупорные кирпичи
 ui.ascendant:recipe_book.industrial_crucible.10.input=Стекловидный шлак
 ui.ascendant:recipe_book.industrial_crucible.10.output=Огнеупорные кирпичи
+entity.utilitycraft:cinderback.name=Жароспин
+item.spawn_egg.entity.utilitycraft:cinderback.name=Яйцо призыва «Жароспин»

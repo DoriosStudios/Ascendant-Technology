@@ -4278,3 +4278,5 @@ tile.utilitycraft:vitrified_slag.name=Escória Vitrificada
 tile.utilitycraft:refractory_bricks.name=Tijolos Refratários
 ui.ascendant:recipe_book.industrial_crucible.10.input=Escória Vitrificada
 ui.ascendant:recipe_book.industrial_crucible.10.output=Tijolos Refratários
+entity.utilitycraft:cinderback.name=Dorso de Brasa
+item.spawn_egg.entity.utilitycraft:cinderback.name=Ovo Gerador de Dorso de Brasa

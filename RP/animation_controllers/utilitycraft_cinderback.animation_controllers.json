@@ -1,0 +1,52 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.utilitycraft_cinderback.action": {
+      "initial_state": "idle",
+      "states": {
+        "strike": {
+          "animations": [
+            "strike"
+          ],
+          "transitions": [
+            {
+              "walk": "!(query.is_delayed_attacking) && (query.ground_speed > 0.06)"
+            },
+            {
+              "idle": "!(query.is_delayed_attacking) && (1.0)"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "strike": "query.is_delayed_attacking"
+            },
+            {
+              "idle": "!(query.ground_speed > 0.06) && (1.0)"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "strike": "query.is_delayed_attacking"
+            },
+            {
+              "walk": "query.ground_speed > 0.06"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    }
+  }
+}

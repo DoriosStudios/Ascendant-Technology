@@ -4076,3 +4076,5 @@ tile.utilitycraft:vitrified_slag.name=Scorie vitrifiée
 tile.utilitycraft:refractory_bricks.name=Briques réfractaires
 ui.ascendant:recipe_book.industrial_crucible.10.input=Scorie vitrifiée
 ui.ascendant:recipe_book.industrial_crucible.10.output=Briques réfractaires
+entity.utilitycraft:cinderback.name=Dos de braise
+item.spawn_egg.entity.utilitycraft:cinderback.name=Œuf de Dos de braise

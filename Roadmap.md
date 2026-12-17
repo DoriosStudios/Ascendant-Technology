@@ -98,7 +98,7 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | **Duskback** | 🟢 Implemented | Aetherium Ossuary. Armored grazer that retaliates when hurt. |
 | **Shardhart** | 🟢 Implemented | Aetherium Ossuary. Neutral herd animal with mineralized antlers. |
 | **Shardling** | 🟢 Implemented | Aetherium Ossuary. Tame and heal with Aetherium Shards. Can follow its owner or sit. |
-| **Cinderback** | ⚪ Proposed | Obsidian Barrens. A visible heat buildup warns of a short straight charge. |
+| **Cinderback** | 🟡 Prototype | Obsidian Barrens. Raises its shell and lowers its head to ram. Drops Vitrified Slag. |
 | **Barrens Jailer** | ⚪ Proposed | Obsidian Barrens. Guards a Sealed Foundry beneath a natural arch. Dodge heated floor lanes to flank its shield. Test 160 XP and one local End resource vault per foundry. |
 | **Pallid Skitter** | ⚪ Proposed | Pale Wastes. Hides among outcrops, then flees in bursts when approached. |
 | **Drift Ray** | ⚪ Proposed | Fractured Expanse. Glides between islands and flees attacks. No riding in the first design. |

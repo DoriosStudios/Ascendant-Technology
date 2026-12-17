@@ -4075,3 +4075,5 @@ tile.utilitycraft:vitrified_slag.name=Verglaste Schlacke
 tile.utilitycraft:refractory_bricks.name=Feuerfeste Ziegel
 ui.ascendant:recipe_book.industrial_crucible.10.input=Verglaste Schlacke
 ui.ascendant:recipe_book.industrial_crucible.10.output=Feuerfeste Ziegel
+entity.utilitycraft:cinderback.name=Glutrücken
+item.spawn_egg.entity.utilitycraft:cinderback.name=Glutrücken-Spawn-Ei

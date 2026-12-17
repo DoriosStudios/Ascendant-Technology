@@ -4075,3 +4075,5 @@ tile.utilitycraft:vitrified_slag.name=ガラス質の鉱滓
 tile.utilitycraft:refractory_bricks.name=耐火レンガ
 ui.ascendant:recipe_book.industrial_crucible.10.input=ガラス質の鉱滓
 ui.ascendant:recipe_book.industrial_crucible.10.output=耐火レンガ
+entity.utilitycraft:cinderback.name=火背獣
+item.spawn_egg.entity.utilitycraft:cinderback.name=火背獣のスポーンエッグ

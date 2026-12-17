@@ -614,6 +614,9 @@
         "utilitycraft:geode_caller": {
             "textures": "textures/items/mobs/geode_caller"
         },
+        "utilitycraft:cinderback": {
+            "textures": "textures/items/mobs/cinderback"
+        },
         "utilitycraft:duskback": {
             "textures": "textures/items/mobs/duskback"
         },

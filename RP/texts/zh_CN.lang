@@ -4075,3 +4075,5 @@ tile.utilitycraft:vitrified_slag.name=玻化矿渣
 tile.utilitycraft:refractory_bricks.name=耐火砖
 ui.ascendant:recipe_book.industrial_crucible.10.input=玻化矿渣
 ui.ascendant:recipe_book.industrial_crucible.10.output=耐火砖
+entity.utilitycraft:cinderback.name=烬背兽
+item.spawn_egg.entity.utilitycraft:cinderback.name=烬背兽刷怪蛋

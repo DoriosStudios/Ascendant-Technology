@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:cinderback",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/cinderback"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_cinderback"
+      },
+      "animations": {
+        "idle": "animation.utilitycraft_cinderback.idle",
+        "walk": "animation.utilitycraft_cinderback.walk",
+        "strike": "animation.utilitycraft_cinderback.strike",
+        "action": "controller.animation.utilitycraft_cinderback.action",
+        "ram": "animation.utilitycraft_cinderback.ram"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "utilitycraft:cinderback",
+        "texture_index": 0
+      },
+      "scripts": {
+        "animate": [
+          "action",
+          {
+            "ram": "query.is_ram_attacking"
+          }
+        ]
+      }
+    }
+  }
+}

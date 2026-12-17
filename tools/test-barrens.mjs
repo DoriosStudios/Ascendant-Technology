@@ -83,3 +83,15 @@ test("Four slag reserve four bricks even with a full lava tank", () => {
     stack.amount++;
     assert.equal(run().operations[0].recipe.lavaGain, 0);
 });
+
+test("Cinderbacks ram before melee and drop local slag", () => {
+    const mob = read("BP/entities/mobs/cinderback.json")["minecraft:entity"].components;
+    const charge = mob["minecraft:behavior.ram_attack"];
+    assert.deepEqual(charge.cooldown_range, { range_min: 6, range_max: 10 });
+    assert.ok(charge.priority < mob["minecraft:behavior.delayed_attack"].priority);
+    assert.ok(mob["minecraft:behavior.hurt_by_target"].priority < mob["minecraft:behavior.nearest_attackable_target"].priority);
+    assert.equal(read("BP/" + mob["minecraft:loot"].table).pools[0].entries[0].name, "utilitycraft:vitrified_slag");
+    const [spawn] = read("BP/spawn_rules/cinderback.json")["minecraft:spawn_rules"].conditions;
+    assert.equal(spawn["minecraft:biome_filter"].value, "the_end");
+    assert.deepEqual(spawn["minecraft:spawns_on_block_filter"], ["stone","bank","slag"].map(k => feature(k+"_block").places_block));
+});

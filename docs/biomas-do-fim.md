@@ -306,9 +306,11 @@ Ao lado das fraturas, procure as manchas cor de cobre. O [Cadinho Industrial](..
 - **Paliçadas.** Agrupar as colunas em paredões largos e assimétricos. Cortar o topo em planos diagonais deslocados, com degraus, entalhes e arcos incompletos. Estender os veios escuros pelas laterais para evitar uma ponta arredondada de cor diferente. Usar um núcleo de obsidiana e faces de Pedra Vitrificada estriada para que só parte da formação exija a mineração lenta da obsidiana. Reservar pelo menos uma passagem lateral a cada encontro de paredes.
 - **Fraturas.** O vermelho marca uma crosta sólida. O calor aparece em linhas finas, sobe por algumas colunas e se apaga nos pontos onde é possível cruzar. Testar dano apenas pelo contato prolongado com o bloco aceso. A escória cobreada fica na rocha fria ao lado. Concentrar as partículas de brasa nas junções e manter a neblina vinho fraca o bastante para enxergar as saídas.
 
-#### Encontro com o Cinderback
+#### Dorso de Brasa · Cinderback
 
-Um quadrúpede baixo e largo, com placas de vidro negro sobrepostas. Em repouso, as juntas do dorso parecem sulcos frios. Ao avistar o jogador, ele baixa a cabeça e as juntas se acendem da cauda até a nuca. No último pulso, fixa a direção e dispara em linha reta. A investida termina quando bate em um pilar. As placas se abrem por um instante enquanto ele esfria, dando tempo de contra-atacar ou passar. Preservar os blocos atingidos. Testar o primeiro encontro com um segundo de aviso, oito blocos de avanço e duas saídas laterais visíveis. A pose deve comunicar o ataque mesmo com partículas mínimas.
+O Dorso de Brasa aparece em grupos de um ou dois sobre Pedra Vitrificada, Crosta Queimada e Escória Vitrificada. As placas escuras se levantam e a cabeça baixa durante a investida. Saia da linha de ataque e use os pilares como cobertura. A criatura também contra-ataca agressores e pode atacar corpo a corpo nos intervalos entre investidas.
+
+O protótipo usa a investida nativa do Bedrock com alcance de oito blocos e intervalo de seis a dez segundos. Tem 40 pontos de vida, rende oito pontos de experiência em abates do jogador e solta uma ou duas Escórias Vitrificadas.
 
 #### Fundição Lacrada e Carcereiro dos Ermos · proposta
 

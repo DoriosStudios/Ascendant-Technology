@@ -264,10 +264,37 @@ Prévia em Blender com os modelos e as texturas do pacote. A posição das part�
 
 ### 3. Obsidian Barrens · Ermos de Obsidiana
 
-- Agrupar pilares negros de alturas variadas, intercalando corredores e fissuras vermelhas. Usar blocos sólidos nas fendas. Concentrar Vitrified Slag nas bordas acessíveis.
-- Testar quatro escórias para quatro tijolos refratários no Industrial Burner ou Crucible. Usar os tijolos em estruturas de alta temperatura. Só propor renovação com obsidiana após verificar o resíduo mineral disponível e o custo de energia.
-- O Cinderback acumula calor visível antes de uma investida curta em linha reta. Pilares oferecem cobertura. Evitar monitoramento global de temperatura.
-- **Aceite.** Identificar uma rota de desvio antes da investida, chegar à escória sem derrotar o mob e verificar que reciclar tijolos não multiplica os insumos.
+![Recorte conceitual dos Ermos com uma frente de pilares fendidos, um arco e veios incandescentes](pics/obsidian-barrens.jpg)
+
+**Estudo de terreno de 128 × 128 blocos por 96 de altura.** O volume foi construído em voxels e renderizado no Blender com texturas de 16 × 16. A luz refletida, o brilho e parte dos materiais são provisórios. O recorte tem faces retas porque atravessa a ilha. A geração no Bedrock, o Cinderback e a receita ainda estão em estudo.
+
+#### Do primeiro pilar à escória
+
+À distância, a referência é uma massa de colunas negras quebradas em alturas diferentes. Procure a abertura entre dois paredões. O caminho por baixo do arco leva ao encontro das fraturas. Caminhar pelas cristas frias permite contorná-las e chegar à outra margem. Os pontos cor de cobre na borda indicam Escória Vitrificada.
+
+![Corredor junto ao arco e depósito de escória na margem da fratura](pics/obsidian-barrens-path.jpg)
+
+- **Orla fria.** A Pedra do Fim sobe sob as placas de Pedra do Crepúsculo. A cobertura escurece aos poucos. Costelas baixas de Pedra Vitrificada oferecem as primeiras coberturas. O jogador pode recolher escória nos veios periféricos antes de entrar no corredor principal.
+- **Paliçadas.** Alternar feixes altos com colunas partidas, degraus e arcos incompletos. Usar um núcleo de obsidiana e faces de Pedra Vitrificada estriada para que só parte da formação exija a mineração lenta da obsidiana. Reservar pelo menos uma passagem lateral a cada encontro de paredes.
+- **Fraturas.** O vermelho marca uma crosta sólida. O calor aparece em linhas finas, sobe por algumas colunas e se apaga nos pontos onde é possível cruzar. Testar dano apenas pelo contato prolongado com o bloco aceso. A escória cobreada fica na rocha fria ao lado. Concentrar as partículas de brasa nas junções e manter a neblina vinho fraca o bastante para enxergar as saídas.
+
+#### Encontro com o Cinderback
+
+Um quadrúpede baixo e largo, com placas de vidro negro sobrepostas. Em repouso, as juntas do dorso parecem sulcos frios. Ao avistar o jogador, ele baixa a cabeça e as juntas se acendem da cauda até a nuca. No último pulso, fixa a direção e dispara em linha reta. A investida termina quando bate em um pilar. As placas se abrem por um instante enquanto ele esfria, dando tempo de contra-atacar ou passar. Preservar os blocos atingidos. Testar o primeiro encontro com um segundo de aviso, oito blocos de avanço e duas saídas laterais visíveis. A pose deve comunicar o ataque mesmo com partículas mínimas.
+
+#### Primeira aplicação industrial
+
+Testar quatro Escórias Vitrificadas para quatro Tijolos Refratários no [Industrial Crucible](../BP/scripts/config/recipes/industrialCrucible.js). O cadastro já aceita quantidades de entrada e saída. Começar com ganho de lava zero e verificar a operação com tanque cheio. Os tijolos serviriam de revestimento para estruturas de alta temperatura. Antes de criar uma rota renovável com obsidiana, identificar um resíduo mineral disponível, medir o custo em energia e descartar ciclos que multipliquem recursos. Manter a progressão atual independente dessa receita durante o protótipo.
+
+#### Limites da amostra e teste de geração
+
+![Vistas superior e laterais do mesmo volume dos Ermos](pics/obsidian-barrens-views.jpg)
+
+A partir do canto de Pedra do Fim, uma busca em três dimensões alcançou as quatro bordas, a passagem sob o arco e 104 dos 114 blocos de escória com espaço para ficar em pé. A busca exige dois blocos livres, passos de até um bloco de altura e movimentos nas quatro direções, sem pisar na crosta acesa. Não simula combate nem a movimentação de um jogador no cliente. A quantidade de escória serve ao estudo de visibilidade. Ajustar o rendimento depois de medir a coleta no jogo.
+
+1. Calcular a fundação contínua e as fraturas em coordenadas de mundo. Afinar a Pedra do Fim na borda, como nos Recifes e no Ossuário. Evitar preencher a área entre ilhas distantes.
+2. Reservar as passagens antes de posicionar os pilares. Variar os agrupamentos com âncoras deslocadas nos dois eixos. Separar o arco das colunas de fundo e manter cada peça dentro do limite usado pelos modelos de 47 × 47. Quando faltar apoio para um arco, deixar duas colunas partidas.
+3. Antes de escolher as células, medir o espaço livre entre os cinco biomas. Verificar a seed de laboratório `-6774901353740565295` e outras duas, incluindo vazio, margem e ilha cheia. Repetir a busca por caminhos em blocos lidos do servidor. Conferir a silhueta de quatro ângulos e a visibilidade da escória a pé.
 
 ### 4. Pale Wastes · Desertos Pálidos
 

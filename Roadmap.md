@@ -141,7 +141,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 | **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
 | **[Nacre Reefs](docs/biomas-do-fim.md#recifes-de-nácar)** | 🟡 Prototype | Pearl shelves, shallow water channels and coral branches | Farm End Nacre and propagate colonies. Cryo Reservoir integration is planned. |
 | **[Aetherium Ossuary](docs/biomas-do-fim.md#ossuário-de-aetherium)** | 🟡 Prototype | Broad ash basins with branching Dark Matter rivers, fossil arches, pink crystal spires and geodes | Aetherium Budding Matrix for shard cultivation |
-| **Obsidian Barrens** | ⚪ Proposed | Black pillars and red fissures | Vitrified Slag for refractory structures |
+| **[Obsidian Barrens](docs/biomas-do-fim.md#3-obsidian-barrens--ermos-de-obsidiana)** | ⚪ Proposed | Fractured obsidian columns, natural arches and solid red fissures | Vitrified Slag for refractory structures |
 | **Pale Wastes** | ⚪ Proposed | Lilac ridges, pale mineral columns and cavities | Resonant Quartz for probe efficiency |
 | **Fractured Expanse** | ⚪ Proposed | Indigo islands, broken bridges and suspended fragments | Gravitic Shards for grapple range |
 
@@ -154,7 +154,7 @@ Keep the seven eras. Every environmental material must have a use and a route in
 - **Amber Cliffs** — Replace the current self-drop with one raw Sunamber per ore unless mined with Silk Touch. Press four into one Sunamber Lens in either press. Allow raw duplication after discovery. Use lenses in the Probe and future Aurora's Lance optics. Keep existing laser recipes intact.
 - **Nacre Reefs** — Harvest one Nacre from a mature colony without destroying its base. Move the base by breaking it. One colony and four Nacres produce two colonies. Grow on the correct substrate beside water. Target one Nacre per minute and reset age on Verdant Cultivator harvest. Validate colonies, Reefling spawns and the planned Cryo Reservoir together before release.
 - **Aetherium Ossuary** — Recover a Budding Matrix from a geode with a Silk Touch pickaxe. Keep the space above it clear. A mature bud yields one shard every three to four minutes while loaded. Craft two matrices from one matrix, four Aetherium Crystals and one Amethyst Block. Compare passive yields with industrial farms.
-- **Obsidian Barrens** — Process four Vitrified Slag into four Refractory Bricks in the Industrial Burner or Crucible. Test renewal from Obsidian and a verified mineral residue with heat and energy costs. Use bricks for high-temperature structures. Avoid global temperature tracking.
+- **Obsidian Barrens** — Process four Vitrified Slag into four Refractory Bricks in the Industrial Crucible without extra lava. Test renewal from Obsidian and a verified mineral residue with heat and energy costs. Use bricks for high-temperature structures. Avoid global temperature tracking.
 - **Pale Wastes** — Combine four fragments into a Resonant Quartz crystal in the Workbench or Compactor. Duplicate raw fragments only. One crystal and one Niobium make the optional Probe adapter. Preserve ordinary Niobium deposits here and dense mining incentives in Soul Peaks.
 - **Fractured Expanse** — Mine floating cores with an Aetherium Pickaxe from reachable platforms. Evaluate raw duplication after discovery. Four shards, two Niobium and a Basic Containment Cell make the Gravitic Anchor. Verify first access with ordinary bridges before adding mobility bonuses.
 

@@ -298,6 +298,14 @@ Prévia em Blender com os modelos e as texturas do pacote. A posição das part�
 
 #### Os Caídos e a Torre de Treinamento
 
+![Caído e Campeão dos Caídos](pics/fallen-pair.jpg)
+
+![Plantas e vistas oblíquas de Kiln, Court e Arcade](pics/fallen-vilas.jpg)
+
+[Oficina e casa em corte](pics/fallen-casas.jpg) · [Torre em corte, sala e escada](pics/fallen-torre-corte.jpg)
+
+As imagens usam as estruturas do pacote sobre uma base plana, com iluminação de estúdio. O corte mostra todas as ondas ao mesmo tempo para comparar a distribuição dos Campeões.
+
 Os Caídos falharam ao Ascender. O Sift os abandonou no Fim. Alguns construíram uma vila em torno das fornalhas, recuperando a escória das fendas para erguer paredes e pavimentar as ruas. Os Campeões continuam a treinar como se ainda pudessem conquistar outra tentativa. A auréola partida é comum aos dois grupos.
 
 Cada região reserva um terraço para uma de três plantas de vila, com rotação aleatória. Seis moradores neutros aparecem uma única vez. Na seed `-6774901353740565295`, as torres testadas ficam em X 2072 Z 136 e X -1768 Z 1416. A entrada fica em Y 78. Em Sobrevivência ou Aventura, enfrente os Campeões em ordem nos quatro andares (1, 2, 2 e 3). A obsidiana chorona marca o centro. Mantenha livre o espaço acima do selo no terraço. Após a última vitória, subir até Y 106 libera um baú por torre, compartilhado entre os jogadores. Contém escória, fragmentos de Aetherium e Dark Matter Congelados, pérolas e frascos de experiência. A lava de maior temperatura ainda é uma proposta industrial.

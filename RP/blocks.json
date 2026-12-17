@@ -551,6 +551,24 @@
     "utilitycraft:banded_shale": {
         "sound": "stone"
     },
+    "utilitycraft:vitrified_stone": {
+        "sound": "stone"
+    },
+    "utilitycraft:fluted_obsidian": {
+        "sound": "stone"
+    },
+    "utilitycraft:scorched_crust": {
+        "sound": "stone"
+    },
+    "utilitycraft:incandescent_crust": {
+        "sound": "stone"
+    },
+    "utilitycraft:vitrified_slag": {
+        "sound": "stone"
+    },
+    "utilitycraft:refractory_bricks": {
+        "sound": "stone"
+    },
     "utilitycraft:duskstone": {
         "sound": "stone"
     },

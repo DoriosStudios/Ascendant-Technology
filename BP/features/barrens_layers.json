@@ -1,0 +1,19 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:barrens_layers"
+        },
+        "features": [
+            "utilitycraft:barrens_root",
+            "utilitycraft:barrens_bed",
+            "utilitycraft:barrens_stone",
+            "utilitycraft:barrens_bank",
+            "utilitycraft:barrens_slag",
+            "utilitycraft:barrens_fire",
+            "utilitycraft:barrens_rib",
+            "utilitycraft:barrens_core"
+        ],
+        "early_out": "none"
+    }
+}

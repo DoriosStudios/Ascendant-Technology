@@ -71,6 +71,12 @@ export const industrialCrucibleRecipes = {
         energyCost: 1600,
         lavaGain: 1000,
     },
+    "utilitycraft:vitrified_slag": {
+        input: { amount: 4 },
+        output: { id: "utilitycraft:refractory_bricks", amount: 4 },
+        energyCost: 6400,
+        lavaGain: 0,
+    },
 };
 
 /**

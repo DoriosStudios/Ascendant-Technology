@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:barrens_root"
+        },
+        "places_feature": "utilitycraft:barrens_root_block",
+        "distribution": {
+            "iterations": "v.at_ob_j = -1; return v.at_ob_depth - v.at_ob_skin;",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_ob_j = v.at_ob_j + 1; return 0 - v.at_ob_skin - v.at_ob_j;"
+        }
+    }
+}

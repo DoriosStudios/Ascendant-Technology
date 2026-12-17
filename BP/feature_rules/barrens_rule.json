@@ -1,0 +1,26 @@
+{
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "utilitycraft:barrens_rule",
+            "places_feature": "utilitycraft:barrens_chunk"
+        },
+        "conditions": {
+            "placement_pass": "after_surface_pass",
+            "minecraft:biome_filter": [
+                {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "the_end"
+                }
+            ]
+        },
+        "distribution": {
+            "iterations": 1,
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_end_cell_x = math.floor(v.worldx / 768); v.at_end_pair = math.floor(v.worldz / 512); v.at_end_center_x = v.at_end_cell_x * 768 + 416; v.at_end_center_z = v.at_end_pair * 512 + 256; v.at_end_ossuary = math.mod(math.abs(11 * v.at_end_cell_x + 14 * v.at_end_pair + 7), 3) == 0 && math.mod(math.mod(5 * v.at_end_cell_x + 2 * v.at_end_pair + 1, 7) + 7, 7) < 4 && v.at_end_center_x * v.at_end_center_x + v.at_end_center_z * v.at_end_center_z > 2250000; v.at_end_cell_z = math.floor(v.worldz / 256); v.at_end_x = v.worldx - v.at_end_cell_x * 768 - 384; v.at_end_z = (v.worldz - v.at_end_cell_z * 256 - 128) * 1.5; v.at_end_peaks = math.mod(math.abs(v.at_end_cell_x + v.at_end_cell_z), 2) == 1; v.at_ob_ox = v.at_end_x - 64; v.at_ob_oz = v.at_end_z / 1.5; v.at_ob_phase = math.mod(97 * v.at_end_cell_x + 49 * v.at_end_cell_z, 360); v.at_ob_active = !v.at_end_peaks && !v.at_end_ossuary && math.mod(math.abs(7 * v.at_end_cell_x + 3 * v.at_end_cell_z + 1), 5) == 0 && (v.at_end_cell_x * 768 + 448) * (v.at_end_cell_x * 768 + 448) + (v.at_end_cell_z * 256 + 128) * (v.at_end_cell_z * 256 + 128) > 2560000 && math.abs(v.at_ob_ox + 8) < 192 && math.abs(v.at_ob_oz + 8) < 112; return 0;"
+        }
+    }
+}

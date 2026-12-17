@@ -5,6 +5,12 @@ const PEAKS = "utilitycraft:soul_peaks";
 const CLIFFS = "utilitycraft:amber_cliffs";
 const FOREST = "utilitycraft:corrupted_forest";
 const OSSUARY = "utilitycraft:aetherium_ossuary";
+const BARRENS = "utilitycraft:obsidian_barrens";
+const HOT = "utilitycraft:incandescent_crust";
+const barrens = new Set([
+    HOT, "utilitycraft:vitrified_stone", "utilitycraft:scorched_crust",
+    "utilitycraft:fluted_obsidian", "utilitycraft:vitrified_slag",
+]);
 const ASH = "utilitycraft:ossuary_ash";
 const CRYSTAL = "utilitycraft:fossil_crystal";
 const TIP = "utilitycraft:fossil_crystal_tip";
@@ -39,7 +45,7 @@ const ossuary = new Set([
 export { sample as sampleEndSurface };
 
 function sample(dimension, position, angle) {
-    let cold = 0, warm = 0, wooded = 0, fossil = 0, ice, ash, crystal;
+    let cold = 0, warm = 0, wooded = 0, fossil = 0, scorched = 0, ember, ice, ash, crystal;
     // A higher island can hide the surface under a player.
     const ceiling = Math.min(dimension.heightRange.max - 1, Math.floor(position.y) + 24);
     // Rotate two perpendicular pairs to avoid depending on a single block underfoot.
@@ -59,6 +65,8 @@ function sample(dimension, position, angle) {
             }
             // The canopy can be well above a visitor walking between the trunks.
             if (block.y > position.y + (id === "utilitycraft:corrupted_leaves" ? 24 : 12)) continue;
+            if (barrens.has(id)) scorched++;
+            if (id === HOT && !ember) ember = { x: x + 0.5, y: block.y + 1.05, z: z + 0.5 };
             if (ossuary.has(id)) fossil++;
             if (!ash && (id === ASH || id === "utilitycraft:crystal_grit") && radius && Math.abs(block.y - position.y) <= 8) {
                 ash = { x: x + 0.5, y: block.y + 1.25, z: z + 0.5 };
@@ -74,11 +82,12 @@ function sample(dimension, position, angle) {
         }
     }
     let fog;
-    if (cold >= 2 && cold > Math.max(warm, wooded, fossil)) fog = PEAKS;
-    if (warm >= 2 && warm > Math.max(cold, wooded, fossil)) fog = CLIFFS;
-    if (wooded >= 2 && wooded > Math.max(cold, warm, fossil)) fog = FOREST;
-    if (fossil >= 2 && fossil > Math.max(cold, warm, wooded)) fog = OSSUARY;
-    return { fog, ice, ash, crystal };
+    if (cold >= 2 && cold > Math.max(warm, wooded, fossil, scorched)) fog = PEAKS;
+    if (warm >= 2 && warm > Math.max(cold, wooded, fossil, scorched)) fog = CLIFFS;
+    if (wooded >= 2 && wooded > Math.max(cold, warm, fossil, scorched)) fog = FOREST;
+    if (fossil >= 2 && fossil > Math.max(cold, warm, wooded, scorched)) fog = OSSUARY;
+    if (scorched >= 2 && scorched > Math.max(cold, warm, wooded, fossil)) fog = BARRENS;
+    return { fog, ice, ash, crystal, ember };
 }
 
 // Test a single spire, then walk out to its exposed face on the visitor's side.
@@ -168,13 +177,33 @@ function update(player) {
         states.set(player.id, state);
     }
     if (player.dimension.id !== END) {
+        state.hotSince = undefined;
         changeFog(player, state, undefined);
         return;
     }
 
     if (state.retryAt > system.currentTick) return;
     const position = player.location;
-    const { fog, ice, ash, crystal } = sample(player.dimension, position, state.angle);
+    const { fog, ice, ash, crystal, ember } = sample(player.dimension, position, state.angle);
+    // Check the block underfoot separately, even under a natural bridge.
+    let onCrust = false;
+    try {
+        onCrust = player.isOnGround && player.dimension.getBlock({
+            x: Math.floor(position.x), y: Math.floor(position.y - 0.05), z: Math.floor(position.z),
+        })?.typeId === HOT;
+        if (ember) player.spawnParticle("utilitycraft:barrens_ember", ember);
+    } catch {
+        // An unloaded chunk must not prevent fog removal.
+    }
+    if (!onCrust) state.hotSince = undefined;
+    else {
+        state.hotSince ??= system.currentTick;
+        if (system.currentTick - state.hotSince >= 20) {
+            state.hotSince = system.currentTick;
+            if (["survival", "adventure"].includes(player.getGameMode().toLowerCase()) &&
+                !player.getEffect("fire_resistance")) player.applyDamage(1, { cause: "fire" });
+        }
+    }
     state.angle = (state.angle + 0.61) % (2 * Math.PI);
     if (fog) {
         state.last = { ...position };

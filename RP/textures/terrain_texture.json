@@ -233,6 +233,24 @@
         "utilitycraft_banded_shale": {
             "textures": "textures/blocks/nature/banded_shale"
         },
+        "utilitycraft_vitrified_stone": {
+            "textures": "textures/blocks/nature/vitrified_stone"
+        },
+        "utilitycraft_fluted_obsidian": {
+            "textures": "textures/blocks/nature/fluted_obsidian"
+        },
+        "utilitycraft_scorched_crust": {
+            "textures": "textures/blocks/nature/scorched_crust"
+        },
+        "utilitycraft_incandescent_crust": {
+            "textures": "textures/blocks/nature/incandescent_crust"
+        },
+        "utilitycraft_vitrified_slag": {
+            "textures": "textures/blocks/nature/vitrified_slag"
+        },
+        "utilitycraft_refractory_bricks": {
+            "textures": "textures/blocks/nature/refractory_bricks"
+        },
         "utilitycraft_duskstone": {
             "textures": "textures/blocks/nature/duskstone"
         },

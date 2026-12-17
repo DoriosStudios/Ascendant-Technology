@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:barrens_chunk"
+        },
+        "places_feature": "utilitycraft:barrens_column",
+        "distribution": {
+            "iterations": "v.at_ob_i = -1; return v.at_ob_active ? 256 : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": "v.at_ob_i = v.at_ob_i + 1; return math.mod(v.at_ob_i,16);",
+            "z": "math.floor(v.at_ob_i/16)",
+            "y": 0
+        }
+    }
+}

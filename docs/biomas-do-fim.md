@@ -1,6 +1,6 @@
 # Biomas do Fim · estudos para a 1.0
 
-O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Os Recifes de Nácar e o Ossuário de Aetherium estão em prototipagem. Os três ambientes seguintes ainda são estudos conceituais. Os nomes em português são provisórios. Valores de frequência, receitas e dimensões aqui descritos são hipóteses de teste.
+O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Os Recifes de Nácar, o Ossuário de Aetherium e os Ermos de Obsidiana estão em prototipagem. Os dois ambientes restantes ainda são estudos conceituais. Os nomes em português são provisórios. Valores de frequência, receitas e dimensões aqui descritos são hipóteses de teste.
 
 ## População residente
 
@@ -282,9 +282,19 @@ Prévia em Blender com os modelos e as texturas do pacote. A posição das part�
 
 ### 3. Obsidian Barrens · Ermos de Obsidiana
 
+#### Protótipo no Bedrock
+
+A [regra](../BP/feature_rules/barrens_rule.json) escolhe uma em cinco células candidatas à Floresta Corrompida além de 1.600 blocos da origem. O Ossuário tem prioridade. A área de cálculo mede 384 × 224 blocos, com bordas irregulares de Pedra do Fim sob o terreno. O arco central passa sobre uma faixa fria. Os veios vermelhos emitem luz e brasas. Pisar continuamente na Crosta Incandescente causa um ponto de dano por segundo, exceto com resistência ao fogo ou fora de Sobrevivência e Aventura.
+
+Na seed de laboratório `-6774901353740565295`, procure o arco em X 1984 Z 128 ou X -1856 Z 1408 em chunks novos do Fim. A geração não reconstrói chunks antigos.
+
+Ao lado das fraturas, procure as manchas cor de cobre. O [Cadinho Industrial](../BP/scripts/config/recipes/industrialCrucible.js) transforma quatro Escórias Vitrificadas em quatro Tijolos Refratários por 6.400 DE, sem produzir lava. Os tijolos são decorativos nesta etapa.
+
+#### Estudo visual original
+
 ![Recorte conceitual dos Ermos com uma frente de pilares fendidos, um arco e veios incandescentes](pics/obsidian-barrens.jpg)
 
-**Estudo de terreno de 128 × 128 blocos por 96 de altura.** O volume foi construído em voxels e renderizado no Blender com texturas de 16 × 16. A luz refletida, o brilho e parte dos materiais são provisórios. O recorte tem faces retas porque atravessa a ilha. A geração no Bedrock, o Cinderback e a receita ainda estão em estudo.
+**Estudo de terreno de 128 × 128 blocos por 96 de altura.** O volume foi construído em voxels e renderizado no Blender com texturas de 16 × 16. A luz refletida, o brilho e parte dos materiais são provisórios. O recorte tem faces retas porque atravessa a ilha. A imagem antecede a implementação no Bedrock.
 
 #### Do primeiro pilar à escória
 
@@ -308,19 +318,11 @@ O Carcereiro arrasta uma laje de obsidiana como escudo. Ao fincá-la no chão, a
 
 Testar **160 pontos de experiência** por vitória atribuída ao jogador. A derrota destranca apenas o cofre daquela fundição. Persistir a vitória e o saque por estrutura para que recarregar a área não recrie o guardião nem reponha o conteúdo. O primeiro lote de teste inclui 8–12 Escórias Vitrificadas, 4–8 pérolas do End, 2–4 fragmentos de Dark Matter Congelados e um sorteio entre nióbio e fragmentos de Aetherium. A Haste Divina Bruta continua exclusiva da Flama Prismática.
 
-#### Primeira aplicação industrial
-
-Testar quatro Escórias Vitrificadas para quatro Tijolos Refratários no [Industrial Crucible](../BP/scripts/config/recipes/industrialCrucible.js). O cadastro já aceita quantidades de entrada e saída. Começar com ganho de lava zero e verificar a operação com tanque cheio. Os tijolos serviriam de revestimento para estruturas de alta temperatura. Antes de criar uma rota renovável com obsidiana, identificar um resíduo mineral disponível, medir o custo em energia e descartar ciclos que multipliquem recursos. Manter a progressão atual independente dessa receita durante o protótipo.
-
 #### Limites da amostra e teste de geração
 
 ![Vistas superior e laterais do mesmo volume dos Ermos](pics/obsidian-barrens-views.jpg)
 
 A partir do canto de Pedra do Fim, uma busca em três dimensões alcançou as quatro bordas, a passagem sob o arco e 83 dos 98 blocos de escória com espaço para ficar em pé. A busca exige dois blocos livres, passos de até um bloco de altura e movimentos nas quatro direções, sem pisar na crosta acesa. Não simula combate nem a movimentação de um jogador no cliente. A quantidade de escória serve ao estudo de visibilidade. Ajustar o rendimento depois de medir a coleta no jogo.
-
-1. Calcular a fundação contínua e as fraturas em coordenadas de mundo. Afinar a Pedra do Fim na borda, como nos Recifes e no Ossuário. Evitar preencher a área entre ilhas distantes.
-2. Reservar as passagens antes de posicionar os pilares. Variar os agrupamentos com âncoras deslocadas nos dois eixos. Separar o arco das colunas de fundo e manter cada peça dentro do limite usado pelos modelos de 47 × 47. Quando faltar apoio para um arco, deixar duas colunas partidas.
-3. Antes de escolher as células, medir o espaço livre entre os cinco biomas. Verificar a seed de laboratório `-6774901353740565295` e outras duas, incluindo vazio, margem e ilha cheia. Repetir a busca por caminhos em blocos lidos do servidor. Conferir a silhueta de quatro ângulos e a visibilidade da escória a pé.
 
 ### 4. Pale Wastes · Desertos Pálidos
 

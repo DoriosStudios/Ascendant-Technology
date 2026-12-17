@@ -142,7 +142,7 @@ Eight environments share the existing End. Use localized features, surfaces and 
 | **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
 | **[Nacre Reefs](docs/biomas-do-fim.md#recifes-de-nácar)** | 🟡 Prototype | Pearl shelves, shallow water channels and coral branches | Farm End Nacre and propagate colonies. Cryo Reservoir integration is planned. |
 | **[Aetherium Ossuary](docs/biomas-do-fim.md#ossuário-de-aetherium)** | 🟡 Prototype | Broad ash basins with branching Dark Matter rivers, fossil arches, pink crystal spires and geodes | Aetherium Budding Matrix for shard cultivation |
-| **[Obsidian Barrens](docs/biomas-do-fim.md#3-obsidian-barrens--ermos-de-obsidiana)** | ⚪ Proposed | Fractured obsidian columns, natural arches and solid red fissures | Vitrified Slag for refractory structures and guarded End resource vaults |
+| **[Obsidian Barrens](docs/biomas-do-fim.md#3-obsidian-barrens--ermos-de-obsidiana)** | 🟡 Prototype | Fractured obsidian columns, natural arches and solid red fissures | Vitrified Slag for Refractory Bricks. Guarded vaults proposed |
 | **Pale Wastes** | ⚪ Proposed | Lilac ridges, pale mineral columns and cavities | Resonant Quartz for probe efficiency |
 | **Fractured Expanse** | ⚪ Proposed | Indigo islands, broken bridges and suspended fragments | Gravitic Shards for grapple range |
 

@@ -17,6 +17,7 @@ function visitor(id, surface) {
         location: { x: 42, y: 88, z: 20 }, isOnGround: true,
         dimension: {
             id: "minecraft:the_end", heightRange: { min: 0, max: 256 },
+            getBlock() {},
             getTopmostBlock({ x, z }) {
                 player.probes++;
                 const typeId = typeof player.surface === "function" ? player.surface(x, z) : player.surface;
@@ -236,4 +237,26 @@ test("Ossuary emitters are short, single bursts using the native sprite dimensio
         const uv = c["minecraft:particle_appearance_billboard"].uv;
         assert.deepEqual(uv.uv_size, [png.readUInt32BE(16), png.readUInt32BE(20)]);
     }
+});
+
+test("Barrens signal hot crust and require sustained contact to burn", () => {
+    const p = visitor("hot", "utilitycraft:incandescent_crust");
+    p.dimension.getBlock = () => ({ typeId: p.surface });
+    p.getGameMode = () => "Survival";
+    p.getEffect = () => undefined;
+    let damage = 0;
+    p.applyDamage = n => damage += n;
+    const sim = start(p);
+    sim.advance(20);
+    assert.equal(damage, 0);
+    assert.deepEqual(p.commands, ["fog @s push utilitycraft:obsidian_barrens " + stack]);
+    assert.equal(p.particles[0].name, "utilitycraft:barrens_ember");
+    p.surface = "utilitycraft:vitrified_stone";
+    sim.advance(10);
+    p.surface = "utilitycraft:incandescent_crust";
+    sim.advance(30);
+    assert.equal(damage, 1);
+    p.getEffect = () => ({});
+    sim.advance(40);
+    assert.equal(damage, 1);
 });

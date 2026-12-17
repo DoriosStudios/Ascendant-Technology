@@ -13,10 +13,10 @@
         "default": "geometry.utilitycraft_fallen"
       },
       "animations": {
-        "idle": "animation.utilitycraft_marrowsworn.idle",
-        "walk": "animation.utilitycraft_marrowsworn.walk",
-        "strike": "animation.utilitycraft_marrowsworn.strike",
-        "action": "controller.animation.utilitycraft_marrowsworn.action"
+        "idle": "animation.utilitycraft_fallen.idle",
+        "walk": "animation.utilitycraft_fallen.walk",
+        "strike": "animation.utilitycraft_fallen.strike",
+        "action": "controller.animation.utilitycraft_fallen.action"
       },
       "render_controllers": [
         "controller.render.default"

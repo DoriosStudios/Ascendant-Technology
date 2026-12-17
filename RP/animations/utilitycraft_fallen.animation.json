@@ -1,0 +1,185 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.utilitycraft_fallen.idle": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "head": {
+          "rotation": [
+            "7 + 4 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "0.26 * math.sin(query.anim_time * 360)",
+            0
+          ]
+        },
+        "halo": {
+          "rotation": [
+            0,
+            0,
+            "6 * math.sin(query.anim_time * 360)"
+          ]
+        },
+        "mantle": {
+          "rotation": [
+            "3 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            -19,
+            0,
+            -8
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            -33,
+            0,
+            9
+          ]
+        },
+        "censer": {
+          "rotation": [
+            "19 + 7 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.utilitycraft_fallen.walk": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "leg_r": {
+          "rotation": [
+            "24 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "leg_l": {
+          "rotation": [
+            "-24 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            "-12 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            "12 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "mantle": {
+          "rotation": [
+            "10 + 6 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        },
+        "halo": {
+          "rotation": [
+            0,
+            0,
+            "5 * math.sin(query.anim_time * 360)"
+          ]
+        },
+        "censer": {
+          "rotation": [
+            "17 * math.sin(query.anim_time * 360)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.utilitycraft_fallen.strike": {
+      "loop": false,
+      "animation_length": 1.1,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              -20,
+              0
+            ],
+            "0.2": [
+              12,
+              26,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_r": {
+          "rotation": {
+            "0.0": [
+              -120,
+              0,
+              0
+            ],
+            "0.2": [
+              -68,
+              0,
+              0
+            ],
+            "0.42": [
+              -34,
+              0,
+              -8
+            ],
+            "0.9": [
+              -12,
+              0,
+              -8
+            ]
+          }
+        },
+        "arm_l": {
+          "rotation": [
+            -24,
+            0,
+            0
+          ]
+        },
+        "halo": {
+          "rotation": [
+            0,
+            0,
+            13
+          ]
+        },
+        "censer": {
+          "rotation": [
+            -17,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

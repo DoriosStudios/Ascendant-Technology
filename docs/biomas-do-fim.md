@@ -2,6 +2,14 @@
 
 O [Roadmap](../Roadmap.md#biomes) define oito ambientes. Os Recifes de Nácar, o Ossuário de Aetherium e os Ermos de Obsidiana estão em prototipagem. Os dois ambientes restantes ainda são estudos conceituais. Os nomes em português são provisórios. Valores de frequência, receitas e dimensões aqui descritos são hipóteses de teste.
 
+## Panorama da 1.0
+
+![Horizonte dos seis ambientes do Fim](pics/end-panorama.jpg)
+
+A cena reúne os seis ambientes em uma composição para o menu. As distâncias entre eles são ilustrativas. O pacote de recursos inclui seis faces PNG de 1024 × 1024 e seis versões Radiance de 512 × 512 derivadas da mesma renderização.
+
+O menu principal usa os Recursos Globais antes de carregar o mundo. Para aplicar só o fundo, execute `python tools/build_end_panorama.py AT-Panorama.mcpack`, importe o arquivo e ative **Ascendant Technology • End Panorama** em **Configurações → Recursos Globais** acima de outros pacotes que substituam o panorama.
+
 ## População residente
 
 Cada setor com terreno elegível pode manter um ninho com dois moradores da mesma espécie, além dos spawns naturais. A geração usa áreas de referência de 768 × 256 blocos. A Floresta e os Picos usam setores de 96 × 128 blocos. Os Recifes usam quatro quadrantes e as Escarpas dividem cada metade do arquipélago em três faixas de altura. O Ossuário ocupa duas áreas adjacentes. Sua região central tem 12 setores de 96 × 112 blocos, dois por espécie, com até 24 moradores ao todo.

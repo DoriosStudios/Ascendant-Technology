@@ -12,12 +12,12 @@ Ascension expands the End with six regions and adds new machines, materials and 
 
 ## HIGHLIGHTS
 
-- **Decay Generator** — Seven tiers of continuous power generation.
-- **End** — Six regions with new terrain, wildlife and structures.
-- **Fluid Crystallizer** — Two independent crystal production lines.
-- **Kyarium Matrix** — Powered 9×9 crafting table for new ingredients, components and equipment.
-- **Laser Bridge** — Configurable horizontal laser field.
-- **Particle Condenser** — Resource production based on the installed cartridge and local environment.
+- Generate continuous power with seven tiers of **Decay Generator**.
+- Explore six **End** regions with new terrain, wildlife and structures.
+- Produce two types of crystals independently in the **Fluid Crystallizer**.
+- Craft ingredients, components and equipment on the powered 9×9 grid of the **Kyarium Matrix**.
+- Project a walkable laser field with the **Laser Bridge**.
+- Collect resources from the local environment with the **Particle Condenser**.
 
 ## BLOCKS
 
@@ -29,8 +29,8 @@ Ascension expands the End with six regions and adds new machines, materials and 
     - All tiers accept a Block of Redstone (1×). Advanced adds Energized Iron (2×) and Absolute adds Aetherium (3×).
     - Pure and Kyarium also accept Uranium (2.5×) and Niobium (4×).
 - Added the **Kyarium Solar Panel**
-    - Generates up to **1,228,800 DE/t (1.23 MDE/t)** in sunlight.
-    - Stores **3,276,800,000 DE (3.28 GDE)**.
+    - Generates up to **1.23 MDE/t** in sunlight.
+    - Stores **3.28 GDE**.
 
 ### Machines (Additions)
 
@@ -77,8 +77,8 @@ Ascension expands the End with six regions and adds new machines, materials and 
 - **Singularity Fabricator**
     - Accepts loose materials, storage blocks and compressed blocks of the same resource in a single batch.
     - Stores up to one billion units of one material. Surplus can be withdrawn and stored materials are retained when the machine is moved.
-    - Increased energy capacity from 1,000,000,000 DE (1 GDE) to 128,000,000,000 DE (128 GDE).
-    - Each Singularity requires 1,000,000,000,000 DE (1 TDE) and 240 mB of Dark Matter at base efficiency.
+    - Increased energy capacity from 1 GDE to 128 GDE.
+    - Each Singularity requires 1 TDE and 240 mB of Dark Matter at base efficiency.
     - Speed Upgrades and overclocking increase production speed and power draw.
 
 ### Construction
@@ -142,47 +142,78 @@ Ascension expands the End with six regions and adds new machines, materials and 
 
 ### Armor
 
-- Added the **Kyarium Armor Set**.
+- Added the **Kyarium Armor Set**
     - All four pieces have custom models and an enchantability of 30.
-    - **Kyarium Boots** — 10 armor points and 13,325 durability.
-    - **Kyarium Chestplate** — 20 armor points and 16,400 durability.
-    - **Kyarium Helmet** — 12 armor points and 11,275 durability.
-    - **Kyarium Leggings** — 18 armor points and 15,375 durability.
+    - **Kyarium Boots**
+        - 10 armor points.
+        - 13,325 durability.
+    - **Kyarium Chestplate**
+        - 20 armor points.
+        - 16,400 durability.
+    - **Kyarium Helmet**
+        - 12 armor points.
+        - 11,275 durability.
+    - **Kyarium Leggings**
+        - 18 armor points.
+        - 15,375 durability.
 - **Aetherium Armor Set**
-    - **Aetherium Boots** — 7 armor points. Increased durability from 1,125 to 1,222.
-    - **Aetherium Chestplate** — 12 armor points. Increased durability from 1,387 to 1,504.
-    - **Aetherium Helmet** — 7 armor points. Decreased durability from 1,276 to 1,034.
-    - **Aetherium Leggings** — 10 armor points. Increased durability from 1,316 to 1,410.
+    - **Aetherium Boots** — Durability increased from 1,125 to 1,222 (7 armor points).
+    - **Aetherium Chestplate** — Durability increased from 1,387 to 1,504 (12 armor points).
+    - **Aetherium Helmet** — Durability decreased from 1,276 to 1,034 (7 armor points).
+    - **Aetherium Leggings** — Durability increased from 1,316 to 1,410 (10 armor points).
 - **Titanium Armor Set**
-    - **Titanium Boots** — 3 armor points. Increased durability from 363 to 455.
-    - **Titanium Chestplate** — 8 armor points. Decreased durability from 561 to 560.
-    - **Titanium Helmet** — 4 armor points. Decreased durability from 429 to 385.
-    - **Titanium Leggings** — 7 armor points. Increased durability from 495 to 525.
+    - **Titanium Boots** — Durability increased from 363 to 455 (3 armor points).
+    - **Titanium Chestplate** — Durability decreased from 561 to 560 (8 armor points).
+    - **Titanium Helmet** — Durability decreased from 429 to 385 (4 armor points).
+    - **Titanium Leggings** — Durability increased from 495 to 525 (7 armor points).
 
 ### Tools
 
-- Added **Kyarium Tools**.
-    - **Kyarium Sword** — 15 attack damage and 9,980 durability. Sweeps nearby targets, applies Blessing to undead enemies and gains reach against mobs with Sharpness.
-    - **Kyarium Axe** — 13 attack damage and 9,980 durability. Fells trees and strips connected logs, up to 48 blocks per use.
-    - **Kyarium Pickaxe** — 12 attack damage and 9,980 durability. Mines connected ore veins up to 48 blocks per use.
-    - **Kyarium Shovel** — 12 attack damage and 9,980 durability. Digs a wide area.
-    - **Kyarium Hoe** — 7 attack damage and 9,980 durability. Tills a 5×5 area, doubles eligible harvests and pulls struck targets closer.
-    - **Kyarium Hammer** — 17 attack damage and 9,980 durability. Processes eligible blocks while mining.
-    - **Kyarium Paxel** — 18 attack damage and 24,940 durability. Combines mining, digging, felling and stripping.
-    - **Kyarium AIOT** — 20 attack damage and 32,767 durability. Combines the Paxel’s abilities with tilling and harvesting.
+- Added **Kyarium Tools**
+    - **Kyarium Sword**
+        - 15 attack damage and 9,980 durability.
+        - Sweeps nearby targets, applies Blessing to undead enemies and gains reach against mobs with Sharpness.
+    - **Kyarium Axe**
+        - 13 attack damage and 9,980 durability.
+        - Fells trees and strips connected logs, up to 48 blocks per use.
+    - **Kyarium Pickaxe**
+        - 12 attack damage and 9,980 durability.
+        - Mines connected ore veins up to 48 blocks per use.
+    - **Kyarium Shovel**
+        - 12 attack damage and 9,980 durability.
+        - Digs a wide area.
+    - **Kyarium Hoe**
+        - 7 attack damage and 9,980 durability.
+        - Tills a 5×5 area, doubles eligible harvests and pulls struck targets closer.
+    - **Kyarium Hammer**
+        - 17 attack damage and 9,980 durability.
+        - Processes eligible blocks while mining.
+    - **Kyarium Paxel**
+        - 18 attack damage and 24,940 durability.
+        - Combines mining, digging, felling and stripping.
+    - **Kyarium AIOT**
+        - 20 attack damage and 32,767 durability.
+        - Combines the Paxel’s abilities with tilling and harvesting.
 - **Aetherium Tools**
     - Updated mining compatibility for the following tools, including support for Niobium ore.
-
-    - **Aetherium Pickaxe** — 7 attack damage and 3,579 durability.
-    - **Aetherium Hammer** — 10 attack damage and 3,579 durability.
-    - **Aetherium Paxel** — 11 attack damage and 10,737 durability.
-    - **Aetherium AIOT** — 12 attack damage and 17,895 durability.
+    - **Aetherium Pickaxe**
+        - 7 attack damage and 3,579 durability.
+    - **Aetherium Hammer**
+        - 10 attack damage and 3,579 durability.
+    - **Aetherium Paxel**
+        - 11 attack damage and 10,737 durability.
+    - **Aetherium AIOT**
+        - 12 attack damage and 17,895 durability.
 - **Titanium Tools**
     - Updated mining compatibility for the following tools.
-    - **Titanium Pickaxe** — 5 attack damage and 1,561 durability.
-    - **Titanium Hammer** — 8 attack damage and 1,561 durability.
-    - **Titanium Paxel** — 9 attack damage and 4,683 durability.
-    - **Titanium AIOT** — 10 attack damage and 7,805 durability.
+    - **Titanium Pickaxe**
+        - 5 attack damage and 1,561 durability.
+    - **Titanium Hammer**
+        - 8 attack damage and 1,561 durability.
+    - **Titanium Paxel**
+        - 9 attack damage and 4,683 durability.
+    - **Titanium AIOT**
+        - 10 attack damage and 7,805 durability.
 
 ## WORLD GENERATION
 
@@ -204,24 +235,55 @@ Ascension expands the End with six regions and adds new machines, materials and 
 
 ## MOBS
 
-- Added **End Phantoms**. Watch the sky from Y 120 upward. The higher you climb in the open, the greater the risk of a diving attack.
-- Added six creatures to the **Aetherium Ossuary**.
-    - Tame **Shardlings** with Aetherium Shards. Use more shards to heal them or breed a tamed pair.
-    - **Shardharts** travel in herds. Armored **Duskbacks** fight back when hurt.
-    - **Marrowsworn** slow you on contact. Move away from the **Geode Caller**’s mark and dodge three bolts at a time from **Prism Flares**.
-- Added the **Cinderback** to the Obsidian Barrens. When its shell rises and its head drops, sidestep the charge. It drops Vitrified Slag.
-- Added **The Fallen**. Meet six masked residents in their villages and face the champions through four trials for a rooftop cache.
-- Added hidden nests that replenish local wildlife when players are out of sight.
-- Added the **Bloomling** to the Corrupted Forest. Hold an Enderling Tear or Pure Enderling Tear to lure it closer and interact with it to open its flower.
-- Added the **Cragling**, a hostile Amber Cliffs creature that seeks shelter from sunlight.
-- Added **End Cows** with lilac patches and **End Pigs** with dark stripes. Cook the **Raw Void Steak** dropped by End Cows for a new food source.
-- Added the **Hushling** to the Corrupted Forest. It freezes when you look at it and moves again when you turn away.
-- Added the **Pitch Lizard**, a predator that hunts players and Soul Goats.
-- Added the **Reefling**. It spawns in groups of 2–4 in the Nacre Reefs on Nacre Stone near water and fights back when attacked.
-- Added the **Riftcaller** to the Amber Cliffs. It pursues players and summons Rift Seals in combat.
-- Added the **Rime Colossus**, a rare Soul Peaks elite. Sidestep marked ice fissures and circle behind its guard. At half health its ice turns violet, fissures branch and a second impact follows the first. It drops Frozen Dark Matter Shards and Enderling Tears.
-- Added the **Soul Goat**. Use wheat to lure and breed it.
-- Added the **Stalker Enderman**. It closes the distance when you look away. Hold its gaze to make it vanish before it gets close enough to attack.
+Damage values are base points per hit before armor and other reductions. Drop counts exclude Looting bonuses. Hidden nests replenish local wildlife outside player view.
+
+Bloomlings, Cinderbacks, Craglings, End Phantoms, Hushlings, Reeflings, Riftcallers and Rime Colossi each have a separate 1% chance to drop an Enderling Tear. Ordinary Endermen have a 0.01% chance.
+
+### End wildlife
+
+- **End Cow** (20 HP) retaliates for 4 damage. Drops 0–2 Leather and 1–3 Raw Void Steaks.
+- **End Pig** (20 HP) retaliates for 3 damage. Drops 1–3 Raw End Chops.
+- **End Phantom** (24 HP) dives for 7 damage and drops a Phantom Membrane. Exposure from Y 120 upward increases the risk of an attack as altitude rises.
+- **Pitch Lizard** (24 HP) hunts players and Soul Goats. Its bite deals 7 damage.
+- **Soul Goat** (16 HP) can be lured and bred with wheat. Drops 1–2 Raw Soul Haunches.
+- **Stalker Enderman** (12 HP) approaches unseen and strikes for 12 damage. A sustained gaze makes it vanish.
+
+### Corrupted Forest
+
+- **Bloomling** (12 HP) follows players holding an Enderling Tear or Pure Enderling Tear. Interacting with either opens its flower.
+- **Hushling** (30 HP) freezes under a player's gaze and resumes pursuit when the player looks away. Its melee attack deals 6 damage.
+
+### Amber Cliffs
+
+- **Cragling** (32 HP) attacks players for 9 damage and seeks shade in daylight.
+- **Riftcaller** (110 HP) pursues targets and summons Rift Seals. Its melee attack deals 15 damage and seal eruptions deal 14. Drops 2–4 Ender Pearls.
+
+### Nacre Reefs
+
+- **Reefling** (26 HP) spawns in groups of 2–4 on Nacre Stone near water. It returns to water and retaliates for 7 damage.
+
+### Soul Peaks
+
+- **Rime Colossus** (560 HP)
+    - Hunts players and Wardens. Its melee strike deals 32 damage, guard counter 14, sweep 18 and ice fissure 16.
+    - At 280 HP or less its ice turns violet, fissures branch and attacks accelerate. Melee damage rises to 54, guard counter to 17, sweep to 22 and fissure to 19.
+    - A delayed echo after a melee hit deals 12 additional damage during this phase.
+    - Drops 6–10 Frozen Dark Matter Shards and 1–2 Enderling Tears.
+
+### Aetherium Ossuary
+
+- **Duskback** (44 HP) retaliates for 8 damage. Drops 1–2 Fossil Bones and 1–2 Raw Dusk Ribs.
+- **Geode Caller** (42 HP) marks a position before dropping a slowing crystal for 11 magic damage. Its melee attack deals 6 damage. Drops an Aetherium Shard.
+- **Marrowsworn** (36 HP) slows targets with a 9-damage melee hit. Drops 1–2 Bones and 1–2 Corrupted Flesh.
+- **Prism Flare** (30 HP) fires bursts of three bolts dealing 5 damage each. Drops one Divine Rod Blank and 1–2 Fossil Crystal Tips.
+- **Shardhart** (28 HP) travels in herds and retaliates for 7 damage. Drops 1–2 Ossuary Fronds and 1–2 Raw Crystal Venison.
+- **Shardling** (14 HP) can be tamed, healed and bred with Aetherium Shards. Tamed Shardlings can sit or follow their owner.
+
+### Obsidian Barrens
+
+- **Cinderback** (40 HP) raises its shell and lowers its head before charging for 8 damage. Drops 1–2 Vitrified Slag.
+- **The Fallen** inhabit villages with six masked residents. Residents have 26 HP and deal 5 melee damage.
+- **Fallen Champions** (56 HP) guard four training tower trials and deal 11 melee damage. Both residents and champions drop 1–2 Vitrified Slag. Completing the trials grants access to a rooftop cache.
 
 ## FLUIDS
 
@@ -231,7 +293,12 @@ Ascension expands the End with six regions and adds new machines, materials and 
 
 ### UtilityCraft Workbench
 
-- Added the **Kyarium Solar Panel** upgrade recipe using an Absolute Solar Panel.
+- **Kyarium Matrix**
+    - Combines four Aetherium Blocks, two Absolute Chips, one Crafting Table, one Catalyst Weaver and one Reinforced Machine Case.
+- **Kyarium Solar Panel**
+    - Upgrades one Absolute Solar Panel with two Reinforced Titanium Glass blocks, one Kyarium Ingot, two Incandescent Niobium, two Resonant Casings and one Pure Energy Core.
+- **Particle Condenser**
+    - Requires two Reinforced Titanium Glass blocks, two Resonant Casings, one Kyarium Ingot, one Pure Thermal Regulator, two Pure Containment Cells and one Pure Energy Core.
 
 ### Liquifier
 
@@ -239,32 +306,49 @@ Ascension expands the End with six regions and adds new machines, materials and 
 
 ### Niobium
 
-- Mine **Raw Niobium** or sieve Crushed End Stone with an Aetherium Mesh for a rare alternative source.
-- Press nine raw pieces into a block. A **Crusher** can turn that block into 18 **Raw Niobium Dust**.
-- Charge raw pieces or dust in the **Energizer** to make **Unstable Niobium**.
-- Weave each piece with 1,000 mB of Liquified Aetherium in the **Catalyst Weaver**. Finish the **Conditioned Niobium** in a **Stabilizer** with 1,600 mB of Cryofluid.
+- **Sieving**
+    - A tier 8 Aetherium Mesh has a 0.0005% chance to yield one Raw Niobium from Crushed End Stone or nine from the compressed version.
+- **Crusher**
+    - Processes one Raw Niobium Block made from nine raw pieces into 18 Raw Niobium Dust.
+- **Energizer**
+    - Converts one Raw Niobium or Raw Niobium Dust into one Unstable Niobium for 24,000 DE (24 kDE) in 6 seconds at base speed.
+- **Catalyst Weaver**
+    - Converts one Unstable Niobium and 1,000 mB of Liquified Aetherium into one Conditioned Niobium for 48,000 DE (48 kDE).
+- **Stabilizer**
+    - Converts one Conditioned Niobium and 1,600 mB of Cryofluid into one Niobium Ingot for 24,000 DE (24 kDE) in 8 seconds at base speed.
 
 ### Fluid Crystallizer
 
-- Grow one **Aetherium Crystal** from 100 mB of Liquified Aetherium for 16,000 DE (16 kDE) in 4 seconds at base speed.
-- Grow one **Dark Matter Crystal** from 4,000 mB of Dark Matter for 160,000 DE (160 kDE) in 10 seconds at base speed.
+- Produces one **Aetherium Crystal** from 100 mB of Liquified Aetherium for 16,000 DE (16 kDE) in 4 seconds at base speed.
+- Produces one **Dark Matter Crystal** from 4,000 mB of Dark Matter for 160,000 DE (160 kDE) in 10 seconds at base speed.
 
 ### Kyarium Matrix
 
-- **Divine Rods** — The recipe uses four Divine Rod Blanks, six Incandescent Niobium and additional reagents to produce eight rods.
-- **Kyarium Ingot** — A shapeless recipe requiring one of each supported Singularity. The ingredient list adapts to the installed add-ons.
-- For example, the **Uranium Singularity** only appears in the recipe if your world supports obtaining Uranium through sieving.
-- Use shaped recipes for **Incandescent Niobium**, Divine Rods, Resonant Casings, tiered components and Kyarium equipment.
+- **Incandescent Niobium**
+    - Produces four from 10 Niobium Ingots, eight Aetherium Plates, 16 Glowstone Dust and one Advanced Energy Core.
+- **Divine Rods**
+    - Produces eight from four Divine Rod Blanks, six Incandescent Niobium, 24 Glowstone Dust and one each of the Advanced Thermal Regulator, Advanced Containment Cell and Advanced Energy Core.
+- **Kyarium Ingot**
+    - Requires one of each supported Singularity in any arrangement. The recipe adapts to the installed add-ons.
+    - The Uranium Singularity is required only when Uranium is available through sieving.
+- Added shaped recipes for Resonant Casings, tiered components and Kyarium equipment.
 
 ## UI/UX
 
 - Added a menu panorama featuring the six End regions.
 - Updated **Kyarium Armor**, **Divine Rods** and the panels on Aetherium multiblocks.
-- **Arcane Enchanter** — Added input hints for lapis lazuli, enchantability modules and curse protection modules.
-- **Fluid gauges** — Updated all fill levels for Cryofluid, Dark Matter and Liquified Aetherium.
-- **Laser controls** — Moved the five upgrade slots to a side panel beside the inventory.
-- **Recipe books** — Added 3D previews of vanilla and custom blocks with the updated UtilityCraft resource pack.
-- **Residue Processor** — Updated its active and idle textures, grouped possible drops below each recipe input and arranged the four output slots in a 2×2 grid.
+- **Arcane Enchanter**
+    - Added input hints for lapis lazuli, enchantability modules and curse protection modules.
+- **Fluid gauges**
+    - Updated all fill levels for Cryofluid, Dark Matter and Liquified Aetherium.
+- **Laser controls**
+    - Moved the five upgrade slots to a side panel beside the inventory.
+- **Recipe books**
+    - Added 3D previews of vanilla and custom blocks with the updated UtilityCraft resource pack.
+- **Residue Processor**
+    - Updated active and idle textures.
+    - Grouped possible drops below each recipe input.
+    - Arranged the four output slots in a 2×2 grid.
 
 ## BUG FIXES
 

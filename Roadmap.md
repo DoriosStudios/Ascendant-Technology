@@ -34,15 +34,16 @@ Feature status legend for machines, items, mobs and biomes
 | 🟢 **Enchantment Station** | 🟢 **Mob Slasher** |
 | 🟢 **Energizer** | 🟢 **Pattern Placer** |
 | 🟡 **Essence Collector** | 🟢 **Pulverizer** |
-| 🔵 **Fluid Crystallizer** | 🟢 **Reinforcement Anvil** |
+| 🟢 **Fluid Crystallizer** | 🟢 **Reinforcement Anvil** |
 | 🔵 **Kyarium Generators** | 🟢 **Seismic Breaker** |
 | 🟢 **Kyarium Matrix** | 🟢 **Verdant Cultivator** |
 | 🟢 **Laser Barrier** | — |
-| 🔵 **Laser Bridge** | — |
+| 🟢 **Laser Bridge** | — |
 | 🟢 **Liquifier** | — |
 | 🟢 **Decay Generator** | — |
 | 🟡 **Mob Chamber** | — |
 | 🟥 **Orbital Command Terminal** | — |
+| 🟢 **Kyarium Solar Panel** | — |
 | 🟢 **Particle Condenser** | — |
 | 🟡 **Quantum Reactor** | — |
 | 🟢 **Refining Table** | — |
@@ -58,7 +59,7 @@ Feature status legend for machines, items, mobs and biomes
 | 🟢 **Aetherium synthesis rework** | 🟡 **Cryo Reservoir** |
 | 🟡 **Ascendant Omni-Tool** | 🟡 **Item Phaser / Liquid Phaser / Gas Phaser** |
 | 🟢 **Containment Cell** | 🟢 **Network Center** |
-| 🔵 **Dark Matter Crystal** | 🟢 **Overclock Boost Network** |
+| 🟢 **Dark Matter Crystal** | 🟢 **Overclock Boost Network** |
 | 🟢 **Energy Core** | 🟢 **Overclock Relay** |
 | 🟡 **Item Energizer Pad** | 🟢 **Overclock Tower** |
 | 🟢 **Kyarium** | 🟢 **Power Beacons** |
@@ -72,6 +73,9 @@ Feature status legend for machines, items, mobs and biomes
 | 🟡 **Way Device** | — |
 | 🟢 **Incandescent Niobium** | — |
 | ⚪ **Niobium Grapple** | ⚪ **Gravitic Anchor** |
+| 🟢 **Sediment, Mineral, Aerosol and Planar Cartridges** | — |
+| 🟢 **Vitrified Slag and Refractory Bricks** | — |
+| 🟢 **End Chop, Soul Haunch, Crystal Venison and Dusk Ribs** | — |
 | 🟢 **Divine Rod Blank and Divine Rod** | — |
 
 ## Mobs
@@ -97,9 +101,9 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 | **Geode Caller** | 🟢 Implemented | Aetherium Ossuary. Marks a position before dropping a slowing crystal. |
 | **Duskback** | 🟢 Implemented | Aetherium Ossuary. Armored grazer that retaliates when hurt. |
 | **Shardhart** | 🟢 Implemented | Aetherium Ossuary. Neutral herd animal with mineralized antlers. |
-| **Shardling** | 🟢 Implemented | Aetherium Ossuary. Tame and heal with Aetherium Shards. Can follow its owner or sit. |
-| **Cinderback** | 🟡 Prototype | Obsidian Barrens. Raises its shell and lowers its head to ram. Drops Vitrified Slag. |
-| **The Fallen** | 🟡 Prototype | Abandoned by the Sift after failed Ascension. Six masked residents occupy a village assembled from four Bedrock jigsaw pools. Champions defend four trials beneath a broken halo and a rooftop cache. |
+| **Shardling** | 🟢 Implemented | Aetherium Ossuary. Use Aetherium Shards to tame, heal and breed tamed pairs. Can follow its owner or sit. |
+| **Cinderback** | 🔵 In Development | Obsidian Barrens. Raises its shell and lowers its head to ram. Drops Vitrified Slag. |
+| **The Fallen** | 🔵 In Development | Abandoned by the Sift after failed Ascension. Six masked residents occupy a village assembled from four Bedrock jigsaw pools. Champions defend four trials beneath a broken halo and a rooftop cache. |
 | **Barrens Jailer** | ⚪ Proposed | Obsidian Barrens. Guards a Sealed Foundry beneath a natural arch. Dodge heated floor lanes to flank its shield. Test 160 XP and one local End resource vault per foundry. |
 | **Pallid Skitter** | ⚪ Proposed | Pale Wastes. Hides among outcrops, then flees in bursts when approached. |
 | **Drift Ray** | ⚪ Proposed | Fractured Expanse. Glides between islands and flees attacks. No riding in the first design. |
@@ -138,12 +142,12 @@ Eight environments share the existing End. Use localized features, surfaces and 
 
 | Biome | Status | Terrain | Resource and use |
 |---|---|---|---|
-| **Corrupted Forest** | 🟢 Implemented | Rooted violet trees, hanging vines and flowering clearings on Corrupted Grass and End Dirt over End Sand | Corrupted Fiber for grapples and filters |
+| **Corrupted Forest** | 🟢 Implemented | Rooted violet trees, connected vines with distinct bases, middle sections and tips and flowering clearings on Corrupted Grass and End Dirt over End Sand | Corrupted Fiber for grapples and filters |
 | **Soul Peaks** | 🟢 Implemented | Independent islands with gentle teal slopes, Dark Matter glaciers, Frostbells, deadwood and dense Niobium | Collect Liquid Dark Matter for industry |
 | **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
-| **[Nacre Reefs](docs/biomas-do-fim.md#recifes-de-nácar)** | 🟡 Prototype | Pearl shelves, shallow water channels and coral branches | Farm End Nacre and propagate colonies. Cryo Reservoir integration is planned. |
-| **[Aetherium Ossuary](docs/biomas-do-fim.md#ossuário-de-aetherium)** | 🟡 Prototype | Broad ash basins with branching Dark Matter rivers, fossil arches, pink crystal spires and geodes | Aetherium Budding Matrix for shard cultivation |
-| **[Obsidian Barrens](docs/biomas-do-fim.md#3-obsidian-barrens--ermos-de-obsidiana)** | 🟡 Prototype | Fallen villages, training towers, fractured ridges and heated seams | Tower loot and Vitrified Slag for Refractory Bricks. Hotter lava proposed |
+| **[Nacre Reefs](docs/biomas-do-fim.md#recifes-de-nácar)** | 🔵 In Development | Pearl shelves, shallow water channels and coral branches | Farm End Nacre and propagate colonies. Cryo Reservoir integration is planned. |
+| **[Aetherium Ossuary](docs/biomas-do-fim.md#ossuário-de-aetherium)** | 🔵 In Development | Broad ash basins with branching Dark Matter rivers, fossil arches, pink crystal spires, underground galleries, crystal grit and bone ferns | Aetherium Budding Matrix for shard cultivation |
+| **[Obsidian Barrens](docs/biomas-do-fim.md#3-obsidian-barrens--ermos-de-obsidiana)** | 🔵 In Development | Fallen villages, training towers, fractured ridges and heated seams | Tower loot and Vitrified Slag for Refractory Bricks. Hotter lava proposed |
 | **Pale Wastes** | ⚪ Proposed | Lilac ridges, pale mineral columns and cavities | Resonant Quartz for probe efficiency |
 | **Fractured Expanse** | ⚪ Proposed | Indigo islands, broken bridges and suspended fragments | Gravitic Shards for grapple range |
 
@@ -364,7 +368,7 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
   - Sneak on the pad to deposit matching stacks within 15 blocks horizontally and five vertically. The hotbar and protected items stay with the player.
   - Supports vanilla storage and Better Containers, including drawers. Dorios' Insight can display deposit feedback.
 
-- 🔵 **Fluid Crystallizer**
+- 🟢 **Fluid Crystallizer**
   - [Aetherium Metal multiblock](docs/machines/fluid-crystallizer.md) with a variable-size rectangular shell, 128,000 mB per tank per Fluid Cell and two independent outputs. The controller has a pink crystal display and dedicated casing textures.
   - Additional crystallization recipes may use Vanilla and AT resources.
   - Base rates are one Aetherium Crystal per 100 mB of Liquified Aetherium, 16,000 DE and 4 seconds, or one Dark Matter Crystal per 4,000 mB of Dark Matter, 160,000 DE and 10 seconds. Both lines can operate simultaneously. Native Survival verification is pending.
@@ -387,8 +391,8 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
   - **Purpose:** Defensive projected energy field.
   - The 3×3 wall accepts two Size Upgrades, Energy, Damage and Filter. Each Damage level adds 2 contact damage to the base 2. Sneak and interact with the controller to edit its damage filter.
 
-- 🔵 **Laser Bridge**
-  - **Purpose:** Horizontal counterpart to the Laser Barrier that creates walkable energy bridges.
+- 🟢 **Laser Bridge**
+  - The wider controller projects a thin blue walking surface. Size, damage and filter upgrades share the side panel with the Laser Barrier.
   - [Development implementation](docs/machines/laser-bridge.md) projects a walkable 3×3 floor, expandable to 11×11. It shares the Barrier controls and upkeep. Damage starts at zero. The filter selects damage recipients while collision stays solid for everyone. Native testing is pending.
 
 - 🟢 **Liquifier**
@@ -440,12 +444,7 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
   - **Design Requirement:** Universal routing must expose fine control per side, per resource type, and per importer/exporter endpoint.
 
 - 🟢 **Particle Condenser** *(formerly Vacuum Particle Condenser)*
-  - **Purpose:** A late-game environmental machine that condenses ambient particles into solid resources by reading altitude, dimension, and biome instead of mining blocks directly.
-  - **Operating Mode:** The machine filters surrounding air and converts contextual conditions into outputs; higher altitudes favor lighter particulate materials, lower depths favor denser or more compressed results, and special dimension rules can override the default table.
-  - **Environment Hook:** Biomes matter; placing it near specific terrain types changes what it can produce, with beach-adjacent placement acting like an enhanced sand-screening path.
-  - **Input / Fuel:** Uses DE as fuel and requires Filter Cartridges to define which particle classes are condensed efficiently.
-  - **Identity:** This is not a disguised miner; it is a placement-dependent logistics machine whose value comes from location, not from brute-force automation.
-  - **Visual:** A large rotor or fan-centered housing with a central condensation chamber, built to sell the idea of suction, pressure, and particle separation.
+  - The cartridge selects a resource family. Dimension, elevation and local terrain determine the available drops. The machine consumes power and leaves surrounding blocks intact.
   - **Kyarium tier:** 8.192 MDE storage, 800 DE/t. Four independent rolls per batch. Stack increases rolls. One reusable cartridge and one optional sample have separate input modes. A matching sample doubles its resource weight before normalization. The 6×3 output grid holds 18 stacks. Blocked output preserves the draw and pauses energy use.
   - **Sediment (64 kDE):** surface materials in the Overworld. Beaches, deserts, badlands, rivers and swamps have special tables.
   - **Mineral (160 kDE):** five Overworld elevation bands starting at Y 128, 64, 0, -32 and below -32. Craft like the Sediment Cartridge with raw iron instead of gravel.
@@ -673,7 +672,7 @@ Unless explicitly stated otherwise, Superior Machines use a **single operating p
   - One Titanium Dust and one Tungsten Dust produce two Mixed Dust.
   - Sixteen Mixed Dust replace the two eight-dust metal inputs in either the shard or the crystal recipe. The separate-powder recipes remain available.
 
-- 🔵 **Dark Matter Crystal**
+- 🟢 **Dark Matter Crystal**
   - Crystallize liquid Dark Matter in Fluid Crystallizer. Liquifier already produces the liquid from sources such as Void Essence and Obsidian.
   - Start balancing at **4,000 mB of Dark Matter per crystal**. The current Liquifier recipes would require 64 Obsidian or 8 Void Essence for that amount.
   - The Fabricator compresses 1,024 crystals into one Singularity. In development, the Matrix includes this family when the production chain is present. Additional uses in containment equipment remain open.
@@ -772,17 +771,24 @@ Keep Niobium focused on instruments, mobility and storage. Do not add a conventi
 
 The tool recipes are available in the Kyarium Matrix book.
 
-| Equipment | Proposed traits |
-| --- | --- |
-| **Sword** | Uses the built-in Sweeping system for area attacks. Enchantments can extend attack range. Applies Blessing to undead creatures to take advantage of its offensive effect against them. |
-| **Axe** | **Tree Capitator** fells entire trees while the player is sneaking. Strips bark from connected logs. |
-| **Pickaxe** | **Vein Miner** mines connected ores while the player is sneaking. Instantly breaks certain special blocks and preserves their vanilla drops. |
-| **Shovel** | Digs in an area while the player is sneaking. Can yield extra resources when digging natural terrain. |
-| **Hoe** | Tills larger areas for planting, harvests in an area, and doubles yields from certain farming actions. An attack swing can pull a target approximately three blocks toward the player. |
-| **Hammer** | Mines a **3×3** area and integrates with material processing. Each level of **Fortune** adds 33 percentage points to the chance of doubling processed drops. |
-| **Paxel** | Combines mining, felling, stripping and digging. Felling and vein mining are capped at 12 connected blocks beyond the first, and digging covers 3×3. |
-| **AIOT (All-In-One Tool)** | Combines the Paxel's functions with 3×3 tilling and harvesting and can serve as a sword. |
-| **Armor** | The four pieces provide native armor protection. Individual non-physical damage immunities remain a proposal. |
+| Equipment | Attack damage | Durability | Traits |
+| --- | ---: | ---: | --- |
+| **Sword** | 15 | 9,980 | Uses the built-in Sweeping system for area attacks. Enchantments can extend attack range. Applies Blessing to undead creatures to take advantage of its offensive effect against them. |
+| **Axe** | 13 | 9,980 | **Tree Capitator** fells entire trees while the player is sneaking. Strips bark from connected logs. |
+| **Pickaxe** | 12 | 9,980 | **Vein Miner** mines connected ores while the player is sneaking. Instantly breaks certain special blocks and preserves their vanilla drops. |
+| **Shovel** | 12 | 9,980 | Digs in an area while the player is sneaking. Can yield extra resources when digging natural terrain. |
+| **Hoe** | 7 | 9,980 | Tills larger areas for planting, harvests in an area, and doubles yields from certain farming actions. An attack swing can pull a target approximately three blocks toward the player. |
+| **Hammer** | 17 | 9,980 | Mines a **3×3** area and integrates with material processing. Each level of **Fortune** adds 33 percentage points to the chance of doubling processed drops. |
+| **Paxel** | 18 | 24,940 | Combines mining, felling, stripping and digging. Felling and vein mining are capped at 12 connected blocks beyond the first, and digging covers 3×3. |
+| **AIOT (All-In-One Tool)** | 20 | 32,767 | Combines the Paxel's functions with 3×3 tilling and harvesting and can serve as a sword. |
+| **Armor** | — | See below | The four pieces provide native armor protection. Individual non-physical damage immunities remain a proposal. |
+
+| Kyarium armor | Armor points | Durability |
+| --- | ---: | ---: |
+| Helmet | 12 | 11,275 |
+| Chestplate | 20 | 16,400 |
+| Leggings | 18 | 15,375 |
+| Boots | 10 | 13,325 |
 
 The ivory handles use the **Divine Rod**. Hunt Prism Flares for Divine Rod Blanks. The Matrix uses Incandescent Niobium to polish the blanks into Divine Rods.
 
@@ -922,7 +928,9 @@ The consolidated plan is a design proposal. New recipes, rates and post-Kyarium 
 - Define **Cold Fusion Reactor** construction requirements, thermal sources, coolant, energy output, temperature behavior, and its exact unlock point within the Titanium technology line.
 - Define **Item Phaser**, **Liquid Phaser**, and **Gas Phaser** linking, range, transfer limits, and energy consumption for same-dimension transport. Specify **Universal Phaser** resource channels and cross-dimensional operation.
 - Resolve the older **Rift Anchor** concept in relation to the confirmed Phaser line.
-- Playtest **Particle Condenser** yields and costs at Kyarium tier.
+- Test **Particle Condenser** yields across all four cartridges with and without a matching sample. Fill all 18 outputs, unload the area and verify the pending batch resumes without a second draw.
+- Check Fallen village assembly and training tower rewards in fresh Obsidian Barrens chunks. Verify that each tower awards a single cache.
+- Check the route from Prism Flare drops to Divine Rods and the first Kyarium tool in Survival.
 - Balance the Kyarium Matrix's construction recipe and unlock point in Survival. Its construction precedes the components it produces.
 - Validate Singularity costs and per-pack Survival supply routes against the recipe book, including excess material recovery.
 - Test Matrix power loss and restoration, then review equipment durability and the planned generator multipliers.

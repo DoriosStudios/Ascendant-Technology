@@ -29,8 +29,8 @@ Ascension expands the End with six regions and adds new machines, materials and 
     - All tiers accept a Block of Redstone (1×). Advanced adds Energized Iron (2×) and Absolute adds Aetherium (3×).
     - Pure and Kyarium also accept Uranium (2.5×) and Niobium (4×).
 - Added the **Kyarium Solar Panel**
-    - Generates up to **1,228,800 DE/t** in sunlight.
-    - Stores **3,276,800,000 DE**.
+    - Generates up to **1,228,800 DE/t (1.2288 MDE/t)** in sunlight.
+    - Stores **3,276,800,000 DE (3.2768 GDE)**.
 
 ### Machines (Additions)
 
@@ -77,8 +77,8 @@ Ascension expands the End with six regions and adds new machines, materials and 
 - **Singularity Fabricator**
     - Accepts loose materials, storage blocks and compressed blocks of the same resource in a single batch.
     - Stores up to one billion units of one material. Surplus can be withdrawn and stored materials are retained when the machine is moved.
-    - Increased energy capacity from 1 GDE to 128 GDE.
-    - Each Singularity requires 1 TDE and 240 mB of Dark Matter at base efficiency.
+    - Increased energy capacity from 1,000,000,000 DE (1 GDE) to 128,000,000,000 DE (128 GDE).
+    - Each Singularity requires 1,000,000,000,000 DE (1 TDE) and 240 mB of Dark Matter at base efficiency.
     - Speed Upgrades and overclocking increase production speed and power draw.
 
 ### Construction
@@ -246,8 +246,8 @@ Ascension expands the End with six regions and adds new machines, materials and 
 
 ### Fluid Crystallizer
 
-- Grow one **Aetherium Crystal** from 100 mB of Liquified Aetherium for 16 kDE in 4 seconds at base speed.
-- Grow one **Dark Matter Crystal** from 4,000 mB of Dark Matter for 160 kDE in 10 seconds at base speed.
+- Grow one **Aetherium Crystal** from 100 mB of Liquified Aetherium for 16,000 DE (16 kDE) in 4 seconds at base speed.
+- Grow one **Dark Matter Crystal** from 4,000 mB of Dark Matter for 160,000 DE (160 kDE) in 10 seconds at base speed.
 
 ### Kyarium Matrix
 

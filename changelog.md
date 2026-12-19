@@ -29,8 +29,8 @@ Ascension expands the End with six regions and adds new machines, materials and 
     - All tiers accept a Block of Redstone (1×). Advanced adds Energized Iron (2×) and Absolute adds Aetherium (3×).
     - Pure and Kyarium also accept Uranium (2.5×) and Niobium (4×).
 - Added the **Kyarium Solar Panel**
-    - Generates up to **1,228,800 DE/t (1.2288 MDE/t)** in sunlight.
-    - Stores **3,276,800,000 DE (3.2768 GDE)**.
+    - Generates up to **1,228,800 DE/t (1.23 MDE/t)** in sunlight.
+    - Stores **3,276,800,000 DE (3.28 GDE)**.
 
 ### Machines (Additions)
 

@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/DoriosStudios/Ascendant-Technology/b1c7dc6e06ba2ec99998b053d00cf18fcb2c9504/RP/minecraft_title.png" alt="UtilityCraft — Ascendant Technology" width="1000">
 </p>
 
-The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium**, turn a warehouse full of materials into **Singularities**, then bring them together in the **Kyarium Matrix**.
+Ascension expands the End with six regions and adds new machines, materials and equipment.
 
 <!-- Release: 1.0 draft. -->
 <!-- Previous release: extras/past_changelogs/changelog_v0.9.4d.md -->
@@ -12,67 +12,78 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ## HIGHLIGHTS
 
-- Build a **Fluid Crystallizer** to grow two kinds of crystals at once.
-- Craft **Kyarium** equipment in the powered 9×9 **Kyarium Matrix**.
-- Cross gaps with a **Laser Bridge** and choose who takes damage from either laser field.
-- Explore six **End** regions, tame a **Shardling** and challenge the champions of a Fallen training tower.
-- Generate power around the clock with seven tiers of **Decay Generator**.
-- Produce resources with the **Particle Condenser** by matching a cartridge to its surroundings.
+- **Decay Generator** — Seven tiers of continuous power generation.
+- **End** — Six regions with new terrain, wildlife and structures.
+- **Fluid Crystallizer** — Two independent crystal production lines.
+- **Kyarium Matrix** — Powered 9×9 crafting table for new ingredients, components and equipment.
+- **Laser Bridge** — Configurable horizontal laser field.
+- **Particle Condenser** — Resource production based on the installed cartridge and local environment.
 
 ## BLOCKS
 
 ### Generators
 
-- Added the **Decay Generator** in Basic, Advanced, Expert, Ultimate, Absolute, Pure and Kyarium tiers.
-    - Place a source block directly underneath the generator. It supplies power continuously and stays in place.
-    - Start with a **Block of Redstone** at 1× output. Advanced unlocks **Energized Iron** at 2× and Absolute unlocks **Aetherium** at 3×.
-    - Pure and Kyarium also accept **Uranium** at 2.5× and **Niobium** at 4×.
+- Added the **Decay Generator**
+    - Generates power continuously from the block directly beneath it without consuming the block.
+    - Available in Basic, Advanced, Expert, Ultimate, Absolute, Pure and Kyarium tiers.
+    - All tiers accept a Block of Redstone (1×). Advanced adds Energized Iron (2×) and Absolute adds Aetherium (3×).
+    - Pure and Kyarium also accept Uranium (2.5×) and Niobium (4×).
+- Added the **Kyarium Solar Panel**
+    - Generates up to **1,228,800 DE/t** in sunlight.
+    - Stores **3,276,800,000 DE**.
 
-- Added the **Kyarium Solar Panel**. Upgrade an Absolute Solar Panel at the UtilityCraft Workbench for up to **1,228,800 DE/t** and **3,276,800,000 DE** of storage.
+### Machines (Additions)
 
-### Machines
+- Added the **Distribution Pad**
+    - Transfers matching stacks from a sneaking player's inventory into nearby storage within 15 blocks horizontally and 5 blocks vertically.
+    - Supports chests, trapped chests, barrels, shulker boxes and compatible Better Containers storage, including drawers.
+    - Skips hotbar slots, locked items, non-stackable items and items kept on death.
+- Added the **Fluid Crystallizer**
+    - Converts Liquified Aetherium and Dark Matter into their respective crystals on two independent production lines.
+    - Uses a variable-size rectangular Aetherium shell with a controller and at least one Energy Cell, Fluid Cell and Processing Module.
+    - Additional cells increase storage. Additional processing modules increase speed and reduce energy consumption.
+    - Assembles when the controller is activated with a wrench.
+- Added the **Kyarium Matrix**
+    - Provides a powered **9×9 crafting grid** for shaped and shapeless recipes.
+    - Crafts new ingredients, machine components, casings and equipment.
+    - Requires power to craft and draws **400 DE/s** even while the interface is closed.
+    - Includes a recipe book that identifies missing ingredients.
+- Added the **Laser Bridge**
+    - Projects a walkable 3×3 field that expands to 11×11 with Size Upgrades.
+    - Deactivates when switched off or disconnected from power.
+    - Deals no damage by default. Damage Upgrades affect entities on the surface, while entities below it remain unaffected.
+    - Supports the same damage filters as the Laser Barrier. Filters do not affect collision.
+- Added the **Particle Condenser**
+    - Generates resources from a pool determined by the cartridge, dimension, elevation and biome.
+    - Draws four times per base batch. An optional sample doubles the weight of a matching resource.
+    - Holds one reusable cartridge, one reusable sample and 18 output stacks.
+    - Pauses energy consumption and retains pending drops when the output is blocked.
 
-- Added the **Fluid Crystallizer**.
-    - Turn **Liquified Aetherium** and **Dark Matter** into crystals in the same machine. You can process both liquids at once.
-    - Build a rectangular Aetherium shell around an **Energy Cell**, a **Fluid Cell** and a **Processing Module**. Fit the controller into the shell and activate it with a wrench.
-    - Choose the dimensions to fit your base. Add more cells for storage or extra modules to speed up production and reduce energy use.
-- Added the **Kyarium Matrix**.
-    - Craft your first **Kyarium Ingot**, machine components and equipment on a 9×9 grid.
-    - The Matrix needs power to craft and draws **400 DE/s** even when the crafting screen is closed.
-    - The recipe book shows which Singularities you still need for your first ingot.
-- Added the **Laser Bridge**.
-    - The wider controller projects a thin blue walking surface.
-    - Place the controller level with the walking surface to project a 3×3 floor. Fully upgrading both size slots extends it to 11×11.
-    - The bridge starts with zero damage. Damage Upgrades affect entities on its surface, leaving anyone passing underneath unharmed.
-    - Keep the controller powered while crossing. The floor disappears if the controller loses power or switches off.
-- Added the **Particle Condenser**.
-    - Insert one reusable cartridge in its own slot and supply power. Use **Sediment** on beaches for sand, **Mineral** underground for ores, **Aerosol** in cold regions or high skies, and **Planar** in the Nether or the End.
-    - Each base batch draws four times from the local resource pool. An optional sample in the second slot doubles the weight of a matching resource. Both the sample and the cartridge stay in the machine.
-    - When the 18 output slots fill up, the machine saves the pending drops and pauses power use until space opens up.
-- **Laser Barrier** and **Laser Bridge**.
-    - Both fields clear snow and replaceable plants while leaving solid obstacles in place.
-    - Each Damage Upgrade adds 2 damage per pulse, up to eight levels.
-    - Install a Filter Upgrade, then sneak and interact with an empty hand. Include or exclude entity types and individual players by name. The filter controls damage only.
-- **Duplicator** — Finished Singularities and Dark Matter Crystals cannot be duplicated.
-- **Overclock Tower**.
-    - Added **Niobium** and **Unstable Niobium** as fuels. Eight slots of Unstable Niobium bring a powered tower to its maximum overclock level of 100.
-    - Blocks of Titanium, Copper, Energized Iron and Niobium last nine times as long as a single ingot.
-- **Singularity Fabricator**.
-    - Combine loose materials, storage blocks and compressed blocks of the same material to make a **Singularity**.
-    - The Fabricator holds up to a billion units of one material. You can withdraw the surplus or move the machine with its contents.
-    - Increased energy storage from 1 GDE to 128 GDE. Each Singularity takes 1 TDE and 240 mB of Dark Matter at base efficiency.
-    - Speed upgrades and overclocking shorten crafting time but draw more power while the machine runs.
+### Machines (Changes)
 
-### Automation
-
-- Added the **Distribution Pad**.
-    - Sneak on the pad to deposit matching stacks into nearby storage. It searches up to 15 blocks horizontally and 5 vertically.
-    - Your hotbar, locked items, non-stackable items and items kept on death stay with you.
-    - Supports chests, trapped chests, barrels, shulker boxes and compatible **Better Containers** storage, including drawers.
+- **Duplicator**
+    - Disabled duplication of Singularities and Dark Matter Crystals.
+- **Industrial Crucible**
+    - Added a recipe that converts four Vitrified Slag blocks into four Refractory Bricks.
+- **Laser Barrier**
+    - Added support for Damage Upgrades and Filter Upgrades.
+    - Each Damage Upgrade adds 2 damage per pulse, up to eight levels on either laser field.
+    - Sneaking and interacting with an empty hand opens the installed filter. It can include or exclude entity types and individual players.
+    - Both laser fields clear snow and replaceable plants without replacing solid blocks.
+- **Overclock Tower**
+    - Added Niobium and Unstable Niobium as fuels.
+    - Eight slots of Unstable Niobium provide the maximum overclock level of 100.
+    - Titanium, Copper, Energized Iron and Niobium blocks last nine times as long as their respective ingots.
+- **Singularity Fabricator**
+    - Accepts loose materials, storage blocks and compressed blocks of the same resource in a single batch.
+    - Stores up to one billion units of one material. Surplus can be withdrawn and stored materials are retained when the machine is moved.
+    - Increased energy capacity from 1 GDE to 128 GDE.
+    - Each Singularity requires 1 TDE and 240 mB of Dark Matter at base efficiency.
+    - Speed Upgrades and overclocking increase production speed and power draw.
 
 ### Construction
 
-- Added **Vitrified Slag** and **Refractory Bricks**. Process four slag blocks in the Industrial Crucible to make four bricks.
+- Added **Vitrified Slag** and **Refractory Bricks**.
 
 ### Storage
 
@@ -84,18 +95,50 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ### Food
 
-- Cook **End Chops** from End Pigs, **Soul Haunches** from Soul Goats, **Crystal Venison** from Shardharts and **Dusk Ribs** from Duskbacks.
-- Updated the textures for **Raw Void Steak** and **Cooked Void Steak**.
-- Surround a **Cooked Void Steak** with eight gold nuggets at a crafting table to make **Golden Void Steak**. It restores 16 hunger points and up to 20 saturation points.
+- Added **Raw Crystal Venison**. Dropped by Shardharts. Restores 2 hunger points.
+- Added **Cooked Crystal Venison**. Cooked from Raw Crystal Venison. Restores 7 hunger points.
+- Added **Raw Dusk Ribs**. Dropped by Duskbacks. Restores 4 hunger points.
+- Added **Roasted Dusk Ribs**. Cooked from Raw Dusk Ribs. Restores 13 hunger points.
+- Added **Raw End Chop**. Dropped by End Pigs. Restores 3 hunger points.
+- Added **Cooked End Chop**. Cooked from Raw End Chop. Restores 10 hunger points.
+- Added **Raw Soul Haunch**. Dropped by Soul Goats. Restores 2 hunger points.
+- Added **Roasted Soul Haunch**. Cooked from Raw Soul Haunch. Restores 8 hunger points.
+- Added **Raw Void Steak**. Dropped by End Cows. Restores 4 hunger points.
+- Added **Cooked Void Steak**. Cooked from Raw Void Steak. Restores 14 hunger points.
+- Added **Golden Void Steak**. Crafted from Cooked Void Steak and eight gold nuggets. Restores 16 hunger points and up to 20 saturation points.
 
 ### Materials
 
-- Added **Frozen Dark Matter Shards**. A pickaxe drops 1–3 shards from Dark Matter Ice. Fortune increases the yield and Silk Touch preserves the block. The Liquifier extracts 125 mB per shard or 375 mB per block.
-- Added **Dark Matter Crystals**. Compress 1,024 crystals to make one **Dark Matter Crystal Singularity**.
-- Added **Divine Rod Blanks** and **Divine Rods** for Kyarium equipment. Hunt **Prism Flares** in the Aetherium Ossuary for blanks. Polish four blanks with six Incandescent Niobium and the other Matrix ingredients to make eight rods.
-- Added **Energy Cores**, **Thermal Regulators** and **Containment Cells** in six tiers from Basic through Pure.
-- Added **Niobium** in raw, powdered, unstable, conditioned, refined and incandescent forms.
-- Added 46 **Singularities**, including Cobblestone, Deepslate and Wood. Both regular and cobbled Deepslate count. Wood accepts logs, wood blocks, Nether stems, hyphae, bamboo blocks and their stripped variants.
+- Added **Dark Matter Crystals**. The Singularity Fabricator compresses 1,024 crystals into one Dark Matter Crystal Singularity.
+- Added **Divine Rod Blanks**. Dropped exclusively by Prism Flares in the Aetherium Ossuary.
+- Added **Divine Rods**. Used as handles for Kyarium tools.
+- Added **Frozen Dark Matter Shards**. Dark Matter Ice drops 1–3 shards when mined with a pickaxe. Fortune increases the yield and Silk Touch preserves the block.
+- Added **Niobium** in six forms
+    - **Raw Niobium**
+    - **Raw Niobium Dust**
+    - **Unstable Niobium**
+    - **Conditioned Niobium**
+    - **Niobium Ingot**
+    - **Incandescent Niobium**
+
+### Machine Components
+
+- Added **Containment Cells** in six tiers from Basic through Pure.
+- Added **Energy Cores** in six tiers from Basic through Pure.
+- Added **Thermal Regulators** in six tiers from Basic through Pure.
+
+### Particle Condenser Cartridges
+
+- Added the **Aerosol Cartridge**. Collects airborne resources in cold regions and at high elevations.
+- Added the **Mineral Cartridge**. Selects mineral drops from five Overworld elevation bands.
+- Added the **Planar Cartridge**. Collects resources specific to the Nether and the End.
+- Added the **Sediment Cartridge**. Collects surface materials based on the local Overworld biome.
+
+### Singularities
+
+- Added **46 Singularities**, including Cobblestone, Deepslate and Wood.
+    - **Deepslate Singularity** accepts Deepslate and Cobbled Deepslate.
+    - **Wood Singularity** accepts logs, wood blocks, Nether stems, hyphae, bamboo blocks and their stripped variants.
 
 ### Armor
 
@@ -119,23 +162,23 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 ### Tools
 
 - Added **Kyarium Tools**.
-    - **Kyarium Sword** — 15 attack damage and 9,980 durability.
-    - **Kyarium Axe** — 13 attack damage and 9,980 durability.
-    - **Kyarium Pickaxe** — 12 attack damage and 9,980 durability.
-    - **Kyarium Shovel** — 12 attack damage and 9,980 durability.
-    - **Kyarium Hoe** — 7 attack damage and 9,980 durability.
-    - **Kyarium Hammer** — 17 attack damage and 9,980 durability.
-    - **Kyarium Paxel** — 18 attack damage and 24,940 durability.
-    - **Kyarium AIOT** — 20 attack damage and 32,767 durability.
-    - The **Axe** fells trees and strips connected logs. The **Pickaxe** follows ore veins. Both can reach up to 48 blocks per use.
-    - The **Shovel** digs a wide area, the **Hammer** processes eligible blocks as it mines and the **Hoe** tills a 5×5 area, doubles eligible harvests and pulls struck targets closer.
-    - The **Paxel** and **AIOT** combine several gathering abilities. The AIOT can also till soil.
-    - The **Sword** sweeps nearby targets, applies Blessing to undead enemies and gains reach against mobs with Sharpness.
-- Updated mining compatibility for **Titanium** and **Aetherium** pickaxes, hammers, paxels and AIOTs. The Aetherium versions can harvest Niobium. Current stats for these tools are shown below.
+    - **Kyarium Sword** — 15 attack damage and 9,980 durability. Sweeps nearby targets, applies Blessing to undead enemies and gains reach against mobs with Sharpness.
+    - **Kyarium Axe** — 13 attack damage and 9,980 durability. Fells trees and strips connected logs, up to 48 blocks per use.
+    - **Kyarium Pickaxe** — 12 attack damage and 9,980 durability. Mines connected ore veins up to 48 blocks per use.
+    - **Kyarium Shovel** — 12 attack damage and 9,980 durability. Digs a wide area.
+    - **Kyarium Hoe** — 7 attack damage and 9,980 durability. Tills a 5×5 area, doubles eligible harvests and pulls struck targets closer.
+    - **Kyarium Hammer** — 17 attack damage and 9,980 durability. Processes eligible blocks while mining.
+    - **Kyarium Paxel** — 18 attack damage and 24,940 durability. Combines mining, digging, felling and stripping.
+    - **Kyarium AIOT** — 20 attack damage and 32,767 durability. Combines the Paxel’s abilities with tilling and harvesting.
+- **Aetherium Tools**
+    - Updated mining compatibility for the following tools, including support for Niobium ore.
+
     - **Aetherium Pickaxe** — 7 attack damage and 3,579 durability.
     - **Aetherium Hammer** — 10 attack damage and 3,579 durability.
     - **Aetherium Paxel** — 11 attack damage and 10,737 durability.
     - **Aetherium AIOT** — 12 attack damage and 17,895 durability.
+- **Titanium Tools**
+    - Updated mining compatibility for the following tools.
     - **Titanium Pickaxe** — 5 attack damage and 1,561 durability.
     - **Titanium Hammer** — 8 attack damage and 1,561 durability.
     - **Titanium Paxel** — 9 attack damage and 4,683 durability.
@@ -186,6 +229,14 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ## RECIPES
 
+### UtilityCraft Workbench
+
+- Added the **Kyarium Solar Panel** upgrade recipe using an Absolute Solar Panel.
+
+### Liquifier
+
+- Extracts 125 mB of Dark Matter per Frozen Dark Matter Shard or 375 mB per block of Dark Matter Ice.
+
 ### Niobium
 
 - Mine **Raw Niobium** or sieve Crushed End Stone with an Aetherium Mesh for a rare alternative source.
@@ -200,7 +251,8 @@ The road to your first **Kyarium Ingot** begins in the outer End. Mine **Niobium
 
 ### Kyarium Matrix
 
-- For the first **Kyarium Ingot**, place one of each required Singularity anywhere in the grid. The required Singularities depend on which add-ons you play with.
+- **Divine Rods** — The recipe uses four Divine Rod Blanks, six Incandescent Niobium and additional reagents to produce eight rods.
+- **Kyarium Ingot** — A shapeless recipe requiring one of each supported Singularity. The ingredient list adapts to the installed add-ons.
 - For example, the **Uranium Singularity** only appears in the recipe if your world supports obtaining Uranium through sieving.
 - Use shaped recipes for **Incandescent Niobium**, Divine Rods, Resonant Casings, tiered components and Kyarium equipment.
 

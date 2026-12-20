@@ -782,6 +782,11 @@ tile.utilitycraft:arcane_enchanter.tooltip=§r§9Superior Enchantment Station\nB
 ## UI Texts
 at:itemGroup.name.machines=Machines \n§u(Ascendant Technology)
 at:itemGroup.name.superior_machines=Superior Machines \n§u(Ascendant Technology)\n§6Experimental content, may be unbalanced or have bugs.
+at:itemGroup.name.furnators=Furnators \n§u(Ascendant Technology)
+at:itemGroup.name.magmators=Magmators \n§u(Ascendant Technology)
+at:itemGroup.name.solar_panels=Solar Panels \n§u(Ascendant Technology)
+at:itemGroup.name.thermo_generators=Thermo Generators \n§u(Ascendant Technology)
+at:itemGroup.name.wind_turbines=Wind Turbines \n§u(Ascendant Technology)
 at:itemGroup.name.power_beacons=Power Beacons \n§u(Ascendant Technology)
 at:itemGroup.name.capsules=Liquid Capsules \n§u(Ascendant Technology)
 at:itemGroup.name.experimental=Experimental \n§u(Ascendant Technology)

@@ -5,7 +5,7 @@
 			"identifier": "utilitycraft:kyarium_thermo_generator",
 			"menu_category": {
 				"category": "construction",
-				"group": "dorios:itemGroup.name.generators"
+				"group": "at:itemGroup.name.thermo_generators"
 			},
 			"traits": {
 				"minecraft:placement_direction": {

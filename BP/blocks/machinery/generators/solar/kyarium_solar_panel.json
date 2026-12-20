@@ -12,7 +12,7 @@
 			},
 			"menu_category": {
 				"category": "construction",
-				"group": "dorios:itemGroup.name.generators"
+				"group": "at:itemGroup.name.solar_panels"
 			}
 		},
 		"components": {

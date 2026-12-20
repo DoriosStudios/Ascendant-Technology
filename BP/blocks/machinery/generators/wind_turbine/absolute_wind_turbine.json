@@ -5,7 +5,7 @@
             "identifier": "utilitycraft:absolute_wind_turbine",
             "menu_category": {
                 "category": "construction",
-                "group": "dorios:itemGroup.name.generators"
+                "group": "at:itemGroup.name.wind_turbines"
             },
             "traits": {
                 "minecraft:placement_direction": {

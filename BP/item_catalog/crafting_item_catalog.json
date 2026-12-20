@@ -112,6 +112,56 @@
                     },
                     {
                         "group_identifier": {
+                            "icon": "utilitycraft:absolute_furnator",
+                            "name": "at:itemGroup.name.furnators"
+                        },
+                        "items": [
+                            "utilitycraft:absolute_furnator",
+                            "utilitycraft:kyarium_furnator"
+                        ]
+                    },
+                    {
+                        "group_identifier": {
+                            "icon": "utilitycraft:absolute_magmator",
+                            "name": "at:itemGroup.name.magmators"
+                        },
+                        "items": [
+                            "utilitycraft:absolute_magmator",
+                            "utilitycraft:kyarium_magmator"
+                        ]
+                    },
+                    {
+                        "group_identifier": {
+                            "icon": "utilitycraft:absolute_solar_panel",
+                            "name": "at:itemGroup.name.solar_panels"
+                        },
+                        "items": [
+                            "utilitycraft:absolute_solar_panel",
+                            "utilitycraft:kyarium_solar_panel"
+                        ]
+                    },
+                    {
+                        "group_identifier": {
+                            "icon": "utilitycraft:absolute_thermo_generator",
+                            "name": "at:itemGroup.name.thermo_generators"
+                        },
+                        "items": [
+                            "utilitycraft:absolute_thermo_generator",
+                            "utilitycraft:kyarium_thermo_generator"
+                        ]
+                    },
+                    {
+                        "group_identifier": {
+                            "icon": "utilitycraft:absolute_wind_turbine",
+                            "name": "at:itemGroup.name.wind_turbines"
+                        },
+                        "items": [
+                            "utilitycraft:absolute_wind_turbine",
+                            "utilitycraft:kyarium_wind_turbine"
+                        ]
+                    },
+                    {
+                        "group_identifier": {
                             "icon": "utilitycraft:basic_power_beacon",
                             "name": "at:itemGroup.name.power_beacons"
                         },

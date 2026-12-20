@@ -17,6 +17,12 @@
         },
         {
           "pack": "q.variant == 2"
+        },
+        {
+          "guard_helm": "q.variant == 1"
+        },
+        {
+          "scarf": "q.variant == 2"
         }
       ]
     }

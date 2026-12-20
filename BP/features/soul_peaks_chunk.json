@@ -6,7 +6,7 @@
         },
         "places_feature": "utilitycraft:soul_peaks_column",
         "distribution": {
-            "iterations": "v.at_sp_index = -1; v.at_sp_chunk_x = v.worldx; v.at_sp_chunk_z = v.worldz; v.at_sp_dense_column = v.at_sp_active && math.random_integer(1, 8) == 1 ? math.random_integer(0, 255) : -1; return v.at_sp_active ? 256 : 0;",
+            "iterations": "v.at_sp_index = -1; v.at_sp_chunk_x = v.worldx; v.at_sp_chunk_z = v.worldz; v.at_sp_dense_column = v.at_sp_active && math.random_integer(1, 16) == 1 ? math.random_integer(0, 255) : -1; return v.at_sp_active ? 256 : 0;",
             "coordinate_eval_order": "xzy",
             "x": "v.at_sp_index = v.at_sp_index + 1; return math.mod(v.at_sp_index, 16);",
             "z": "math.floor(v.at_sp_index / 16)",

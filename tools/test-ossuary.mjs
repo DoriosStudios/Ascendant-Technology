@@ -486,3 +486,42 @@ test("Stacking grit requires the top face and matching item, stops at eight and 
     assert.equal(hand.amount, 1);
     assert.equal(block.permutation.getState(), 8);
 });
+
+test("The nave and transverse gallery connect the four mouths through tall chambers", () => {
+    const cave = expression(feature("cave_column").distribution.iterations);
+    for (const [x,z] of [[3488,256],[-2656,-256],[1952,2816]]) {
+        const v = {worldx:x, worldz:z};
+        terrain(v);
+        const open = new Map();
+        let vaults = 0;
+        for (let i=-300;i<=240;i++) for (let j=-235;j<=235;j++) {
+            Object.assign(v, {at_os_ox:i,at_os_oz:j,at_os_i:0});
+            if (!cave(v) || (v.at_os_rib && v.at_os_width < 2)) continue;
+            assert.ok(v.at_os_height - v.at_os_pendant >= 2);
+            if (v.at_os_height >= 14) vaults++;
+            open.set(i*1000+j,v.at_os_floor);
+        }
+        assert.ok(vaults > 100);
+        const total = open.size;
+        const stack = [[...open.keys()][Math.floor(total/2)]];
+        const seen = new Set(stack);
+        while (stack.length) {
+            const k = stack.pop();
+            for (const q of [k-1,k+1,k-1000,k+1000]) {
+                if (!seen.has(q) && Math.abs(open.get(q)-open.get(k)) <= 1) {
+                    seen.add(q);
+                    stack.push(q);
+                }
+            }
+        }
+        assert.ok(seen.size / total > 0.96, [x,z,seen.size,total].join(", "));
+    }
+});
+
+test("Dense niobium replaces solid rock below the surface", () => {
+    const dense = read("BP/features/niobium_end_dense_vein.json")["minecraft:ore_feature"];
+    assert.ok(dense.count > 0);
+    assert.deepEqual(dense.replace_rules[0].may_replace, ["minecraft:end_stone","utilitycraft:end_sand","utilitycraft:duskstone"]);
+    assert.deepEqual(rule("niobium_end_dense_vein_rule").distribution.y.extent,[29,53]);
+    assert.equal(rule("niobium_end_vein_rule").distribution.iterations,3);
+});

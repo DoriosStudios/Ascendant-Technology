@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:local_niobium_gate"
+        },
+        "places_feature": "utilitycraft:local_niobium",
+        "distribution": {
+            "iterations": "math.random_integer(0, 1)",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": 0
+        }
+    }
+}

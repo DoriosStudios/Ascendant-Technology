@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_gallery_grit"
+        },
+        "places_feature": "utilitycraft:ossuary_crumbs",
+        "distribution": {
+            "iterations": "v.at_os_width > 2 && v.at_os_fine > 0.45 ? 1 : 0",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": 0
+        }
+    }
+}

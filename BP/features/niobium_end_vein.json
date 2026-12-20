@@ -4,7 +4,7 @@
         "description": {
             "identifier": "utilitycraft:niobium_end_vein"
         },
-        "count": 9,
+        "count": 7,
         "replace_rules": [
             {
                 "places_block": "utilitycraft:end_niobium_ore",

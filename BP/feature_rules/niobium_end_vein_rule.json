@@ -10,7 +10,7 @@
             "minecraft:biome_filter": [{ "test": "has_biome_tag", "operator": "==", "value": "the_end" }]
         },
         "distribution": {
-            "iterations": 6,
+            "iterations": 3,
             "coordinate_eval_order": "xyz",
             "x": { "distribution": "uniform", "extent": [0, 15] },
             "y": { "distribution": "uniform", "extent": [24, 75] },

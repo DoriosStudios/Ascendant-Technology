@@ -1,0 +1,20 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_gallery"
+        },
+        "features": [
+            "utilitycraft:ossuary_passage",
+            "utilitycraft:ossuary_sediment",
+            "utilitycraft:ossuary_paving",
+            "utilitycraft:ossuary_arches",
+            "utilitycraft:ossuary_vault_crystals",
+            "utilitycraft:ossuary_vault_stone",
+            "utilitycraft:ossuary_gallery_wall",
+            "utilitycraft:ossuary_cluster",
+            "utilitycraft:ossuary_gallery_grit"
+        ],
+        "early_out": "none"
+    }
+}

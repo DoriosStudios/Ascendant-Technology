@@ -9,7 +9,14 @@
         "enforce_survivability_rules": false,
         "may_replace": [
             "minecraft:end_stone",
-            "utilitycraft:duskstone"
+            "utilitycraft:ossuary_ash",
+            "utilitycraft:end_niobium_ore",
+            "utilitycraft:end_dense_niobium_ore",
+            "utilitycraft:duskstone",
+            "utilitycraft:end_aetherium_ore",
+            "utilitycraft:crystal_grit",
+            "utilitycraft:bone_fern",
+            "utilitycraft:aetherium_bud"
         ]
     }
 }

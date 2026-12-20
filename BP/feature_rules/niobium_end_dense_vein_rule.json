@@ -11,10 +11,10 @@
         },
         "distribution": {
             "iterations": 1,
-            "scatter_chance": { "numerator": 1, "denominator": 8 },
+            "scatter_chance": { "numerator": 1, "denominator": 20 },
             "coordinate_eval_order": "xzy",
             "x": { "distribution": "uniform", "extent": [0, 15] },
-            "y": "q.heightmap(v.worldx, v.worldz)",
+            "y": { "distribution": "uniform", "extent": [29, 53] },
             "z": { "distribution": "uniform", "extent": [0, 15] }
         }
     }

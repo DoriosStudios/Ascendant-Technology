@@ -12,7 +12,7 @@ O menu principal usa os Recursos Globais antes de carregar o mundo. Para aplicar
 
 ## Atualização de terreno e população
 
-A janela dos Picos das Almas passou de 480 × 224 para 576 × 256 blocos. As encostas agora se estendem mais nos dois eixos. A seleção dos Recifes caiu de duas em três células elegíveis para uma em cinco. A fundação segue a mesma seleção que os recifes. O Ossuário ganhou até 17 blocos de profundidade e galerias onduladas próximas de Y 44. Na seed de laboratório, a área de X 3488 Z 256 tem cavidades a Y 47.
+A janela dos Picos das Almas passou de 480 × 224 para 576 × 256 blocos. As encostas agora se estendem mais nos dois eixos. A seleção dos Recifes caiu de duas em três células elegíveis para uma em cinco. A fundação segue a mesma seleção que os recifes. O Ossuário ganhou até 17 blocos de profundidade. Duas galerias sinuosas se cruzam e se ligam por um circuito subterrâneo. O piso sobe em direção às bordas. Nas interseções, a abóbada se abre em salões com nervuras de osso fóssil, apoios mineralizados e cristais pendentes. O chão alterna entre pedra, cinza e manchas de farelo cristalino. Na seed de laboratório, explore o entorno de X 3488 Z 256 perto de Y 47.
 
 A [reposição de fauna](../BP/scripts/features/mobs/endWildlife.js) complementa as regras nativas e os ninhos. A cada 15 segundos, tenta colocar até uma criatura por jogador em terreno compatível a 26–39 blocos, fora da vista dos jogadores próximos. Para ao encontrar seis criaturas das espécies monitoradas em 56 blocos ou três daquela espécie. Os moradores da vila seguem regras próprias.
 
@@ -53,9 +53,9 @@ Descer abaixo de Y 120, ficar sob cobertura a até 12 blocos da cabeça, renasce
 
 ![Aetherium na primeira fila, Nióbio na segunda e ninhos na última](pics/end-habitats.png)
 
-O estado `utilitycraft:host` registra a rocha de origem. As texturas usam as cores dos cristais originais com sombra no encaixe e uma borda clara. Os dois minérios mantêm seus identificadores, ferramentas, receitas e tabelas de saque. Toque Suave entrega o minério padrão do Fim. O Nióbio Denso permanece separado.
+O estado `utilitycraft:host` registra a rocha de origem. As texturas usam as cores dos cristais originais com sombra no encaixe e uma borda clara. Os dois minérios mantêm seus identificadores, ferramentas, receitas e tabelas de saque. Toque Suave entrega o minério padrão do Fim. O Nióbio Denso substitui rocha em pequenos veios. No Fim, cada chunk tem uma chance em 20 de tentar gerar um veio entre Y 29 e 53. Nos Picos das Almas, há uma tentativa adicional em um de cada 16 chunks, de 6 a 14 blocos abaixo do topo de uma coluna elegível.
 
-Os veios locais escolhem entre Nióbio e Aetherium com pesos 2 e 1. Os seis substratos são End Sand, Duskstone, Amber Shale, Banded Shale, Nacre Stone e Pearl Shelf. A superfície das margens dos recifes também tem 1% de chance de gerar Nióbio e 0,5% de gerar Aetherium por tentativa elegível. As pequenas plataformas de travessia das Escarpas ficam fora da geração de veios. O minério em Pedra de Nácar só substitui o estado comum.
+A cada tentativa local, Nióbio e Aetherium têm um terço de chance cada. O terço restante fica sem minério. Os seis substratos são End Sand, Duskstone, Amber Shale, Banded Shale, Nacre Stone e Pearl Shelf. A superfície das margens dos recifes também tem 0,5% de chance de gerar Nióbio e 0,5% de gerar Aetherium por tentativa elegível. As pequenas plataformas de travessia das Escarpas ficam fora da geração de veios. O minério em Pedra de Nácar só substitui o estado comum.
 
 ## Dois recortes de referência anteriores à revisão dos Picos
 

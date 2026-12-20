@@ -1,14 +1,19 @@
 {
     "format_version": "1.21.40",
-    "minecraft:scatter_feature": {
-        "description": { "identifier": "utilitycraft:niobium_end_dense_vein" },
-        "places_feature": "utilitycraft:niobium_end_dense_spike_block",
-        "distribution": {
-            "iterations": "v.at_niobium_spike_y = -1; return v.worldy > 0 && v.worldy < 250 ? math.random_integer(2, 3) : 0;",
-            "coordinate_eval_order": "xyz",
-            "x": 0,
-            "y": "v.at_niobium_spike_y = v.at_niobium_spike_y + 1; return v.at_niobium_spike_y;",
-            "z": 0
-        }
+    "minecraft:ore_feature": {
+        "description": {
+            "identifier": "utilitycraft:niobium_end_dense_vein"
+        },
+        "count": 5,
+        "replace_rules": [
+            {
+                "places_block": "utilitycraft:end_dense_niobium_ore",
+                "may_replace": [
+                    "minecraft:end_stone",
+                    "utilitycraft:end_sand",
+                    "utilitycraft:duskstone"
+                ]
+            }
+        ]
     }
 }

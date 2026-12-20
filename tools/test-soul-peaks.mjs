@@ -192,7 +192,7 @@ test("Chorus cleanup and vein attempts stay relative to their original scatter p
     const origin = { worldx: -17, worldz: 143, worldy: 123 };
     const v = { ...origin, at_sp_chunk_x: -32, at_sp_chunk_z: 128 };
     const attempts = count("niobium_veins")(v);
-    assert.equal(attempts, 6);
+    assert.equal(attempts, 3);
     const axes = [...veins.coordinate_eval_order].map(axis => ["world" + axis, expression(veins[axis])]);
     for (let i = 0; i < attempts; i++) {
         for (const [key, offset] of axes) v[key] = origin[key] + offset(v);

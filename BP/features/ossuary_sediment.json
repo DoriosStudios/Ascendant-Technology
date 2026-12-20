@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_sediment"
+        },
+        "places_feature": "utilitycraft:ossuary_lining_ossuary_ash",
+        "distribution": {
+            "iterations": "v.at_os_fine > -0.26 ? 1 : 0",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": -1
+        }
+    }
+}

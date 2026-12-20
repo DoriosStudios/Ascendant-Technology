@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_gallery_wall"
+        },
+        "places_feature": "utilitycraft:ossuary_lining_mineralized_bone",
+        "distribution": {
+            "iterations": "v.at_os_j = -1; return v.at_os_rib && v.at_os_width < 2 ? v.at_os_height : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_os_j = v.at_os_j + 1; return v.at_os_j;"
+        }
+    }
+}

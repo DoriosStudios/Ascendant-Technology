@@ -8,24 +8,21 @@
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/chapel",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/chapel"
                 },
                 "weight": 3
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/garden",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/garden"
                 },
                 "weight": 2
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/shrine",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/shrine"
                 },
                 "weight": 2
             }

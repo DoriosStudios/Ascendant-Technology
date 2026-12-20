@@ -600,7 +600,7 @@
                     ]
                 },
                 {
-                    "name": "Crystal",
+                    "name": "crystal",
                     "parent": "enchantment_station",
                     "pivot": [0, 1, 0],
                     "cubes": [

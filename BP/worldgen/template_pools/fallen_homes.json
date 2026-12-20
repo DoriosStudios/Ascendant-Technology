@@ -8,40 +8,35 @@
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/refuge",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/refuge"
                 },
                 "weight": 6
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/cottage",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/cottage"
                 },
                 "weight": 5
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/kiln",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/kiln"
                 },
                 "weight": 3
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/scriptorium",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/scriptorium"
                 },
                 "weight": 2
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/relic",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/relic"
                 },
                 "weight": 1
             }

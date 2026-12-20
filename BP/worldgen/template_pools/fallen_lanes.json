@@ -8,16 +8,14 @@
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/alley",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/alley"
                 },
                 "weight": 2
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/row",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/row"
                 },
                 "weight": 3
             }

@@ -8,32 +8,28 @@
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/fork",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/fork"
                 },
                 "weight": 2
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/bend",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/bend"
                 },
                 "weight": 3
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/lane",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/lane"
                 },
                 "weight": 3
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/garden",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/garden"
                 },
                 "weight": 1
             }

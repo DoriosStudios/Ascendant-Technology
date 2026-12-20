@@ -53,7 +53,7 @@
             "minecraft:geometry": {
                 "identifier": "geometry.utilitycraft_enchantment_station",
                 "bone_visibility": {
-                    "Crystal": "!q.block_state('utilitycraft:animated_orb')"
+                    "crystal": "!q.block_state('utilitycraft:animated_orb')"
                 }
             },
             "minecraft:material_instances": {

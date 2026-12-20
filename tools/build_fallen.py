@@ -21,7 +21,6 @@ def pool(name, *items):
                             element=dict(
                                 element_type="minecraft:single_pool_element",
                                 location="utilitycraft/fallen/" + k,
-                                processors="minecraft:empty",
                             ),
                             weight=w,
                         )

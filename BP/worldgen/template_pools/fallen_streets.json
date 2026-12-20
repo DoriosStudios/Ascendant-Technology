@@ -8,24 +8,21 @@
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/procession",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/procession"
                 },
                 "weight": 3
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/steps",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/steps"
                 },
                 "weight": 2
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/cloister",
-                    "processors": "minecraft:empty"
+                    "location": "utilitycraft/fallen/cloister"
                 },
                 "weight": 2
             }

@@ -120,7 +120,8 @@
                             "utilitycraft:advanced_power_beacon",
                             "utilitycraft:expert_power_beacon",
                             "utilitycraft:ultimate_power_beacon",
-                            "utilitycraft:absolute_power_beacon"
+                            "utilitycraft:absolute_power_beacon",
+                            "utilitycraft:kyarium_power_beacon"
                         ]
                     },
                     {

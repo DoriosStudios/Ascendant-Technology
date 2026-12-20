@@ -4093,3 +4093,9 @@ tile.utilitycraft:kyarium_thermo_generator.name=キヤリウムサーモジェ�
 tile.utilitycraft:kyarium_thermo_generator.tooltip=§r§7   レート: 2.048 MDE/t\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:kyarium_wind_turbine.name=キヤリウムウィンドタービン
 tile.utilitycraft:kyarium_wind_turbine.tooltip=§r§7  基本レート: 819.2 kDE/t\n  最大高さ乗数: 300%\n  y12 以下では動作しません\n§o§9@UC: Ascendant Technology
+
+tile.utilitycraft:kyarium_battery.name=キヤリウムバッテリー
+tile.utilitycraft:kyarium_battery.tooltip=§r§7  レート: 102.4 MDE/t\n§o§9@UC: Ascendant Technology
+tile.utilitycraft:kyarium_power_beacon.name=キヤリウムエネルギービーコン
+tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  レート: 1.024 GDE/t\n§7  容量: 131.072 GDE\n§7  範囲: 72 ブロック\n§o§9@UC: Ascendant Technology
+entity.utilitycraft:kyarium_power_beacon.name=キヤリウムエネルギービーコン

@@ -129,6 +129,12 @@ export const crafterRecipeAdditions = {
     // BP/recipes/blocks/machinery/generators/kyarium_solar_panel.json
     "reinforced_titanium_glass,kyarium,reinforced_titanium_glass,incandescent_niobium,absolute_solar_panel,incandescent_niobium,resonant_casing,pure_energy_core,resonant_casing":
         { output: "utilitycraft:kyarium_solar_panel", amount: 1 },
+    // BP/recipes/blocks/machinery/generators/power_beacon/kyarium_power_beacon.json
+    "reinforced_titanium_glass,kyarium,reinforced_titanium_glass,incandescent_niobium,absolute_power_beacon,incandescent_niobium,resonant_casing,pure_energy_core,resonant_casing":
+        { output: "utilitycraft:kyarium_power_beacon", amount: 1 },
+    // BP/recipes/blocks/machinery/generators/kyarium_battery.json
+    "reinforced_titanium_glass,kyarium,reinforced_titanium_glass,incandescent_niobium,absolute_battery,incandescent_niobium,resonant_casing,pure_energy_core,resonant_casing":
+        { output: "utilitycraft:kyarium_battery", amount: 1 },
     // BP/recipes/blocks/machinery/generators/kyarium_wind_turbine.json
     "reinforced_titanium_glass,kyarium,reinforced_titanium_glass,incandescent_niobium,absolute_wind_turbine,incandescent_niobium,resonant_casing,pure_energy_core,resonant_casing":
         { output: "utilitycraft:kyarium_wind_turbine", amount: 1 },

@@ -1,0 +1,69 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:kyarium_power_beacon",
+            "menu_category": {
+                "category": "construction",
+                "group": "at:itemGroup.name.power_beacons"
+            },
+            "states": {
+                "utilitycraft:has_selection": [true, false],
+                "utilitycraft:on": [false, true]
+            }
+        },
+        "components": {
+            "utilitycraft:power_beacon": {
+                "entity": {
+                    "identifier": "utilitycraft:power_beacon_entity",
+                    "inventory_size": 3
+                },
+                "generator": {
+                    "energy_cap": 131072000000,
+                    "rate_speed_base": 1024000000,
+                    "range": 72
+                }
+            },
+            "minecraft:geometry": "geometry.utilitycraft_power_beacon",
+            "minecraft:selection_box": true,
+            "minecraft:collision_box": {
+                "origin": [-8, 0, -8],
+                "size": [16, 16, 16]
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "utilitycraft_kyarium_power_beacon_off",
+                    "render_method": "alpha_test"
+                }
+            },
+            "minecraft:tick": {
+                "interval_range": [4, 4]
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 1
+            },
+            "minecraft:destructible_by_explosion": false,
+            "tag:dorios:energy": {},
+            "tag:dorios:generator": {},
+            "tag:minecraft:is_pickaxe_item_destructible": {}
+        },
+        "permutations": [
+            {
+                "condition": "!q.block_state('utilitycraft:has_selection')",
+                "components": { "minecraft:selection_box": false }
+            },
+            {
+                "condition": "q.block_state('utilitycraft:on') == true",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "utilitycraft_kyarium_power_beacon_on",
+                            "render_method": "alpha_test"
+                        }
+                    },
+                    "minecraft:light_emission": 4
+                }
+            }
+        ]
+    }
+}

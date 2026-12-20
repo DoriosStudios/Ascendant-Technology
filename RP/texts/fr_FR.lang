@@ -4094,3 +4094,9 @@ tile.utilitycraft:kyarium_thermo_generator.name=Générateur Thermique en Kyariu
 tile.utilitycraft:kyarium_thermo_generator.tooltip=§r§7   Taux: 2,048 MDE/t\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:kyarium_wind_turbine.name=Éolienne en Kyarium
 tile.utilitycraft:kyarium_wind_turbine.tooltip=§r§7  Taux de Base: 819,2 kDE/t\n  Multiplicateur de Hauteur\n  Max: 300%\n  Ne fonctionne pas sous y12\n§o§9@UC: Ascendant Technology
+
+tile.utilitycraft:kyarium_battery.name=Batterie en Kyarium
+tile.utilitycraft:kyarium_battery.tooltip=§r§7  Taux: 102,4 MDE/t\n§o§9@UC: Ascendant Technology
+tile.utilitycraft:kyarium_power_beacon.name=Balise d’énergie en Kyarium
+tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Tarif : 1,024 GDE/t\n§7  Capacité : 131,072 GDE\n§7  Portée : 72 blocs\n§o§9@UC: Ascendant Technology
+entity.utilitycraft:kyarium_power_beacon.name=Balise d’énergie en Kyarium

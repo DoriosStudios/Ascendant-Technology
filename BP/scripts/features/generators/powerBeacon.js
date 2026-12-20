@@ -19,7 +19,7 @@ const SELECTION_STATE = "utilitycraft:has_selection";
 const EMPTY_SELECTION_PROPERTY = "utilitycraft:selection_empty";
 
 // All inventory slots are UI controls; cables provide the stored energy.
-for (const tier of ["basic", "advanced", "expert", "ultimate", "absolute"]) {
+for (const tier of ["basic", "advanced", "expert", "ultimate", "absolute", "kyarium"]) {
     registerIOInterface(`utilitycraft:${tier}_power_beacon`, {
         items: { anyInputSlots: [], anyOutputSlots: [], modes: [{ id: "disabled" }] },
     });

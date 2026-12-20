@@ -12,6 +12,7 @@ batteries or generators wirelessly. Line of sight is not required.
 | Expert | 16,000 DE/t | 2,048,000 DE | 12 blocks |
 | Ultimate | 100,000 DE/t | 12,800,000 DE | 24 blocks |
 | Absolute | 8,000,000 DE/t | 1,024,000,000 DE | 48 blocks |
+| Kyarium | 1,024,000,000 DE/t | 131,072,000,000 DE | 72 blocks |
 
 All tiers use `geometry.utilitycraft_power_beacon` and their own 64×64 on/off
 textures. The block lights up when it transfers energy. Its inventory contains

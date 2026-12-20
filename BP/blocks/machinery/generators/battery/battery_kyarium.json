@@ -1,0 +1,210 @@
+{
+	"format_version": "1.21.100",
+	"minecraft:block": {
+		"description": {
+			"identifier": "utilitycraft:kyarium_battery",
+			"states": {
+				"utilitycraft:has_selection": [false, true],
+				"utilitycraft:capacity": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5,
+					6
+				]
+			},
+			"menu_category": {
+				"category": "construction",
+				"group": "dorios:itemGroup.name.batteries"
+			}
+		},
+		"components": {
+			"utilitycraft:battery": {
+				"energy_cap": 32768000000,
+				"rate_speed_base": 102400000
+			},
+			"minecraft:geometry": "minecraft:geometry.full_block",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "utilitycraft_battery_kyarium_0_side",
+					"render_method": "alpha_test"
+				},
+				"up": {
+					"texture": "utilitycraft_battery_kyarium_0_up",
+					"render_method": "alpha_test"
+				},
+				"down": {
+					"texture": "utilitycraft_battery_kyarium_0_down",
+					"render_method": "alpha_test"
+				}
+			},
+			"minecraft:tick": {
+				"interval_range": [
+					4,
+					4
+				]
+			},
+			"minecraft:destructible_by_mining": {
+				"seconds_to_destroy": 1
+			},
+			"minecraft:destructible_by_explosion": false,
+			"tag:dorios:energy": {},
+			"tag:dorios:generator": {},
+			"tag:minecraft:is_pickaxe_item_destructible": {}
+		},
+		"permutations": [
+			{
+				"condition": "!q.block_state('utilitycraft:has_selection')",
+				"components": { "minecraft:selection_box": false }
+			},
+			{
+				"condition": "q.block_state('utilitycraft:capacity') == 0",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "utilitycraft_battery_kyarium_0_side",
+							"render_method": "alpha_test"
+						},
+						"up": {
+							"texture": "utilitycraft_battery_kyarium_0_up",
+							"render_method": "alpha_test"
+						},
+						"down": {
+							"texture": "utilitycraft_battery_kyarium_0_down",
+							"render_method": "alpha_test"
+						}
+					},
+					"minecraft:light_dampening": 15
+				}
+			},
+			{
+				"condition": "q.block_state('utilitycraft:capacity') == 1",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "utilitycraft_battery_kyarium_1_side",
+							"render_method": "alpha_test"
+						},
+						"up": {
+							"texture": "utilitycraft_battery_kyarium_1_up",
+							"render_method": "alpha_test"
+						},
+						"down": {
+							"texture": "utilitycraft_battery_kyarium_1_down",
+							"render_method": "alpha_test"
+						}
+					},
+					"minecraft:light_emission": 1,
+					"minecraft:light_dampening": 15
+				}
+			},
+			{
+				"condition": "q.block_state('utilitycraft:capacity') == 2",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "utilitycraft_battery_kyarium_2_side",
+							"render_method": "alpha_test"
+						},
+						"up": {
+							"texture": "utilitycraft_battery_kyarium_2_up",
+							"render_method": "alpha_test"
+						},
+						"down": {
+							"texture": "utilitycraft_battery_kyarium_2_down",
+							"render_method": "alpha_test"
+						}
+					},
+					"minecraft:light_emission": 2,
+					"minecraft:light_dampening": 15
+				}
+			},
+			{
+				"condition": "q.block_state('utilitycraft:capacity') == 3",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "utilitycraft_battery_kyarium_3_side",
+							"render_method": "alpha_test"
+						},
+						"up": {
+							"texture": "utilitycraft_battery_kyarium_3_up",
+							"render_method": "alpha_test"
+						},
+						"down": {
+							"texture": "utilitycraft_battery_kyarium_3_down",
+							"render_method": "alpha_test"
+						}
+					},
+					"minecraft:light_emission": 3,
+					"minecraft:light_dampening": 15
+				}
+			},
+			{
+				"condition": "q.block_state('utilitycraft:capacity') == 4",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "utilitycraft_battery_kyarium_4_side",
+							"render_method": "alpha_test"
+						},
+						"up": {
+							"texture": "utilitycraft_battery_kyarium_4_up",
+							"render_method": "alpha_test"
+						},
+						"down": {
+							"texture": "utilitycraft_battery_kyarium_4_down",
+							"render_method": "alpha_test"
+						}
+					},
+					"minecraft:light_emission": 4,
+					"minecraft:light_dampening": 15
+				}
+			},
+			{
+				"condition": "q.block_state('utilitycraft:capacity') == 5",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "utilitycraft_battery_kyarium_5_side",
+							"render_method": "alpha_test"
+						},
+						"up": {
+							"texture": "utilitycraft_battery_kyarium_5_up",
+							"render_method": "alpha_test"
+						},
+						"down": {
+							"texture": "utilitycraft_battery_kyarium_5_down",
+							"render_method": "alpha_test"
+						}
+					},
+					"minecraft:light_emission": 5,
+					"minecraft:light_dampening": 15
+				}
+			},
+			{
+				"condition": "q.block_state('utilitycraft:capacity') == 6",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "utilitycraft_battery_kyarium_6_side",
+							"render_method": "alpha_test"
+						},
+						"up": {
+							"texture": "utilitycraft_battery_kyarium_6_up",
+							"render_method": "alpha_test"
+						},
+						"down": {
+							"texture": "utilitycraft_battery_kyarium_6_down",
+							"render_method": "alpha_test"
+						}
+					},
+					"minecraft:light_emission": 6,
+					"minecraft:light_dampening": 15
+				}
+			}
+		]
+	}
+}

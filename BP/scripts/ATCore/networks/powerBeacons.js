@@ -5,7 +5,6 @@ import { EnergyStorage } from "DoriosCore/index.js";
 
 export const POWER_BEACON_ENTITY_ID = "utilitycraft:power_beacon_entity";
 
-const MAX_POWER_BEACON_RANGE = 48;
 const REBUILD_INTERVAL_TICKS = 600;
 const POWER_BEACON_RANGES = new Map([
     ["utilitycraft:basic_power_beacon", 4],
@@ -13,7 +12,9 @@ const POWER_BEACON_RANGES = new Map([
     ["utilitycraft:expert_power_beacon", 12],
     ["utilitycraft:ultimate_power_beacon", 24],
     ["utilitycraft:absolute_power_beacon", 48],
+    ["utilitycraft:kyarium_power_beacon", 72],
 ]);
+const MAX_POWER_BEACON_RANGE = Math.max(...POWER_BEACON_RANGES.values());
 
 /** @typedef {{entity: import("@minecraft/server").Entity, range: number, location: {x:number,y:number,z:number}, targets: Map<string, EnergyStorage>, targetIds: string[], orderDirty: boolean, nextTargetIndex: number, activeTargets: Array<{energy:EnergyStorage,space:number}>, nextRebuildTick: number}} PowerBeaconRecord */
 

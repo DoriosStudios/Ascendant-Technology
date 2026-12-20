@@ -61,6 +61,8 @@ const CLONER_RARITY_DATA = {
             "utilitycraft:deepslate_aetherium_ore": "legendary",
             "utilitycraft:end_aetherium_ore": "mythic",
             "utilitycraft:absolute_battery": "legendary",
+            "utilitycraft:kyarium_battery": "transcendent",
+            "utilitycraft:kyarium_power_beacon": "transcendent",
             "utilitycraft:absolute_container": "legendary",
             "utilitycraft:absolute_furnator": "legendary",
             "utilitycraft:kyarium_furnator": "transcendent",

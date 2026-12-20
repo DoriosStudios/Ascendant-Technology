@@ -4296,3 +4296,9 @@ tile.utilitycraft:kyarium_thermo_generator.name=Gerador Térmico de Kyarium
 tile.utilitycraft:kyarium_thermo_generator.tooltip=§r§7  Velocidade: 2,048 MDE/t\n§o§9@UC: Ascendant Technology
 tile.utilitycraft:kyarium_wind_turbine.name=Turbina Eólica de Kyarium
 tile.utilitycraft:kyarium_wind_turbine.tooltip=§r§7  Velocidade Base: 819,2 kDE/t\n  Multiplicador de Altura\n  Máximo: 3x\n  Não funciona abaixo de y12\n§o§9@UC: Ascendant Technology
+
+tile.utilitycraft:kyarium_battery.name=Bateria de Kyarium
+tile.utilitycraft:kyarium_battery.tooltip=§r§7  Velocidade: 102,4 MDE/t\n§o§9@UC: Ascendant Technology
+tile.utilitycraft:kyarium_power_beacon.name=Emissor de Energia de Kyarium
+tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Velocidade: 1,024 GDE/t\n§7  Capacidade: 131,072 GDE\n§7  Alcance: 72 blocos\n§o§9@UC: Ascendant Technology
+entity.utilitycraft:kyarium_power_beacon.name=Emissor de Energia de Kyarium

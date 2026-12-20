@@ -14,6 +14,8 @@ O menu principal usa os Recursos Globais antes de carregar o mundo. Para aplicar
 
 A janela dos Picos das Almas passou de 480 × 224 para 576 × 256 blocos. As encostas agora se estendem mais nos dois eixos. A seleção dos Recifes caiu de duas em três células elegíveis para uma em cinco. A fundação segue a mesma seleção que os recifes. O Ossuário ganhou até 17 blocos de profundidade. Duas galerias sinuosas se cruzam e se ligam por um circuito subterrâneo. O piso sobe em direção às bordas. Nas interseções, a abóbada se abre em salões com nervuras de osso fóssil, apoios mineralizados e cristais pendentes. O chão alterna entre pedra, cinza e manchas de farelo cristalino. Na seed de laboratório, explore o entorno de X 3488 Z 256 perto de Y 47.
 
+![Corte em Y 45 e três vistas internas das galerias do Ossuário](pics/ossuary-tunnels.jpg)
+
 A [reposição de fauna](../BP/scripts/features/mobs/endWildlife.js) complementa as regras nativas e os ninhos. A cada 15 segundos, tenta colocar até uma criatura por jogador em terreno compatível a 26–39 blocos, fora da vista dos jogadores próximos. Para ao encontrar seis criaturas das espécies monitoradas em 56 blocos ou três daquela espécie. Os moradores da vila seguem regras próprias.
 
 ## População residente
@@ -306,15 +308,31 @@ Os moradores usam mantos azul-esverdeados, máscaras de osso e incensários. Os 
 
 A praça pode ter mercado, poço ou monumento. Dela saem três ou quatro ruas. Bifurcações, curvas e pequenas vielas ligam as casas a oficinas, arquivos e ruínas. Capelas, jardins e santuários fecham os caminhos. As duas plantas residenciais incluem portas, uma ou duas camas e bancadas.
 
+![Mercado, poço e monumento em três vilas geradas pelo Jigsaw](pics/fallen-plazas.jpg)
+
+Os recortes de 109 × 109 blocos mostram a distribuição na seed `-6774901353740565295`. A vila do mercado tem 16 lotes, a do poço tem 17 e a do monumento tem 22. A contagem inclui os edifícios que encerram as ruas e exclui a praça. A terceira vila tem cinco oficinas e três arquivos, mas o mesmo número de casas da primeira.
+
+![Plantas identificando as construções de cada vila](pics/fallen-streets.jpg)
+
+![Interiores de um chalé e um alojamento da vila do mercado](pics/fallen-houses.jpg)
+
+As imagens desta série usam os blocos capturados no Bedrock e os modelos do pacote. A iluminação e as poses foram preparadas no Blender. Os cortes removem partes das paredes e dos tetos. Camas, portas, grades, bancadas e camadas de farelo têm geometria simplificada.
+
 O [script](../BP/scripts/features/mobs/fallen.js) espera a área de sete por sete chunks carregar para chamar `world.structureManager.placeJigsaw`. Os [seis pools](../BP/worldgen/template_pools) combinam 19 peças. Os conectores seguem o modelo da vila das planícies do Bedrock e o formato de [Creator Camp](https://github.com/microsoft/minecraft-samples/tree/main/creator_camp).
 
 Com a geração de criaturas ativa, a vila recebe oito moradores comuns, dois Guardas e dois Mercadores. Cada vaga é preenchida uma vez. Os Guardas usam escudo e perseguem monstros próximos. Os Mercadores levam mochilas e ficam perto da praça. Eles compram escória e pérolas por esmeraldas e vendem tijolos refratários, frutas do coro e fragmentos congelados de Dark Matter. Consulte a [tabela de comércio](../BP/trading/fallen.json).
+
+![Guarda com escudo e Mercador com mochila, de frente e de costas](pics/fallen-roles.jpg)
 
 ![Morador e Campeão de frente e de costas](pics/fallen-order.jpg)
 
 ##### Torre de Treinamento
 
 A torre ocupa um terraço próprio a 192 blocos a oeste da vila e pode aparecer sem que o jogador visite a praça. A base mede 23 × 23 blocos. A entrada fica em Y 78 e o terraço da recompensa em Y 142. Cada andar abre o próximo encontro depois que todos os seus Campeões forem derrotados em Sobrevivência ou Aventura.
+
+![Exterior, corte e terraço da torre a oeste da vila do mercado](pics/fallen-spire.jpg)
+
+![Oito salas com os grupos de Campeões de cada encontro](pics/fallen-halls.jpg)
 
 | Andar | Y | Campeões | Prova |
 |---|---|---|---|

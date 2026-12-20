@@ -58,7 +58,7 @@
             },
             "minecraft:material_instances": {
                 "*": {
-                    "texture": "utilitycraft_enchantment_station",
+                    "texture": "utilitycraft_enchantment_station_off",
                     "render_method": "alpha_test"
                 }
             },

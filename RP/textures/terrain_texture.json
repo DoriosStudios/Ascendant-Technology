@@ -695,6 +695,9 @@
         "utilitycraft_cryo_chamber_on_west": {
             "textures": "textures/blocks/machines/faces/cryo_chamber/on/west"
         },
+        "utilitycraft_enchantment_station_off": {
+            "textures": "textures/blocks/machines/enchantment_station_off"
+        },
         "utilitycraft_enchantment_station": {
             "textures": "textures/blocks/machines/enchantment_station"
         },

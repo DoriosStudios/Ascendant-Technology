@@ -10,7 +10,7 @@
                 "default": "geometry.utilitycraft_enchantment_station_orb"
             },
             "textures": {
-                "off": "textures/blocks/machines/enchantment_station",
+                "off": "textures/blocks/machines/enchantment_station_off",
                 "on": "textures/blocks/machines/enchantment_station"
             },
             "scripts": {

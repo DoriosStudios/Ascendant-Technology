@@ -1,5 +1,6 @@
 // @ts-check
 
+import { syncMachineOrb } from "../machineOrb.js";
 import { ItemStack } from "@minecraft/server";
 import * as DoriosLib from "DoriosLib/index.js";
 import { ButtonManager, EnergyStorage, Generator } from "DoriosCore/index.js";
@@ -72,6 +73,7 @@ DoriosLib.registry.blockComponent(ID, {
 
     onTick(event, { params: settings }) {
         const entity = findPowerBeaconEntity(event.block);
+        if (!entity) syncMachineOrb(event.block, undefined, false);
         // Keep the block reachable while its helper is missing or has a
         // shrunken interaction box, including restored inconsistent states.
         if ((!entity || entity.getProperty(EMPTY_SELECTION_PROPERTY) === true)
@@ -96,6 +98,7 @@ DoriosLib.registry.blockComponent(ID, {
             : { transferred: 0, targetCount: 0 };
 
         const running = enabled && result.transferred > 0;
+        syncMachineOrb(event.block, entity, running);
         if (DoriosLib.block.getState(generator.block, "utilitycraft:on") !== running) {
             DoriosLib.block.setState(generator.block, "utilitycraft:on", running);
         }

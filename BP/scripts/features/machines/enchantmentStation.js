@@ -1,5 +1,6 @@
 // @ts-check
 
+import { syncMachineOrb } from "../machineOrb.js";
 import { resourceCost } from "../../ATCore/machinery/upgradeEffects.js";
 
 import { system, world } from "@minecraft/server";
@@ -180,6 +181,7 @@ registerATMachine(ID, {
             || disenchant.state.running
             || disenchant.state.message === "Absorbing";
         setRunning(machine, running);
+        syncMachineOrb(event.block, machine.entity, running);
 
         if (machine.shouldUpdateUI) {
             renderStation(machine, xpTank, modules, states, disenchant.state);

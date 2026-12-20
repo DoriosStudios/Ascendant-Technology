@@ -1,0 +1,39 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.utilitycraft.enchantment_station_orb": {
+            "loop": true,
+            "bones": {
+                "orb": {
+                    "rotation": [
+                        "9 * math.sin(q.life_time * 41 + v.phase)",
+                        "v.spin",
+                        "7 * math.sin(q.life_time * 57 + v.phase * 2)"
+                    ],
+                    "position": [
+                        0,
+                        "0.55 + 0.45 * math.sin(q.life_time * 88 + v.phase)",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.utilitycraft.power_beacon_orb": {
+            "loop": true,
+            "bones": {
+                "orb": {
+                    "rotation": [
+                        "17 * math.sin(q.life_time * 41 + v.phase)",
+                        "v.spin",
+                        "15 * math.sin(q.life_time * 57 + v.phase * 2)"
+                    ],
+                    "position": [
+                        0,
+                        "0.55 + 0.45 * math.sin(q.life_time * 88 + v.phase)",
+                        0
+                    ]
+                }
+            }
+        }
+    }
+}

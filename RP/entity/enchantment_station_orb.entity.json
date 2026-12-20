@@ -1,0 +1,39 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "utilitycraft:enchantment_station_entity",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "geometry": {
+                "default": "geometry.utilitycraft_enchantment_station_orb"
+            },
+            "textures": {
+                "off": "textures/blocks/machines/enchantment_station",
+                "on": "textures/blocks/machines/enchantment_station"
+            },
+            "scripts": {
+                "initialize": [
+                    "v.phase = math.random(0, 360);",
+                    "v.spin = v.phase;",
+                    "v.factor = math.random(0.85, 1.15);",
+                    "v.speed = 0;"
+                ],
+                "pre_animation": [
+                    "v.speed = math.lerp(v.speed, q.property('utilitycraft:orb_active') ? 46 : 10, math.min(1, q.delta_time * 3));",
+                    "v.spin = math.mod(v.spin + q.delta_time * v.speed * v.factor, 360);"
+                ],
+                "animate": [
+                    "spin"
+                ]
+            },
+            "animations": {
+                "spin": "animation.utilitycraft.enchantment_station_orb"
+            },
+            "render_controllers": [
+                "controller.render.utilitycraft.machine_orb"
+            ]
+        }
+    }
+}

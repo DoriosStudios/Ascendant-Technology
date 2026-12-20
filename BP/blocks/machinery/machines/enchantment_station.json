@@ -13,6 +13,7 @@
                 }
             },
             "states": {
+                "utilitycraft:animated_orb": [false, true],
                 "utilitycraft:on": [false, true],
                 "utilitycraft:has_selection": [false, true]
             }
@@ -21,6 +22,7 @@
             "utilitycraft:fluid_container": {},
             "utilitycraft:enchantment_station": {
                 "entity": {
+                    "identifier": "utilitycraft:enchantment_station_entity",
                     "type": "fluid_machine",
                     "inventory_size": 46,
                     "fixed_fluid_types": true
@@ -48,7 +50,12 @@
                     "slot": 21
                 }
             ],
-            "minecraft:geometry": "geometry.utilitycraft_enchantment_station",
+            "minecraft:geometry": {
+                "identifier": "geometry.utilitycraft_enchantment_station",
+                "bone_visibility": {
+                    "Crystal": "!q.block_state('utilitycraft:animated_orb')"
+                }
+            },
             "minecraft:material_instances": {
                 "*": {
                     "texture": "utilitycraft_enchantment_station",

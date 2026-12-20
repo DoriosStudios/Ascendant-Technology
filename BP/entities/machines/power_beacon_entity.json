@@ -7,6 +7,7 @@
             "is_summonable": true,
             "is_experimental": false,
             "properties": {
+                "utilitycraft:orb_active": { "type": "bool", "default": false, "client_sync": true },
                 "utilitycraft:selection_empty": {
                     "type": "bool",
                     "default": false

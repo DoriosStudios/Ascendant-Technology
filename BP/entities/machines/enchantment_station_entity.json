@@ -1,0 +1,168 @@
+{
+    "format_version": "1.19.20",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "utilitycraft:enchantment_station_entity",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "utilitycraft:selection_empty": {
+                    "type": "bool",
+                    "default": false
+                },
+                "utilitycraft:players": {
+                    "type": "int",
+                    "default": 0,
+                    "range": [
+                        0,
+                        100
+                    ]
+                },
+                "utilitycraft:tick_group": {
+                    "type": "int",
+                    "default": 0,
+                    "range": [
+                        0,
+                        5
+                    ]
+                },
+                "utilitycraft:orb_active": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                },
+                "utilitycraft:overclock": {
+                    "type": "float",
+                    "default": 0.0,
+                    "range": [
+                        0.0,
+                        100.0
+                    ]
+                }
+            }
+        },
+        "component_groups": {
+            "utilitycraft:selection_full": {
+                "minecraft:collision_box": {
+                    "height": 1,
+                    "width": 1
+                }
+            },
+            "utilitycraft:selection_empty": {
+                "minecraft:collision_box": {
+                    "height": 0,
+                    "width": 0
+                }
+            },
+            "despawn": {
+                "minecraft:instant_despawn": {}
+            }
+        },
+        "components": {
+            "minecraft:nameable": {
+                "always_show": false,
+                "allow_name_tag_renaming": false
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "utilitycraft:block_container",
+                    "inanimate",
+                    "dorios:machine",
+                    "dorios:energy_container",
+                    "dorios:container",
+                    "dorios:fluid_container"
+                ]
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": false
+                    }
+                ]
+            },
+            "minecraft:health": {
+                "max": 1,
+                "min": 1,
+                "value": 1
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1000,
+                "max": 1000
+            },
+            "minecraft:collision_box": {
+                "height": 1,
+                "width": 1
+            },
+            "minecraft:fire_immune": true,
+            "minecraft:inventory": {
+                "inventory_size": 46,
+                "container_type": "container"
+            },
+            "minecraft:environment_sensor": {
+                "triggers": {
+                    "filters": {
+                        "test": "has_tag",
+                        "value": "despawn"
+                    },
+                    "event": "despawn"
+                }
+            },
+            "minecraft:inside_block_notifier": {
+                "block_list": [
+                    {
+                        "block": {
+                            "name": "air"
+                        },
+                        "entered_block_event": {
+                            "event": "utilitycraft:container_check_air"
+                        }
+                    }
+                ]
+            }
+        },
+        "events": {
+            "utilitycraft:container_check_air": {},
+            "utilitycraft:selection_full": {
+                "set_property": {
+                    "utilitycraft:selection_empty": false
+                },
+                "remove": {
+                    "component_groups": [
+                        "utilitycraft:selection_empty"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "utilitycraft:selection_full"
+                    ]
+                }
+            },
+            "utilitycraft:selection_empty": {
+                "set_property": {
+                    "utilitycraft:selection_empty": true
+                },
+                "remove": {
+                    "component_groups": [
+                        "utilitycraft:selection_full"
+                    ]
+                },
+                "add": {
+                    "component_groups": [
+                        "utilitycraft:selection_empty"
+                    ]
+                }
+            },
+            "despawn": {
+                "add": {
+                    "component_groups": [
+                        "despawn"
+                    ]
+                }
+            },
+            "utilitycraft:fluid_machine": {},
+            "utilitycraft:inventory_46": {}
+        }
+    }
+}

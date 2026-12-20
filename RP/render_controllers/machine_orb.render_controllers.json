@@ -1,0 +1,16 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.utilitycraft.machine_orb": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "q.property('utilitycraft:orb_active') ? Texture.on : Texture.off"
+            ]
+        }
+    }
+}

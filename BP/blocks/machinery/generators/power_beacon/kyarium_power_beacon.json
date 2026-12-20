@@ -8,6 +8,7 @@
                 "group": "at:itemGroup.name.power_beacons"
             },
             "states": {
+                "utilitycraft:animated_orb": [false, true],
                 "utilitycraft:has_selection": [true, false],
                 "utilitycraft:on": [false, true]
             }
@@ -24,7 +25,12 @@
                     "range": 72
                 }
             },
-            "minecraft:geometry": "geometry.utilitycraft_power_beacon",
+            "minecraft:geometry": {
+                "identifier": "geometry.utilitycraft_power_beacon",
+                "bone_visibility": {
+                    "crystal": "!q.block_state('utilitycraft:animated_orb')"
+                }
+            },
             "minecraft:selection_box": true,
             "minecraft:collision_box": {
                 "origin": [-8, 0, -8],

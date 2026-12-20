@@ -306,6 +306,22 @@ A geração marca o centro de um terraço novo. Quando um jogador se aproxima e 
 
 A referência foram os conectores entre o centro e as ruas da vila das planícies do Bedrock e o formato de [Creator Camp](https://github.com/microsoft/minecraft-samples/tree/main/creator_camp). Para verificar as peças, execute `python tools/check_fallen_jigsaw.py` com nbtlib e NumPy.
 
+##### Três vilas da mesma seed
+
+Os recortes de 67 × 67 blocos mostram as peças que o Jigsaw montou no Bedrock na seed `-6774901353740565295`. A torre e os quatro eixos se repetem nas três amostras. A vila A tem os quatro tipos de lote lateral. Na B, cinco dos oito lotes são alojamentos. Na C, metade são arquivos.
+
+![Três vilas vistas em perspectiva e de cima, com o norte para cima nas plantas](pics/fallen-jigsaw.jpg)
+
+As imagens foram renderizadas no Blender com os blocos capturados e os modelos do pacote. A iluminação e as poses foram preparadas para a comparação. Grades, escadas e estantes de leitura têm geometria simplificada.
+
+![Morador de manto azul-esverdeado e Campeão de vermelho, de frente e de costas](pics/fallen-order.jpg)
+
+##### Provas da torre
+
+O corte da torre da vila C reúne os quatro encontros para mostrar a distribuição dos Campeões. No jogo, cada grupo aparece quando o jogador alcança o respectivo andar.
+
+![Corte vertical da torre e interior dos quatro salões](pics/fallen-tower-trials.jpg)
+
 | Andar | Prova | Encontro |
 |---|---|---|
 | 1 | Vigília | Um Campeão no salão de entrada |
@@ -315,7 +331,7 @@ A referência foram os conectores entre o centro e as ruas da vila das planície
 
 Os efeitos duram 20 segundos a partir da entrada dos Campeões.
 
- Seis moradores neutros aparecem uma única vez. Na seed `-6774901353740565295`, as torres testadas ficam em X 2072 Z 136 e X -1768 Z 1416. A entrada fica em Y 78. Em Sobrevivência ou Aventura, enfrente os Campeões em ordem nos quatro andares (1, 2, 2 e 3). A obsidiana chorona marca o centro. Mantenha livre o espaço acima do selo no terraço. Após a última vitória, subir até Y 106 libera um baú por torre, compartilhado entre os jogadores. Contém escória, fragmentos de Aetherium e Dark Matter Congelados, pérolas e frascos de experiência. A lava de maior temperatura ainda é uma proposta industrial.
+Seis moradores neutros aparecem uma única vez. As torres das vilas A, B e C ficam respectivamente em X 2072 Z 136, X -1768 Z 1416 e X 536 Z -2936. A entrada fica em Y 78. Em Sobrevivência ou Aventura, enfrente os Campeões em ordem nos quatro andares (1, 2, 2 e 3). A obsidiana chorona marca o centro. Mantenha livre o espaço acima do selo no terraço. Após a última vitória, subir até Y 106 libera um baú por torre, compartilhado entre os jogadores. Contém escória, fragmentos de Aetherium e Dark Matter Congelados, pérolas e frascos de experiência. A lava de maior temperatura ainda é uma proposta industrial.
 
 #### Protótipo no Bedrock
 

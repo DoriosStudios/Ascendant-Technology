@@ -18,6 +18,8 @@ A janela dos Picos das Almas passou de 480 × 224 para 576 × 256 blocos. As enc
 
 A [reposição de fauna](../BP/scripts/features/mobs/endWildlife.js) complementa as regras nativas e os ninhos. A cada 15 segundos, tenta colocar até uma criatura por jogador em terreno compatível a 26–39 blocos, fora da vista dos jogadores próximos. Para ao encontrar seis criaturas das espécies monitoradas em 56 blocos ou três daquela espécie. Os moradores da vila seguem regras próprias.
 
+O [ensaio de geração natural](geracao-natural-do-fim.md) compara as regras atuais e nove condições para terreno coberto em cópias de laboratório, com ninhos e reposição desativados.
+
 ## População residente
 
 Cada setor com terreno elegível pode manter um ninho com dois moradores da mesma espécie, além dos spawns naturais. A geração usa áreas de referência de 768 × 256 blocos. A Floresta e os Picos usam setores de 96 × 128 blocos. Os Recifes usam quatro quadrantes e as Escarpas dividem cada metade do arquipélago em três faixas de altura. O Ossuário ocupa duas áreas adjacentes. Sua região central tem 12 setores de 96 × 112 blocos, dois por espécie, com até 24 moradores ao todo.

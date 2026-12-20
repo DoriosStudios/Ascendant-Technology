@@ -44,15 +44,15 @@
         },
         "component_groups": {
             "utilitycraft:selection_full": {
-                "minecraft:collision_box": {
-                    "height": 1,
-                    "width": 1
+                "minecraft:collision_box": { "height": 0.1, "width": 0.1 },
+                "minecraft:custom_hit_test": {
+                    "hitboxes": [{ "pivot": [0, 0.5, 0], "width": 1, "height": 1 }]
                 }
             },
             "utilitycraft:selection_empty": {
-                "minecraft:collision_box": {
-                    "height": 0,
-                    "width": 0
+                "minecraft:collision_box": { "height": 0, "width": 0 },
+                "minecraft:custom_hit_test": {
+                    "hitboxes": [{ "pivot": [0, 0.5, 0], "width": 0, "height": 0 }]
                 }
             },
             "despawn": {
@@ -91,9 +91,9 @@
                 "value": 1000,
                 "max": 1000
             },
-            "minecraft:collision_box": {
-                "height": 1,
-                "width": 1
+            "minecraft:collision_box": { "height": 0.1, "width": 0.1 },
+            "minecraft:custom_hit_test": {
+                "hitboxes": [{ "pivot": [0, 0.5, 0], "width": 1, "height": 1 }]
             },
             "minecraft:fire_immune": true,
             "minecraft:inventory": {

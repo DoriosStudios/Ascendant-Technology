@@ -64,3 +64,16 @@ test("orb routing uses only Bedrock formatting and localizes each panel separate
         for (const lang of languages) assert.ok(lang.includes(title + "="), title);
     }
 });
+
+test("small orb collision preserves a full interaction box only while standing", () => {
+    for (const key of ["power_beacon", "enchantment_station"]) {
+        const def = json("BP/entities/machines/" + key + "_entity.json")["minecraft:entity"];
+        for (const mode of ["initial", "full", "empty"]) {
+            const components = mode === "initial" ? def.components : def.component_groups["utilitycraft:selection_" + mode];
+            const size = mode === "empty" ? 0 : 1;
+            assert.deepEqual(components["minecraft:collision_box"], { width: size / 10, height: size / 10 });
+            assert.deepEqual(components["minecraft:custom_hit_test"].hitboxes,
+                [{ pivot: [0, 0.5, 0], width: size, height: size }]);
+        }
+    }
+});

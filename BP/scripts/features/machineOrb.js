@@ -1,3 +1,16 @@
+// Bedrock draws zero-width Unicode as missing glyphs. Use only native
+// formatting codes for routing, with localized labels supplied by the UI.
+// Keep these values in sync with RP/ui/chest_screen.json.
+const orbTitles = new Map([
+    ["utilitycraft:basic_power_beacon", "§a§7§b§0§r"],
+    ["utilitycraft:advanced_power_beacon", "§a§7§b§1§r"],
+    ["utilitycraft:expert_power_beacon", "§a§7§b§2§r"],
+    ["utilitycraft:ultimate_power_beacon", "§a§7§b§3§r"],
+    ["utilitycraft:absolute_power_beacon", "§a§7§b§4§r"],
+    ["utilitycraft:kyarium_power_beacon", "§a§7§b§5§r"],
+    ["utilitycraft:enchantment_station", "§a§7§b§6§r"],
+]);
+
 // Keep the block crystal as a fallback for inventory models, command placement
 // and stations whose existing shared helper still owns their items and XP.
 /**
@@ -17,12 +30,8 @@ export function syncMachineOrb(block, entity, running) {
             entity.teleport({ x: x + 0.5, y, z: z + 0.5 });
         }
 
-        // The chest screen routes by title. Keep distinct zero-width titles
-        // for the two panels so aiming at the visible helper shows no text.
-        const title = entity.typeId === "utilitycraft:power_beacon_entity"
-            ? "\u200b\u2060\u200b"
-            : "\u200b\u2060\u2060";
-        if (entity.nameTag !== title) entity.nameTag = title;
+        const title = orbTitles.get(block.typeId);
+        if (title && entity.nameTag !== title) entity.nameTag = title;
         if (animated !== running) entity.setProperty("utilitycraft:orb_active", running);
     }
 

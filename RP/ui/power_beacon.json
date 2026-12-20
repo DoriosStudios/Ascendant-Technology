@@ -10,7 +10,11 @@
     "$item_collection_name": "container_items",
     "controls": [
       {
-        "machine_name@uc.machine_name": {}
+        "machine_name@chest.chest_label": {
+          "offset": [10, 0],
+          "text": "$at_beacon_title",
+          "localize": true
+        }
       },
       {
         "energy_bar@uc.energy_bar": {

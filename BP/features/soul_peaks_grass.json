@@ -1,13 +1,14 @@
 {
     "format_version": "1.21.40",
-    "minecraft:aggregate_feature": {
+    "minecraft:single_block_feature": {
         "description": {
             "identifier": "utilitycraft:soul_peaks_grass"
         },
-        "features": [
-            "utilitycraft:soul_peaks_grass_candidate",
-            "utilitycraft:soul_peaks_grass_ordinary"
-        ],
-        "early_out": "first_success"
+        "places_block": "utilitycraft:soul_grass",
+        "enforce_placement_rules": false,
+        "enforce_survivability_rules": false,
+        "may_replace": [
+            "utilitycraft:end_sand"
+        ]
     }
 }

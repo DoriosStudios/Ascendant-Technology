@@ -16,27 +16,21 @@ A janela dos Picos das Almas passou de 480 × 224 para 576 × 256 blocos. As enc
 
 ![Corte em Y 45 e três vistas internas das galerias do Ossuário](pics/ossuary-tunnels.jpg)
 
-A [reposição de fauna](../BP/scripts/features/mobs/endWildlife.js) complementa as regras nativas e os ninhos. A cada 15 segundos, tenta colocar até uma criatura por jogador em terreno compatível a 26–39 blocos, fora da vista dos jogadores próximos. Para ao encontrar seis criaturas das espécies monitoradas em 56 blocos ou três daquela espécie. Os moradores da vila seguem regras próprias.
+## Geração natural de criaturas
 
-O [ensaio de geração natural](geracao-natural-do-fim.md) compara as regras atuais e nove condições para terreno coberto em cópias de laboratório, com ninhos e reposição desativados.
+A fauna comum usa as [regras de spawn do Bedrock](../BP/spawn_rules). O jogo escolhe posições, grupos e momentos de reaparecimento. A densidade local depende do piso, da distância aos jogadores e da população já carregada. Não há reposição periódica por script.
 
-## População residente
+As regras de superfície continuam válidas. Nove espécies também podem aparecer sob cobertura no Fim, com limite subterrâneo de até quatro por regra.
 
-Cada setor com terreno elegível pode manter um ninho com dois moradores da mesma espécie, além dos spawns naturais. A geração usa áreas de referência de 768 × 256 blocos. A Floresta e os Picos usam setores de 96 × 128 blocos. Os Recifes usam quatro quadrantes e as Escarpas dividem cada metade do arquipélago em três faixas de altura. O Ossuário ocupa duas áreas adjacentes. Sua região central tem 12 setores de 96 × 112 blocos, dois por espécie, com até 24 moradores ao todo.
+| Ambiente | Espécies sob cobertura | Piso |
+|---|---|---|
+| Floresta | Vaca e porco do Fim, Bloomling e Hushling | Grama Corrompida |
+| Escarpas | Cabra das Almas e Fraturante | Grama de Âmbar. O Fraturante também aceita os dois folhelhos. A cabra exige Y 76–190. |
+| Ossuário | Ossificado, Flama Prismática e Cristalino | Cinzas do Ossuário e Osso Mineralizado em Y 30–64 |
 
-| Bioma | Bloco | Residentes |
-| --- | --- | --- |
-| Floresta Corrompida | Grama Corrompida | Bloomlings, vacas e porcos do Fim ou Hushlings |
-| Picos das Almas | Grama das Almas | Cabras das Almas ou Pitch Lizards entre Y 86 e 142 |
-| Escarpas de Âmbar | Grama de Âmbar | Cabras das Almas em Y 130–190 e Craglings nas demais alturas |
-| Recifes de Nácar | Pedra de Nácar | Reeflings até seis blocos da água |
-| Ossuário de Aetherium | Cinzas do Ossuário | Ossificados, Flamas Prismáticas, Litomantes, Couraçados do Ocaso, Cervos de Cristal ou Cristalinos |
+O [ensaio de geração natural](geracao-natural-do-fim.md) registra a comparação antes da adoção das regras. Os cinco antigos blocos de ninho se convertem no piso local ao carregar. Criaturas já existentes permanecem no mundo.
 
-O estado `utilitycraft:habitat` vale 0 no terreno comum. A geração marca candidatos com 1 nas estruturas de Âmbar e Nácar e numa grade de 32 blocos sobre grama elegível na Floresta e nos Picos. No Ossuário, cada área de 32 × 28 blocos recebe uma tentativa em posição variável sobre cinzas, longe da borda. O primeiro candidato carregado reserva o setor e vira um bloco de ninho oculto no menu criativo. Os demais voltam a 0 quando carregam. Ninhos antigos no estado 2 conservam o par e as tags durante a conversão. No Pacífico, os ninhos de monstros ficam inativos. O ninho tem uma pequena depressão na textura, tempo base de quebra de 120 segundos, nenhuma ferramenta preferencial e nenhum drop. O terreno comum mantém as propriedades originais. Blocos colocados manualmente e áreas antigas não recebem candidatos automaticamente.
-
-Após dez ticks, o candidato tenta criar dois residentes. O [componente do bloco](../BP/scripts/features/blocks/endHabitat.js) usa uma tag por vaga e guarda o ID correspondente no mundo. Cada morte confirmada libera somente a vaga do indivíduo que morreu. Domesticar um Cristalino também libera a vaga dele. Ele perde a tag do ninho e continua com o dono. A cada 600 ticks de simulação o bloco tenta preencher vagas num raio de até 24 blocos. Respeita a regra de geração de criaturas, o terreno e uma distância mínima de oito blocos dos jogadores. Para reposições, o local precisa ficar atrás da direção de visão de todos os jogadores a até 512 blocos. A câmera em terceira pessoa pode divergir dessa direção.
-
-Um chunk descarregado mantém a reserva. Remover uma entidade sem evento de morte também pode manter a vaga ocupada. Quebrar o bloco interrompe as checagens até que outro candidato do mesmo setor seja carregado. A disponibilidade de terreno adequado e a visibilidade podem adiar a formação do par.
+O Arauto da Fenda exige um terraço de Grama de Âmbar com saídas livres a 26–64 blocos. O Colosso da Geada exige margem glacial ou Gelo de Dark Matter a 28–64 blocos. Os pesos são 4 e 3, respectivamente. Ambos aparecem sozinhos, com limite de densidade de superfície de um por espécie. As vilas, as torres e a atração de fantasmas por altitude têm controles próprios.
 
 ## Risco de ascensão
 
@@ -55,11 +49,11 @@ Descer abaixo de Y 120, ficar sob cobertura a até 12 blocos da cabeça, renasce
 
 ## Minérios locais
 
-![Aetherium na primeira fila, Nióbio na segunda e ninhos na última](pics/end-habitats.png)
+![Aetherium na primeira fila, Nióbio na segunda e antigas texturas de ninho na última](pics/end-habitats.png)
 
 O estado `utilitycraft:host` registra a rocha de origem. As texturas usam as cores dos cristais originais com sombra no encaixe e uma borda clara. Os dois minérios mantêm seus identificadores, ferramentas, receitas e tabelas de saque. Toque Suave entrega o minério padrão do Fim. O Nióbio Denso substitui rocha em pequenos veios. No Fim, cada chunk tem uma chance em 20 de tentar gerar um veio entre Y 29 e 53. Nos Picos das Almas, há uma tentativa adicional em um de cada 16 chunks, de 6 a 14 blocos abaixo do topo de uma coluna elegível.
 
-A cada tentativa local, Nióbio e Aetherium têm um terço de chance cada. O terço restante fica sem minério. Os seis substratos são End Sand, Duskstone, Amber Shale, Banded Shale, Nacre Stone e Pearl Shelf. A superfície das margens dos recifes também tem 0,5% de chance de gerar Nióbio e 0,5% de gerar Aetherium por tentativa elegível. As pequenas plataformas de travessia das Escarpas ficam fora da geração de veios. O minério em Pedra de Nácar só substitui o estado comum.
+A cada tentativa local, Nióbio e Aetherium têm um terço de chance cada. O terço restante fica sem minério. Os seis substratos são End Sand, Duskstone, Amber Shale, Banded Shale, Nacre Stone e Pearl Shelf. A superfície das margens dos recifes também tem 0,5% de chance de gerar Nióbio e 0,5% de gerar Aetherium por tentativa elegível. As pequenas plataformas de travessia das Escarpas ficam fora da geração de veios.
 
 ## Dois recortes de referência anteriores à revisão dos Picos
 

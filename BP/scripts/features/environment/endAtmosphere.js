@@ -38,7 +38,7 @@ const forest = new Set([
 
 const ossuary = new Set([
     "utilitycraft:bone_fern", "utilitycraft:crystal_grit",
-    ASH, "utilitycraft:ossuary_nest", "utilitycraft:ossuary_frond",
+    ASH, "utilitycraft:ossuary_frond",
     "utilitycraft:fossil_bone", "utilitycraft:mineralized_bone",
 ]);
 

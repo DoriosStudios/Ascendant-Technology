@@ -9,25 +9,28 @@
         },
         "components": {
             "minecraft:destructible_by_mining": {
-                "seconds_to_destroy": 120
+                "seconds_to_destroy": 2.5
             },
-            "minecraft:destructible_by_explosion": false,
-            "minecraft:loot": "loot_tables/blocks/end_nest.json",
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 5
+            },
+            "minecraft:loot": "loot_tables/blocks/nacre_stone.json",
             "minecraft:geometry": "minecraft:geometry.full_block",
             "minecraft:material_instances": {
                 "*": {
-                    "texture": "utilitycraft_nacre_stone_nest",
+                    "texture": "utilitycraft_nacre_stone",
                     "render_method": "opaque"
                 }
             },
+            "tag:minecraft:is_pickaxe_item_destructible": {},
             "minecraft:tick": {
                 "interval_range": [
-                    600,
-                    600
+                    1,
+                    2
                 ],
-                "looping": true
+                "looping": false
             },
-            "utilitycraft:end_habitat": {}
+            "utilitycraft:restore_end_terrain": {}
         }
     }
 }

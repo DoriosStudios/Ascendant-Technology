@@ -52,29 +52,6 @@ test("Tower slots survive repeated visits and award only one chest", () => {
     assert.equal(loot.length,5);
 });
 
-test("Wilderness fills gaps only behind players and respects population and difficulty", () => {
-    const world = { gameRules: {doMobSpawning:true}, getDifficulty: () => "peaceful" };
-    const { replenish } = script("endWildlife",{ world });
-    const mobs = [];
-    const player = {
-        getGameMode: () => "Survival", location:{x:0,y:80,z:0}, getViewDirection: () => ({x:1,z:0}),
-        dimension: {
-            id: "minecraft:the_end", heightRange: {max:256}, getEntities: q => q.maxDistance === 56 ? mobs : [],
-            isChunkLoaded: () => true, getPlayers: () => [player],
-            getTopmostBlock: () => ({y:79,typeId:"utilitycraft:vitrified_stone",above:()=>({isAir:true})}),
-            spawnEntity(typeId, p) { assert.ok(p.x < 0); mobs.push({typeId}); },
-        },
-    };
-    replenish(player);
-    assert.equal(mobs.length,0);
-    world.getDifficulty = () => "normal";
-    world.gameRules.doMobSpawning = false;
-    replenish(player);
-    assert.equal(mobs.length,0);
-    world.gameRules.doMobSpawning = true;
-    for (let i=0;i<8;i++) replenish(player);
-    assert.equal(mobs.length,3);
-});
 
 test("Only an intact generation marker can assemble a loaded village", () => {
     let loaded = false, calls = 0, marker = "utilitycraft:fallen_anchor";

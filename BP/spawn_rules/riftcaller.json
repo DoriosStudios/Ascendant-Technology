@@ -20,11 +20,11 @@
                     "max": "hard"
                 },
                 "minecraft:distance_filter": {
-                    "min": 32,
+                    "min": 26,
                     "max": 64
                 },
                 "minecraft:weight": {
-                    "default": 2
+                    "default": 4
                 },
                 "minecraft:herd": {
                     "min_size": 1,

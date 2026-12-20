@@ -13,8 +13,7 @@
             "utilitycraft:ossuary_drifts",
             "utilitycraft:ossuary_sprouts",
             "utilitycraft:ossuary_flecks",
-            "utilitycraft:ossuary_veins",
-            "utilitycraft:ossuary_candidates"
+            "utilitycraft:ossuary_veins"
         ],
         "early_out": "none"
     }

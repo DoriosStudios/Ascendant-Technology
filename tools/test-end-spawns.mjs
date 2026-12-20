@@ -14,14 +14,14 @@ for (const [id, blocks, weight, max, cap, distance] of [
     ["bloomling", ["corrupted_grass"], 12, 3, 7],
     ["hushling", ["corrupted_grass"], 5, 1, 2, [24, 48]],
     ["cragling", ["amber_grass", "amber_shale", "banded_shale"], 12, 2, 4],
-    ["riftcaller", ["amber_grass"], 2, 1, 1, [32, 64]],
+    ["riftcaller", ["amber_grass"], 4, 1, 1, [26, 64]],
 ]) {
     test(id + " uses its End habitat and population limits", () => {
         const mob = json("entities/mobs/" + id + ".json")["minecraft:entity"];
         const { description, conditions } = rule(id);
         assert.equal(description.identifier, mob.description.identifier);
         assert.equal(description.population_control, id === "bloomling" ? "animal" : "monster");
-        assert.equal(conditions.length, 1);
+        assert.equal(conditions.length, id === "riftcaller" ? 1 : 2);
         const [c] = conditions;
         assert.ok(c["minecraft:spawns_on_surface"]);
         assert.deepEqual(c["minecraft:biome_filter"], { test: "has_biome_tag", value: "the_end" });
@@ -119,5 +119,33 @@ test("Forest herds use End Dirt too and goat herds have separate altitude limits
         assert.equal(c["minecraft:weight"].default, weight);
         assert.equal(c["minecraft:density_limit"].surface, cap);
         assert.deepEqual(c["minecraft:height_filter"], height);
+    }
+});
+
+test("Covered terrain uses separate End rules without broadening elite habitats", () => {
+    for (const [name, terrain, range] of [
+        ...["prism_flare","marrowsworn","shardling"].map(id => [id, ["ossuary_ash","mineralized_bone"], [30,64]]),
+        ...["end_pig","end_cow","bloomling","hushling"].map(id => [id, ["corrupted_grass"]]),
+        ["cragling", ["amber_grass","amber_shale","banded_shale"]],
+        ["soul_goat", ["amber_grass"], [76,190]],
+    ]) {
+        const rules = rule(name).conditions;
+        const underground = rules.filter(r => r["minecraft:spawns_underground"]);
+        assert.equal(underground.length,1);
+        const [c] = underground;
+        assert.equal(c["minecraft:biome_filter"].value,"the_end");
+        assert.deepEqual(c["minecraft:spawns_on_block_filter"],terrain.map(uc));
+        assert.ok(!c["minecraft:spawns_on_surface"]);
+        assert.ok(c["minecraft:density_limit"].underground <= 4);
+        assert.deepEqual(c["minecraft:height_filter"], range && {min:range[0],max:range[1]});
+        const surface = rules.find(r => r["minecraft:spawns_on_surface"] &&
+            r["minecraft:spawns_on_block_filter"].includes(uc(terrain[0])));
+        for (const key of ["minecraft:difficulty_filter","minecraft:herd","minecraft:distance_filter"])
+            assert.deepEqual(c[key],surface[key]);
+    }
+    for (const name of ["riftcaller","rime_colossus"]) {
+        const {conditions} = rule(name);
+        assert.equal(conditions.length,1);
+        assert.equal(conditions[0]["minecraft:density_limit"].surface,1);
     }
 });

@@ -85,12 +85,11 @@ for (const [path] of feature("basins","weighted_random").features) {
         const offset = buf.indexOf(Buffer.from("\x09\x0d\x00block_indices\x09")) + 17;
         assert.equal(buf.readInt32LE(offset+5),w*h*d);
         const index = (x,y,z) => buf.readInt32LE(offset+9+4*((x*h+y)*d+z));
-        // Palette entry 11 is Nacre Stone with the habitat candidate state.
-        const at = (x,y,z) => index(x,y,z) === 11 ? 2 : index(x,y,z);
-        assert.ok(buf.includes(id("habitat")));
+        const at = index;
+        assert.ok(!buf.includes(id("habitat")));
         let cursor = offset;
         for (const name of ["minecraft:air","minecraft:water", ...["nacre_stone","pearl_shelf","dawn_coral",
-            "rose_coral","pearl_bud","nacre_fan","nacre_colony","nacre_colony","nacre_colony","nacre_stone"].map(id)]) {
+            "rose_coral","pearl_bud","nacre_fan","nacre_colony","nacre_colony","nacre_colony"].map(id)]) {
             cursor = buf.indexOf(name,cursor+1);
             assert.ok(cursor > 0);
         }
@@ -122,7 +121,7 @@ for (const [path] of feature("basins","weighted_random").features) {
         }
         assert.deepEqual(depths,new Set([1,2,3]));
         assert.equal(colonies,9);
-        assert.equal(candidates,1);
+        assert.equal(candidates,0);
     });
 }
 

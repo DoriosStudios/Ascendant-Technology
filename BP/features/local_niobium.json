@@ -58,12 +58,7 @@
                     }
                 },
                 "may_replace": [
-                    {
-                        "name": "utilitycraft:nacre_stone",
-                        "states": {
-                            "utilitycraft:habitat": 0
-                        }
-                    }
+                    "utilitycraft:nacre_stone"
                 ]
             },
             {

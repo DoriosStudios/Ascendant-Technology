@@ -27,6 +27,27 @@
                     "operator": "==",
                     "value": "the_end"
                 }
+            },
+            {
+                "minecraft:spawns_on_block_filter": [
+                    "utilitycraft:corrupted_grass"
+                ],
+                "minecraft:weight": {
+                    "default": 15
+                },
+                "minecraft:herd": {
+                    "min_size": 2,
+                    "max_size": 4
+                },
+                "minecraft:density_limit": {
+                    "underground": 4
+                },
+                "minecraft:biome_filter": {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "the_end"
+                },
+                "minecraft:spawns_underground": {}
             }
         ]
     }

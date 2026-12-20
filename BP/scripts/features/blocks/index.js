@@ -10,5 +10,5 @@ import "./nacreColony.js";
 import "./aetheriumMatrix.js";
 import "./crystalGrit.js";
 import "./endWood.js";
-import "./endHabitat.js";
+import "./restoreEndTerrain.js";
 import "./corruptedVine.js";

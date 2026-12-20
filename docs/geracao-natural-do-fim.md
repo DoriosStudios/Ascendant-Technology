@@ -1,6 +1,6 @@
 # Geração natural de criaturas no Fim
 
-O Bedrock consegue gerar fauna do AT sem ninhos nem reposição por script. As 18 regras da versão atual usam `minecraft:spawns_on_surface`. Em áreas cobertas, faltava uma condição com `minecraft:spawns_underground`. Essa distinção também importa em ilhas que ficam sob outras ilhas.
+O Bedrock consegue gerar fauna do AT sem ninhos nem reposição por script. As 18 regras da versão estudada usavam `minecraft:spawns_on_surface`. Em áreas cobertas, faltava uma condição com `minecraft:spawns_underground`. Essa distinção também importa em ilhas que ficam sob outras ilhas.
 
 ## Ensaio
 
@@ -38,16 +38,6 @@ As nove condições adicionais preservam as regras de superfície, os grupos, a 
 | Floresta | Vaca, porco, Bloomling, Hushling | Grama Corrompida |
 | Âmbar | Cabra das Almas, Fraturante | Grama de Âmbar. O Fraturante também aceita os dois folhelhos. A cabra mantém Y 76–190. |
 
-Minha recomendação é usar as regras nativas para a fauna comum. Antes de retirar a reposição, medir encontros em percursos de exploração e no retorno a chunks já visitados. Ninhos ainda permitem manter um par persistente por setor. As regras nativas não garantem esse número. Os encontros da torre, os moradores das vilas e a perseguição por altitude dependem de eventos próprios.
+## Adoção
 
-## Reprodução em cópias de desenvolvimento
-
-Na raiz do repositório, execute os comandos abaixo com Python 3.9 ou superior. Use cada BP separadamente com o RP correspondente em mundos descartáveis. As cópias mantêm os identificadores originais e os destinos devem ser novos.
-
-```sh
-python tools/build_spawn_trial.py --control builds/controle/BP
-python tools/build_spawn_trial.py builds/experimento/BP
-python tools/test_spawn_trial.py
-```
-
-O [gerador](../tools/build_spawn_trial.py) prepara apenas os pacotes. O jogador simulado e a coleta de eventos pertencem ao ensaio do servidor. Para repetir a observação manualmente, mantenha um jogador parado pelo mesmo período em cada mundo, sem invocar entidades. Compare as criaturas que aparecem na galeria e no terreno acima.
+As nove condições foram incorporadas ao pacote principal. A reposição por script e a geração de ninhos foram encerradas. Os encontros da torre, os moradores das vilas e a perseguição por altitude dependem de eventos próprios. Para reproduzir o experimento original, use o [gerador da versão de laboratório](https://github.com/DoriosStudios/Ascendant-Technology/blob/8c9de3c/tools/build_spawn_trial.py) com o pacote do mesmo commit.

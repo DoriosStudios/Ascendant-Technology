@@ -174,7 +174,7 @@ test("Ossuary ash gives local dust, never crystal fragments on its own", () => {
     p.surface = "utilitycraft:fossil_bone";
     sim.advance(80);
     assert.equal(p.particles.length, 5);
-    p.surface = "utilitycraft:ossuary_nest";
+    p.surface = "utilitycraft:ossuary_ash";
     sim.advance(50);
     p.surface = "utilitycraft:amber_shale";
     sim.advance();

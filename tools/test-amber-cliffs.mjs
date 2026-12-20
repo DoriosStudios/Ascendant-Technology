@@ -285,7 +285,7 @@ test("Local ore attempts grow with altitude for both island sizes and skip launc
     }
 });
 
-test("Each new mining island has a single nest candidate and four open Skybells", () => {
+test("Each new mining island has no nest candidates and four open Skybells", () => {
     const mining = new Set();
     for (let r = 0; r < 8; r++) {
         for (const p of region(5, r, true)) if (p.radius > 6) mining.add(p.type);
@@ -298,10 +298,10 @@ test("Each new mining island has a single nest candidate and four open Skybells"
         const layer = bytes.indexOf(Buffer.from("block_indices\x09\x02\x00\x00\x00\x03")) + 19;
         const length = bytes.readInt32LE(layer);
         assert.equal(length, width * height * width);
-        // All Amber templates share the grass, Skybell and candidate palette slots.
+        // All Amber templates share the grass and Skybell palette slots.
         const at = i => bytes.readInt32LE(layer + 4 + 4 * i);
         let bells = 0, nests = 0;
-        assert.ok(bytes.includes(Buffer.from("utilitycraft:habitat")));
+        assert.ok(!bytes.includes(Buffer.from("utilitycraft:habitat")));
         for (let i = 0; i < length; i++) {
             const id = at(i);
             if (id === 11) nests++;
@@ -311,6 +311,6 @@ test("Each new mining island has a single nest candidate and four open Skybells"
             assert.ok(y > 0 && at(i - width) === 0);
             for (let h = 1; h < height - y; h++) assert.equal(at(i + h * width), -1);
         }
-        assert.deepEqual([bells, nests], [4, 1], name);
+        assert.deepEqual([bells, nests], [4, 0], name);
     }
 });

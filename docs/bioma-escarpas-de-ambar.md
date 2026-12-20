@@ -25,7 +25,7 @@ Em espaço livre, a subida acrescenta 15 formações. Contando as plataformas, a
 | 5 | Duas ilhas médias | Y 214–218 |
 | Topo | Cidadela ou Anfiteatro | Y 233–236 |
 
-As alturas são referências de pouso. A rocha e as árvores podem ultrapassá-las. A caixa completa da ilha-mãe cabe abaixo de Y 256. A neblina procura a superfície a partir de 24 blocos acima do jogador. Os ninhos de Cragling procuram terreno até dez blocos acima ou abaixo do ninho para evitar que os moradores apareçam em outra camada.
+As alturas são referências de pouso. A rocha e as árvores podem ultrapassá-las. A caixa completa da ilha-mãe cabe abaixo de Y 256. A neblina procura a superfície a partir de 24 blocos acima do jogador. Fraturantes e Cabras das Almas podem surgir em ilhas cobertas por outras plataformas.
 
 ![Vela de pedra, Ferradura, Cogumelos de rocha, Cristas paralelas, Sela dupla, Cidadela e Anfiteatro](pics/amber-ascent-variants.jpg)
 

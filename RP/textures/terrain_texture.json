@@ -296,9 +296,6 @@
         "utilitycraft_aetherium_bud_2": {
             "textures": "textures/blocks/nature/aetherium_bud_2"
         },
-        "utilitycraft_ossuary_ash_nest": {
-            "textures": "textures/blocks/nature/ossuary_ash_nest"
-        },
         "utilitycraft_ossuary_ash": {
             "textures": "textures/blocks/nature/ossuary_ash"
         },
@@ -1009,18 +1006,6 @@
         },
         "utilitycraft_nether_tungsten_ore": {
             "textures": "textures/blocks/ores/nether_tungsten_ore"
-        },
-        "utilitycraft_amber_grass_nest": {
-            "textures": "textures/blocks/nature/amber_grass_nest"
-        },
-        "utilitycraft_corrupted_grass_nest": {
-            "textures": "textures/blocks/nature/corrupted_grass_nest"
-        },
-        "utilitycraft_soul_grass_nest": {
-            "textures": "textures/blocks/nature/soul_grass_nest"
-        },
-        "utilitycraft_nacre_stone_nest": {
-            "textures": "textures/blocks/nature/nacre_stone_nest"
         },
         "utilitycraft_end_sand_niobium_ore": {
             "textures": "textures/blocks/ores/end_sand_niobium_ore"

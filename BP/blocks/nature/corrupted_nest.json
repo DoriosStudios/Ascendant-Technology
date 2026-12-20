@@ -9,10 +9,12 @@
         },
         "components": {
             "minecraft:destructible_by_mining": {
-                "seconds_to_destroy": 120
+                "seconds_to_destroy": 0.6
             },
-            "minecraft:destructible_by_explosion": false,
-            "minecraft:loot": "loot_tables/blocks/end_nest.json",
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 0.6
+            },
+            "minecraft:loot": "loot_tables/blocks/corrupted_grass.json",
             "minecraft:geometry": "minecraft:geometry.full_block",
             "minecraft:material_instances": {
                 "*": {
@@ -20,7 +22,7 @@
                     "render_method": "opaque"
                 },
                 "up": {
-                    "texture": "utilitycraft_corrupted_grass_nest",
+                    "texture": "utilitycraft_corrupted_grass_top",
                     "render_method": "opaque"
                 },
                 "down": {
@@ -28,14 +30,15 @@
                     "render_method": "opaque"
                 }
             },
+            "tag:minecraft:is_shovel_item_destructible": {},
             "minecraft:tick": {
                 "interval_range": [
-                    600,
-                    600
+                    1,
+                    2
                 ],
-                "looping": true
+                "looping": false
             },
-            "utilitycraft:end_habitat": {}
+            "utilitycraft:restore_end_terrain": {}
         }
     }
 }

@@ -1,0 +1,44 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "utilitycraft:kyarium_wind_turbine"
+        },
+        "tags": [
+            "utilitycraft_workbench"
+        ],
+        "pattern": [
+            "GKG",
+            "CPC",
+            "RER"
+        ],
+        "key": {
+            "G": {
+                "item": "utilitycraft:reinforced_titanium_glass"
+            },
+            "K": {
+                "item": "utilitycraft:kyarium"
+            },
+            "C": {
+                "item": "utilitycraft:incandescent_niobium"
+            },
+            "P": {
+                "item": "utilitycraft:absolute_wind_turbine"
+            },
+            "R": {
+                "item": "utilitycraft:resonant_casing"
+            },
+            "E": {
+                "item": "utilitycraft:pure_energy_core"
+            }
+        },
+        "result": {
+            "item": "utilitycraft:kyarium_wind_turbine"
+        },
+        "unlock": [
+            {
+                "item": "utilitycraft:kyarium"
+            }
+        ]
+    }
+}

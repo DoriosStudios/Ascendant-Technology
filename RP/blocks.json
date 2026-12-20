@@ -180,7 +180,13 @@
     "utilitycraft:absolute_furnator": {
         "sound": "metal"
     },
+    "utilitycraft:kyarium_furnator": {
+        "sound": "metal"
+    },
     "utilitycraft:absolute_magmator": {
+        "sound": "metal"
+    },
+    "utilitycraft:kyarium_magmator": {
         "sound": "metal"
     },
     "utilitycraft:absolute_solar_panel": {
@@ -192,7 +198,13 @@
     "utilitycraft:absolute_thermo_generator": {
         "sound": "metal"
     },
+    "utilitycraft:kyarium_thermo_generator": {
+        "sound": "metal"
+    },
     "utilitycraft:absolute_wind_turbine": {
+        "sound": "metal"
+    },
+    "utilitycraft:kyarium_wind_turbine": {
         "sound": "metal"
     },
     "utilitycraft:catalyst_weaver": {

@@ -2578,3 +2578,12 @@ entity.utilitycraft:fallen_champion.name=Campeón de los caídos
 item.spawn_egg.entity.utilitycraft:fallen_champion.name=Generar Campeón de los caídos
 entity.utilitycraft:fallen_merchant.name=Mercader caído
 tile.utilitycraft:ossuary_slate.name=Pizarra del osario
+
+tile.utilitycraft:kyarium_furnator.name=Furnator de Kyarium
+tile.utilitycraft:kyarium_furnator.tooltip=§r§7  Velocidad: 4,096 MDE/t\n§o§9@UC: Ascendant Technology
+tile.utilitycraft:kyarium_magmator.name=Magmator de Kyarium
+tile.utilitycraft:kyarium_magmator.tooltip=§r§7  Velocidad: 51,2 MDE/t\n§o§9@UC: Ascendant Technology
+tile.utilitycraft:kyarium_thermo_generator.name=Generador Termal de Kyarium
+tile.utilitycraft:kyarium_thermo_generator.tooltip=§r§7   Velocidad: 2,048 MDE/t\n§o§9@UC: Ascendant Technology
+tile.utilitycraft:kyarium_wind_turbine.name=Turbina Eólica de Kyarium
+tile.utilitycraft:kyarium_wind_turbine.tooltip=§r§7  Velocidad Base: 819,2 kDE/t\n  Multiplicador de Altura\n  Máximo: 300%\n  No funciona debajo de y12\n§o§9@UC: Ascendant Technology

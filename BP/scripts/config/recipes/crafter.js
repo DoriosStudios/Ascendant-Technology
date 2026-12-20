@@ -129,6 +129,18 @@ export const crafterRecipeAdditions = {
     // BP/recipes/blocks/machinery/generators/kyarium_solar_panel.json
     "reinforced_titanium_glass,kyarium,reinforced_titanium_glass,incandescent_niobium,absolute_solar_panel,incandescent_niobium,resonant_casing,pure_energy_core,resonant_casing":
         { output: "utilitycraft:kyarium_solar_panel", amount: 1 },
+    // BP/recipes/blocks/machinery/generators/kyarium_wind_turbine.json
+    "reinforced_titanium_glass,kyarium,reinforced_titanium_glass,incandescent_niobium,absolute_wind_turbine,incandescent_niobium,resonant_casing,pure_energy_core,resonant_casing":
+        { output: "utilitycraft:kyarium_wind_turbine", amount: 1 },
+    // BP/recipes/blocks/machinery/generators/kyarium_thermo_generator.json
+    "reinforced_titanium_glass,kyarium,reinforced_titanium_glass,incandescent_niobium,absolute_thermo_generator,incandescent_niobium,resonant_casing,pure_energy_core,resonant_casing":
+        { output: "utilitycraft:kyarium_thermo_generator", amount: 1 },
+    // BP/recipes/blocks/machinery/generators/kyarium_magmator.json
+    "reinforced_titanium_glass,kyarium,reinforced_titanium_glass,incandescent_niobium,absolute_magmator,incandescent_niobium,resonant_casing,pure_energy_core,resonant_casing":
+        { output: "utilitycraft:kyarium_magmator", amount: 1 },
+    // BP/recipes/blocks/machinery/generators/kyarium_furnator.json
+    "reinforced_titanium_glass,kyarium,reinforced_titanium_glass,incandescent_niobium,absolute_furnator,incandescent_niobium,resonant_casing,pure_energy_core,resonant_casing":
+        { output: "utilitycraft:kyarium_furnator", amount: 1 },
     // BP/recipes/blocks/machinery/generators/absolute_thermo_generator.json
     "copper_block,ultimate_fluid_tank,copper_block,absolute_chip,ultimate_thermo_generator,absolute_chip,aetherium,copper_block,aetherium":
         {

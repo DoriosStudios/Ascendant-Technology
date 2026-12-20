@@ -69,6 +69,10 @@ DoriosLib.registry.blockComponent(ID, {
         const generator = new Generator(block, settings, () => entity);
         if (!generator.valid) return;
 
+        // Upgrade the buffer on already placed Kyarium generators without losing charge.
+        if (tier === 6 && generator.energy.cap !== settings.generator.energy_cap) {
+            generator.energy.setCap(settings.generator.energy_cap);
+        }
         const interval = generator.processingInterval;
         const sourceId = block.location.y > block.dimension.heightRange.min ? block.below()?.typeId : undefined;
         const { source, rate } = resolveDecaySource(tier, sourceId);

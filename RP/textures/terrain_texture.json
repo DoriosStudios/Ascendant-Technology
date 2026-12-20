@@ -482,8 +482,14 @@
         "utilitycraft_absolute_wind_turbine_off": {
             "textures": "textures/blocks/generators/absolute_wind_turbine_off"
         },
+        "utilitycraft_kyarium_wind_turbine_off": {
+            "textures": "textures/blocks/generators/kyarium_wind_turbine_off"
+        },
         "utilitycraft_absolute_wind_turbine_on": {
             "textures": "textures/blocks/generators/absolute_wind_turbine_on"
+        },
+        "utilitycraft_kyarium_wind_turbine_on": {
+            "textures": "textures/blocks/generators/kyarium_wind_turbine_on"
         },
         "utilitycraft_battery_absolute_0": {
             "textures": "textures/blocks/generators/battery_absolute_0"
@@ -819,10 +825,10 @@
             "textures": "textures/blocks/generators/pure_decay_generator_on"
         },
         "utilitycraft_kyarium_decay_generator_off": {
-            "textures": "textures/blocks/generators/NA_decay_generator_off"
+            "textures": "textures/blocks/generators/kyarium_decay_generator_off"
         },
         "utilitycraft_kyarium_decay_generator_on": {
-            "textures": "textures/blocks/generators/NA_decay_generator_on"
+            "textures": "textures/blocks/generators/kyarium_decay_generator_on"
         },
         "utilitycraft_residue_processor_off": {
             "textures": "textures/blocks/machines/legacy_atlases/residue_processor_off"
@@ -1106,74 +1112,146 @@
         "utilitycraft_absolute_furnator_off_north": {
             "textures": "textures/blocks/generators/absolute_furnator_off_north"
         },
+        "utilitycraft_kyarium_furnator_off_north": {
+            "textures": "textures/blocks/generators/kyarium_furnator_off_north"
+        },
         "utilitycraft_absolute_furnator_off_south": {
             "textures": "textures/blocks/generators/absolute_furnator_off_south"
+        },
+        "utilitycraft_kyarium_furnator_off_south": {
+            "textures": "textures/blocks/generators/kyarium_furnator_off_south"
         },
         "utilitycraft_absolute_furnator_off_east": {
             "textures": "textures/blocks/generators/absolute_furnator_off_east"
         },
+        "utilitycraft_kyarium_furnator_off_east": {
+            "textures": "textures/blocks/generators/kyarium_furnator_off_east"
+        },
         "utilitycraft_absolute_furnator_off_west": {
             "textures": "textures/blocks/generators/absolute_furnator_off_west"
+        },
+        "utilitycraft_kyarium_furnator_off_west": {
+            "textures": "textures/blocks/generators/kyarium_furnator_off_west"
         },
         "utilitycraft_absolute_furnator_off_up": {
             "textures": "textures/blocks/generators/absolute_furnator_off_up"
         },
+        "utilitycraft_kyarium_furnator_off_up": {
+            "textures": "textures/blocks/generators/kyarium_furnator_off_up"
+        },
         "utilitycraft_absolute_furnator_off_down": {
             "textures": "textures/blocks/generators/absolute_furnator_off_down"
+        },
+        "utilitycraft_kyarium_furnator_off_down": {
+            "textures": "textures/blocks/generators/kyarium_furnator_off_down"
         },
         "utilitycraft_absolute_furnator_on_north": {
             "textures": "textures/blocks/generators/absolute_furnator_on_north"
         },
+        "utilitycraft_kyarium_furnator_on_north": {
+            "textures": "textures/blocks/generators/kyarium_furnator_on_north"
+        },
         "utilitycraft_absolute_furnator_on_south": {
             "textures": "textures/blocks/generators/absolute_furnator_on_south"
+        },
+        "utilitycraft_kyarium_furnator_on_south": {
+            "textures": "textures/blocks/generators/kyarium_furnator_on_south"
         },
         "utilitycraft_absolute_furnator_on_east": {
             "textures": "textures/blocks/generators/absolute_furnator_on_east"
         },
+        "utilitycraft_kyarium_furnator_on_east": {
+            "textures": "textures/blocks/generators/kyarium_furnator_on_east"
+        },
         "utilitycraft_absolute_furnator_on_west": {
             "textures": "textures/blocks/generators/absolute_furnator_on_west"
+        },
+        "utilitycraft_kyarium_furnator_on_west": {
+            "textures": "textures/blocks/generators/kyarium_furnator_on_west"
         },
         "utilitycraft_absolute_furnator_on_up": {
             "textures": "textures/blocks/generators/absolute_furnator_on_up"
         },
+        "utilitycraft_kyarium_furnator_on_up": {
+            "textures": "textures/blocks/generators/kyarium_furnator_on_up"
+        },
         "utilitycraft_absolute_furnator_on_down": {
             "textures": "textures/blocks/generators/absolute_furnator_on_down"
+        },
+        "utilitycraft_kyarium_furnator_on_down": {
+            "textures": "textures/blocks/generators/kyarium_furnator_on_down"
         },
         "utilitycraft_absolute_magmator_off_north": {
             "textures": "textures/blocks/generators/absolute_magmator_off_north"
         },
+        "utilitycraft_kyarium_magmator_off_north": {
+            "textures": "textures/blocks/generators/kyarium_magmator_off_north"
+        },
         "utilitycraft_absolute_magmator_off_south": {
             "textures": "textures/blocks/generators/absolute_magmator_off_south"
+        },
+        "utilitycraft_kyarium_magmator_off_south": {
+            "textures": "textures/blocks/generators/kyarium_magmator_off_south"
         },
         "utilitycraft_absolute_magmator_off_east": {
             "textures": "textures/blocks/generators/absolute_magmator_off_east"
         },
+        "utilitycraft_kyarium_magmator_off_east": {
+            "textures": "textures/blocks/generators/kyarium_magmator_off_east"
+        },
         "utilitycraft_absolute_magmator_off_west": {
             "textures": "textures/blocks/generators/absolute_magmator_off_west"
+        },
+        "utilitycraft_kyarium_magmator_off_west": {
+            "textures": "textures/blocks/generators/kyarium_magmator_off_west"
         },
         "utilitycraft_absolute_magmator_off_up": {
             "textures": "textures/blocks/generators/absolute_magmator_off_up"
         },
+        "utilitycraft_kyarium_magmator_off_up": {
+            "textures": "textures/blocks/generators/kyarium_magmator_off_up"
+        },
         "utilitycraft_absolute_magmator_off_down": {
             "textures": "textures/blocks/generators/absolute_magmator_off_down"
+        },
+        "utilitycraft_kyarium_magmator_off_down": {
+            "textures": "textures/blocks/generators/kyarium_magmator_off_down"
         },
         "utilitycraft_absolute_magmator_on_north": {
             "textures": "textures/blocks/generators/absolute_magmator_on_north"
         },
+        "utilitycraft_kyarium_magmator_on_north": {
+            "textures": "textures/blocks/generators/kyarium_magmator_on_north"
+        },
         "utilitycraft_absolute_magmator_on_south": {
             "textures": "textures/blocks/generators/absolute_magmator_on_south"
+        },
+        "utilitycraft_kyarium_magmator_on_south": {
+            "textures": "textures/blocks/generators/kyarium_magmator_on_south"
         },
         "utilitycraft_absolute_magmator_on_east": {
             "textures": "textures/blocks/generators/absolute_magmator_on_east"
         },
+        "utilitycraft_kyarium_magmator_on_east": {
+            "textures": "textures/blocks/generators/kyarium_magmator_on_east"
+        },
         "utilitycraft_absolute_magmator_on_west": {
             "textures": "textures/blocks/generators/absolute_magmator_on_west"
+        },
+        "utilitycraft_kyarium_magmator_on_west": {
+            "textures": "textures/blocks/generators/kyarium_magmator_on_west"
         },
         "utilitycraft_absolute_magmator_on_up": {
             "textures": "textures/blocks/generators/absolute_magmator_on_up"
         },
+        "utilitycraft_kyarium_magmator_on_up": {
+            "textures": "textures/blocks/generators/kyarium_magmator_on_up"
+        },
         "utilitycraft_absolute_magmator_on_down": {
             "textures": "textures/blocks/generators/absolute_magmator_on_down"
+        },
+        "utilitycraft_kyarium_magmator_on_down": {
+            "textures": "textures/blocks/generators/kyarium_magmator_on_down"
         },
         "utilitycraft_industrial_crucible_off_north": {
             "textures": "textures/blocks/machines/industrial_crucible_off_north"
@@ -1214,38 +1292,74 @@
         "utilitycraft_absolute_thermo_generator_off_north": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_off_north"
         },
+        "utilitycraft_kyarium_thermo_generator_off_north": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_off_north"
+        },
         "utilitycraft_absolute_thermo_generator_off_south": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_off_south"
+        },
+        "utilitycraft_kyarium_thermo_generator_off_south": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_off_south"
         },
         "utilitycraft_absolute_thermo_generator_off_east": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_off_east"
         },
+        "utilitycraft_kyarium_thermo_generator_off_east": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_off_east"
+        },
         "utilitycraft_absolute_thermo_generator_off_west": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_off_west"
+        },
+        "utilitycraft_kyarium_thermo_generator_off_west": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_off_west"
         },
         "utilitycraft_absolute_thermo_generator_off_up": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_off_up"
         },
+        "utilitycraft_kyarium_thermo_generator_off_up": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_off_up"
+        },
         "utilitycraft_absolute_thermo_generator_off_down": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_off_down"
+        },
+        "utilitycraft_kyarium_thermo_generator_off_down": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_off_down"
         },
         "utilitycraft_absolute_thermo_generator_on_north": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_on_north"
         },
+        "utilitycraft_kyarium_thermo_generator_on_north": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_on_north"
+        },
         "utilitycraft_absolute_thermo_generator_on_south": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_on_south"
+        },
+        "utilitycraft_kyarium_thermo_generator_on_south": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_on_south"
         },
         "utilitycraft_absolute_thermo_generator_on_east": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_on_east"
         },
+        "utilitycraft_kyarium_thermo_generator_on_east": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_on_east"
+        },
         "utilitycraft_absolute_thermo_generator_on_west": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_on_west"
+        },
+        "utilitycraft_kyarium_thermo_generator_on_west": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_on_west"
         },
         "utilitycraft_absolute_thermo_generator_on_up": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_on_up"
         },
+        "utilitycraft_kyarium_thermo_generator_on_up": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_on_up"
+        },
         "utilitycraft_absolute_thermo_generator_on_down": {
             "textures": "textures/blocks/generators/absolute_thermo_generator_on_down"
+        },
+        "utilitycraft_kyarium_thermo_generator_on_down": {
+            "textures": "textures/blocks/generators/kyarium_thermo_generator_on_down"
         },
         "utilitycraft_abyssal_fisher_off_north": {
             "textures": "textures/blocks/machines/superior/abyssal_autofisher_off_north"

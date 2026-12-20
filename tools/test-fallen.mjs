@@ -83,7 +83,7 @@ test("Only an intact generation marker can assemble a loaded village", () => {
         structureManager: {placeJigsaw(pool, origin, depth, d, pos) {
             assert.equal(pool, "utilitycraft:fallen_heart");
             assert.equal(origin, "utilitycraft:origin");
-            assert.equal(depth, 4);
+            assert.equal(depth, 5);
             assert.deepEqual([pos.x,pos.y,pos.z], [-1768,78,1416]);
             marker = "minecraft:crying_obsidian";
             calls++;
@@ -122,4 +122,73 @@ test("The Fallen have dedicated animation tracks and valid atlas rectangles", ()
             }
         }
     }
+});
+
+test("Standalone tower slots survive repeated visits and award only one chest", () => {
+    const props = new Map(), entities = new Map(), loot = [];
+    let die, count = 0;
+    const world = {
+        gameRules: { doMobSpawning: true }, getDifficulty: () => "normal",
+        getDynamicProperty: k => props.get(k), setDynamicProperty: (k,v) => props.set(k,v),
+        getEntity: id => entities.get(id),
+        afterEvents: { entityDie: { subscribe(fn) { die = fn; } } },
+    };
+    const dimension = {
+        id: "minecraft:the_end", isChunkLoaded: () => true,
+        getBlock: ({y}) => ({
+            typeId: y === 77 || y === 141 ? "minecraft:crying_obsidian" : "minecraft:air",
+            isAir: true, setType() {},
+            getComponent: () => ({ container: { addItem(item) { loot.push(item); } } }),
+        }),
+        spawnEntity(typeId) {
+            const id = String(++count);
+            const e = { typeId, id, addEffect() {}, setDynamicProperty(k,v) { this[k] = v; }, getDynamicProperty(k) { return this[k]; } };
+            entities.set(id,e);
+            return e;
+        },
+    };
+    const { visitVillage } = script("fallen",{ world, ItemStack: class {} });
+    const visit = y => visitVillage({ dimension, location: {x:1880,y,z:136}, onScreenDisplay:{setActionBar(){}} });
+    visit(142);
+    assert.equal(loot.length,0);
+    assert.equal(count,0);
+    for (const [i,n] of [1,2,2,3,3,3,4,4].entries()) {
+        visit(78+i*8);
+        visit(78+i*8);
+        assert.equal(entities.size,n);
+        for (const e of entities.values()) if (e.typeId.endsWith("champion")) {
+            die({deadEntity:e});
+            entities.delete(e.id);
+        }
+    }
+    visit(142);
+    visit(142);
+    assert.equal(loot.length,5);
+});
+
+test("A plaza creates two guards, two merchants and eight residents without a trial", () => {
+    const props = new Map(), roles = [];
+    const world = {
+        gameRules: {doMobSpawning:true}, afterEvents: {entityDie: {subscribe() {}}},
+        getDynamicProperty:k => props.get(k), setDynamicProperty:(k,v) => props.set(k,v),
+    };
+    const {visitVillage} = script("fallen", {world});
+    const dimension = {
+        id:"minecraft:the_end", isChunkLoaded: () => true,
+        getBlock: ({y}) => ({typeId:y===77?"minecraft:chiseled_polished_blackstone":"minecraft:air", isAir:y>77}),
+        spawnEntity(id) {
+            assert.equal(id,"utilitycraft:fallen");
+            const i = roles.push("resident") - 1;
+            return {triggerEvent(event) { roles[i] = event; }};
+        },
+    };
+    for (let i=0; i<3; i++) visitVillage({dimension,location:{x:2072,y:78,z:136}});
+    assert.equal(roles.length,12);
+    for (const role of ["utilitycraft:merchant","utilitycraft:guard"]) {
+        assert.equal(roles.filter(r => r === role).length,2);
+    }
+    const groups = JSON.parse(readFileSync("BP/entities/mobs/fallen.json"))["minecraft:entity"].component_groups;
+    const trade = groups["utilitycraft:merchant"]["minecraft:trade_table"];
+    assert.equal(JSON.parse(readFileSync("BP/"+trade.table)).tiers[0].trades.length,5);
+    assert.ok(groups["utilitycraft:guard"]["minecraft:behavior.nearest_attackable_target"]);
 });

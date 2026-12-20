@@ -4082,3 +4082,4 @@ entity.utilitycraft:fallen.name=Падший
 item.spawn_egg.entity.utilitycraft:fallen.name=Яйцо призыва «Падший»
 entity.utilitycraft:fallen_champion.name=Чемпион падших
 item.spawn_egg.entity.utilitycraft:fallen_champion.name=Яйцо призыва «Чемпион падших»
+entity.utilitycraft:fallen_merchant.name=Падший торговец

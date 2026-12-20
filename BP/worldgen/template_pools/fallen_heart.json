@@ -8,7 +8,23 @@
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/vigil",
+                    "location": "utilitycraft/fallen/market",
+                    "processors": "minecraft:empty"
+                },
+                "weight": 2
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/well",
+                    "processors": "minecraft:empty"
+                },
+                "weight": 2
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/court",
                     "processors": "minecraft:empty"
                 },
                 "weight": 1

@@ -1,0 +1,88 @@
+{
+  "tiers": [
+    {
+      "trades": [
+        {
+          "wants": [
+            {
+              "item": "utilitycraft:vitrified_slag",
+              "quantity": 6
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:emerald",
+              "quantity": 1
+            }
+          ],
+          "max_uses": 16,
+          "reward_exp": true
+        },
+        {
+          "wants": [
+            {
+              "item": "minecraft:ender_pearl",
+              "quantity": 4
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:emerald",
+              "quantity": 1
+            }
+          ],
+          "max_uses": 16,
+          "reward_exp": true
+        },
+        {
+          "wants": [
+            {
+              "item": "minecraft:emerald",
+              "quantity": 2
+            }
+          ],
+          "gives": [
+            {
+              "item": "utilitycraft:refractory_bricks",
+              "quantity": 12
+            }
+          ],
+          "max_uses": 16,
+          "reward_exp": true
+        },
+        {
+          "wants": [
+            {
+              "item": "minecraft:emerald",
+              "quantity": 3
+            }
+          ],
+          "gives": [
+            {
+              "item": "minecraft:chorus_fruit",
+              "quantity": 8
+            }
+          ],
+          "max_uses": 16,
+          "reward_exp": true
+        },
+        {
+          "wants": [
+            {
+              "item": "minecraft:emerald",
+              "quantity": 5
+            }
+          ],
+          "gives": [
+            {
+              "item": "utilitycraft:frozen_dark_matter_shard",
+              "quantity": 3
+            }
+          ],
+          "max_uses": 16,
+          "reward_exp": true
+        }
+      ]
+    }
+  ]
+}

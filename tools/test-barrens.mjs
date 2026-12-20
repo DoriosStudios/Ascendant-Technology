@@ -45,15 +45,20 @@ test("Barrens reserve whole outer cells without forest, peaks or ossuary", () =>
 test("Both lab sites have an open arch, exposed slag and tapered edges", () => {
     for (const [x,z] of [[1984,128],[-1856,1408]]) {
         let slag = 0, hot = 0;
-        for (let i = -192; i < 192; i += 16) for (let j = -112; j < 112; j += 16) {
+        for (let i = -256; i < 256; i += 16) for (let j = -128; j < 128; j += 16) {
             const v = { worldx: x+i, worldz: z+j };
             choose(v);
             assert.ok(v.at_ob_active);
             for (v.at_ob_i = 0; v.at_ob_i < 256; v.at_ob_i++) {
                 if (!sample(v)) continue;
-                assert.ok(Math.abs(v.at_ob_x) < 191 && Math.abs(v.at_ob_z) < 111);
+                assert.ok(Math.abs(v.at_ob_x) < 251 && Math.abs(v.at_ob_z) < 128);
                 assert.ok(v.at_ob_top > v.at_ob_depth && v.at_ob_depth >= v.at_ob_skin);
                 assert.ok(v.at_ob_height >= v.at_ob_base);
+                if (v.at_ob_lot <= 54) {
+                    assert.equal(v.at_ob_top, 77);
+                    assert.equal(v.at_ob_height, 0);
+                    assert.ok(v.at_ob_fault >= 3);
+                }
                 if (!v.at_ob_x && !v.at_ob_z) {
                     assert.ok(v.at_ob_base >= 6 && v.at_ob_height > v.at_ob_base);
                 }

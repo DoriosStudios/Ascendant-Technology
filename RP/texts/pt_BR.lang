@@ -4285,3 +4285,4 @@ entity.utilitycraft:fallen.name=Caído
 item.spawn_egg.entity.utilitycraft:fallen.name=Ovo Gerador de Caído
 entity.utilitycraft:fallen_champion.name=Campeão dos Caídos
 item.spawn_egg.entity.utilitycraft:fallen_champion.name=Ovo Gerador de Campeão dos Caídos
+entity.utilitycraft:fallen_merchant.name=Mercador Caído

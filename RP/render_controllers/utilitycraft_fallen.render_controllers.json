@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.utilitycraft_fallen": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "guard_shield": "q.variant == 1"
+        },
+        {
+          "pack": "q.variant == 2"
+        }
+      ]
+    }
+  }
+}

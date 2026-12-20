@@ -1,0 +1,26 @@
+{
+    "format_version": "1.21.20",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "utilitycraft:fallen_lanes"
+        },
+        "elements": [
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/alley",
+                    "processors": "minecraft:empty"
+                },
+                "weight": 2
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/row",
+                    "processors": "minecraft:empty"
+                },
+                "weight": 3
+            }
+        ]
+    }
+}

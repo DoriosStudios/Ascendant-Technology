@@ -1,4 +1,4 @@
-"""Audit Bedrock connectors and all four arena orientations. Requires nbtlib."""
+"""Audit Bedrock connectors and the standalone tower. Requires nbtlib."""
 import json
 from pathlib import Path
 
@@ -29,15 +29,20 @@ def inspect(location):
         assert tuple(block[k] for k in "xyz") == point
         connectors.append(block)
     if location.endswith("/vigil"):
-        for turn in range(4):
-            arena = np.rot90(blocks, turn, axes=(0, 2))
-            for level in range(4):
-                y = 7 * level
-                for x, z in [(4, 7), (10, 7), (7, 10)]:
-                    assert arena[x, y, z] >= 0
-                    assert (arena[x, y+1:y+3, z] == -1).all()
-            assert names[arena[7, 28, 7]] == "minecraft:crying_obsidian"
-            assert arena[7, 29, 7] == -1
+        assert shape == (23, 78, 23) and not connectors
+        for level in range(8):
+            y = 8 * level
+            for x, z in [(8, 11), (14, 11), (11, 8), (11, 14)]:
+                assert blocks[x, y, z] >= 0
+                assert (blocks[x, y+1:y+3, z] == -1).all()
+            for step in range(8):
+                h = y + step + 1
+                assert (blocks[18:21, h, 7+step] >= 0).all()
+                assert (blocks[18:21, h+1:h+4, 7+step] == -1).all()
+        assert names[blocks[11, 64, 11]] == "minecraft:crying_obsidian"
+        assert blocks[11, 65, 11] == -1
+    if location.endswith(("/refuge", "/cottage")):
+        assert "minecraft:bed" in names and "minecraft:wooden_door" in names
     return connectors
 
 
@@ -57,5 +62,6 @@ def walk(pool, target, depth):
 
 
 walk("utilitycraft:fallen_heart", "utilitycraft:origin", 0)
-assert visited == set(parts)
-print(f"Verified {len(pools)} pools, {len(parts)} pieces and all arena rotations.")
+assert visited == set(parts) and "utilitycraft/fallen/vigil" not in parts
+inspect("utilitycraft/fallen/vigil")
+print(f"Verified {len(pools)} pools, {len(parts)} pieces and eight independent trial floors.")

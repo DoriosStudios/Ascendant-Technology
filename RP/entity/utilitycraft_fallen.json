@@ -19,7 +19,7 @@
         "action": "controller.animation.utilitycraft_fallen.action"
       },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.utilitycraft_fallen"
       ],
       "spawn_egg": {
         "texture": "utilitycraft:fallen",

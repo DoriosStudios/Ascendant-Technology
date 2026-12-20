@@ -302,40 +302,38 @@ Os Caídos falharam ao Ascender. O Sift os abandonou no Fim. Alguns construíram
 
 Os moradores usam mantos azul-esverdeados, máscaras de osso e incensários. Os Campeões vestem vermelho e carregam malhos e escudos. A auréola partida reaparece na coroa da torre e nas capelas.
 
-A geração marca o centro de um terraço novo. Quando um jogador se aproxima e os 25 chunks estão carregados, o [script](../BP/scripts/features/mobs/fallen.js) chama `world.structureManager.placeJigsaw`. Os [quatro pools](../BP/worldgen/template_pools) conectam onze peças. A torre abre quatro ruas de comprimento variável. Cada rua sorteia dois lotes laterais entre alojamento, oficina, arquivo e ruína. Uma capela, um jardim ou um santuário encerra o percurso. As vilas existentes conservam a arquitetura e o progresso anteriores.
+##### Vilas
 
-A referência foram os conectores entre o centro e as ruas da vila das planícies do Bedrock e o formato de [Creator Camp](https://github.com/microsoft/minecraft-samples/tree/main/creator_camp). Para verificar as peças, execute `python tools/check_fallen_jigsaw.py` com nbtlib e NumPy.
+A praça pode ter mercado, poço ou monumento. Dela saem três ou quatro ruas. Bifurcações, curvas e pequenas vielas ligam as casas a oficinas, arquivos e ruínas. Capelas, jardins e santuários fecham os caminhos. As duas plantas residenciais incluem portas, uma ou duas camas e bancadas.
 
-##### Três vilas da mesma seed
+O [script](../BP/scripts/features/mobs/fallen.js) espera a área de sete por sete chunks carregar para chamar `world.structureManager.placeJigsaw`. Os [seis pools](../BP/worldgen/template_pools) combinam 19 peças. Os conectores seguem o modelo da vila das planícies do Bedrock e o formato de [Creator Camp](https://github.com/microsoft/minecraft-samples/tree/main/creator_camp).
 
-Os recortes de 67 × 67 blocos mostram as peças que o Jigsaw montou no Bedrock na seed `-6774901353740565295`. A torre e os quatro eixos se repetem nas três amostras. A vila A tem os quatro tipos de lote lateral. Na B, cinco dos oito lotes são alojamentos. Na C, metade são arquivos.
+Com a geração de criaturas ativa, a vila recebe oito moradores comuns, dois Guardas e dois Mercadores. Cada vaga é preenchida uma vez. Os Guardas usam escudo e perseguem monstros próximos. Os Mercadores levam mochilas e ficam perto da praça. Eles compram escória e pérolas por esmeraldas e vendem tijolos refratários, frutas do coro e fragmentos congelados de Dark Matter. Consulte a [tabela de comércio](../BP/trading/fallen.json).
 
-![Três vilas vistas em perspectiva e de cima, com o norte para cima nas plantas](pics/fallen-jigsaw.jpg)
+![Morador e Campeão de frente e de costas](pics/fallen-order.jpg)
 
-As imagens foram renderizadas no Blender com os blocos capturados e os modelos do pacote. A iluminação e as poses foram preparadas para a comparação. Grades, escadas e estantes de leitura têm geometria simplificada.
+##### Torre de Treinamento
 
-![Morador de manto azul-esverdeado e Campeão de vermelho, de frente e de costas](pics/fallen-order.jpg)
+A torre ocupa um terraço próprio a 192 blocos a oeste da vila e pode aparecer sem que o jogador visite a praça. A base mede 23 × 23 blocos. A entrada fica em Y 78 e o terraço da recompensa em Y 142. Cada andar abre o próximo encontro depois que todos os seus Campeões forem derrotados em Sobrevivência ou Aventura.
 
-##### Provas da torre
+| Andar | Y | Campeões | Prova |
+|---|---|---|---|
+| 1 | 78 | 1 | Salão de entrada |
+| 2 | 86 | 2 | Velocidade entre quatro pilares |
+| 3 | 94 | 2 | Resistência e cobertura baixa |
+| 4 | 102 | 3 | Um Campeão com força junto ao altar |
+| 5 | 110 | 3 | Velocidade entre duas fileiras de pilares |
+| 6 | 118 | 3 | Resistência e barricadas com passagens |
+| 7 | 126 | 4 | Pilares e muretas, um Campeão com força |
+| 8 | 134 | 4 | Velocidade e resistência, um Campeão também com força |
 
-O corte da torre da vila C reúne os quatro encontros para mostrar a distribuição dos Campeões. No jogo, cada grupo aparece quando o jogador alcança o respectivo andar.
+Os efeitos duram 20 segundos. Mantenha livre o espaço acima do selo de obsidiana chorona no terraço. Após a última vitória, subir ao topo libera um baú compartilhado por torre. Ele contém escória, fragmentos de Aetherium e Dark Matter Congelados, pérolas e frascos de experiência.
 
-![Corte vertical da torre e interior dos quatro salões](pics/fallen-tower-trials.jpg)
-
-| Andar | Prova | Encontro |
-|---|---|---|
-| 1 | Vigília | Um Campeão no salão de entrada |
-| 2 | Procissão | Dois Campeões com velocidade entre os pilares |
-| 3 | Relicário | Dois Campeões com resistência e cobertura baixa |
-| 4 | Último voto | Três Campeões junto ao altar partido. Um recebe força |
-
-Os efeitos duram 20 segundos a partir da entrada dos Campeões.
-
-Seis moradores neutros aparecem uma única vez. As torres das vilas A, B e C ficam respectivamente em X 2072 Z 136, X -1768 Z 1416 e X 536 Z -2936. A entrada fica em Y 78. Em Sobrevivência ou Aventura, enfrente os Campeões em ordem nos quatro andares (1, 2, 2 e 3). A obsidiana chorona marca o centro. Mantenha livre o espaço acima do selo no terraço. Após a última vitória, subir até Y 106 libera um baú por torre, compartilhado entre os jogadores. Contém escória, fragmentos de Aetherium e Dark Matter Congelados, pérolas e frascos de experiência. A lava de maior temperatura ainda é uma proposta industrial.
+Na seed `-6774901353740565295`, teste a vila em X 2072 Z 136 e a torre em X 1880 Z 136. As [vilas antigas](pics/fallen-jigsaw.jpg) conservam a [torre de quatro andares](pics/fallen-tower-trials.jpg) e o progresso anterior. Para reconstruir e verificar as peças a partir da raiz do projeto, execute `python tools/build_fallen.py` e `python tools/check_fallen_jigsaw.py` com nbtlib e NumPy.
 
 #### Protótipo no Bedrock
 
-A [regra](../BP/feature_rules/barrens_rule.json) escolhe uma em cinco células candidatas à Floresta Corrompida além de 1.600 blocos da origem. O Ossuário tem prioridade. A área de cálculo mede 384 × 224 blocos, com bordas irregulares de Pedra do Fim sob o terreno. O arco central passa sobre uma faixa fria. Os veios vermelhos emitem luz e brasas. Pisar continuamente na Crosta Incandescente causa um ponto de dano por segundo, exceto com resistência ao fogo ou fora de Sobrevivência e Aventura.
+A [regra](../BP/feature_rules/barrens_rule.json) escolhe uma em cinco células candidatas à Floresta Corrompida além de 1.600 blocos da origem. O Ossuário tem prioridade. A área de cálculo mede 512 × 256 blocos, com bordas irregulares de Pedra do Fim sob o terreno. O arco central passa sobre uma faixa fria. Os veios vermelhos emitem luz e brasas. Pisar continuamente na Crosta Incandescente causa um ponto de dano por segundo, exceto com resistência ao fogo ou fora de Sobrevivência e Aventura.
 
 Na seed de laboratório `-6774901353740565295`, procure o arco em X 1984 Z 128 ou X -1856 Z 1408 em chunks novos do Fim. A geração não reconstrói chunks antigos.
 

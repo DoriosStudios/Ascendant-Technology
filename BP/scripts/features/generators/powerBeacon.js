@@ -65,6 +65,7 @@ ButtonManager.registerMachineButton(ID, TRANSMISSION_BUTTON_SLOT, ({ entity, blo
 DoriosLib.registry.blockComponent(ID, {
     beforeOnPlayerPlace(event, { params: settings }) {
         Generator.spawnEntity(event, settings, (entity) => {
+            syncMachineOrb(event.block, entity, false);
             setTransmissionEnabled(entity, true);
             syncTransmissionButton(entity);
             ensurePowerBeacon(entity, settings.generator.range);

@@ -110,6 +110,7 @@ registerATMachine(ID, {
             const machine = new Machine(event.block, { ...settings, ignoreTick: true });
             if (!machine.valid) return;
 
+            syncMachineOrb(event.block, machine.entity, false);
             machine.blockSlots([0, 1, 2, DISENCHANT_PROGRESS_SLOT, DISENCHANT_STATUS_SLOT, XP_DISPLAY_SLOT, RESERVED_UI_SLOT]);
             setUiItem(machine.container, 1, "utilitycraft:ui_filler");
             setUiItem(machine.container, 2, "utilitycraft:arcane_00");

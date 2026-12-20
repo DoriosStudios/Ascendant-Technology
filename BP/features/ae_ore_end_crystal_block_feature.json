@@ -7,6 +7,9 @@
         "places_block": "utilitycraft:aetherium_crystal_block",
         "enforce_placement_rules": false,
         "enforce_survivability_rules": false,
-        "may_replace": ["minecraft:end_stone"]
+        "may_replace": [
+            "minecraft:end_stone",
+            "utilitycraft:ossuary_slate"
+        ]
     }
 }

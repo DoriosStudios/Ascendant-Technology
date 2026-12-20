@@ -6,6 +6,7 @@
         },
         "features": [
             "utilitycraft:ossuary_interior",
+            "utilitycraft:ossuary_deep_bed",
             "utilitycraft:ossuary_mantle",
             "utilitycraft:ossuary_surface",
             "utilitycraft:ossuary_pools",

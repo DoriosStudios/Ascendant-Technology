@@ -2,13 +2,14 @@
     "format_version": "1.21.40",
     "minecraft:single_block_feature": {
         "description": {
-            "identifier": "utilitycraft:ossuary_lining_duskstone"
+            "identifier": "utilitycraft:ossuary_lining_slate"
         },
-        "places_block": "utilitycraft:duskstone",
+        "places_block": "utilitycraft:ossuary_slate",
         "enforce_placement_rules": false,
         "enforce_survivability_rules": false,
         "may_replace": [
             "minecraft:end_stone",
+            "utilitycraft:ossuary_slate",
             "utilitycraft:duskstone",
             "utilitycraft:ossuary_ash",
             "utilitycraft:end_niobium_ore",

@@ -154,7 +154,7 @@ test("End Stone reaches the surface outside the mantle and tapers toward the voi
     const fill = feature("fill");
     assert.equal(fill.places_block, "minecraft:end_stone");
     assert.deepEqual(fill.may_replace, ["minecraft:air", "minecraft:chorus_plant", "minecraft:chorus_flower"]);
-    const layers = ["interior", "mantle"].map(name => {
+    const layers = ["interior", "deep_bed", "mantle"].map(name => {
         const { iterations, y } = feature(name).distribution;
         return [expression(iterations), expression(y)];
     });
@@ -166,7 +166,10 @@ test("End Stone reaches the surface outside the mantle and tapers toward the voi
             v.at_os_i = i;
             if (!column(v)) continue;
             const blocks = layers.map(([count, offset]) => Array.from({ length: count(v) }, () => offset(v)));
-            const [stone, crust] = blocks;
+            const [upper, lower, crust] = blocks;
+            const stone = upper.concat(lower);
+            if (v.at_os_edge <= 9) assert.equal(lower.length, 0);
+            for (let j = 0; j < stone.length; j++) assert.equal(stone[j], 0 - crust.length - j);
             depths.add(crust.length);
             assert.equal(crust.length, v.at_os_crust);
             assert.equal(stone.length + crust.length, v.at_os_thickness);
@@ -354,7 +357,7 @@ test("Matrix recovery requires Silk Touch and propagation requires a discovered 
 test("Ossuary blocks have 16px materials and names in every active locale", () => {
     const atlas = read("RP/textures/terrain_texture.json").texture_data;
     const langs = read("RP/texts/languages.json").map(id => text("RP/texts/" + id + ".lang"));
-    for (const name of ["ossuary_ash", "ossuary_frond", "bone_fern", "crystal_grit", "fossil_bone", "mineralized_bone", "fossil_crystal",
+    for (const name of ["ossuary_slate", "ossuary_ash", "ossuary_frond", "bone_fern", "crystal_grit", "fossil_bone", "mineralized_bone", "fossil_crystal",
         "fossil_crystal_tip", "aetherium_budding_matrix", "aetherium_bud"]) {
         const def = block(name);
         for (const lang of langs) assert.ok(lang.includes("tile." + def.description.identifier + ".name="), name);
@@ -503,6 +506,16 @@ test("The nave and transverse gallery connect the four mouths through tall chamb
         }
         assert.ok(vaults > 100);
         const total = open.size;
+        let steps = 0, cliffs = 0, edges = 0;
+        for (const [k,h] of open) for (const neighbor of [k+1,k+1000]) {
+            if (!open.has(neighbor)) continue;
+            const delta = Math.abs(h-open.get(neighbor));
+            edges++;
+            if (delta === 1) steps++;
+            if (delta > 1) cliffs++;
+        }
+        assert.ok(steps / edges > 0.15, "cave floor is too flat");
+        assert.ok(cliffs / edges < 0.08, "too many abrupt drops");
         const stack = [[...open.keys()][Math.floor(total/2)]];
         const seen = new Set(stack);
         while (stack.length) {
@@ -521,7 +534,29 @@ test("The nave and transverse gallery connect the four mouths through tall chamb
 test("Dense niobium replaces solid rock below the surface", () => {
     const dense = read("BP/features/niobium_end_dense_vein.json")["minecraft:ore_feature"];
     assert.ok(dense.count > 0);
-    assert.deepEqual(dense.replace_rules[0].may_replace, ["minecraft:end_stone","utilitycraft:end_sand","utilitycraft:duskstone"]);
+    assert.deepEqual(dense.replace_rules[0].may_replace, ["minecraft:end_stone","utilitycraft:end_sand","utilitycraft:duskstone","utilitycraft:ossuary_slate"]);
     assert.deepEqual(rule("niobium_end_dense_vein_rule").distribution.y.extent,[29,53]);
     assert.equal(rule("niobium_end_vein_rule").distribution.iterations,3);
+});
+
+test("Deep slate preserves mineral placement and can be carved and decorated", () => {
+    const slate = "utilitycraft:ossuary_slate";
+    assert.equal(feature("slate").places_block, slate);
+    assert.equal(feature("lining_slate").places_block, slate);
+    for (const name of ["hollow", "lining_ossuary_ash", "lining_fossil_crystal",
+        "lining_fossil_bone", "lining_mineralized_bone"]) {
+        assert.ok(feature(name).may_replace.includes(slate), name);
+    }
+    const target = id => Object.values(read("BP/features/" + id + ".json"))[1];
+    for (const prefix of ["ae_ore_end_", "ae_ore_end_dense_"]) {
+        const route = target(prefix + "block_feature");
+        assert.equal(route.early_out, "first_success");
+        const [stone, deep] = route.features.map(id => target(id.split(":")[1]));
+        assert.deepEqual(stone.may_replace, ["minecraft:end_stone"]);
+        assert.deepEqual(deep.may_replace, [slate]);
+        assert.equal(deep.places_block.name, stone.places_block);
+        assert.deepEqual(deep.may_not_attach_to, stone.may_not_attach_to);
+        assert.ok(target(prefix + "crystal_block_feature").may_replace.includes(slate));
+    }
+    assert.ok(target("niobium_end_vein").replace_rules.some(r => r.may_replace.includes(slate)));
 });

@@ -6,7 +6,7 @@
         },
         "places_feature": "utilitycraft:ossuary_lining_ossuary_ash",
         "distribution": {
-            "iterations": "v.at_os_fine > -0.26 ? 1 : 0",
+            "iterations": "v.at_os_ash_floor ? 1 : 0",
             "coordinate_eval_order": "xzy",
             "x": 0,
             "z": 0,

@@ -9,6 +9,7 @@
         "enforce_survivability_rules": false,
         "may_replace": [
             "minecraft:end_stone",
+            "utilitycraft:ossuary_slate",
             "utilitycraft:duskstone",
             "utilitycraft:ossuary_ash",
             "utilitycraft:end_niobium_ore",

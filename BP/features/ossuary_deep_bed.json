@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:ossuary_deep_bed"
+        },
+        "places_feature": "utilitycraft:ossuary_slate",
+        "distribution": {
+            "iterations": "v.at_os_d = v.at_os_split - 1; return v.at_os_thickness - v.at_os_split;",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_os_d = v.at_os_d + 1; return 0 - v.at_os_d;"
+        }
+    }
+}

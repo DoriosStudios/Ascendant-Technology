@@ -4083,3 +4083,4 @@ item.spawn_egg.entity.utilitycraft:fallen.name=Gefallener-Spawn-Ei
 entity.utilitycraft:fallen_champion.name=Champion der Gefallenen
 item.spawn_egg.entity.utilitycraft:fallen_champion.name=Champion der Gefallenen-Spawn-Ei
 entity.utilitycraft:fallen_merchant.name=Gefallener Händler
+tile.utilitycraft:ossuary_slate.name=Beinhausschiefer

@@ -1,0 +1,19 @@
+{
+    "format_version": "1.21.10",
+    "minecraft:single_block_feature": {
+        "description": {
+            "identifier": "utilitycraft:ae_ore_end_slate_block_feature"
+        },
+        "places_block": {
+            "name": "utilitycraft:end_aetherium_ore",
+            "states": {
+                "utilitycraft:host": "duskstone"
+            }
+        },
+        "enforce_placement_rules": false,
+        "enforce_survivability_rules": false,
+        "may_replace": [
+            "utilitycraft:ossuary_slate"
+        ]
+    }
+}

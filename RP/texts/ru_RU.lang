@@ -4083,3 +4083,4 @@ item.spawn_egg.entity.utilitycraft:fallen.name=Яйцо призыва «Пад�
 entity.utilitycraft:fallen_champion.name=Чемпион падших
 item.spawn_egg.entity.utilitycraft:fallen_champion.name=Яйцо призыва «Чемпион падших»
 entity.utilitycraft:fallen_merchant.name=Падший торговец
+tile.utilitycraft:ossuary_slate.name=Сланец костницы

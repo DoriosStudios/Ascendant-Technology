@@ -22,6 +22,17 @@
                 "may_replace": [
                     "utilitycraft:end_sand"
                 ]
+            },
+            {
+                "places_block": {
+                    "name": "utilitycraft:end_niobium_ore",
+                    "states": {
+                        "utilitycraft:host": "duskstone"
+                    }
+                },
+                "may_replace": [
+                    "utilitycraft:ossuary_slate"
+                ]
             }
         ]
     }

@@ -570,6 +570,9 @@
     "utilitycraft:refractory_bricks": {
         "sound": "stone"
     },
+    "utilitycraft:ossuary_slate": {
+        "sound": "deepslate"
+    },
     "utilitycraft:duskstone": {
         "sound": "stone"
     },

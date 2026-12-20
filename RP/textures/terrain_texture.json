@@ -251,6 +251,12 @@
         "utilitycraft_refractory_bricks": {
             "textures": "textures/blocks/nature/refractory_bricks"
         },
+        "utilitycraft_ossuary_slate": {
+            "textures": "textures/blocks/nature/ossuary_slate"
+        },
+        "utilitycraft_ossuary_slate_top": {
+            "textures": "textures/blocks/nature/ossuary_slate_top"
+        },
         "utilitycraft_duskstone": {
             "textures": "textures/blocks/nature/duskstone"
         },

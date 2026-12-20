@@ -4084,3 +4084,4 @@ item.spawn_egg.entity.utilitycraft:fallen.name=Œuf de Déchu
 entity.utilitycraft:fallen_champion.name=Champion déchu
 item.spawn_egg.entity.utilitycraft:fallen_champion.name=Œuf de Champion déchu
 entity.utilitycraft:fallen_merchant.name=Marchand déchu
+tile.utilitycraft:ossuary_slate.name=Ardoise de l’ossuaire

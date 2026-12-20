@@ -14,7 +14,13 @@ O menu principal usa os Recursos Globais antes de carregar o mundo. Para aplicar
 
 A janela dos Picos das Almas passou de 480 × 224 para 576 × 256 blocos. As encostas agora se estendem mais nos dois eixos. A seleção dos Recifes caiu de duas em três células elegíveis para uma em cinco. A fundação segue a mesma seleção que os recifes. O Ossuário ganhou até 17 blocos de profundidade. Duas galerias sinuosas se cruzam e se ligam por um circuito subterrâneo. O piso sobe em direção às bordas. Nas interseções, a abóbada se abre em salões com nervuras de osso fóssil, apoios mineralizados e cristais pendentes. O chão alterna entre pedra, cinza e manchas de farelo cristalino. Na seed de laboratório, explore o entorno de X 3488 Z 256 perto de Y 47.
 
-![Corte em Y 45 e três vistas internas das galerias do Ossuário](pics/ossuary-tunnels.jpg)
+![Galerias da mesma região antes e depois da camada profunda](pics/ossuary-slate-comparison.jpg)
+
+![Corte em Y 45, vistas internas e texturas de Ardósia do Ossuário](pics/ossuary-slate.jpg)
+
+A Ardósia do Ossuário forma uma camada profunda abaixo de uma transição irregular próxima de Y 61. A borda externa conserva a Pedra do Fim. O piso alterna entre sulcos de ardósia, bancos de cinzas e degraus. O teto varia separadamente e se abre em câmaras laterais. Os veios de Aetherium e Nióbio na ardósia usam a aparência da Pedra do Crepúsculo.
+
+Na seed de laboratório, o recorte de 103 × 103 blocos centrado em X 3488 Z 256 ficou com piso entre Y 34 e 46. Na [geração anterior](pics/ossuary-tunnels.jpg), o piso variava de Y 39 a 46. As imagens usam iluminação de estudo no Blender.
 
 ## Geração natural de criaturas
 
@@ -188,7 +194,7 @@ O [gerador](../BP/feature_rules/ossuary_terrain.json) reserva quatro em cada 21 
 
 Dentro de um raio de 4.096 blocos, o número de centros passou de 4 para 21. Num levantamento de 12.060 pontos a cada 64 blocos entre os raios de 1.024 e 4.096, a distância mediana em linha reta até o centro mais próximo caiu de 1.363 para 611 blocos. O cálculo inclui centros fora do círculo. A seed pode mudar as [formações](../BP/features/ossuary_formations.json) e os obstáculos do percurso. As coordenadas dos centros são fixas.
 
-O terreno tem base própria de Pedra do Fim, uma camada de Pedra do Crepúsculo, manchas de cinzas e frondas e veios de Aetherium. O rio de Dark Matter corre em Y 69, divide-se em braços e deixa passagens secas entre as margens. Procure essas passagens para evitar a lentidão. As formações evitam o leito, e a área central fica seca para receber uma geoda quando o terreno permite.
+O terreno tem Ardósia do Ossuário em profundidade, uma faixa de Pedra do Fim, uma camada de Pedra do Crepúsculo, manchas de cinzas e frondas e veios de Aetherium. O rio de Dark Matter corre em Y 69, divide-se em braços e deixa passagens secas entre as margens. Procure essas passagens para evitar a lentidão. As formações evitam o leito, e a área central fica seca para receber uma geoda quando o terreno permite.
 
 - **Ossadas** incluem um leviatã, uma caixa torácica, um crânio e uma sequência de vértebras.
 - **Cristais fósseis** formam lâminas chanfradas, leques, coroas, pares inclinados e campos de lascas. Veios rosados percorrem as laterais dos prismas escuros.

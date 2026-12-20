@@ -4273,3 +4273,4 @@ item.spawn_egg.entity.utilitycraft:fallen.name=Fallen Spawn Egg
 entity.utilitycraft:fallen_champion.name=Fallen Champion
 item.spawn_egg.entity.utilitycraft:fallen_champion.name=Fallen Champion Spawn Egg
 entity.utilitycraft:fallen_merchant.name=Fallen Merchant
+tile.utilitycraft:ossuary_slate.name=Ossuary Slate

@@ -11,7 +11,8 @@
                 "may_replace": [
                     "minecraft:end_stone",
                     "utilitycraft:end_sand",
-                    "utilitycraft:duskstone"
+                    "utilitycraft:duskstone",
+                    "utilitycraft:ossuary_slate"
                 ]
             }
         ]

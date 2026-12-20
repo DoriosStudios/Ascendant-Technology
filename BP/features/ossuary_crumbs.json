@@ -13,6 +13,7 @@
         "may_attach_to": {
             "bottom": [
                 "utilitycraft:ossuary_ash",
+                "utilitycraft:ossuary_slate",
                 "utilitycraft:duskstone"
             ]
         }

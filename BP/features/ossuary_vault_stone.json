@@ -4,7 +4,7 @@
         "description": {
             "identifier": "utilitycraft:ossuary_vault_stone"
         },
-        "places_feature": "utilitycraft:ossuary_lining_duskstone",
+        "places_feature": "utilitycraft:ossuary_lining_slate",
         "distribution": {
             "iterations": "!v.at_os_shard && !v.at_os_rib ? 1 : 0",
             "coordinate_eval_order": "xzy",

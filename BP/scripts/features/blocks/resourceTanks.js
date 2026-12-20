@@ -3,13 +3,46 @@ import { ItemStack, system } from "@minecraft/server";
 import { FluidStorage, GasStorage, createResourceLore, getResourcesFromItem } from "DoriosCore/index.js";
 import { INFINITE_STORAGE_CAPACITY } from "../../DoriosCore/machinery/constants.js";
 import { takeNativeDropSnapshot, replaceNativeBlockDrop, queueBlockDestruction } from "../../DoriosCore/utils/nativeDrops.js";
-import { ABSOLUTE_TANK_CAPACITY, tankVisualTypes } from "../../config/resources/tanks.js";
+import { buildFluidLoreLine, buildGasLoreLine } from "../../DoriosCore/machinery/resourceLore.js";
+import { ABSOLUTE_TANK_CAPACITY, KYARIUM_TANK_CAPACITY, TANK_BUFFER, splitTankAmount, tankVisualTypes } from "../../config/resources/tanks.js";
 
 const placements = new Map();
 const breaking = new Set();
 const storageClasses = { fluid: FluidStorage, gas: GasStorage };
 const placementKey = block => `${block.dimension.id}:${block.location.x},${block.location.y},${block.location.z}`;
 const entityId = params => params.infinite ? "utilitycraft:infinite_tank" : `ascendant:absolute_${params.resource}_tank`;
+
+const RESERVE = "ascendant:tank_reserve";
+
+function tankAmount(storage, params) {
+    if (params.tier !== "kyarium") return storage.get();
+    return storage.get() + (storage.entity.getDynamicProperty(RESERVE) ?? 0);
+}
+
+function balanceTank(storage, params, amount = tankAmount(storage, params)) {
+    if (params.tier !== "kyarium") return;
+    const { reserve, buffer } = splitTankAmount(amount);
+    const entity = storage.entity;
+    const previous = entity.getDynamicProperty(RESERVE) ?? 0;
+    if (reserve !== previous) {
+        // An exhausted pipe buffer must not accept another type while the reserve is full.
+        const tag = `dorios:constant_${params.resource}_type`;
+        if (!previous) entity.addTag(tag);
+        if (!reserve) entity.removeTag(tag);
+        entity.setDynamicProperty(RESERVE, reserve || undefined);
+    }
+    if (storage.get() !== buffer) storage.set(buffer);
+}
+
+function tankLore(entity, params) {
+    if (params.tier !== "kyarium") {
+        return createResourceLore(entity, { energy: false, fluids: params.resource === "fluid", gases: params.resource === "gas" });
+    }
+    const storage = new storageClasses[params.resource](entity);
+    const amount = tankAmount(storage, params);
+    const line = params.resource === "fluid" ? buildFluidLoreLine : buildGasLoreLine;
+    return amount > 0 ? [line(0, storage.getType(), amount, KYARIUM_TANK_CAPACITY)] : [];
+}
 
 function findEntity(block, params) {
     return block.dimension.getEntitiesAtBlockLocation(block.location).find(entity => entity.typeId === entityId(params));
@@ -31,21 +64,23 @@ function initializeTank(block, params, saved) {
     Storage.initialize(entity);
     const storage = Storage.initializeSingle(entity);
     const capacity = params.infinite ? INFINITE_STORAGE_CAPACITY : ABSOLUTE_TANK_CAPACITY;
-    storage.setCap(Math.max(capacity, saved?.amount ?? 0));
+    storage.setCap(params.tier === "kyarium" ? TANK_BUFFER : Math.max(capacity, saved?.amount ?? 0));
     storage.setType(params.infinite ? params.type : saved?.type ?? "empty");
-    storage.set(params.infinite ? capacity : saved?.amount ?? 0);
+    if (params.tier === "kyarium") balanceTank(storage, params, Math.min(saved?.amount ?? 0, KYARIUM_TANK_CAPACITY));
+    else storage.set(params.infinite ? capacity : saved?.amount ?? 0);
     updateVisual(entity, params, storage);
     return entity;
 }
 
 function updateVisual(entity, params, storage) {
     if (params.infinite) return;
+    if (params.tier === "kyarium") balanceTank(storage, params);
     const index = Math.max(0, tankVisualTypes[params.resource].indexOf(storage.getType()));
     if (entity.getProperty("ascendant:resource_visual") !== index) {
         entity.setProperty("ascendant:resource_visual", index);
     }
-    const capacity = storage.getCap();
-    const fill = capacity > 0 ? Math.max(0, Math.min(1, storage.get() / capacity)) : 0;
+    const capacity = params.tier === "kyarium" ? KYARIUM_TANK_CAPACITY : storage.getCap();
+    const fill = capacity > 0 ? Math.max(0, Math.min(1, tankAmount(storage, params) / capacity)) : 0;
     if (entity.getProperty("ascendant:fill_level") !== fill) {
         entity.setProperty("ascendant:fill_level", fill);
     }
@@ -58,7 +93,7 @@ function showStatus(player, params, storage) {
         : { text: DoriosLib.text.formatIdentifier(type) };
     const amount = params.infinite
         ? { translate: "ui.at.tank.infinite" }
-        : { text: `${FluidStorage.formatFluid(storage.get())} / ${FluidStorage.formatFluid(storage.getCap())}` };
+        : { text: `${FluidStorage.formatFluid(tankAmount(storage, params))} / ${FluidStorage.formatFluid(params.tier === "kyarium" ? KYARIUM_TANK_CAPACITY : storage.getCap())}` };
     player.onScreenDisplay.setActionBar({ rawtext: [
         label, { text: " §7— §f" }, amount,
     ] });
@@ -116,7 +151,7 @@ DoriosLib.registry.blockComponent("ascendant:resource_tank", {
         if (!entity || params.infinite || breaking.has(entity.id)) return;
         const native = takeNativeDropSnapshot(block.dimension, block.location, brokenBlockPermutation.type.id);
         const item = new ItemStack(brokenBlockPermutation.type.id);
-        item.setLore(createResourceLore(entity, { energy: false, fluids: params.resource === "fluid", gases: params.resource === "gas" }));
+        item.setLore(tankLore(entity, params));
         breaking.add(entity.id);
         queueBlockDestruction(entity, () => {
             try {

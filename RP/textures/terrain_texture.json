@@ -1118,6 +1118,9 @@
         "utilitycraft_absolute_tank": {
             "textures": "textures/blocks/pipes/fluid_tank_absolute"
         },
+        "utilitycraft_kyarium_tank": {
+            "textures": "textures/blocks/pipes/fluid_tank_kyarium"
+        },
         "utilitycraft_absolute_furnator_off_north": {
             "textures": "textures/blocks/generators/absolute_furnator_off_north"
         },
@@ -2518,6 +2521,9 @@
         },
         "utilitycraft_absolute_gas_tank": {
             "textures": "textures/blocks/pipes/absolute_gas_tank"
+        },
+        "utilitycraft_kyarium_gas_tank": {
+            "textures": "textures/blocks/pipes/kyarium_gas_tank"
         },
         "ascendant_tank_liquified_aetherium": {
             "textures": "textures/entity/aetherium_fluid"

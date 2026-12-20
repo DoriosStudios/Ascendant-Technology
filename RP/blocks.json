@@ -527,7 +527,13 @@
     "utilitycraft:absolute_fluid_tank": {
         "sound": "metal"
     },
+    "utilitycraft:kyarium_fluid_tank": {
+        "sound": "metal"
+    },
     "utilitycraft:absolute_gas_tank": {
+        "sound": "metal"
+    },
+    "utilitycraft:kyarium_gas_tank": {
         "sound": "metal"
     },
     "utilitycraft:creative_liquified_aetherium_tank": {

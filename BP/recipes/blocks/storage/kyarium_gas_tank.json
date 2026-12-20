@@ -1,0 +1,53 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "utilitycraft:kyarium_gas_tank"
+        },
+        "tags": [
+            "utilitycraft_workbench"
+        ],
+        "key": {
+            "R": {
+                "item": "utilitycraft:resonant_casing"
+            },
+            "G": {
+                "item": "utilitycraft:kyarium"
+            },
+            "C": {
+                "item": "utilitycraft:incandescent_niobium"
+            },
+            "T": {
+                "item": "utilitycraft:absolute_gas_tank"
+            },
+            "P": {
+                "item": "utilitycraft:gas_pipe"
+            }
+        },
+        "pattern": [
+            "RGR",
+            "CTC",
+            "RPR"
+        ],
+        "result": {
+            "item": "utilitycraft:kyarium_gas_tank"
+        },
+        "unlock": [
+            {
+                "item": "utilitycraft:resonant_casing"
+            },
+            {
+                "item": "utilitycraft:kyarium"
+            },
+            {
+                "item": "utilitycraft:incandescent_niobium"
+            },
+            {
+                "item": "utilitycraft:absolute_gas_tank"
+            },
+            {
+                "item": "utilitycraft:gas_pipe"
+            }
+        ]
+    }
+}

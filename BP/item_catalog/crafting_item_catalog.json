@@ -213,6 +213,8 @@
                         "items": [
                             "utilitycraft:absolute_fluid_tank",
                             "utilitycraft:absolute_gas_tank",
+                            "utilitycraft:kyarium_fluid_tank",
+                            "utilitycraft:kyarium_gas_tank",
                             "utilitycraft:creative_liquified_aetherium_tank",
                             "utilitycraft:creative_dark_matter_tank",
                             "utilitycraft:creative_cryofluid_tank"

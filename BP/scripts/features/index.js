@@ -7,6 +7,7 @@ import "./machines/index.js";
 import "./multiblocks/fluidCrystallizer/index.js";
 import "./multiblocks/mobChamber/index.js";
 import "./alchemy/potionItems.js";
+import "./endProvisions.js";
 import "./transportation/index.js";
 import "./drops/index.js";
 import "./overclock/index.js";

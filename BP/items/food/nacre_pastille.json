@@ -1,0 +1,26 @@
+{
+    "format_version": "1.21.90",
+    "minecraft:item": {
+        "description": {
+            "identifier": "utilitycraft:nacre_pastille",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:icon": "utilitycraft_nacre_pastille",
+            "minecraft:use_animation": "eat",
+            "minecraft:use_modifiers": {
+                "use_duration": 1.6,
+                "movement_modifier": 0.35
+            },
+            "minecraft:food": {
+                "nutrition": 2,
+                "saturation_modifier": 0.3,
+                "can_always_eat": true
+            },
+            "minecraft:max_stack_size": 16,
+            "ascendant:end_provision": {}
+        }
+    }
+}

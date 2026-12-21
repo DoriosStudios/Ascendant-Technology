@@ -1,0 +1,31 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "utilitycraft:frostbell_candy"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "ingredients": [
+            {
+                "item": "utilitycraft:frostbell"
+            },
+            {
+                "item": "utilitycraft:frozen_dark_matter_shard"
+            },
+            {
+                "item": "minecraft:sugar"
+            }
+        ],
+        "unlock": [
+            {
+                "item": "utilitycraft:frostbell"
+            }
+        ],
+        "result": {
+            "item": "utilitycraft:frostbell_candy",
+            "count": 1
+        }
+    }
+}

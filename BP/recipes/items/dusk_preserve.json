@@ -1,0 +1,31 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "utilitycraft:dusk_preserve"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "ingredients": [
+            {
+                "item": "utilitycraft:dusk_lily"
+            },
+            {
+                "item": "minecraft:chorus_fruit"
+            },
+            {
+                "item": "minecraft:sugar"
+            }
+        ],
+        "unlock": [
+            {
+                "item": "utilitycraft:dusk_lily"
+            }
+        ],
+        "result": {
+            "item": "utilitycraft:dusk_preserve",
+            "count": 1
+        }
+    }
+}

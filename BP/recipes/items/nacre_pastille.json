@@ -1,0 +1,31 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "utilitycraft:nacre_pastille"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "ingredients": [
+            {
+                "item": "utilitycraft:end_nacre"
+            },
+            {
+                "item": "utilitycraft:end_nacre"
+            },
+            {
+                "item": "minecraft:sugar"
+            }
+        ],
+        "unlock": [
+            {
+                "item": "utilitycraft:end_nacre"
+            }
+        ],
+        "result": {
+            "item": "utilitycraft:nacre_pastille",
+            "count": 1
+        }
+    }
+}

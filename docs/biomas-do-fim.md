@@ -159,9 +159,32 @@ A [fundação](../BP/feature_rules/nacre_foundation_rule.json) ocupa o vazio sob
 
 Há oito variantes. A lagoa, a meia-lua, o estreito, o atol e o delta se juntam às lagoas gêmeas ligadas por um canal, à enseada em U e à coroa com uma ilhota central. O novo relevo aparece em chunks novos.
 
-**Geração.** A [regra das bacias](../BP/feature_rules/nacre_reefs_rule.json) seleciona duas em cada três células da grade de 768 × 256, com centro em X = 768n + 192 e Z = 256m, além de 1.550 blocos da origem. Em cada região selecionada, seis posições centrais e quatro laterais ocupam uma área de até 144 × 192 blocos. As extremidades mudam de lado conforme a região. As posições ficam espaçadas em 48 blocos. Os terraços ocupam inclusive o intervalo de um bloco entre estruturas vizinhas.
+**Geração.** A [regra das bacias](../BP/feature_rules/nacre_reefs_rule.json) seleciona uma em cada cinco células da grade de 768 × 256, com centro em X = 768n + 192 e Z = 256m, além de 1.550 blocos da origem. Em cada região selecionada, seis posições centrais e quatro laterais ocupam uma área de até 144 × 192 blocos. As extremidades mudam de lado conforme a região. As posições ficam espaçadas em 48 blocos. Os terraços ocupam inclusive o intervalo de um bloco entre estruturas vizinhas.
 
-Cada modelo ocupa uma caixa de 47 × 36 × 47. O nível da água varia entre Y 66 e 69. Nove sondagens descartam posições com terreno alto e a lista de blocos permitidos evita substituir construções de outros materiais. Cada bacia contém sua própria água, com profundidade de um a três blocos. A [sequência de geração](../BP/features/nacre_reef.json) espalha o banco externo e os veios somente depois de posicionar a bacia. As nove colônias ficam perto da água e cada quadrante pode manter um par de residentes.
+Cada modelo ocupa uma caixa de 47 × 36 × 47. A água da bacia principal fica entre Y 66 e 69. Os terraços sobem outros seis ou oito blocos. Nove sondagens descartam posições com terreno alto e a lista de blocos permitidos evita substituir construções de outros materiais. Cada bacia contém sua própria água, com profundidade de um a três blocos. A [sequência de geração](../BP/features/nacre_reef.json) espalha o banco externo e os veios somente depois de posicionar a bacia. Cada bacia recebe nove colônias em três estágios de crescimento. O spawn dos Recifantes depende da margem disponível.
+
+### Enseada das Três Marés
+
+As marés são patamares fixos. A Lagoa, o Estreito e a Enseada têm arcos com pendentes luminosos. Na Meia-Lua, a faixa escura acompanha a espiral da concha. O Atol e as Gêmeas têm fósseis parciais. A Coroa concentra duas lagoas suspensas com quedas para a água de baixo. No Delta, as margens abertas facilitam o cultivo. As oito bacias permitem rotação aleatória.
+
+Na seed de laboratório `-6774901353740565295`, o Bedrock 1.26.70.3 gerou 34 colônias e 41 Gotas da Maré numa amostra de 96 × 96 blocos centrada em X 4032, Z 0. A leitura de Y 50 a 85 encontrou 20 blocos de água corrente e nenhum bloco de água abaixo de Y 64. Chunks já explorados conservam as formações antigas.
+
+### Provisões de exploração
+
+Combine os ingredientes na bancada, em qualquer ordem. Cada receita rende uma unidade, empilhável até 16. É possível consumir os três itens mesmo com a barra de fome cheia.
+
+| Região | Receita | Efeito |
+|---|---|---|
+| Recifes de Nácar | Dois Nácares do Fim e açúcar → Pastilha de Nácar | Remove Cristalizado e concede Regeneração I por 10 s. A vida desbloqueada volta gradualmente. |
+| Floresta Corrompida | Lírio do Crepúsculo, fruta do coro e açúcar → Doce do Crepúsculo | Visão Noturna por 3 min e Velocidade I por 90 s |
+| Picos das Almas | Sino de Geada, fragmento congelado de Matéria Escura e açúcar → Bala de Geada | Pressa II por 90 s e Queda Lenta por 30 s |
+
+- Atraia dois Recifantes adultos com Nácar do Fim. Alimente cada um com uma unidade. O filhote acompanha os pais e também aceita Nácar para crescer.
+- Na floresta, procure os lírios em grupos e os Cachos do Crepúsculo sob as folhas. O lírio atrai o Bloomling e permite abrir sua flor. As lágrimas continuam funcionando.
+- Nos picos, siga os grupos de Sinos de Geada nas encostas frias. Os Sincelos de Geada pendem dos galhos secos. As cabras aceitam tanto os sinos quanto trigo para atração, reprodução e crescimento.
+- Os cachos rendem lírios e os sincelos rendem sinos. Com Toque Suave, ambos podem ser levados inteiros como decoração.
+
+### Medições anteriores às Três Marés
 
 **Verificação no servidor.** No Bedrock 1.26.70.3, seed `87013`, dois recortes de 192 × 192 blocos em X 4032, Z 1024 e X 1728, Z 0 contêm nove e oito bacias, respectivamente. As leituras encontraram 7.533 e 5.937 blocos de água parada, sem água corrente. Uma busca na superfície seca com passos de até um bloco alcançou margens de todas as bacias de cada recorte. Essa simulação ignora colisões com vegetação. Os cortes retos nas bordas da imagem delimitam a área amostrada.
 

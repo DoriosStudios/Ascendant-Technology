@@ -84,14 +84,14 @@ Implementation status refers to pack content. Natural spawning still needs in-ga
 
 | Mob | Status | Encounter or next step |
 |---|---|---|
-| **Bloomling** | 🟢 Implemented | Corrupted Forest. Interact with an Enderling Tear or Pure Enderling Tear to open its flower. |
+| **Bloomling** | 🟢 Implemented | Corrupted Forest. Interact with a Dusk Lily, Enderling Tear or Pure Enderling Tear to open its flower. |
 | **Cragling** | 🟢 Implemented | Amber Cliffs. Attacks players and seeks shade in daylight. |
 | **End Cow** | 🟢 Implemented | Natural End spawns. Drops Raw Void Steak. |
 | **End Phantom** | 🟢 Implemented | Circles exposed explorers in the End and dives at its target. [Ascent risk](docs/biomas-do-fim.md#risco-de-ascensão) starts at Y 120 and increases with altitude. |
 | **End Pig** | 🟢 Implemented | Natural End spawns. |
 | **Hushling** | 🟢 Implemented | Corrupted Forest. Freezes under a player's gaze and resumes moving when the player looks away. |
 | **Pitch Lizard** | 🟢 Implemented | Natural End spawns. Hunts players and Soul Goats. |
-| **Reefling** | 🟢 Implemented | Nacre Reefs near shallow water. Returns to water and retaliates when hurt. |
+| **Reefling** | 🟢 Implemented | Nacre Reefs near shallow water. Returns to water, retaliates when hurt and breeds with End Nacre. |
 | **Riftcaller** | 🟢 Implemented | Amber Cliffs terraces. Summons Rift Seals in combat. |
 | **Rime Colossus** | 🟢 Implemented | Soul Peaks elite. Hunts players and Wardens, guards against melee hits and marks ice fissures under ranged attackers. At half health it strikes faster, adds a delayed echo and branches the fissures. |
 | **Soul Goat** | 🟢 Implemented | Natural End spawns. Can be bred with wheat. |
@@ -142,10 +142,10 @@ Eight environments share the existing End. Use localized features, surfaces and 
 
 | Biome | Status | Terrain | Resource and use |
 |---|---|---|---|
-| **Corrupted Forest** | 🟢 Implemented | Rooted violet trees, connected vines with distinct bases, middle sections and tips and flowering clearings on Corrupted Grass and End Dirt over End Sand | Corrupted Fiber for grapples and filters |
-| **Soul Peaks** | 🟢 Implemented | Independent islands with gentle teal slopes, Dark Matter glaciers, Frostbells, deadwood and dense Niobium | Collect Liquid Dark Matter for industry |
+| **Corrupted Forest** | 🟢 Implemented | Rooted violet trees, connected vines with distinct bases, middle sections and tips and flowering clearings on Corrupted Grass and End Dirt over End Sand | Collect Dusk Lilies from flower patches and hanging catkins for Dusk Preserves |
+| **Soul Peaks** | 🟢 Implemented | Independent islands with gentle teal slopes, Dark Matter glaciers, Frostbells, deadwood and dense Niobium | Collect Liquid Dark Matter for industry and gather Frostbells for goat breeding and Frostbell Candy |
 | **[Amber Cliffs](docs/bioma-escarpas-de-ambar.md)** | 🟢 Implemented | Central islands, ochre terraces, arches, Emberwood and Skybell launch platforms | Sunamber optics |
-| **[Nacre Reefs](docs/biomas-do-fim.md#recifes-de-nácar)** | 🔵 In Development | Pearl shelves, shallow water channels and coral branches | Farm End Nacre and propagate colonies. Cryo Reservoir integration is planned. |
+| **[Nacre Reefs](docs/biomas-do-fim.md#recifes-de-nácar)** | 🔵 In Development | Tidal arches, fossil shells, coral tables and elevated pools | Farm End Nacre for Reeflings and Nacre Pastilles that clear Crystallized. Cryo Reservoir integration is planned. |
 | **[Aetherium Ossuary](docs/biomas-do-fim.md#ossuário-de-aetherium)** | 🔵 In Development | Broad ash basins with branching Dark Matter rivers, fossil arches, pink crystal spires, underground galleries, crystal grit and bone ferns | Aetherium Budding Matrix for shard cultivation |
 | **[Obsidian Barrens](docs/biomas-do-fim.md#3-obsidian-barrens--ermos-de-obsidiana)** | 🔵 In Development | Fallen villages, training towers, fractured ridges and heated seams | Tower loot and Vitrified Slag for Refractory Bricks. Hotter lava proposed |
 | **Pale Wastes** | ⚪ Proposed | Lilac ridges, pale mineral columns and cavities | Resonant Quartz for probe efficiency |

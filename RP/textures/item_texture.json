@@ -2,6 +2,15 @@
     "resource_pack_name": "UtilityCraft Expanded",
     "texture_name": "atlas.items",
     "texture_data": {
+        "utilitycraft_frostbell_candy": {
+            "textures": "textures/items/food/frostbell_candy"
+        },
+        "utilitycraft_dusk_preserve": {
+            "textures": "textures/items/food/dusk_preserve"
+        },
+        "utilitycraft_nacre_pastille": {
+            "textures": "textures/items/food/nacre_pastille"
+        },
         "utilitycraft_condensation_00": {
             "textures": "textures/ui/particle_condenser/condensation_00"
         },

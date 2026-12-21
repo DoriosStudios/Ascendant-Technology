@@ -136,22 +136,19 @@ cinderback_hurt.ogg
   C 10.36–10.99 s | 1.18× | início 0 s | 0 dB
   T 7.78–8.34 s | 1.19× | início 0 s | -2 dB
 
-Cristalino e Bloomling • Revisão IV
+Cristalino e Bloomling • Revisão V
 Fontes adicionais do National Park Service
 Capim • https://www.nps.gov/yell/learn/photosmultimedia/sounds-bisoneating.htm
 https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLBisonEating150313.mp3
-Bolhas • https://www.nps.gov/yell/learn/photosmultimedia/sounds-artistpaintpots.htm
-https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLArtistPaintPots141124.mp3
 
 Cristalino
-A voz parte de grunhidos de bisão (B, 1,53–2,83 s, 5,48–6,32 s e 9,25–9,94 s).
+O ronronar usa fragmentos de lobo (W, 65,49, 66,12 e 67,65 s) com curvas de altura, filtragem e pulsação suave a 22 Hz.
 Uma camada invertida antecipa a voz. A própria voz excita três ressonâncias de cristal.
 Os contatos combinam estalos secos de capim (42,89 s) e parciais não harmônicos com decaimentos independentes.
 O som de sentar é curto e abafado. O vínculo e o crescimento deixam os cristais vibrar por mais tempo.
 
 Bloomling
-O murmúrio usa fragmentos filtrados de lobo (W, 66,63 e 68,02 s).
-Bolhas de lama (8,26, 13,86, 30,20 e 46,77 s) marcam os chamados e o estalo do botão.
+Os chamados combinam o atrito de capim (23,22 e 34,01 s) com ressonâncias suaves e pequenos movimentos de folhas (15,81, 27,14, 41,46 e 42,92 s).
 Seis recortes de capim (23,42, 24,23, 27,14, 34,19, 41,46 e 42,92 s) acompanham as pétalas.
 A animação inicia a faixa de abertura em 0 s. O botão estala em 0,2 s e as pétalas abrem até 0,65 s.
 A faixa de fechamento começa em 4,44 s e o botão se acomoda perto de 4,87 s.

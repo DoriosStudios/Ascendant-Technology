@@ -21,7 +21,30 @@
               ],
               "controls": [
                 { "upper@hud.utilitycraft_vorago_bar": { "anchor_from": "top_middle", "anchor_to": "top_middle" } },
-                { "lower@hud.utilitycraft_vorago_bar": { "anchor_from": "bottom_middle", "anchor_to": "bottom_middle" } }
+                { "lower@hud.utilitycraft_vorago_bar": { "anchor_from": "bottom_middle", "anchor_to": "bottom_middle" } },
+                {
+                  "inscription@hud.utilitycraft_vorago_caption": {
+                    "$condition": "(#hud_title_text_string = '§0§8§0§r§1')",
+                    "text": "ascent.echo.intro",
+                    "offset": [0, "-5.5%"]
+                  }
+                },
+                {
+                  "name@hud.utilitycraft_vorago_caption": {
+                    "$condition": "(#hud_title_text_string = '§0§8§0§r§2')",
+                    "text": "ascent.echo.title",
+                    "color": [1, 0.75, 0.34],
+                    "font_scale_factor": 2,
+                    "offset": [0, "-11% - 11px"]
+                  }
+                },
+                {
+                  "epithet@hud.utilitycraft_vorago_caption": {
+                    "$condition": "(#hud_title_text_string = '§0§8§0§r§2')",
+                    "text": "ascent.echo.epithet",
+                    "offset": [0, "-5.5%"]
+                  }
+                }
               ]
             }
           }
@@ -29,9 +52,29 @@
       }
     ]
   },
+  "utilitycraft_vorago_caption": {
+    "type": "label",
+    "anchor_from": "bottom_middle",
+    "anchor_to": "center",
+    "size": ["92%", "default"],
+    "localize": true,
+    "text_alignment": "center",
+    "shadow": true,
+    "layer": 2,
+    "bindings": [
+      { "binding_name": "#hud_title_text_string", "binding_type": "global" },
+      {
+        "binding_type": "view",
+        "source_property_name": "$condition",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
   "utilitycraft_vorago_bar": {
     "type": "image",
     "size": ["100%", "11%"],
+    "keep_ratio": false,
+    "fill": true,
     "texture": "textures/ui/vorago_black"
   }
 }

@@ -3,7 +3,7 @@ import { distance } from "./spellTarget.js";
 
 const ECHO = "utilitycraft:ascent_echo";
 const CAMERA = "utilitycraft:echo_camera";
-const FRAME = "§0§8§0§r"; // hud_screen.json only frames titles carrying this formatting prefix.
+const FRAME = "§0§8§0§r"; // Formatting-only signals for the localized cinematic HUD.
 const CAMERA_OUT = 204;
 const INTRO = 214; // Keep the shield through the final fade.
 const RANGE = 32;
@@ -84,12 +84,17 @@ function introduction({ player, origin, age, at }) {
         player.camera.setCamera("minecraft:free", options);
     };
     if (age % 16 === 0) particle(player, "vorago_cinders", origin);
+    if (age === 0) lockCamera(player);
+    // Refresh a short lease in case another HUD writes to the shared title channel.
+    // Never replay a spoken title or restart a fade on each refresh.
+    if (age % 4 === 0) {
+        const cue = age < 64 ? "§1" : age >= 144 ? "§2" : "";
+        player.onScreenDisplay.setTitle(FRAME + cue, {
+            subtitle: " ", fadeInDuration: 0, stayDuration: 10, fadeOutDuration: 0,
+        });
+    }
     switch (age) {
         case 0:
-            lockCamera(player);
-            player.onScreenDisplay.setTitle(FRAME, {
-                subtitle: message("intro"), fadeInDuration: 6, stayDuration: 46, fadeOutDuration: 9,
-            });
             shot([9, .65, -4], [18, 2, 0]);
             sound(player, "vorago_wake");
             break;
@@ -98,7 +103,6 @@ function introduction({ player, origin, age, at }) {
             break;
         case 40:
             // Cut across the altar as the six limbs unfold.
-            player.onScreenDisplay.setTitle(FRAME, { subtitle: " ", fadeInDuration: 0, stayDuration: 120, fadeOutDuration: 0 });
             shot([10, 2, 10], [18, 5, 0]);
             shake(player, .21, .56);
             particle(player, "vorago_shards", above(origin, 4));
@@ -110,7 +114,7 @@ function introduction({ player, origin, age, at }) {
             shot([11, 11.4, 0], [18, 11.55, 0]);
             break;
         case 105:
-            particle(player, "vorago_shards", at(14.75, 11.55, 0));
+            particle(player, "vorago_iris", at(14.65, 11.55, 0));
             shake(player, .13, .24);
             break;
         case 120:
@@ -118,17 +122,12 @@ function introduction({ player, origin, age, at }) {
             sound(player, "vorago_roar");
             break;
         case 122:
-            shot([-4, 4.2, -6], [18, 8.5, 0], 2.4);
+            shot([1, 4.2, -5], [18, 8.5, 0], 2.4);
             break;
         case 126:
             shake(player, .46, .82);
             particle(player, "vorago_shards", above(origin, 11));
             particle(player, "vorago_wave", origin);
-            break;
-        case 145:
-            player.onScreenDisplay.setTitle({ rawtext: [{ text: FRAME + "§6" }, message("title")] }, {
-                subtitle: message("epithet"), fadeInDuration: 8, stayDuration: 41, fadeOutDuration: 10,
-            });
             break;
         case 194:
             player.camera.fade({ fadeColor: { red: 0, green: 0, blue: 0 },
@@ -281,15 +280,25 @@ function start(player) {
         z: p.z + forward * Math.cos(yaw) + side * Math.sin(yaw),
     });
     const origin = at(18, 0, 0);
-    const floor = d.getBlock(above(origin, -1));
-    if (!floor || floor.isAir || floor.isLiquid) return player.sendMessage(message("space"));
+    // The recessed base bridges one block of relief. Keep the center at ground level.
+    const supported = point => {
+        const block = d.getBlock(point);
+        return block && !block.isAir && !block.isLiquid;
+    };
+    if (!supported(above(origin, -1))) return player.sendMessage(message("space"));
+    for (const x of [-2, 0, 2]) {
+        for (const z of [-2, 0, 2]) {
+            const foot = at(18 + z, -1, x);
+            if (!supported(foot) && !supported(above(foot, -1))) return player.sendMessage(message("space"));
+        }
+    }
     // Reserve air for the dial, claws and camera without modifying terrain.
     const clear = (point, radius, height) => {
         const x = Math.floor(point.x), y = Math.floor(point.y), z = Math.floor(point.z);
         return !d.containsBlock(new BlockVolume({ x: x-radius, y, z: z-radius },
             { x: x+radius, y: y+height-1, z: z+radius }), { excludeTypes: ["minecraft:air"] });
     };
-    if (!clear(origin, 9, 19) || !clear(at(6, 0, 0), 11, 14) || !clear(at(-4, 0, -6), 2, 6)) {
+    if (!clear(origin, 9, 19) || !clear(at(6, 0, 0), 11, 14) || !clear(at(1, 0, -5), 2, 6)) {
         return player.sendMessage(message("space"));
     }
 

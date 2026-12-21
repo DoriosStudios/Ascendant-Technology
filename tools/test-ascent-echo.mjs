@@ -7,7 +7,7 @@ import { distance } from "../BP/scripts/features/mobs/spellTarget.js";
 const read = path => readFileSync(path, "utf8");
 const json = path => JSON.parse(read(path));
 
-function arena(blocked = false) {
+function arena(blocked = false, floor = () => 0) {
     const hooks = {}, effects = [], titles = [], shots = [], damage = [];
     const disabled = new Set([6]), hidden = new Set([2]);
     const events = new Proxy({}, { get: (_, name) => ({ subscribe(fn) { hooks[name] = fn; } }) });
@@ -22,7 +22,7 @@ function arena(blocked = false) {
         id = "owner";
         isValid = true;
         dimension = {
-            id: "end", getBlock: p => ({ isAir: p.y >= 0 }), containsBlock: () => blocked,
+            id: "end", getBlock: p => ({ isAir: p.y >= floor(p) }), containsBlock: () => blocked,
             spawnEntity: () => boss,
         };
         location = { x: 0, y: 0, z: 0 };
@@ -88,6 +88,42 @@ test("The camera cuts, iris reveal and return fade protect only the two particip
     a.advance(10);
     assert.ok(a.effects.includes("utilitycraft:begin"));
     assert.equal(a.shielded(a.boss) || a.shielded(a.player), false);
+});
+
+test("The cinematic keeps the camera ahead of the player and renews each HUD cue", () => {
+    const a = arena();
+    const hud = json("RP/ui/hud_screen.json");
+    assert.equal(hud.utilitycraft_vorago_bar.keep_ratio, false);
+    assert.equal(hud.utilitycraft_vorago_bar.fill, true);
+    const marker = "§0§8§0§r";
+    for (let tick = 0; tick < 204; tick += 4) {
+        if (tick) a.advance(4);
+        const signal = marker + (tick < 64 ? "§1" : tick >= 144 ? "§2" : "");
+        assert.equal(a.titles.length, tick / 4 + 1);
+        assert.equal(a.titles.at(-1), signal);
+        assert.ok(JSON.stringify(hud).includes("'" + signal + "'"));
+    }
+    assert.ok(a.shots.every(shot => shot.location.z > 0));
+    assert.equal(a.effects.filter(name => name === "utilitycraft:vorago_iris").length, 1);
+    a.advance(4);
+    assert.equal(a.titles.at(-1), " ");
+});
+
+test("The altar can bridge a step but rejects a drop under its front edge", () => {
+    assert.ok(arena(false, p => p.z < 18 ? -1 : 0).active());
+    const drop = arena(false, p => p.z < 18 ? -2 : 0);
+    assert.ok(drop.effects.includes("ascent.echo.space"));
+    assert.equal(drop.camera(), undefined);
+});
+
+test("The six arm beams follow the slope from the shoulder to the claw in Bedrock", () => {
+    const { bones } = json("RP/models/entity/utilitycraft_ascent_echo.geo.json")["minecraft:geometry"][0];
+    for (const arm of bones.filter(b => /^(left|right)[012]$/.test(b.name))) {
+        const [x, y] = bones.find(b => b.name === arm.name + "_claw").pivot;
+        const beam = arm.cubes[0];
+        const slope = Math.tan(-beam.rotation[2] * Math.PI / 180);
+        assert.ok(Math.abs(beam.pivot[1] + slope * (x - beam.pivot[0]) - y) < .01, arm.name);
+    }
 });
 
 test("Four distinct attacks deal damage once each with no hit counter", () => {
@@ -193,7 +229,7 @@ test("Rig, material, film bars and telegraphs resolve in the resource pack", () 
     assert.equal(png.readUInt32BE(16), rig.description.texture_width);
     assert.equal(png.readUInt32BE(20), rig.description.texture_height);
     assert.match(JSON.stringify(json("RP/ui/hud_screen.json")), /§0§8§0§r/);
-    for (const name of ["cinders", "wave", "seal", "eruption", "shards", "gaze", "claws", "charge", "tide", "ray", "cut"]) {
+    for (const name of ["cinders", "wave", "seal", "eruption", "shards", "iris", "gaze", "claws", "charge", "tide", "ray", "cut"]) {
         const p = json("RP/particles/vorago_" + name + ".particle.json").particle_effect;
         assert.equal(p.description.identifier, "utilitycraft:vorago_" + name);
         assert.ok(existsSync("RP/" + p.description.basic_render_parameters.texture + ".png"));

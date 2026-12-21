@@ -72,13 +72,14 @@ def box(node, mat, center, dims, angle=0, tilt=0):
         uv[side] = dict(uv=materials[mat], uv_size=[min(32, max(2, round(i))) for i in (w, h)])
     cube = dict(origin=units([c-d/2 for c,d in zip(center,dims)]), size=size, uv=uv)
     if angle or tilt:
-        cube.update(pivot=units(center), rotation=[tilt, 0, angle])
+        # Bedrock mirrors the authoring X axis. Match the slope between the endpoints.
+        cube.update(pivot=units(center), rotation=[tilt, 0, -angle])
     node.append(cube)
 
 
 # The plinth is part of the rig. Nothing is written to the world.
 root = bone('altar', None, (0,0,0))
-for y,w,h,m in [(.25,5,.5,'brick'),(.61,4.55,.22,'gilt'),(.92,4.2,.4,'rock'),
+for y,w,h,m in [(-.55,4.94,1.1,'rock'),(.25,5,.5,'brick'),(.61,4.55,.22,'gilt'),(.92,4.2,.4,'rock'),
                 (2.32,3.48,2.4,'brick'),(3.58,4,.22,'gold'),(3.87,4.45,.38,'iron')]:
     box(root,m,(0,y,0),(w,h,w))
 for sign in (-1,1):
@@ -217,10 +218,10 @@ for label,sign in [('left',1),('right',-1)]:
                                  str(4.15+i*.39):[0,0,-sign*8],'5.6':[0,0,0]}}
         idle[name]={'rotation':[0,0,f'{sign*4}*math.sin(query.life_time*74+{i*80})']}
         idle[name+'_claw']={'rotation':[f'9*math.sin(query.life_time*96+{i*90})',0,0]}
-        strike[name]={'rotation':{'0.0':[0,0,0],'0.88':[0,0,sign*23],'1.2':[0,0,-sign*22],'1.78':[0,0,0]}}
-        claws[name]={'rotation':{'0.0':[0,0,0],'1.12':[0,sign*21,sign*13],
-                                 '1.4':[0,-sign*(53-4*i),-sign*12],'2.0':[0,0,0]}}
-        tide[name]={'rotation':{'0.0':[0,0,0],'1.3':[0,0,sign*31],'1.6':[0,0,-sign*27],'2.3':[0,0,0]}}
+        strike[name]={'rotation':{'0.0':[0,0,0],'0.88':[0,0,-sign*23],'1.2':[0,0,sign*22],'1.78':[0,0,0]}}
+        claws[name]={'rotation':{'0.0':[0,0,0],'1.12':[0,sign*21,-sign*13],
+                                 '1.4':[0,-sign*(53-4*i),sign*12],'2.0':[0,0,0]}}
+        tide[name]={'rotation':{'0.0':[0,0,0],'1.3':[0,0,-sign*31],'1.6':[0,0,sign*27],'2.3':[0,0,0]}}
         fracture[name+'_claw']={'rotation':{'0.0':[0,0,0],'0.4':[-33,0,sign*44],'1.9':[0,0,0]}}
 write('animations/utilitycraft_ascent_echo.animation.json',{'format_version':'1.8.0','animations':{
     'animation.utilitycraft_ascent_echo.'+k:dict(loop=loop,animation_length=seconds,bones=tracks)

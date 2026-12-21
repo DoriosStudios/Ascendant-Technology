@@ -2,10 +2,10 @@
   "format_version": "1.10.0",
   "particle_effect": {
     "description": {
-      "identifier": "utilitycraft:nadir_shards",
+      "identifier": "utilitycraft:vorago_cut",
       "basic_render_parameters": {
         "material": "particles_add",
-        "texture": "textures/particle/spell_splinter"
+        "texture": "textures/particle/spell_fang"
       }
     },
     "components": {
@@ -13,7 +13,7 @@
         "active_time": 0.05
       },
       "minecraft:emitter_rate_instant": {
-        "num_particles": 84
+        "num_particles": 12
       },
       "minecraft:emitter_shape_disc": {
         "plane_normal": [
@@ -21,7 +21,7 @@
           1,
           0
         ],
-        "radius": 0.52,
+        "radius": 2.17,
         "offset": [
           0,
           0,
@@ -29,26 +29,26 @@
         ],
         "surface_only": false,
         "direction": [
-          "v.particle_random_1 - 0.5",
-          "v.particle_random_2 - 0.28",
-          "v.particle_random_3 - 0.5"
+          0,
+          1,
+          0
         ]
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": "0.6 + v.particle_random_3"
+        "max_lifetime": 0.44
       },
-      "minecraft:particle_initial_speed": "4 + 7 * v.particle_random_4",
+      "minecraft:particle_initial_speed": 9,
       "minecraft:particle_motion_dynamic": {
         "linear_acceleration": [
           0,
-          -12,
+          0,
           0
         ]
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          "0.14 * (1 - (v.particle_age / v.particle_lifetime))",
-          "0.48 * (1 - (v.particle_age / v.particle_lifetime))"
+          0.41,
+          0.91
         ],
         "facing_camera_mode": "lookat_xyz",
         "uv": {
@@ -67,14 +67,10 @@
       "minecraft:particle_appearance_tinting": {
         "color": [
           1,
-          "0.28+0.55*v.particle_random_2",
-          0.17,
+          0.12,
+          0.32,
           1
         ]
-      },
-      "minecraft:particle_initial_spin": {
-        "rotation": "360 * v.particle_random_2",
-        "rotation_rate": "240 * (v.particle_random_1 - 0.5)"
       }
     }
   }

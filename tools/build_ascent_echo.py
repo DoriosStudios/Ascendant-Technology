@@ -1,4 +1,4 @@
-"""Rebuild Nadir's Bedrock rig, hand-keyed poses and pixel material atlas (Pillow)."""
+"""Rebuild Vórago's Bedrock rig, hand-keyed poses and pixel material atlas (Pillow)."""
 from pathlib import Path
 import json
 import math
@@ -200,6 +200,16 @@ idle={'thorax':{'position':[0,'2.8*math.sin(query.life_time*68)',0]},
       'iris':{'scale':[1,'0.96+0.04*math.sin(query.life_time*140)',1]}}
 strike={'skull':{'rotation':{'0.0':[0,0,0],'0.93':[-19,0,0],'1.2':[21,0,0],'1.78':[0,0,0]}},
         'mandible':{'rotation':{'0.0':[0,0,0],'1.0':[29,0,0],'1.2':[0,0,0]}}}
+gaze = {
+    'iris': {'scale': {'0.0':[1,1,1], '1.38':[.23,1.35,1], '1.6':[1.45,1.45,1], '2.1':[1,1,1]}},
+    'skull': {'rotation': {'0.0':[0,0,0], '1.28':[-12,0,0], '1.6':[28,0,0], '2.1':[0,0,0]}},
+    'dial': {'rotation': {'0.0':[0,0,0], '1.6':[0,0,90], '2.1':[0,0,120]}}
+}
+claws = {'thorax': {'rotation': {'0.0':[0,0,0], '1.1':[-9,0,0], '1.4':[15,0,0], '2.0':[0,0,0]}}}
+tide = {'thorax': {'position': {'0.0':[0,0,0], '1.32':[0,21,0], '1.6':[0,-10,0], '2.3':[0,0,0]}},
+        'mandible': {'rotation': {'0.0':[0,0,0], '1.25':[36,0,0], '1.6':[0,0,0]}}}
+fracture = {'dial': {'rotation': {'0.0':[0,0,0], '1.55':[0,0,-362], '2.14':[0,0,-360]}},
+            'skull': {'rotation': {'0.0':[0,0,0], '0.42':[-23,0,12], '1.6':[-4,0,-7], '2.14':[0,0,0]}}}
 for label,sign in [('left',1),('right',-1)]:
     for i in range(3):
         name=label+str(i)
@@ -208,8 +218,14 @@ for label,sign in [('left',1),('right',-1)]:
         idle[name]={'rotation':[0,0,f'{sign*4}*math.sin(query.life_time*74+{i*80})']}
         idle[name+'_claw']={'rotation':[f'9*math.sin(query.life_time*96+{i*90})',0,0]}
         strike[name]={'rotation':{'0.0':[0,0,0],'0.88':[0,0,sign*23],'1.2':[0,0,-sign*22],'1.78':[0,0,0]}}
+        claws[name]={'rotation':{'0.0':[0,0,0],'1.12':[0,sign*21,sign*13],
+                                 '1.4':[0,-sign*(53-4*i),-sign*12],'2.0':[0,0,0]}}
+        tide[name]={'rotation':{'0.0':[0,0,0],'1.3':[0,0,sign*31],'1.6':[0,0,-sign*27],'2.3':[0,0,0]}}
+        fracture[name+'_claw']={'rotation':{'0.0':[0,0,0],'0.4':[-33,0,sign*44],'1.9':[0,0,0]}}
 write('animations/utilitycraft_ascent_echo.animation.json',{'format_version':'1.8.0','animations':{
     'animation.utilitycraft_ascent_echo.'+k:dict(loop=loop,animation_length=seconds,bones=tracks)
-    for k,loop,seconds,tracks in [('awaken','hold_on_last_frame',8,intro),('idle',True,4,idle),('strike',False,1.8,strike)]}})
+    for k,loop,seconds,tracks in [('awaken','hold_on_last_frame',8,intro),('idle',True,4,idle),('strike',False,1.8,strike),
+                                 ('gaze',False,2.1,gaze),('claws',False,2,claws),
+                                 ('tide',False,2.3,tide),('fracture',False,2.2,fracture)]}})
 
-Image.new('RGBA', (2, 2), (0, 0, 0, 255)).save(RP / 'textures/ui/nadir_black.png')
+Image.new('RGBA', (2, 2), (0, 0, 0, 255)).save(RP / 'textures/ui/vorago_black.png')

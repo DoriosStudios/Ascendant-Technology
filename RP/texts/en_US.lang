@@ -4295,15 +4295,20 @@ tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Rate: 1.024 GDE/t\n§7  C
 entity.utilitycraft:kyarium_power_beacon.name=Kyarium Power Beacon
 
 ## Ascent Echo
-entity.utilitycraft:ascent_echo.name=Nadir, Devourer of Halos
-ascent.echo.title=NADIR
+entity.utilitycraft:ascent_echo.name=Vórago, Devourer of Halos
+ascent.echo.title=VÓRAGO
 ascent.echo.intro=Each Fallen left me a halo. Did you bring yours?
 ascent.echo.epithet=Devourer of Halos
-ascent.echo.rules=Evade the seals before impact. Strike the pedestal or aim for the eye.
-ascent.echo.fracture=The halo breaks. Escape diagonally!
+ascent.echo.rules=Strike the pedestal or aim for the eye. Watch the ground.
+ascent.echo.fracture=The halo splits. The seals now form a cross.
+ascent.echo.seal=§6Sift Seal §f· Leave the circles
+ascent.echo.gaze=§bAbyssal Gaze §f· Sidestep
+ascent.echo.claws=§cClaws §f· Move forward or back
+ascent.echo.jump=§d§lJUMP!
+ascent.echo.tide=§dRuin Tide §f· Jump as the wave reaches you
 ascent.echo.victory=The Sift opens
 ascent.echo.victory.line=Among the freed halos, one rises above the rest.
-ascent.echo.end=Nadir retreats
+ascent.echo.end=Vórago retreats
 ascent.echo.end.line=The pedestal crumbles.
 ascent.echo.space=Find open, level ground extending 18 blocks ahead with 19 blocks of clearance.
 ascent.echo.busy=A battle is already underway.

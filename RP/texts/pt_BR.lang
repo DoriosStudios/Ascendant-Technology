@@ -4308,15 +4308,20 @@ tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Velocidade: 1,024 GDE/t\n
 entity.utilitycraft:kyarium_power_beacon.name=Emissor de Energia de Kyarium
 
 ## Ascent Echo
-entity.utilitycraft:ascent_echo.name=Nadir, o Devorador de Auréolas
-ascent.echo.title=NADIR
+entity.utilitycraft:ascent_echo.name=Vórago, o Devorador de Auréolas
+ascent.echo.title=VÓRAGO
 ascent.echo.intro=Cada Caído me deixou uma auréola. Trouxe a sua?
 ascent.echo.epithet=Devorador de Auréolas
-ascent.echo.rules=Saia dos selos antes do impacto. Ataque o pedestal ou mire no olho.
-ascent.echo.fracture=A auréola se parte. Fuja pelas diagonais!
+ascent.echo.rules=Ataque o pedestal ou mire no olho. Observe as marcas no chão.
+ascent.echo.fracture=A auréola se rompe. Os selos agora formam uma cruz.
+ascent.echo.seal=§6Selo do Sift §f· Saia dos círculos
+ascent.echo.gaze=§bOlhar do Abismo §f· Desvie para o lado
+ascent.echo.claws=§cGarras §f· Avance ou recue
+ascent.echo.jump=§d§lSALTE!
+ascent.echo.tide=§dMaré da Ruína §f· Salte quando a onda chegar
 ascent.echo.victory=O Sift se abre
 ascent.echo.victory.line=Entre as auréolas libertas, uma se ergue acima das demais.
-ascent.echo.end=Nadir recuou
+ascent.echo.end=Vórago recuou
 ascent.echo.end.line=O pedestal se desfaz.
 ascent.echo.space=Procure uma planície aberta com chão a 18 blocos à frente e 19 blocos de altura livre.
 ascent.echo.busy=Já há um confronto em andamento.

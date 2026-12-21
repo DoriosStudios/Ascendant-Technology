@@ -35,6 +35,7 @@ function arena(blocked = false) {
             setPermissionCategory: (key, value) => value ? disabled.delete(key) : disabled.add(key),
         };
         onScreenDisplay = {
+            setActionBar(m) { effects.push(m.translate); },
             setTitle(t) { titles.push(t.translate ?? t); },
             getHiddenHudElements: () => [...hidden],
             setHudVisibility(mode, elements) {
@@ -89,29 +90,66 @@ test("The camera cuts, iris reveal and return fade protect only the two particip
     assert.equal(a.shielded(a.boss) || a.shielded(a.player), false);
 });
 
-test("Pulses apply boss-attributed damage once, leaving death to the engine", () => {
+test("Four distinct attacks deal damage once each with no hit counter", () => {
     const a = arena();
     a.advance(275);
     assert.equal(a.damage.length, 0);
     a.advance(1);
     assert.deepEqual(a.damage, [{ amount: 12, cause: "magic", damagingEntity: a.boss }]);
-    a.weaken();
-    a.advance(57 + 41);
-    assert.deepEqual(a.damage.map(x => x.amount), [12, 16, 16]);
+    a.advance(484 - 276);
+    assert.deepEqual(a.damage.map(x => x.amount), [12, 16, 14]);
     assert.ok(a.active());
+    a.advance(1);
+    assert.deepEqual(a.damage.map(x => x.amount), [12, 16, 14, 10]);
+    const defs = json("RP/sounds/sound_definitions.json").sound_definitions;
+    for (const name of ["seal", "gaze", "claws", "tide"]) {
+        const cue = "ascendant.ascent.vorago_" + name;
+        assert.ok(a.effects.indexOf(cue) >= 0 && a.effects.indexOf(cue) < a.effects.indexOf(cue + "_hit"));
+        assert.notDeepEqual(defs[cue].sounds, defs[cue + "_hit"].sounds);
+    }
     a.hooks.entityDie({ deadEntity: a.player });
     assert.equal(a.active(), false);
     assert.equal(a.boss.isValid, false);
 });
 
-test("Marks stay fixed during the windup. Only the boss death grants victory", () => {
+test("The gaze locks its direction and the claws lock the transverse lane", () => {
+    const a = arena();
+    a.advance(308);
+    a.player.location = { x: 2, y: 0, z: 0 };
+    a.advance(64);
+    assert.equal(a.damage.length, 1);
+    a.player.location = { x: 2, y: 0, z: 3 };
+    a.advance(28);
+    assert.equal(a.damage.length, 1);
+});
+
+test("A jump clears the moving front at melee and ranged distances", () => {
+    for (const [distance, arrival] of [[2.5, 464], [18, 485], [31, 502]]) {
+        const a = arena();
+        a.advance(431);
+        a.player.location = { x: 0, y: 0, z: 18 - distance };
+        a.advance(arrival - 431 - 1);
+        assert.equal(a.effects.filter(x => x === "ascendant.ascent.vorago_jump").length, 1);
+        a.player.location.y = .9;
+        a.advance(1);
+        a.player.location.y = 0;
+        a.advance(18);
+        assert.equal(a.damage.length, 3);
+    }
+});
+
+test("Fracture waits for the pending attack, then warns before the five-seal cross", () => {
     const a = arena();
     a.advance(252);
     a.weaken();
     a.player.location = { x: 2.1, y: 0, z: 0 };
-    a.advance(41);
+    a.advance(24);
     assert.equal(a.damage.length, 0);
-    assert.equal(a.effects.filter(x => x === "utilitycraft:nadir_seal").length, 6);
+    assert.ok(!a.effects.includes("ascendant.ascent.vorago_fracture"));
+    a.advance(49);
+    assert.equal(a.effects.filter(x => x === "utilitycraft:vorago_seal").length, 6);
+    a.advance(24);
+    assert.deepEqual(a.damage.map(x => x.amount), [16]);
     a.hooks.entityDie({ deadEntity: a.boss });
     assert.equal(a.titles.at(-1), "ascent.echo.victory");
     assert.equal(a.active(), false);
@@ -148,16 +186,16 @@ test("Rig, material, film bars and telegraphs resolve in the resource pack", () 
     const animations = json("RP/animations/utilitycraft_ascent_echo.animation.json").animations;
     assert.equal(rig.description.identifier, client.geometry.default);
     const bones = new Set(rig.bones.map(b => b.name));
-    for (const anim of [...Object.values(client.animations), "animation.utilitycraft_ascent_echo.strike"]) {
+    for (const anim of [...Object.values(client.animations), ...["strike", "claws", "tide", "gaze", "fracture"].map(x => "animation.utilitycraft_ascent_echo." + x)]) {
         for (const name of Object.keys(animations[anim].bones)) assert.ok(bones.has(name), name);
     }
     const png = readFileSync("RP/" + client.textures.default + ".png");
     assert.equal(png.readUInt32BE(16), rig.description.texture_width);
     assert.equal(png.readUInt32BE(20), rig.description.texture_height);
     assert.match(JSON.stringify(json("RP/ui/hud_screen.json")), /§0§8§0§r/);
-    for (const name of ["cinders", "wave", "seal", "eruption", "shards"]) {
-        const p = json("RP/particles/nadir_" + name + ".particle.json").particle_effect;
-        assert.equal(p.description.identifier, "utilitycraft:nadir_" + name);
+    for (const name of ["cinders", "wave", "seal", "eruption", "shards", "gaze", "claws", "charge", "tide", "ray", "cut"]) {
+        const p = json("RP/particles/vorago_" + name + ".particle.json").particle_effect;
+        assert.equal(p.description.identifier, "utilitycraft:vorago_" + name);
         assert.ok(existsSync("RP/" + p.description.basic_render_parameters.texture + ".png"));
         if (name === "seal") {
             assert.equal(p.components["minecraft:emitter_shape_disc"].radius, 2);

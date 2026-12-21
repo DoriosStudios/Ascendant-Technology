@@ -7,9 +7,8 @@ const FRAME = "§0§8§0§r"; // hud_screen.json only frames titles carrying thi
 const CAMERA_OUT = 204;
 const INTRO = 214; // Keep the shield through the final fade.
 const RANGE = 32;
-const WINDUP = 24;
 const message = key => ({ translate: "ascent.echo." + key });
-const sound = (player, key) => player.playSound("ascendant.ascent." + key);
+const sound = (player, key) => player.playSound("ascendant.ascent." + key, { volume: .8 });
 const above = (p, height) => ({ ...p, y: p.y + height });
 const particle = (player, name, p) => player.spawnParticle("utilitycraft:" + name, p);
 let duel;
@@ -49,16 +48,17 @@ function shake(player, strength, duration) {
 }
 
 function finish(result) {
-    const { player, boss, job, origin, age } = duel;
+    const { player, boss, job, origin, age, cast } = duel;
     duel = undefined;
     if (job !== undefined) system.clearRun(job);
     try {
         releaseCamera(player);
         if (!player.isValid) return;
-        if (age < INTRO) {
+        if (age < INTRO || cast) {
             try {
-                player.runCommand("stopsound @s ascendant.ascent.nadir_wake");
-                player.runCommand("stopsound @s ascendant.ascent.nadir_roar");
+                if (cast) player.runCommand("stopsound @s ascendant.ascent.vorago_" + cast.name);
+                player.runCommand("stopsound @s ascendant.ascent.vorago_wake");
+                player.runCommand("stopsound @s ascendant.ascent.vorago_roar");
             } catch {
                 // An interrupted sound may finish normally on restricted servers.
             }
@@ -68,9 +68,9 @@ function finish(result) {
             subtitle: message(result + ".line"), fadeInDuration: 5, stayDuration: 60, fadeOutDuration: 15,
         });
         if (result === "victory") {
-            sound(player, "rise");
-            particle(player, "nadir_cinders", origin);
-            for (const h of [4, 8, 12]) particle(player, "nadir_shards", above(origin, h));
+            sound(player, "vorago_fall");
+            particle(player, "vorago_cinders", origin);
+            for (const h of [4, 8, 12]) particle(player, "vorago_shards", above(origin, h));
         }
     } finally {
         if (boss.isValid && result !== "victory") boss.remove();
@@ -83,7 +83,7 @@ function introduction({ player, origin, age, at }) {
         if (seconds) options.easeOptions = { easeTime: seconds, easeType: EasingType.InOutSine };
         player.camera.setCamera("minecraft:free", options);
     };
-    if (age % 16 === 0) particle(player, "nadir_cinders", origin);
+    if (age % 16 === 0) particle(player, "vorago_cinders", origin);
     switch (age) {
         case 0:
             lockCamera(player);
@@ -91,7 +91,7 @@ function introduction({ player, origin, age, at }) {
                 subtitle: message("intro"), fadeInDuration: 6, stayDuration: 46, fadeOutDuration: 9,
             });
             shot([9, .65, -4], [18, 2, 0]);
-            sound(player, "nadir_wake");
+            sound(player, "vorago_wake");
             break;
         case 2:
             shot([12, 1.45, 1], [18, 2.45, 0], 1.8);
@@ -101,7 +101,7 @@ function introduction({ player, origin, age, at }) {
             player.onScreenDisplay.setTitle(FRAME, { subtitle: " ", fadeInDuration: 0, stayDuration: 120, fadeOutDuration: 0 });
             shot([10, 2, 10], [18, 5, 0]);
             shake(player, .21, .56);
-            particle(player, "nadir_shards", above(origin, 4));
+            particle(player, "vorago_shards", above(origin, 4));
             break;
         case 42:
             shot([8, 12, 6], [18, 10, 0], 2.5);
@@ -110,20 +110,20 @@ function introduction({ player, origin, age, at }) {
             shot([11, 11.4, 0], [18, 11.55, 0]);
             break;
         case 105:
-            particle(player, "nadir_shards", at(14.75, 11.55, 0));
+            particle(player, "vorago_shards", at(14.75, 11.55, 0));
             shake(player, .13, .24);
             break;
         case 120:
             shot([4, 1.1, -2], [18, 8.2, 0]);
-            sound(player, "nadir_roar");
+            sound(player, "vorago_roar");
             break;
         case 122:
             shot([-4, 4.2, -6], [18, 8.5, 0], 2.4);
             break;
         case 126:
             shake(player, .46, .82);
-            particle(player, "nadir_shards", above(origin, 11));
-            particle(player, "nadir_wave", origin);
+            particle(player, "vorago_shards", above(origin, 11));
+            particle(player, "vorago_wave", origin);
             break;
         case 145:
             player.onScreenDisplay.setTitle({ rawtext: [{ text: FRAME + "§6" }, message("title")] }, {
@@ -137,40 +137,111 @@ function introduction({ player, origin, age, at }) {
     }
 }
 
-function attack(state) {
-    const { boss, player, age, origin, fractured } = state;
-    if (age < state.next) return;
-    if (!state.marks) {
-        const p = player.location;
-        const angle = Math.atan2(p.z - origin.z, p.x - origin.x);
-        const side = state.volley++ % 2 === 1;
-        const dx = 3.6 * Math.cos(angle + (side ? Math.PI/2 : 0));
-        const dz = 3.6 * Math.sin(angle + (side ? Math.PI/2 : 0));
-        const marks = [p];
-        if (side || fractured) {
-            for (const sign of [-1, 1]) marks.push({ x: p.x + dx*sign, y: p.y, z: p.z + dz*sign });
-        }
-        // In phase two the cross still leaves diagonal escape routes.
-        if (side && fractured) {
-            for (const sign of [-1, 1]) marks.push({ x: p.x + dz*sign, y: p.y, z: p.z - dx*sign });
-        }
-        for (const mark of marks) particle(player, "nadir_seal", above(mark, .09));
-        boss.playAnimation("animation.utilitycraft_ascent_echo.strike");
-        sound(player, "warn");
-        state.marks = marks;
-        state.next = age + WINDUP;
-        return;
-    }
+// Each charge locks its aim, hit box and damage until the animation lands.
+const MOVES = {
+    seal:  { ticks: 24, damage: 12, animation: "strike" },
+    gaze:  { ticks: 32, damage: 16, animation: "gaze" },
+    claws: { ticks: 28, damage: 14, animation: "claws" },
+    tide:  { ticks: 32, damage: 10, animation: "tide" },
+};
+const CYCLE = ["seal", "gaze", "claws", "tide"];
+const FRACTURED = ["seal", "claws", "tide", "gaze", "seal", "tide", "claws", "gaze"];
 
-    const marks = state.marks;
-    state.marks = undefined;
-    state.next = age + (fractured ? 17 : 33);
-    for (const mark of marks) particle(player, "nadir_eruption", mark);
-    sound(player, "impact");
+function linePoint(cast, along, side, height = .12) {
+    const { start, dx, dz } = cast;
+    return { x: start.x + along*dx - side*dz, y: start.y + height, z: start.z + along*dz + side*dx };
+}
+
+function warn(state) {
+    const { player, boss, origin, fractured, age } = state;
+    const cycle = fractured ? FRACTURED : CYCLE;
+    const name = cycle[state.volley++ % cycle.length];
+    const move = MOVES[name];
     const p = player.location;
-    const hit = marks.some(m => Math.abs(p.y-m.y) < 2.75 && Math.hypot(p.x-m.x, p.z-m.z) <= 2);
+    const angle = Math.atan2(p.z - origin.z, p.x - origin.x);
+    const dx = Math.cos(angle), dz = Math.sin(angle);
+    const cast = { name, dx, dz, start: origin, damage: move.damage + (fractured ? 4 : 0),
+        impact: age + move.ticks, marks: [], length: 0, width: 0 };
+
+    if (name === "seal") {
+        cast.marks.push(p);
+        if (fractured) {
+            for (const sign of [-1, 1]) {
+                cast.marks.push({ x: p.x + 3.6*sign*dx, y: p.y, z: p.z + 3.6*sign*dz });
+                cast.marks.push({ x: p.x - 3.6*sign*dz, y: p.y, z: p.z + 3.6*sign*dx });
+            }
+        }
+        for (const mark of cast.marks) particle(player, "vorago_seal", above(mark, .09));
+    } else if (name === "tide") {
+        particle(player, "vorago_charge", origin);
+    } else {
+        if (name === "gaze") {
+            cast.start = { ...origin, y: p.y };
+            cast.length = RANGE;
+            cast.width = 1.6;
+        } else {
+            // The hands close from opposite sides across the player's original position.
+            cast.start = { x: p.x + 8*dz, y: p.y, z: p.z - 8*dx };
+            cast.dx = -dz;
+            cast.dz = dx;
+            cast.length = 16;
+            cast.width = 2.2;
+        }
+        for (let i = 0; i <= cast.length; i++) {
+            for (const side of [-cast.width, cast.width]) {
+                particle(player, "vorago_" + name, linePoint(cast, i, side));
+            }
+        }
+    }
+    boss.playAnimation("animation.utilitycraft_ascent_echo." + move.animation);
+    player.onScreenDisplay.setActionBar(message(name));
+    sound(player, "vorago_" + name);
+    state.cast = cast;
+}
+
+function recover(state) {
+    state.cast = undefined;
+    state.next = state.age + (state.fractured ? 19 : 32);
+}
+
+function resolveAttack(state) {
+    const { cast, player, boss, age, origin } = state;
+    const { name, start, dx, dz, damage, impact } = cast;
+    const p = player.location;
+    const elapsed = age - impact;
+    // Give even melee players a jump cue before the leading edge arrives.
+    if (name === "tide" && !cast.cued && Math.hypot(p.x-origin.x, p.z-origin.z) <= 2.5 + .75*(elapsed + 6)) {
+        cast.cued = true;
+        player.onScreenDisplay.setActionBar(message("jump"));
+        sound(player, "vorago_jump");
+    }
+    if (elapsed < 0) return;
+    if (elapsed === 0) sound(player, "vorago_" + name + "_hit");
+    let hit;
+    if (name === "tide") {
+        // The ground front starts at the altar edge and travels 15 blocks/second.
+        if (elapsed === 0) {
+            particle(player, "vorago_tide", origin);
+            shake(player, .16, .25);
+        }
+        const radius = 2.5 + .75*elapsed;
+        if (Math.hypot(p.x-origin.x, p.z-origin.z) > radius && elapsed < 40) return;
+        hit = p.y - origin.y < .55 && p.y >= origin.y - 1;
+    } else if (name === "seal") {
+        for (const mark of cast.marks) particle(player, "vorago_eruption", mark);
+        hit = cast.marks.some(m => Math.abs(p.y-m.y) < 2.75 && Math.hypot(p.x-m.x, p.z-m.z) <= 2);
+    } else {
+        for (let i = 0; i <= cast.length; i++) {
+            particle(player, name === "gaze" ? "vorago_ray" : "vorago_cut", linePoint(cast, i, 0));
+        }
+        const x = p.x - start.x, z = p.z - start.z;
+        const along = x*dx + z*dz;
+        hit = along >= 0 && along <= cast.length && Math.abs(z*dx - x*dz) <= cast.width &&
+            Math.abs(p.y-start.y) < (name === "gaze" ? 12 : 3);
+    }
+    recover(state);
     shake(player, hit ? .33 : .09, .27);
-    if (hit) player.applyDamage(fractured ? 16 : 12, { cause: EntityDamageCause.magic, damagingEntity: boss });
+    if (hit) player.applyDamage(damage, { cause: EntityDamageCause.magic, damagingEntity: boss });
 }
 
 function tick(state) {
@@ -184,16 +255,21 @@ function tick(state) {
         boss.triggerEvent("utilitycraft:begin");
         player.sendMessage(message("rules"));
     }
+    if (state.cast) return resolveAttack(state);
     const p = player.location;
     boss.setRotation({ x: 0, y: Math.atan2(origin.x - p.x, p.z - origin.z) * 180 / Math.PI });
     if (!state.fractured && boss.getComponent("minecraft:health").currentValue <= 180) {
         state.fractured = true;
-        sound(player, "nadir_roar");
-        particle(player, "nadir_shards", above(origin, 11));
+        state.volley = 0;
+        state.next = state.age + 48;
+        sound(player, "vorago_fracture");
+        boss.playAnimation("animation.utilitycraft_ascent_echo.fracture");
+        shake(player, .32, .53);
+        particle(player, "vorago_shards", above(origin, 11));
         player.sendMessage(message("fracture"));
     }
-    if (state.age % 40 === 0) particle(player, "nadir_cinders", origin);
-    attack(state);
+    if (state.age % 40 === 0) particle(player, "vorago_cinders", origin);
+    if (state.age >= state.next) warn(state);
 }
 
 function start(player) {
@@ -219,7 +295,7 @@ function start(player) {
 
     const boss = d.spawnEntity(ECHO, origin);
     const state = { player, boss, origin, at, dimension: d.id, age: 0, next: INTRO + 38,
-        fractured: false, volley: 0, marks: undefined, job: undefined };
+        fractured: false, volley: 0, cast: undefined, job: undefined };
     duel = state;
     boss.setRotation({ x: 0, y: Math.atan2(origin.x - p.x, p.z - origin.z) * 180 / Math.PI });
     state.job = system.runInterval(() => {

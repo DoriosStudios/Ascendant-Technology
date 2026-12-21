@@ -1,18 +1,20 @@
 {
 	"format_version": "1.20.0",
 	"sound_definitions": {
-		"ascendant.ascent.nadir_wake": {
-			"category": "hostile",
-			"sounds": ["sounds/mob/ascent/nadir_wake"]
-		},
-		"ascendant.ascent.nadir_roar": {
-			"category": "hostile",
-			"sounds": ["sounds/mob/ascent/nadir_roar"]
-		},
-		"ascendant.ascent.nadir_hurt": {
-			"category": "hostile",
-			"sounds": ["sounds/mob/ascent/nadir_hurt"]
-		},
+		"ascendant.ascent.vorago_jump": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_jump"]},
+		"ascendant.ascent.vorago_wake": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_wake"]},
+		"ascendant.ascent.vorago_roar": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_roar"]},
+		"ascendant.ascent.vorago_hurt": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_hurt1", "sounds/mob/ascent/vorago_hurt2", "sounds/mob/ascent/vorago_hurt3"]},
+		"ascendant.ascent.vorago_seal": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_seal"]},
+		"ascendant.ascent.vorago_seal_hit": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_seal_hit"]},
+		"ascendant.ascent.vorago_gaze": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_gaze"]},
+		"ascendant.ascent.vorago_gaze_hit": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_gaze_hit"]},
+		"ascendant.ascent.vorago_claws": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_claws"]},
+		"ascendant.ascent.vorago_claws_hit": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_claws_hit"]},
+		"ascendant.ascent.vorago_tide": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_tide"]},
+		"ascendant.ascent.vorago_tide_hit": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_tide_hit"]},
+		"ascendant.ascent.vorago_fracture": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_fracture"]},
+		"ascendant.ascent.vorago_fall": {"category": "hostile", "sounds": ["sounds/mob/ascent/vorago_fall"]},
 		"ascendant.ascent.shardling_notice": {
 			"category": "neutral",
 			"sounds": ["sounds/mob/ascent/shardling_notice1", "sounds/mob/ascent/shardling_notice2"]

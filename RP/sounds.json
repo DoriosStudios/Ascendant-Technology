@@ -59,7 +59,7 @@
 						1.03
 					],
 					"events": {
-						"hurt": "ascendant.ascent.nadir_hurt"
+						"hurt": "ascendant.ascent.vorago_hurt"
 					}
 				},
 				"utilitycraft:bloomling": {

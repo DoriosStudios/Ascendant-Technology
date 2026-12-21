@@ -18,6 +18,7 @@
       }
     },
     "components": {
+      "minecraft:ambient_sound_interval": { "value": 14, "range": 12, "event_name": "ambient" },
       "minecraft:type_family": {
         "family": [
           "geode_caller",

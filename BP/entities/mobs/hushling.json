@@ -10,6 +10,7 @@
       }
     },
     "components": {
+      "minecraft:ambient_sound_interval": { "value": 14, "range": 12, "event_name": "ambient" },
       "minecraft:type_family": { "family": ["hushling", "enderling", "monster", "mob"] },
       "minecraft:health": { "value": 30, "max": 30 },
       "minecraft:collision_box": { "width": 0.85, "height": 2.2 },

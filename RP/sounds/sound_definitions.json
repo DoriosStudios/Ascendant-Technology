@@ -1,6 +1,78 @@
 {
 	"format_version": "1.20.0",
 	"sound_definitions": {
+			"ascendant.ascent.mask_ambient": {
+				"category": "hostile",
+				"sounds": [
+					"sounds/mob/ascent/mask_ambient"
+				]
+			},
+			"ascendant.ascent.mask_hurt": {
+				"category": "hostile",
+				"sounds": [
+					"sounds/mob/ascent/mask_hurt"
+				]
+			},
+			"ascendant.ascent.mask_death": {
+				"category": "hostile",
+				"sounds": [
+					"sounds/mob/ascent/mask_death"
+				]
+			},
+			"ascendant.ascent.shard_ambient": {
+				"category": "neutral",
+				"sounds": [
+					"sounds/mob/ascent/shard_ambient"
+				]
+			},
+			"ascendant.ascent.shard_hurt": {
+				"category": "neutral",
+				"sounds": [
+					"sounds/mob/ascent/shard_hurt"
+				]
+			},
+			"ascendant.ascent.shard_death": {
+				"category": "neutral",
+				"sounds": [
+					"sounds/mob/ascent/shard_death"
+				]
+			},
+			"ascendant.ascent.stone_ambient": {
+				"category": "hostile",
+				"sounds": [
+					"sounds/mob/ascent/stone_ambient"
+				]
+			},
+			"ascendant.ascent.stone_hurt": {
+				"category": "hostile",
+				"sounds": [
+					"sounds/mob/ascent/stone_hurt"
+				]
+			},
+			"ascendant.ascent.stone_death": {
+				"category": "hostile",
+				"sounds": [
+					"sounds/mob/ascent/stone_death"
+				]
+			},
+			"ascendant.ascent.wing_ambient": {
+				"category": "neutral",
+				"sounds": [
+					"sounds/mob/ascent/wing_ambient"
+				]
+			},
+			"ascendant.ascent.wing_hurt": {
+				"category": "neutral",
+				"sounds": [
+					"sounds/mob/ascent/wing_hurt"
+				]
+			},
+			"ascendant.ascent.wing_death": {
+				"category": "neutral",
+				"sounds": [
+					"sounds/mob/ascent/wing_death"
+				]
+			},
 		"utilitycraft.distribution_pad.portal_spawn": {
 			"category": "player",
 			"sounds": [

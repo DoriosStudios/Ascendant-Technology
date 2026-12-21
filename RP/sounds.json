@@ -1,6 +1,198 @@
 {
 	"entity_sounds": {
 		"entities": {
+				"utilitycraft:fallen": {
+					"volume": 0.58,
+					"pitch": [
+						0.81,
+						0.91
+					],
+					"events": {
+						"ambient": "ascendant.ascent.mask_ambient",
+						"hurt": "ascendant.ascent.mask_hurt",
+						"death": "ascendant.ascent.mask_death"
+					}
+				},
+				"utilitycraft:fallen_champion": {
+					"volume": 0.58,
+					"pitch": [
+						0.94,
+						1.06
+					],
+					"events": {
+						"ambient": "ascendant.ascent.mask_ambient",
+						"hurt": "ascendant.ascent.mask_hurt",
+						"death": "ascendant.ascent.mask_death"
+					}
+				},
+				"utilitycraft:riftcaller": {
+					"volume": 0.58,
+					"pitch": [
+						1.18,
+						1.34
+					],
+					"events": {
+						"ambient": "ascendant.ascent.mask_ambient",
+						"hurt": "ascendant.ascent.mask_hurt",
+						"death": "ascendant.ascent.mask_death"
+					}
+				},
+				"utilitycraft:marrowsworn": {
+					"volume": 0.58,
+					"pitch": [
+						0.68,
+						0.76
+					],
+					"events": {
+						"ambient": "ascendant.ascent.mask_ambient",
+						"hurt": "ascendant.ascent.mask_hurt",
+						"death": "ascendant.ascent.mask_death"
+					}
+				},
+				"utilitycraft:bloomling": {
+					"volume": 0.58,
+					"pitch": [
+						0.81,
+						0.91
+					],
+					"events": {
+						"ambient": "ascendant.ascent.wing_ambient",
+						"hurt": "ascendant.ascent.wing_hurt",
+						"death": "ascendant.ascent.wing_death"
+					}
+				},
+				"utilitycraft:reefling": {
+					"volume": 0.58,
+					"pitch": [
+						0.94,
+						1.06
+					],
+					"events": {
+						"ambient": "ascendant.ascent.wing_ambient",
+						"hurt": "ascendant.ascent.wing_hurt",
+						"death": "ascendant.ascent.wing_death"
+					}
+				},
+				"utilitycraft:hushling": {
+					"volume": 0.58,
+					"pitch": [
+						1.18,
+						1.34
+					],
+					"events": {
+						"ambient": "ascendant.ascent.wing_ambient",
+						"hurt": "ascendant.ascent.wing_hurt",
+						"death": "ascendant.ascent.wing_death"
+					}
+				},
+				"utilitycraft:end_phantom": {
+					"volume": 0.58,
+					"pitch": [
+						0.68,
+						0.76
+					],
+					"events": {
+						"ambient": "ascendant.ascent.wing_ambient",
+						"hurt": "ascendant.ascent.wing_hurt",
+						"death": "ascendant.ascent.wing_death"
+					}
+				},
+				"utilitycraft:rime_colossus": {
+					"volume": 0.58,
+					"pitch": [
+						0.81,
+						0.91
+					],
+					"events": {
+						"ambient": "ascendant.ascent.stone_ambient",
+						"hurt": "ascendant.ascent.stone_hurt",
+						"death": "ascendant.ascent.stone_death"
+					}
+				},
+				"utilitycraft:cinderback": {
+					"volume": 0.58,
+					"pitch": [
+						0.94,
+						1.06
+					],
+					"events": {
+						"ambient": "ascendant.ascent.stone_ambient",
+						"hurt": "ascendant.ascent.stone_hurt",
+						"death": "ascendant.ascent.stone_death"
+					}
+				},
+				"utilitycraft:duskback": {
+					"volume": 0.58,
+					"pitch": [
+						1.18,
+						1.34
+					],
+					"events": {
+						"ambient": "ascendant.ascent.stone_ambient",
+						"hurt": "ascendant.ascent.stone_hurt",
+						"death": "ascendant.ascent.stone_death"
+					}
+				},
+				"utilitycraft:cragling": {
+					"volume": 0.58,
+					"pitch": [
+						0.68,
+						0.76
+					],
+					"events": {
+						"ambient": "ascendant.ascent.stone_ambient",
+						"hurt": "ascendant.ascent.stone_hurt",
+						"death": "ascendant.ascent.stone_death"
+					}
+				},
+				"utilitycraft:geode_caller": {
+					"volume": 0.58,
+					"pitch": [
+						0.81,
+						0.91
+					],
+					"events": {
+						"ambient": "ascendant.ascent.shard_ambient",
+						"hurt": "ascendant.ascent.shard_hurt",
+						"death": "ascendant.ascent.shard_death"
+					}
+				},
+				"utilitycraft:shardhart": {
+					"volume": 0.58,
+					"pitch": [
+						0.94,
+						1.06
+					],
+					"events": {
+						"ambient": "ascendant.ascent.shard_ambient",
+						"hurt": "ascendant.ascent.shard_hurt",
+						"death": "ascendant.ascent.shard_death"
+					}
+				},
+				"utilitycraft:shardling": {
+					"volume": 0.58,
+					"pitch": [
+						1.18,
+						1.34
+					],
+					"events": {
+						"ambient": "ascendant.ascent.shard_ambient",
+						"hurt": "ascendant.ascent.shard_hurt",
+						"death": "ascendant.ascent.shard_death"
+					}
+				},
+				"utilitycraft:prism_flare": {
+					"volume": 0.58,
+					"pitch": [
+						0.68,
+						0.76
+					],
+					"events": {
+						"ambient": "ascendant.ascent.shard_ambient",
+						"hurt": "ascendant.ascent.shard_hurt",
+						"death": "ascendant.ascent.shard_death"
+					}
+				},
 			"utilitycraft:pitch_lizard": {
 				"volume": 0.65,
 				"pitch": [0.54, 0.72],

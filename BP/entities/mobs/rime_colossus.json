@@ -12,6 +12,7 @@
       }
     },
     "components": {
+      "minecraft:ambient_sound_interval": { "value": 14, "range": 12, "event_name": "ambient" },
       "minecraft:type_family": { "family": ["rime_colossus", "enderling", "elite", "monster", "mob"] },
       "minecraft:health": { "value": 560, "max": 560 },
       "minecraft:collision_box": { "width": 2.6, "height": 4.6 },

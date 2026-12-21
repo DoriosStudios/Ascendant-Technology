@@ -130,7 +130,7 @@ Pinning Shot, Charge Mastery, Persistence, and Ballista resolve from confirmed p
 - `/sc:state <on|off>`
 - `/sc:style [only_text|only_icons|text_and_icons|both_partial]`
 - `/sc:insight_bridge [on|off]` — routes personal StatsCore notices through Dorios' Insight and prevents duplicate action-bar notices.
-- `/sc:effects <marked|bleeding|blessed|cursed|berserk|adaptive_resilience|soul_collector> <target> <duration_seconds>` — applies a StatsCore status to players or mobs for Insight HUD/WAILA testing.
+- `/sc:effects <marked|bleeding|blessed|cursed|crystallized|berserk|adaptive_resilience|soul_collector> <target> <duration_seconds>` — applies a StatsCore status to players or mobs for Insight HUD/WAILA testing. The player-only [Crystallized effect](../../../../docs/insight-cristalizado.md) starts with zero locked HP when applied by command.
 - `/sc:refine custom <target> <tier> <chip> <ingot> <core> [amount]`
 - `/sc:refine_attribute apply <target> <attribute> <float-value>`
 - `/sc:refine_ability apply <target> <ability> <int-level> <appliesTo>`

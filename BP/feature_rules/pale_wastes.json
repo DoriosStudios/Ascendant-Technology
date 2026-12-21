@@ -20,7 +20,7 @@
             "coordinate_eval_order": "xzy",
             "x": 0,
             "z": 0,
-            "y": "v.at_end_cell_x = math.floor(v.worldx / 768); v.at_pd_row = math.floor(v.worldz / 1024); v.at_pd_cx = v.at_end_cell_x * 768 + 480; v.at_pd_cz = v.at_pd_row * 1024 + 512; v.at_pd_region = math.mod(math.abs(v.at_end_cell_x - v.at_pd_row + 1), 3) == 0 && math.mod(math.abs(v.at_end_cell_x + math.mod(v.at_pd_row, 5) * (math.mod(v.at_pd_row, 5) - 1) - 2), 5) != 0 && v.at_pd_cx * v.at_pd_cx + v.at_pd_cz * v.at_pd_cz > 2250000; v.at_pd_ox = v.worldx - v.at_pd_cx; v.at_pd_oz = v.worldz - v.at_pd_cz; v.at_pd_a = math.mod(79 * v.at_end_cell_x + 137 * v.at_pd_row, 360); v.at_pd_active = v.at_pd_region && v.at_pd_ox >= -192 && v.at_pd_ox < 192; return 0;"
+            "y": "v.at_end_cell_x = math.floor(v.worldx / 768); v.at_pd_row = math.floor(v.worldz / 1024); v.at_pd_cx = v.at_end_cell_x * 768 + 480; v.at_pd_cz = v.at_pd_row * 1024 + 512; v.at_pd_region = math.mod(math.abs(v.at_end_cell_x - v.at_pd_row + 1), 3) == 0 && math.mod(math.abs(v.at_end_cell_x + math.mod(v.at_pd_row, 5) * (math.mod(v.at_pd_row, 5) - 1) - 2), 5) != 0 && (math.mod(v.at_end_cell_x, 5) != 0 || math.mod(v.at_pd_row, 5) != 0) && v.at_pd_cx * v.at_pd_cx + v.at_pd_cz * v.at_pd_cz > 2250000; v.at_pd_ox = v.worldx - v.at_pd_cx; v.at_pd_oz = v.worldz - v.at_pd_cz; v.at_pd_a = math.mod(79 * v.at_end_cell_x + 137 * v.at_pd_row, 360); v.at_pd_active = v.at_pd_region && v.at_pd_ox >= -192 && v.at_pd_ox < 192; return 0;"
         }
     }
 }

@@ -9,7 +9,7 @@ const feature = name => Object.values(read("BP/features/soul_peaks_" + name + ".
 function expression(code) {
     assert.match(code, /^[\d .;,()?:+*/%<>=!&|_a-z-]+$/);
     for (const token of code.match(/[a-z_][a-z_0-9.]*/g) ?? []) {
-        assert.match(token, /^(return|math\.(floor|sqrt|mod|abs|clamp|sin|cos|min|max|random|random_integer)|q\.heightmap|v\.(world[xyz]|at_(sp|end)_[a-z_]+))$/);
+        assert.match(token, /^(return|math\.(floor|sqrt|mod|abs|clamp|sin|cos|min|max|random|random_integer)|q\.heightmap|v\.(world[xyz]|at_(sp|end|pd)_[a-z_]+))$/);
     }
     const evaluate = Function("v", "math", "q", '"use strict"; ' + (code.includes("return") ? code : "return " + code));
     const math = {

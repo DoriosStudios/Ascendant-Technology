@@ -4126,3 +4126,15 @@ tile.utilitycraft:salt_rosette.name=塩のロゼット
 item.utilitycraft:resonant_quartz_fragment.name=共鳴クォーツの欠片
 
 item.utilitycraft:resonant_quartz.name=共鳴クォーツ
+
+entity.utilitycraft:echo_scorpion.name=残響のサソリ
+
+item.spawn_egg.entity.utilitycraft:echo_scorpion.name=残響のサソリのスポーンエッグ
+
+entity.utilitycraft:pallid_skitter.name=淡色のスキッター
+
+item.spawn_egg.entity.utilitycraft:pallid_skitter.name=淡色のスキッターのスポーンエッグ
+
+entity.utilitycraft:veil_moth.name=ベールガ
+
+item.spawn_egg.entity.utilitycraft:veil_moth.name=ベールガのスポーンエッグ

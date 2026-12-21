@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:veil_moth",
+      "spawn_egg": {
+        "texture": "utilitycraft:veil_moth",
+        "texture_index": 0
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_veil_moth"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/veil_moth"
+      },
+      "animations": {
+        "idle": "animation.utilitycraft_veil_moth.idle"
+      },
+      "scripts": {
+        "animate": [
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

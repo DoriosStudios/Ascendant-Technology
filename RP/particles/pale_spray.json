@@ -1,0 +1,72 @@
+{
+    "format_version": "1.10.0",
+    "particle_effect": {
+        "description": {
+            "identifier": "utilitycraft:pale_spray",
+            "basic_render_parameters": {
+                "material": "particles_blend",
+                "texture": "textures/particle/pale_spray"
+            }
+        },
+        "components": {
+            "minecraft:emitter_rate_instant": {
+                "num_particles": 14
+            },
+            "minecraft:emitter_lifetime_once": {
+                "active_time": 0.05
+            },
+            "minecraft:emitter_shape_disc": {
+                "radius": 0.9,
+                "plane_normal": [
+                    0,
+                    1,
+                    0
+                ],
+                "direction": [
+                    "v.particle_random_2 - 0.5",
+                    1,
+                    "v.particle_random_1 - 0.5"
+                ]
+            },
+            "minecraft:particle_lifetime_expression": {
+                "max_lifetime": 0.52
+            },
+            "minecraft:particle_initial_speed": "1.4 + v.particle_random_3 * 1.8",
+            "minecraft:particle_motion_dynamic": {
+                "linear_acceleration": [
+                    0,
+                    -11,
+                    0
+                ],
+                "linear_drag_coefficient": 0.18
+            },
+            "minecraft:particle_appearance_billboard": {
+                "size": [
+                    "0.03 + v.particle_random_4 * 0.03",
+                    "0.03 + v.particle_random_4 * 0.03"
+                ],
+                "facing_camera_mode": "lookat_xyz",
+                "uv": {
+                    "texture_width": 4,
+                    "texture_height": 4,
+                    "uv": [
+                        0,
+                        0
+                    ],
+                    "uv_size": [
+                        4,
+                        4
+                    ]
+                }
+            },
+            "minecraft:particle_appearance_tinting": {
+                "color": [
+                    1,
+                    1,
+                    1,
+                    1
+                ]
+            }
+        }
+    }
+}

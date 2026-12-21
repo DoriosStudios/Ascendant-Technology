@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:echo_scorpion",
+      "spawn_egg": {
+        "texture": "utilitycraft:echo_scorpion",
+        "texture_index": 0
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_echo_scorpion"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/echo_scorpion"
+      },
+      "animations": {
+        "emerge": "animation.utilitycraft_echo_scorpion.emerge",
+        "strike": "animation.utilitycraft_echo_scorpion.strike",
+        "buried": "animation.utilitycraft_echo_scorpion.buried",
+        "idle": "animation.utilitycraft_echo_scorpion.idle",
+        "walk": "animation.utilitycraft_echo_scorpion.walk",
+        "controller": "controller.animation.utilitycraft_echo_scorpion"
+      },
+      "scripts": {
+        "animate": [
+          "controller"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

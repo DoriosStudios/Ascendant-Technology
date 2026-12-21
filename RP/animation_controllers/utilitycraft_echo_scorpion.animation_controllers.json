@@ -1,0 +1,52 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.utilitycraft_echo_scorpion": {
+      "initial_state": "active",
+      "states": {
+        "active": {
+          "animations": [
+            "idle",
+            {
+              "walk": "q.modified_move_speed > 0.02"
+            },
+            {
+              "strike": "q.is_delayed_attacking"
+            }
+          ],
+          "transitions": [
+            {
+              "buried": "q.property('utilitycraft:ambush') == 1"
+            },
+            {
+              "emerge": "q.property('utilitycraft:ambush') == 2"
+            }
+          ]
+        },
+        "buried": {
+          "animations": [
+            "buried"
+          ],
+          "transitions": [
+            {
+              "emerge": "q.property('utilitycraft:ambush') == 2"
+            },
+            {
+              "active": "q.property('utilitycraft:ambush') == 0"
+            }
+          ]
+        },
+        "emerge": {
+          "animations": [
+            "emerge"
+          ],
+          "transitions": [
+            {
+              "active": "q.property('utilitycraft:ambush') == 0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

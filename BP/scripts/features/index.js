@@ -17,6 +17,7 @@ import "./mobs/geodeCaller.js";
 import "./mobs/prismBolt.js";
 import "./mobs/reeflingSpawn.js";
 import "./mobs/ascentRisk.js";
+import "./mobs/echoScorpion.js";
 import "./mobs/fallen.js";
 import "./mobs/ascentEcho.js";
 import "./mobs/rimeColossus.js";

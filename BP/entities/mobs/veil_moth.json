@@ -1,0 +1,78 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "utilitycraft:veil_moth",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "veil_moth",
+          "mob",
+          "pale_wastes",
+          "animal",
+          "arthropod"
+        ]
+      },
+      "minecraft:health": {
+        "value": 5,
+        "max": 5
+      },
+      "minecraft:collision_box": {
+        "width": 0.55,
+        "height": 0.4
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:nameable": {},
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/veil_moth.json"
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? 1 : 0"
+      },
+      "minecraft:can_fly": {},
+      "minecraft:movement.fly": {},
+      "minecraft:navigation.fly": {
+        "can_path_from_air": true,
+        "can_path_over_water": true,
+        "avoid_water": true
+      },
+      "minecraft:flying_speed": {
+        "value": 0.14
+      },
+      "minecraft:movement": {
+        "value": 0.14
+      },
+      "minecraft:behavior.random_hover": {
+        "priority": 4,
+        "xz_dist": 6,
+        "y_dist": 3,
+        "y_offset": -1,
+        "hover_height": [
+          1,
+          4
+        ],
+        "interval": 2
+      },
+      "minecraft:behavior.tempt": {
+        "priority": 2,
+        "items": [
+          "utilitycraft:resonant_quartz_fragment"
+        ],
+        "speed_multiplier": 1.1
+      },
+      "minecraft:ambient_sound_interval": {
+        "value": 24,
+        "range": 20,
+        "event_name": "ambient"
+      }
+    }
+  }
+}

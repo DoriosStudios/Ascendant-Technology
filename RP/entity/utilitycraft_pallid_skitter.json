@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "utilitycraft:pallid_skitter",
+      "spawn_egg": {
+        "texture": "utilitycraft:pallid_skitter",
+        "texture_index": 0
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "geometry": {
+        "default": "geometry.utilitycraft_pallid_skitter"
+      },
+      "textures": {
+        "default": "textures/entity/mobs/pallid_skitter"
+      },
+      "animations": {
+        "idle": "animation.utilitycraft_pallid_skitter.idle",
+        "walk": "animation.utilitycraft_pallid_skitter.walk"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "walk": "q.modified_move_speed > 0.02"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

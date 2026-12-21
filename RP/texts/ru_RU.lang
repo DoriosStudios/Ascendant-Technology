@@ -4126,3 +4126,15 @@ tile.utilitycraft:salt_rosette.name=Соляная розетка
 item.utilitycraft:resonant_quartz_fragment.name=Осколок резонансного кварца
 
 item.utilitycraft:resonant_quartz.name=Резонансный кварц
+
+entity.utilitycraft:echo_scorpion.name=Скорпион эха
+
+item.spawn_egg.entity.utilitycraft:echo_scorpion.name=Яйцо призыва · Скорпион эха
+
+entity.utilitycraft:pallid_skitter.name=Бледный бегунок
+
+item.spawn_egg.entity.utilitycraft:pallid_skitter.name=Яйцо призыва · Бледный бегунок
+
+entity.utilitycraft:veil_moth.name=Вуалевая моль
+
+item.spawn_egg.entity.utilitycraft:veil_moth.name=Яйцо призыва · Вуалевая моль

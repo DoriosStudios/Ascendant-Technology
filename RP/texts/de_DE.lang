@@ -4126,3 +4126,15 @@ tile.utilitycraft:salt_rosette.name=Salzrosette
 item.utilitycraft:resonant_quartz_fragment.name=Resonanzquarzsplitter
 
 item.utilitycraft:resonant_quartz.name=Resonanzquarz
+
+entity.utilitycraft:echo_scorpion.name=Echoskorpion
+
+item.spawn_egg.entity.utilitycraft:echo_scorpion.name=Echoskorpion-Spawn-Ei
+
+entity.utilitycraft:pallid_skitter.name=Blassflitzer
+
+item.spawn_egg.entity.utilitycraft:pallid_skitter.name=Blassflitzer-Spawn-Ei
+
+entity.utilitycraft:veil_moth.name=Schleiermotte
+
+item.spawn_egg.entity.utilitycraft:veil_moth.name=Schleiermotte-Spawn-Ei

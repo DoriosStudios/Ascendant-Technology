@@ -4127,3 +4127,15 @@ tile.utilitycraft:salt_rosette.name=Rosette de sel
 item.utilitycraft:resonant_quartz_fragment.name=Éclat de quartz résonant
 
 item.utilitycraft:resonant_quartz.name=Quartz résonant
+
+entity.utilitycraft:echo_scorpion.name=Scorpion des échos
+
+item.spawn_egg.entity.utilitycraft:echo_scorpion.name=Œuf d’apparition · Scorpion des échos
+
+entity.utilitycraft:pallid_skitter.name=Trottineur pâle
+
+item.spawn_egg.entity.utilitycraft:pallid_skitter.name=Œuf d’apparition · Trottineur pâle
+
+entity.utilitycraft:veil_moth.name=Phalène du voile
+
+item.spawn_egg.entity.utilitycraft:veil_moth.name=Œuf d’apparition · Phalène du voile

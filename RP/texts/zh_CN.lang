@@ -4126,3 +4126,15 @@ tile.utilitycraft:salt_rosette.name=盐莲花
 item.utilitycraft:resonant_quartz_fragment.name=共鸣石英碎片
 
 item.utilitycraft:resonant_quartz.name=共鸣石英
+
+entity.utilitycraft:echo_scorpion.name=回声蝎
+
+item.spawn_egg.entity.utilitycraft:echo_scorpion.name=回声蝎刷怪蛋
+
+entity.utilitycraft:pallid_skitter.name=苍白疾虫
+
+item.spawn_egg.entity.utilitycraft:pallid_skitter.name=苍白疾虫刷怪蛋
+
+entity.utilitycraft:veil_moth.name=薄纱蛾
+
+item.spawn_egg.entity.utilitycraft:veil_moth.name=薄纱蛾刷怪蛋

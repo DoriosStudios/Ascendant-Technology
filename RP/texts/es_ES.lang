@@ -2626,3 +2626,15 @@ tile.utilitycraft:salt_rosette.name=Roseta de sal
 item.utilitycraft:resonant_quartz_fragment.name=Fragmento de cuarzo resonante
 
 item.utilitycraft:resonant_quartz.name=Cuarzo resonante
+
+entity.utilitycraft:echo_scorpion.name=Escorpión del eco
+
+item.spawn_egg.entity.utilitycraft:echo_scorpion.name=Generar Escorpión del eco
+
+entity.utilitycraft:pallid_skitter.name=Corredor pálido
+
+item.spawn_egg.entity.utilitycraft:pallid_skitter.name=Generar Corredor pálido
+
+entity.utilitycraft:veil_moth.name=Polilla del velo
+
+item.spawn_egg.entity.utilitycraft:veil_moth.name=Generar Polilla del velo

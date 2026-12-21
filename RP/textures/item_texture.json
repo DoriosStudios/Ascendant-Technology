@@ -2372,6 +2372,9 @@
             "textures": "textures/items/tools/capsules/chemistry/nuclear_waste_capsule_8"
         },
         "utilitycraft_resonant_quartz_fragment": {"textures": "textures/items/resonant_quartz_fragment"},
-        "utilitycraft_resonant_quartz": {"textures": "textures/items/resonant_quartz"}
+        "utilitycraft_resonant_quartz": {"textures": "textures/items/resonant_quartz"},
+        "utilitycraft:echo_scorpion": {"textures": "textures/items/mobs/echo_scorpion"},
+        "utilitycraft:pallid_skitter": {"textures": "textures/items/mobs/pallid_skitter"},
+        "utilitycraft:veil_moth": {"textures": "textures/items/mobs/veil_moth"}
     }
 }

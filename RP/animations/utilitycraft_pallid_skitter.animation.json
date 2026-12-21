@@ -1,0 +1,86 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.utilitycraft_pallid_skitter.idle": {
+      "loop": true,
+      "bones": {
+        "feel0": {
+          "rotation": [
+            "-10 * math.sin(q.life_time*230)",
+            0,
+            0
+          ]
+        },
+        "feel1": {
+          "rotation": [
+            "10 * math.sin(q.life_time*230)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.utilitycraft_pallid_skitter.walk": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "foot00": {
+          "rotation": [
+            0,
+            "-28 * math.sin(q.anim_time*1250)",
+            0
+          ]
+        },
+        "foot01": {
+          "rotation": [
+            0,
+            "28 * math.sin(q.anim_time*1250)",
+            0
+          ]
+        },
+        "foot02": {
+          "rotation": [
+            0,
+            "-28 * math.sin(q.anim_time*1250)",
+            0
+          ]
+        },
+        "foot03": {
+          "rotation": [
+            0,
+            "28 * math.sin(q.anim_time*1250)",
+            0
+          ]
+        },
+        "foot10": {
+          "rotation": [
+            0,
+            "28 * math.sin(q.anim_time*1250)",
+            0
+          ]
+        },
+        "foot11": {
+          "rotation": [
+            0,
+            "-28 * math.sin(q.anim_time*1250)",
+            0
+          ]
+        },
+        "foot12": {
+          "rotation": [
+            0,
+            "28 * math.sin(q.anim_time*1250)",
+            0
+          ]
+        },
+        "foot13": {
+          "rotation": [
+            0,
+            "-28 * math.sin(q.anim_time*1250)",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

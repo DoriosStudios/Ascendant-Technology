@@ -1,0 +1,224 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "utilitycraft:echo_scorpion",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "utilitycraft:ambush": {
+          "type": "int",
+          "range": [
+            0,
+            2
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "echo_scorpion",
+          "mob",
+          "pale_wastes",
+          "monster",
+          "arthropod"
+        ]
+      },
+      "minecraft:health": {
+        "value": 32,
+        "max": 32
+      },
+      "minecraft:collision_box": {
+        "width": 1.35,
+        "height": 0.85
+      },
+      "minecraft:physics": {
+        "has_gravity": true
+      },
+      "minecraft:nameable": {},
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/echo_scorpion.json"
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? 6 : 0"
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_water": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:attack": {
+        "damage": 8,
+        "effect_name": "poison",
+        "effect_duration": 3
+      },
+      "minecraft:ambient_sound_interval": {
+        "value": 24,
+        "range": 20,
+        "event_name": "ambient"
+      }
+    },
+    "component_groups": {
+      "utilitycraft:hunting": {
+        "minecraft:movement": {
+          "value": 0.245
+        },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 3,
+          "attack_duration": 0.8,
+          "hit_delay_pct": 0.225,
+          "track_target": true,
+          "reach_multiplier": 1.25,
+          "speed_multiplier": 1.18
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 7,
+          "speed_multiplier": 0.78
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1,
+          "alert_same_type": false
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "within_radius": 16,
+          "must_see": true,
+          "must_see_forget_duration": 2,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 16
+            },
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "pallid_skitter"
+              },
+              "max_dist": 5
+            }
+          ]
+        },
+        "minecraft:behavior.float": {
+          "priority": 0
+        },
+        "minecraft:collision_box": {
+          "width": 1.35,
+          "height": 0.85
+        },
+        "minecraft:pushable": {
+          "is_pushable": true,
+          "is_pushable_by_piston": true
+        }
+      },
+      "utilitycraft:buried": {
+        "minecraft:collision_box": {
+          "width": 0.7,
+          "height": 0.16
+        },
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:pushable": {
+          "is_pushable": false,
+          "is_pushable_by_piston": false
+        },
+        "minecraft:damage_sensor": {
+          "triggers": [
+            {
+              "on_damage": {
+                "event": "utilitycraft:emerge",
+                "target": "self"
+              }
+            }
+          ]
+        }
+      },
+      "utilitycraft:rising": {
+        "minecraft:timer": {
+          "time": 1.8,
+          "looping": false,
+          "time_down_event": {
+            "event": "utilitycraft:hunt",
+            "target": "self"
+          }
+        },
+        "minecraft:collision_box": {
+          "width": 1.35,
+          "height": 0.85
+        },
+        "minecraft:pushable": {
+          "is_pushable": true,
+          "is_pushable_by_piston": true
+        }
+      }
+    },
+    "events": {
+      "utilitycraft:hunt": {
+        "remove": {
+          "component_groups": [
+            "utilitycraft:buried",
+            "utilitycraft:rising"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "utilitycraft:hunting"
+          ]
+        },
+        "set_property": {
+          "utilitycraft:ambush": 0
+        }
+      },
+      "utilitycraft:hide": {
+        "remove": {
+          "component_groups": [
+            "utilitycraft:hunting",
+            "utilitycraft:rising"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "utilitycraft:buried"
+          ]
+        },
+        "set_property": {
+          "utilitycraft:ambush": 1
+        }
+      },
+      "utilitycraft:emerge": {
+        "remove": {
+          "component_groups": [
+            "utilitycraft:hunting",
+            "utilitycraft:buried"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "utilitycraft:rising"
+          ]
+        },
+        "set_property": {
+          "utilitycraft:ambush": 2
+        }
+      },
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "utilitycraft:hunting"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -96,3 +96,50 @@ test("Only natural sand spawns hide. Sneaking is safe, walking or mining release
     entity.triggerEvent(timer.time_down_event.event);
     assert.equal(state,0);
 });
+
+test("Echo scorpion segments touch and each animated hinge sits inside both parts", () => {
+    const { bones } = json("RP/models/entity/utilitycraft_echo_scorpion.geo.json")["minecraft:geometry"][0];
+    const dot = (a,b) => a.reduce((sum,x,i) => sum + x*b[i], 0);
+    const sub = (a,b) => a.map((x,i) => x-b[i]);
+    const cross = ([x,y,z],[a,b,c]) => [y*c-z*b,z*a-x*c,x*b-y*a];
+
+    function box({origin, size, pivot, rotation}) {
+        // Bedrock geometry uses Rz(-z) Ry(y) Rx(-x) in model coordinates.
+        const [x,y,z] = rotation.map((v,i) => v*Math.PI/180*(i===1 ? 1 : -1));
+        const {sin,cos} = Math;
+        function rotate([a,b,c]) {
+            [b,c] = [b*cos(x)-c*sin(x), b*sin(x)+c*cos(x)];
+            [a,c] = [a*cos(y)+c*sin(y), c*cos(y)-a*sin(y)];
+            return [a*cos(z)-b*sin(z), a*sin(z)+b*cos(z), c];
+        }
+        const axes = [[1,0,0],[0,1,0],[0,0,1]].map(rotate);
+        const offset = rotate(sub(origin,pivot).map((v,i) => v+size[i]/2));
+        const center = pivot.map((v,i) => v+offset[i]);
+        const radius = axis => axes.reduce((r,u,i) => r + Math.abs(dot(u,axis))*size[i]/2,0);
+        return {axes,center,radius};
+    }
+
+    // Separating axis test, including edge/edge gaps on angled tips.
+    function touches(a,b) {
+        const axes = [...a.axes,...b.axes,...a.axes.flatMap(u => b.axes.map(v => cross(u,v)))];
+        return axes.every(u => Math.abs(dot(sub(a.center,b.center),u)) <= a.radius(u)+b.radius(u)+1e-6);
+    }
+
+    const parts = new Map();
+    for (const {name,parent,pivot,cubes} of bones) {
+        if (!cubes) continue;
+        const boxes = cubes.map(box);
+        parts.set(name,boxes);
+        const connected = new Set([boxes[0]]);
+        for (const a of connected) {
+            for (const b of boxes) if (!connected.has(b) && touches(a,b)) connected.add(b);
+        }
+        assert.equal(connected.size,boxes.length,name+" has a floating cube");
+        // The pivot stays fixed through any rotation. Allow for 3-decimal exports.
+        if (!parts.has(parent)) continue // The body rotates relative to an empty root.
+        for (const side of [boxes,parts.get(parent)]) {
+            assert.ok(side.some(b => b.axes.every(u =>
+                Math.abs(dot(sub(pivot,b.center),u)) <= b.radius(u)+0.002)),name+" hinge");
+        }
+    }
+});

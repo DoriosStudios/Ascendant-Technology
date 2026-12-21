@@ -97,7 +97,8 @@ test("End creature events resolve to Ogg audio", () => {
         if (!description.is_spawnable) continue;
         assert.equal(components["minecraft:ambient_sound_interval"].event_name, "ambient");
         for (const event of ["ambient", "hurt", "death"]) {
-            const id = entities[description.identifier].events[event];
+            const entry = entities[description.identifier].events[event];
+            const id = entry.sound ?? entry;
             assert.ok(defs[id], description.identifier + " " + event);
         }
     }
@@ -105,4 +106,22 @@ test("End creature events resolve to Ogg audio", () => {
         if (!key.startsWith("ascendant.ascent.")) continue;
         for (const path of def.sounds) assert.equal(read("RP/" + path + ".ogg").slice(0, 4), "OggS");
     }
+});
+
+test("Each wildlife voice has two independent calls and a hurt clip", () => {
+    const entities = json("RP/sounds.json").entity_sounds.entities;
+    const defs = json("RP/sounds/sound_definitions.json").sound_definitions;
+    const mobs = ["fallen_champion", "rime_colossus", "end_phantom", "shardhart", "hushling",
+        "bloomling", "reefling", "riftcaller", "cinderback", "shardling"];
+    const clips = new Set();
+    for (const mob of mobs) {
+        const { ambient, hurt } = entities["utilitycraft:" + mob].events;
+        const prefix = "sounds/mob/ascent/" + mob + "_";
+        assert.deepEqual(defs[ambient.sound].sounds, [prefix + "ambient1", prefix + "ambient2"]);
+        assert.deepEqual(defs[hurt.sound].sounds, [prefix + "hurt"]);
+        for (const event of [ambient, hurt]) {
+            for (const path of defs[event.sound].sounds) clips.add(readFileSync("RP/" + path + ".ogg", "base64"));
+        }
+    }
+    assert.equal(clips.size, mobs.length * 3);
 });

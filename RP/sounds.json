@@ -23,8 +23,8 @@
 						1.06
 					],
 					"events": {
-						"ambient": "ascendant.ascent.mask_ambient",
-						"hurt": "ascendant.ascent.mask_hurt",
+						"ambient": { "sound": "ascendant.ascent.fallen_champion_ambient", "pitch": [0.97, 1.03] },
+						"hurt": { "sound": "ascendant.ascent.fallen_champion_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.mask_death"
 					}
 				},
@@ -35,8 +35,8 @@
 						1.34
 					],
 					"events": {
-						"ambient": "ascendant.ascent.mask_ambient",
-						"hurt": "ascendant.ascent.mask_hurt",
+						"ambient": { "sound": "ascendant.ascent.riftcaller_ambient", "pitch": [0.97, 1.03] },
+						"hurt": { "sound": "ascendant.ascent.riftcaller_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.mask_death"
 					}
 				},
@@ -69,8 +69,8 @@
 						0.91
 					],
 					"events": {
-						"ambient": "ascendant.ascent.wing_ambient",
-						"hurt": "ascendant.ascent.wing_hurt",
+						"ambient": { "sound": "ascendant.ascent.bloomling_ambient", "pitch": [0.97, 1.03] },
+						"hurt": { "sound": "ascendant.ascent.bloomling_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.wing_death"
 					}
 				},
@@ -81,8 +81,8 @@
 						1.06
 					],
 					"events": {
-						"ambient": "ascendant.ascent.wing_ambient",
-						"hurt": "ascendant.ascent.wing_hurt",
+						"ambient": { "sound": "ascendant.ascent.reefling_ambient", "pitch": [0.97, 1.03] },
+						"hurt": { "sound": "ascendant.ascent.reefling_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.wing_death"
 					}
 				},
@@ -93,8 +93,8 @@
 						1.34
 					],
 					"events": {
-						"ambient": "ascendant.ascent.wing_ambient",
-						"hurt": "ascendant.ascent.wing_hurt",
+						"ambient": { "sound": "ascendant.ascent.hushling_ambient", "pitch": [0.97, 1.03] },
+						"hurt": { "sound": "ascendant.ascent.hushling_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.wing_death"
 					}
 				},
@@ -105,8 +105,8 @@
 						0.76
 					],
 					"events": {
-						"ambient": "ascendant.ascent.wing_ambient",
-						"hurt": "ascendant.ascent.wing_hurt",
+						"ambient": { "sound": "ascendant.ascent.end_phantom_ambient", "pitch": [0.97, 1.03] },
+						"hurt": { "sound": "ascendant.ascent.end_phantom_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.wing_death"
 					}
 				},
@@ -117,8 +117,8 @@
 						0.91
 					],
 					"events": {
-						"ambient": "ascendant.ascent.stone_ambient",
-						"hurt": "ascendant.ascent.stone_hurt",
+						"ambient": { "sound": "ascendant.ascent.rime_colossus_ambient", "pitch": [0.97, 1.03] },
+						"hurt": { "sound": "ascendant.ascent.rime_colossus_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.stone_death"
 					}
 				},
@@ -129,8 +129,8 @@
 						1.06
 					],
 					"events": {
-						"ambient": "ascendant.ascent.stone_ambient",
-						"hurt": "ascendant.ascent.stone_hurt",
+						"ambient": { "sound": "ascendant.ascent.cinderback_ambient", "pitch": [0.97, 1.03] },
+						"hurt": { "sound": "ascendant.ascent.cinderback_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.stone_death"
 					}
 				},
@@ -177,8 +177,8 @@
 						1.06
 					],
 					"events": {
-						"ambient": "ascendant.ascent.shard_ambient",
-						"hurt": "ascendant.ascent.shard_hurt",
+						"ambient": { "sound": "ascendant.ascent.shardhart_ambient", "pitch": [0.97, 1.03] },
+						"hurt": { "sound": "ascendant.ascent.shardhart_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.shard_death"
 					}
 				},
@@ -189,8 +189,8 @@
 						1.34
 					],
 					"events": {
-						"ambient": "ascendant.ascent.shard_ambient",
-						"hurt": "ascendant.ascent.shard_hurt",
+						"ambient": { "sound": "ascendant.ascent.shardling_ambient", "pitch": [0.97, 1.03] },
+						"hurt": { "sound": "ascendant.ascent.shardling_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.shard_death"
 					}
 				},

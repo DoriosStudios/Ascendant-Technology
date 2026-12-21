@@ -1,6 +1,86 @@
 {
 	"format_version": "1.20.0",
 	"sound_definitions": {
+		"ascendant.ascent.bloomling_ambient": {
+			"category": "neutral",
+			"sounds": ["sounds/mob/ascent/bloomling_ambient1", "sounds/mob/ascent/bloomling_ambient2"]
+		},
+		"ascendant.ascent.bloomling_hurt": {
+			"category": "neutral",
+			"sounds": ["sounds/mob/ascent/bloomling_hurt"]
+		},
+		"ascendant.ascent.cinderback_ambient": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/cinderback_ambient1", "sounds/mob/ascent/cinderback_ambient2"]
+		},
+		"ascendant.ascent.cinderback_hurt": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/cinderback_hurt"]
+		},
+		"ascendant.ascent.end_phantom_ambient": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/end_phantom_ambient1", "sounds/mob/ascent/end_phantom_ambient2"]
+		},
+		"ascendant.ascent.end_phantom_hurt": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/end_phantom_hurt"]
+		},
+		"ascendant.ascent.fallen_champion_ambient": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/fallen_champion_ambient1", "sounds/mob/ascent/fallen_champion_ambient2"]
+		},
+		"ascendant.ascent.fallen_champion_hurt": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/fallen_champion_hurt"]
+		},
+		"ascendant.ascent.hushling_ambient": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/hushling_ambient1", "sounds/mob/ascent/hushling_ambient2"]
+		},
+		"ascendant.ascent.hushling_hurt": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/hushling_hurt"]
+		},
+		"ascendant.ascent.reefling_ambient": {
+			"category": "neutral",
+			"sounds": ["sounds/mob/ascent/reefling_ambient1", "sounds/mob/ascent/reefling_ambient2"]
+		},
+		"ascendant.ascent.reefling_hurt": {
+			"category": "neutral",
+			"sounds": ["sounds/mob/ascent/reefling_hurt"]
+		},
+		"ascendant.ascent.riftcaller_ambient": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/riftcaller_ambient1", "sounds/mob/ascent/riftcaller_ambient2"]
+		},
+		"ascendant.ascent.riftcaller_hurt": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/riftcaller_hurt"]
+		},
+		"ascendant.ascent.rime_colossus_ambient": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/rime_colossus_ambient1", "sounds/mob/ascent/rime_colossus_ambient2"]
+		},
+		"ascendant.ascent.rime_colossus_hurt": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/rime_colossus_hurt"]
+		},
+		"ascendant.ascent.shardhart_ambient": {
+			"category": "neutral",
+			"sounds": ["sounds/mob/ascent/shardhart_ambient1", "sounds/mob/ascent/shardhart_ambient2"]
+		},
+		"ascendant.ascent.shardhart_hurt": {
+			"category": "neutral",
+			"sounds": ["sounds/mob/ascent/shardhart_hurt"]
+		},
+		"ascendant.ascent.shardling_ambient": {
+			"category": "neutral",
+			"sounds": ["sounds/mob/ascent/shardling_ambient1", "sounds/mob/ascent/shardling_ambient2"]
+		},
+		"ascendant.ascent.shardling_hurt": {
+			"category": "neutral",
+			"sounds": ["sounds/mob/ascent/shardling_hurt"]
+		},
 			"ascendant.ascent.mask_ambient": {
 				"category": "hostile",
 				"sounds": [

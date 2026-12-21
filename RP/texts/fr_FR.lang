@@ -4109,3 +4109,21 @@ tile.utilitycraft:kyarium_battery.tooltip=§r§7  Taux: 102,4 MDE/t\n§o§9@UC: 
 tile.utilitycraft:kyarium_power_beacon.name=Balise d’énergie en Kyarium
 tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Tarif : 1,024 GDE/t\n§7  Capacité : 131,072 GDE\n§7  Portée : 72 blocs\n§o§9@UC: Ascendant Technology
 entity.utilitycraft:kyarium_power_beacon.name=Balise d’énergie en Kyarium
+
+tile.utilitycraft:pale_sand.name=Sable pâle
+
+tile.utilitycraft:rose_sand.name=Sable rosé
+
+tile.utilitycraft:pale_stone.name=Roche pâle
+
+tile.utilitycraft:pale_strata.name=Roche pâle stratifiée
+
+tile.utilitycraft:pale_flute.name=Roche pâle cannelée
+
+tile.utilitycraft:resonant_quartz_ore.name=Minerai de quartz résonant
+
+tile.utilitycraft:salt_rosette.name=Rosette de sel
+
+item.utilitycraft:resonant_quartz_fragment.name=Éclat de quartz résonant
+
+item.utilitycraft:resonant_quartz.name=Quartz résonant

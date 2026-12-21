@@ -2587,6 +2587,13 @@
         },
         "utilitycraft_soul_deadwood_trapdoor": {
             "textures": "textures/blocks/wood/soul_deadwood_trapdoor"
-        }
+        },
+        "utilitycraft_pale_sand": {"textures": "textures/blocks/nature/pale_sand"},
+        "utilitycraft_rose_sand": {"textures": "textures/blocks/nature/rose_sand"},
+        "utilitycraft_pale_stone": {"textures": "textures/blocks/nature/pale_stone"},
+        "utilitycraft_pale_strata": {"textures": "textures/blocks/nature/pale_strata"},
+        "utilitycraft_pale_flute": {"textures": "textures/blocks/nature/pale_flute"},
+        "utilitycraft_resonant_quartz_ore": {"textures": "textures/blocks/nature/resonant_quartz_ore"},
+        "utilitycraft_salt_rosette": {"textures": "textures/blocks/nature/salt_rosette"}
     }
 }

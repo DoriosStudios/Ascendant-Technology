@@ -2608,3 +2608,21 @@ entity.utilitycraft:expert_power_beacon.name=Baliza de energía experta
 entity.utilitycraft:ultimate_power_beacon.name=Baliza de energía definitiva
 entity.utilitycraft:absolute_power_beacon.name=Baliza de energía absoluta
 entity.utilitycraft:enchantment_station.name=§fEstación de Encantamiento
+
+tile.utilitycraft:pale_sand.name=Arena pálida
+
+tile.utilitycraft:rose_sand.name=Arena rosada
+
+tile.utilitycraft:pale_stone.name=Piedra pálida
+
+tile.utilitycraft:pale_strata.name=Piedra pálida estratificada
+
+tile.utilitycraft:pale_flute.name=Piedra pálida acanalada
+
+tile.utilitycraft:resonant_quartz_ore.name=Mena de cuarzo resonante
+
+tile.utilitycraft:salt_rosette.name=Roseta de sal
+
+item.utilitycraft:resonant_quartz_fragment.name=Fragmento de cuarzo resonante
+
+item.utilitycraft:resonant_quartz.name=Cuarzo resonante

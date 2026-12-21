@@ -4108,3 +4108,21 @@ tile.utilitycraft:kyarium_battery.tooltip=§r§7  レート: 102.4 MDE/t\n§o§9
 tile.utilitycraft:kyarium_power_beacon.name=キヤリウムエネルギービーコン
 tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  レート: 1.024 GDE/t\n§7  容量: 131.072 GDE\n§7  範囲: 72 ブロック\n§o§9@UC: Ascendant Technology
 entity.utilitycraft:kyarium_power_beacon.name=キヤリウムエネルギービーコン
+
+tile.utilitycraft:pale_sand.name=淡い砂
+
+tile.utilitycraft:rose_sand.name=薄紅色の砂
+
+tile.utilitycraft:pale_stone.name=淡色石
+
+tile.utilitycraft:pale_strata.name=層状の淡色石
+
+tile.utilitycraft:pale_flute.name=溝のある淡色石
+
+tile.utilitycraft:resonant_quartz_ore.name=共鳴クォーツ鉱石
+
+tile.utilitycraft:salt_rosette.name=塩のロゼット
+
+item.utilitycraft:resonant_quartz_fragment.name=共鳴クォーツの欠片
+
+item.utilitycraft:resonant_quartz.name=共鳴クォーツ

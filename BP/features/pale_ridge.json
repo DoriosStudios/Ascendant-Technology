@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:pale_ridge"
+        },
+        "places_feature": "utilitycraft:pale_strata",
+        "distribution": {
+            "iterations": "v.at_pd_j = v.at_pd_gap; return v.at_pd_rise - v.at_pd_gap;",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_pd_j = v.at_pd_j + 1; return v.at_pd_j;"
+        }
+    }
+}

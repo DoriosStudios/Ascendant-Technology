@@ -4327,3 +4327,21 @@ ascent.echo.end=Eco dissipado
 ascent.echo.end.line=A prova pode ser repetida.
 ascent.echo.space=Escolha um piso plano com seis blocos livres à frente e três de altura.
 ascent.echo.busy=Já há uma prova em andamento.
+
+tile.utilitycraft:pale_sand.name=Areia Pálida
+
+tile.utilitycraft:rose_sand.name=Areia Rosada
+
+tile.utilitycraft:pale_stone.name=Pedra Pálida
+
+tile.utilitycraft:pale_strata.name=Pedra Pálida Estratificada
+
+tile.utilitycraft:pale_flute.name=Pedra Pálida Canelada
+
+tile.utilitycraft:resonant_quartz_ore.name=Minério de Quartzo Ressonante
+
+tile.utilitycraft:salt_rosette.name=Roseta de Sal
+
+item.utilitycraft:resonant_quartz_fragment.name=Fragmento de Quartzo Ressonante
+
+item.utilitycraft:resonant_quartz.name=Quartzo Ressonante

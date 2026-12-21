@@ -2370,6 +2370,8 @@
         },
         "utilitycraft_nuclear_waste_capsule_8": {
             "textures": "textures/items/tools/capsules/chemistry/nuclear_waste_capsule_8"
-        }
+        },
+        "utilitycraft_resonant_quartz_fragment": {"textures": "textures/items/resonant_quartz_fragment"},
+        "utilitycraft_resonant_quartz": {"textures": "textures/items/resonant_quartz"}
     }
 }

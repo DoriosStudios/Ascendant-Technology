@@ -1,0 +1,18 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:pale_layers"
+        },
+        "features": [
+            "utilitycraft:pale_bed",
+            "utilitycraft:pale_rim",
+            "utilitycraft:pale_sub",
+            "utilitycraft:pale_sand_skin",
+            "utilitycraft:pale_rose_skin",
+            "utilitycraft:pale_flora",
+            "utilitycraft:pale_ridge"
+        ],
+        "early_out": "none"
+    }
+}

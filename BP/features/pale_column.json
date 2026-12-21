@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:pale_column"
+        },
+        "places_feature": "utilitycraft:pale_layers",
+        "distribution": {
+            "iterations": "v.at_pd_x = v.at_pd_ox + math.mod(v.at_pd_i, 16); v.at_pd_z = v.at_pd_oz + math.floor(v.at_pd_i / 16); v.at_pd_u = (v.at_pd_x - 1 - 9 * math.sin(v.at_pd_z * 0.917 + v.at_pd_a) - 5 * math.sin(v.at_pd_z * 1.776 - v.at_pd_a)) / 169; v.at_pd_v = v.at_pd_z / 481; v.at_pd_r = v.at_pd_u*v.at_pd_u*v.at_pd_u*v.at_pd_u + v.at_pd_v*v.at_pd_v*v.at_pd_v*v.at_pd_v; v.at_pd_edge = 1 + 0.037 * math.sin(v.at_pd_z * 1.948 + v.at_pd_a) + 0.022 * math.sin(v.at_pd_x * 2.865 + v.at_pd_z * 1.49 - v.at_pd_a) + 0.014 * math.sin(v.at_pd_z * 4.813 - v.at_pd_x * 1.318); v.at_pd_inset = v.at_pd_edge*v.at_pd_edge*v.at_pd_edge*v.at_pd_edge - v.at_pd_r; return v.at_pd_x >= -180 && v.at_pd_x < 184 && math.abs(v.at_pd_z) < 504 && v.at_pd_inset > 0 ? 1 : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_pd_w = math.min(1, v.at_pd_inset * 4); v.at_pd_h = 3 * math.sin(v.at_pd_x * 3.2 + v.at_pd_z * 1.1 + v.at_pd_a) + 2 * math.sin(v.at_pd_z * 5.6 - v.at_pd_a) + math.cos(v.at_pd_x * 6 - v.at_pd_z * 4); v.at_pd_d = math.max(0, math.sin(v.at_pd_z * 9 + 39 * math.cos(v.at_pd_x * 2 + v.at_pd_a) + v.at_pd_x)); v.at_pd_top = math.floor(53 + v.at_pd_w * (12 + v.at_pd_h + 5 * v.at_pd_d * v.at_pd_d)); v.at_pd_belt = math.abs(math.sin(v.at_pd_z * 1.48 + v.at_pd_x * 0.51 + v.at_pd_a + 14 * math.sin(v.at_pd_x * 2.7 - v.at_pd_z))); v.at_pd_cross = math.abs(math.sin(v.at_pd_x * 2.6 - v.at_pd_z * 0.48 + 23 * math.sin(v.at_pd_z * 1.3) + v.at_pd_a)); v.at_pd_rise = math.floor(v.at_pd_w * math.max(0, 1 - v.at_pd_belt * 2.7) * (32 + 6 * math.cos(v.at_pd_x * 5 + v.at_pd_a) + v.at_pd_h)); v.at_pd_gap = math.floor(math.min(math.max(0, v.at_pd_rise - 4), math.max(0, 16 - v.at_pd_cross * 40))); v.at_pd_ifree = v.at_pd_cross < 0.29 && v.at_pd_rise < 10; v.at_pd_gap = v.at_pd_ifree ? v.at_pd_rise : v.at_pd_gap; v.at_pd_spur = math.floor(v.at_pd_w * math.max(0,1 - math.abs(v.at_pd_cross - 0.49) * 5) * math.max(0,1 - math.abs(v.at_pd_belt - 0.41)*6) * (21 + 6 * math.sin(v.at_pd_x * 11))); v.at_pd_rise = math.max(v.at_pd_rise,v.at_pd_spur); v.at_pd_hash = math.mod(math.abs(v.at_pd_x * 113 + v.at_pd_z * 237 + v.at_pd_x * v.at_pd_z + v.at_pd_a), 997); return v.at_pd_top;"
+        }
+    }
+}

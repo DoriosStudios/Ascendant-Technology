@@ -4108,3 +4108,21 @@ tile.utilitycraft:kyarium_battery.tooltip=§r§7  Скорость: 102,4 MDE/t\
 tile.utilitycraft:kyarium_power_beacon.name=Киариевый энергетический маяк
 tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Скорость: 1,024 GDE/t\n§7  Емкость: 131,072 GDE\n§7  Диапазон: 72 блоков.\n§o§9@UC: Ascendant Technology
 entity.utilitycraft:kyarium_power_beacon.name=Киариевый энергетический маяк
+
+tile.utilitycraft:pale_sand.name=Бледный песок
+
+tile.utilitycraft:rose_sand.name=Розовый песок
+
+tile.utilitycraft:pale_stone.name=Бледный камень
+
+tile.utilitycraft:pale_strata.name=Слоистый бледный камень
+
+tile.utilitycraft:pale_flute.name=Рифлёный бледный камень
+
+tile.utilitycraft:resonant_quartz_ore.name=Руда резонансного кварца
+
+tile.utilitycraft:salt_rosette.name=Соляная розетка
+
+item.utilitycraft:resonant_quartz_fragment.name=Осколок резонансного кварца
+
+item.utilitycraft:resonant_quartz.name=Резонансный кварц

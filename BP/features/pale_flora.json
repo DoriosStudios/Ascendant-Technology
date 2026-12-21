@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:pale_flora"
+        },
+        "places_feature": "utilitycraft:pale_plant",
+        "distribution": {
+            "iterations": "return v.at_pd_w > 0.8 && v.at_pd_rise == 0 && v.at_pd_belt < 0.68 && v.at_pd_hash < 34 ? 1 : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": 1
+        }
+    }
+}

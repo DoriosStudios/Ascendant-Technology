@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:pale_plain"
+        },
+        "places_feature": "utilitycraft:pale_rock",
+        "distribution": {
+            "iterations": "return (v.at_pd_gap > 0 && v.at_pd_j == v.at_pd_gap + 1 && v.at_pd_hash < 68) ? 0 : (v.at_pd_spur == 0 && math.mod(v.at_pd_j + 20 + v.at_pd_h, 9) >= 3 ? 1 : 0);",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": 0
+        }
+    }
+}

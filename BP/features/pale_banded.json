@@ -1,0 +1,17 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:single_block_feature": {
+        "description": {
+            "identifier": "utilitycraft:pale_banded"
+        },
+        "places_block": "utilitycraft:pale_strata",
+        "enforce_placement_rules": false,
+        "enforce_survivability_rules": false,
+        "may_replace": [
+            "minecraft:air",
+            "minecraft:chorus_plant",
+            "minecraft:chorus_flower",
+            "minecraft:end_stone"
+        ]
+    }
+}

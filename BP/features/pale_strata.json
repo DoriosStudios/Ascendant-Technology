@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:pale_strata"
+        },
+        "features": [
+            "utilitycraft:pale_band",
+            "utilitycraft:pale_plain",
+            "utilitycraft:pale_spire",
+            "utilitycraft:pale_ore"
+        ],
+        "early_out": "none"
+    }
+}

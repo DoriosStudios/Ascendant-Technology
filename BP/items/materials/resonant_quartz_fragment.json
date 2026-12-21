@@ -1,0 +1,16 @@
+{
+    "format_version": "1.26.30",
+    "minecraft:item": {
+        "description": {
+            "identifier": "utilitycraft:resonant_quartz_fragment",
+            "menu_category": {
+                "category": "items"
+            }
+        },
+        "components": {
+            "minecraft:icon": "utilitycraft_resonant_quartz_fragment",
+            "minecraft:max_stack_size": 64,
+            "minecraft:allow_off_hand": false
+        }
+    }
+}

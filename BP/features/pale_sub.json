@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:pale_sub"
+        },
+        "places_feature": "utilitycraft:pale_rock",
+        "distribution": {
+            "iterations": "v.at_pd_j = 0; return v.at_pd_w > 0.32 ? 3 : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": "v.at_pd_j = v.at_pd_j + 1; return 0 - v.at_pd_j;"
+        }
+    }
+}

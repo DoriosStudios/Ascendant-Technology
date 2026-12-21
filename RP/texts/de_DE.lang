@@ -4108,3 +4108,21 @@ tile.utilitycraft:kyarium_battery.tooltip=§r§7  Rate: 102,4 MDE/t\n§o§9@UC: 
 tile.utilitycraft:kyarium_power_beacon.name=Kyarium-Energie-Leuchtfeuer
 tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Rate: 1,024 GDE/t\n§7  Kapazität: 131,072 GDE\n§7  Bereich: 72 Blöcke\n§o§9@UC: Ascendant Technology
 entity.utilitycraft:kyarium_power_beacon.name=Kyarium-Energie-Leuchtfeuer
+
+tile.utilitycraft:pale_sand.name=Blasser Sand
+
+tile.utilitycraft:rose_sand.name=Rosiger Sand
+
+tile.utilitycraft:pale_stone.name=Blassstein
+
+tile.utilitycraft:pale_strata.name=Geschichteter Blassstein
+
+tile.utilitycraft:pale_flute.name=Gerillter Blassstein
+
+tile.utilitycraft:resonant_quartz_ore.name=Resonanzquarzerz
+
+tile.utilitycraft:salt_rosette.name=Salzrosette
+
+item.utilitycraft:resonant_quartz_fragment.name=Resonanzquarzsplitter
+
+item.utilitycraft:resonant_quartz.name=Resonanzquarz

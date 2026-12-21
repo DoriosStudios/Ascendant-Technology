@@ -4314,3 +4314,21 @@ ascent.echo.end=Echo dispersed
 ascent.echo.end.line=You may try again.
 ascent.echo.space=Stand on level ground with six clear blocks ahead and three blocks of headroom.
 ascent.echo.busy=A trial is already underway.
+
+tile.utilitycraft:pale_sand.name=Pale Sand
+
+tile.utilitycraft:rose_sand.name=Rose Sand
+
+tile.utilitycraft:pale_stone.name=Pale Stone
+
+tile.utilitycraft:pale_strata.name=Banded Pale Stone
+
+tile.utilitycraft:pale_flute.name=Fluted Pale Stone
+
+tile.utilitycraft:resonant_quartz_ore.name=Resonant Quartz Ore
+
+tile.utilitycraft:salt_rosette.name=Salt Rosette
+
+item.utilitycraft:resonant_quartz_fragment.name=Resonant Quartz Fragment
+
+item.utilitycraft:resonant_quartz.name=Resonant Quartz

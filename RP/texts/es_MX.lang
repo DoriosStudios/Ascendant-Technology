@@ -4141,3 +4141,21 @@ tile.utilitycraft:kyarium_battery.tooltip=§r§7  Velocidad: 102,4 MDE/t\n§o§9
 tile.utilitycraft:kyarium_power_beacon.name=Baliza de energía de Kyarium
 tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Tarifa: 1,024 GDE/t\n§7  Capacidad: 131,072 GDE\n§7  Rango: 72 bloques\n§o§9@UC: Ascendant Technology
 entity.utilitycraft:kyarium_power_beacon.name=Baliza de energía de Kyarium
+
+tile.utilitycraft:pale_sand.name=Arena pálida
+
+tile.utilitycraft:rose_sand.name=Arena rosada
+
+tile.utilitycraft:pale_stone.name=Piedra pálida
+
+tile.utilitycraft:pale_strata.name=Piedra pálida estratificada
+
+tile.utilitycraft:pale_flute.name=Piedra pálida acanalada
+
+tile.utilitycraft:resonant_quartz_ore.name=Mena de cuarzo resonante
+
+tile.utilitycraft:salt_rosette.name=Roseta de sal
+
+item.utilitycraft:resonant_quartz_fragment.name=Fragmento de cuarzo resonante
+
+item.utilitycraft:resonant_quartz.name=Cuarzo resonante

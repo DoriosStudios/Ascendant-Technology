@@ -785,5 +785,12 @@
     },
     "utilitycraft:soul_deadwood_trapdoor": {
         "sound": "wood"
-    }
+    },
+    "utilitycraft:pale_sand": {"sound": "sand"},
+    "utilitycraft:rose_sand": {"sound": "sand"},
+    "utilitycraft:pale_stone": {"sound": "stone"},
+    "utilitycraft:pale_strata": {"sound": "stone"},
+    "utilitycraft:pale_flute": {"sound": "stone"},
+    "utilitycraft:resonant_quartz_ore": {"sound": "stone"},
+    "utilitycraft:salt_rosette": {"sound": "grass"}
 }

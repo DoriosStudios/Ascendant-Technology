@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:pale_chunk"
+        },
+        "places_feature": "utilitycraft:pale_column",
+        "distribution": {
+            "iterations": "v.at_pd_i = -1; return v.at_pd_active ? 256 : 0;",
+            "coordinate_eval_order": "xzy",
+            "x": "v.at_pd_i = v.at_pd_i + 1; return math.mod(v.at_pd_i, 16);",
+            "z": "math.floor(v.at_pd_i / 16)",
+            "y": 0
+        }
+    }
+}

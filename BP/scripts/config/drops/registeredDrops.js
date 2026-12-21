@@ -31,18 +31,10 @@ const vanillaHammerDrops = {
 
 /** @type {Record<string, Record<string, any>>} */
 const definitions = {
-  /*"utilitycraft:deepslate_aetherium_ore": {
-    dropId: "utilitycraft:aetherium_shard",
-    silkDropId: "utilitycraft:deepslate_aetherium_ore",
-    baseRange: [1, 1],
-    dropMode: "vanilla",
-    originalDropId: "utilitycraft:aetherium_shard",
-    replaceDropId: "utilitycraft:aetherium_shard",
-    fortuneMath: { mode: "multiplier", perLevel: [0.2, 0.5] },
-  },*/
   "utilitycraft:end_aetherium_ore": {
     specialTools: [
-    {
+      {
+        silkDropId: "utilitycraft:end_aetherium_ore",
         toolType: "utilitycraft:is_hammer",
         dropId: "utilitycraft:aetherium_shard",
         originalDropId: "utilitycraft:aetherium_crystal",

@@ -1,460 +1,133 @@
 {
-    "pools": [
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "min": 1
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:deepslate_aetherium_ore"
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "max": 0
-                            }
-                        },
-                        {
-                            "enchantment": "fortune",
-                            "levels": {
-                                "min": 1,
-                                "max": 1
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": {
-                                "min": 1,
-                                "max": 1
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "max": 0
-                            }
-                        },
-                        {
-                            "enchantment": "fortune",
-                            "levels": {
-                                "min": 2,
-                                "max": 2
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": {
-                                "min": 1,
-                                "max": 2
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "max": 0
-                            }
-                        },
-                        {
-                            "enchantment": "fortune",
-                            "levels": {
-                                "min": 3,
-                                "max": 3
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": {
-                                "min": 2,
-                                "max": 2
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "max": 0
-                            }
-                        },
-                        {
-                            "enchantment": "fortune",
-                            "levels": {
-                                "min": 4,
-                                "max": 4
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": {
-                                "min": 2,
-                                "max": 3
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "max": 0
-                            }
-                        },
-                        {
-                            "enchantment": "fortune",
-                            "levels": {
-                                "min": 5,
-                                "max": 5
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": {
-                                "min": 3,
-                                "max": 3
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "max": 0
-                            }
-                        },
-                        {
-                            "enchantment": "fortune",
-                            "levels": {
-                                "min": 6,
-                                "max": 6
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": {
-                                "min": 3,
-                                "max": 4
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "max": 0
-                            }
-                        },
-                        {
-                            "enchantment": "fortune",
-                            "levels": {
-                                "min": 7,
-                                "max": 7
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": {
-                                "min": 3,
-                                "max": 4
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "max": 0
-                            }
-                        },
-                        {
-                            "enchantment": "fortune",
-                            "levels": {
-                                "min": 8,
-                                "max": 8
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": {
-                                "min": 4,
-                                "max": 5
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "max": 0
-                            }
-                        },
-                        {
-                            "enchantment": "fortune",
-                            "levels": {
-                                "min": 9,
-                                "max": 9
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": {
-                                "min": 4,
-                                "max": 5
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "max": 0
-                            }
-                        },
-                        {
-                            "enchantment": "fortune",
-                            "levels": {
-                                "min": 10,
-                                "max": 10
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": {
-                                "min": 5,
-                                "max": 6
-                            }
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "match_tool",
-                    "enchantments": [
-                        {
-                            "enchantment": "silk_touch",
-                            "levels": {
-                                "max": 0
-                            }
-                        },
-                        {
-                            "enchantment": "fortune",
-                            "levels": {
-                                "max": 0
-                            }
-                        }
-                    ]
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": 1
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "rolls": 1,
-            "conditions": [
-                {
-                    "condition": "survives_explosion"
-                }
-            ],
-            "entries": [
-                {
-                    "type": "item",
-                    "name": "utilitycraft:aetherium_crystal",
-                    "functions": [
-                        {
-                            "function": "set_count",
-                            "count": 1
-                        }
-                    ]
-                }
-            ]
-        }
-    ]
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}]}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:deepslate_aetherium_ore"}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+        {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 1}}], "operator": "not"}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 100, "functions": [{"function": "set_count", "count": 1}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+        {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 1, "range_max": 1}}]}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 85, "functions": [{"function": "set_count", "count": 1}]},
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 15, "functions": [{"function": "set_count", "count": 2}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+        {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 2, "range_max": 2}}]}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 70, "functions": [{"function": "set_count", "count": 1}]},
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 30, "functions": [{"function": "set_count", "count": 2}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+        {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 3, "range_max": 3}}]}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 55, "functions": [{"function": "set_count", "count": 1}]},
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 45, "functions": [{"function": "set_count", "count": 2}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+        {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 4, "range_max": 4}}]}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 40, "functions": [{"function": "set_count", "count": 1}]},
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 60, "functions": [{"function": "set_count", "count": 2}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+        {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 5, "range_max": 5}}]}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 25, "functions": [{"function": "set_count", "count": 1}]},
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 75, "functions": [{"function": "set_count", "count": 2}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+        {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 6, "range_max": 6}}]}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 10, "functions": [{"function": "set_count", "count": 1}]},
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 90, "functions": [{"function": "set_count", "count": 2}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+        {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 7, "range_max": 7}}]}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 95, "functions": [{"function": "set_count", "count": 2}]},
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 5, "functions": [{"function": "set_count", "count": 3}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+        {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 8, "range_max": 8}}]}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 80, "functions": [{"function": "set_count", "count": 2}]},
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 20, "functions": [{"function": "set_count", "count": 3}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+        {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 9, "range_max": 9}}]}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 65, "functions": [{"function": "set_count", "count": 2}]},
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 35, "functions": [{"function": "set_count", "count": 3}]}
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {"condition": "match_tool", "enchantments": [{"enchantment": "silk_touch", "levels": {"range_min": 1}}], "operator": "not"},
+        {"condition": "match_tool", "enchantments": [{"enchantment": "fortune", "levels": {"range_min": 10}}]}
+      ],
+      "entries": [
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 50, "functions": [{"function": "set_count", "count": 2}]},
+        {"type": "item", "name": "utilitycraft:aetherium_crystal", "weight": 50, "functions": [{"function": "set_count", "count": 3}]}
+      ]
+    }
+  ]
 }

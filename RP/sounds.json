@@ -70,11 +70,9 @@
 					],
 					"events": {
 						"tempt": { "sound": "ascendant.ascent.bloomling_notice", "volume": 0.29, "pitch": [0.97, 1.03] },
-						"activate": { "sound": "ascendant.ascent.bloomling_open", "volume": 0.52, "pitch": [0.97, 1.03] },
-						"deactivate": { "sound": "ascendant.ascent.bloomling_close", "volume": 0.32, "pitch": [0.97, 1.03] },
 						"ambient": { "sound": "ascendant.ascent.bloomling_ambient", "pitch": [0.97, 1.03] },
 						"hurt": { "sound": "ascendant.ascent.bloomling_hurt", "pitch": [0.97, 1.03] },
-						"death": "ascendant.ascent.wing_death"
+						"death": "ascendant.ascent.bloomling_death"
 					}
 				},
 				"utilitycraft:reefling": {
@@ -200,7 +198,7 @@
 						"admire": { "sound": "ascendant.ascent.shardling_grow", "volume": 0.47, "pitch": [0.97, 1.03] },
 						"ambient": { "sound": "ascendant.ascent.shardling_ambient", "pitch": [0.97, 1.03] },
 						"hurt": { "sound": "ascendant.ascent.shardling_hurt", "pitch": [0.97, 1.03] },
-						"death": "ascendant.ascent.shard_death"
+						"death": "ascendant.ascent.shardling_death"
 					}
 				},
 				"utilitycraft:prism_flare": {

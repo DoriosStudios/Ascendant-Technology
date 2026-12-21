@@ -42,11 +42,31 @@ test("Shardling cues follow the wild, bonded and baby states", () => {
     });
 });
 
-test("Bloomling cues follow temptation, interaction and the flower timer", () => {
-    const { components, component_groups } = entity("bloomling");
-    checkVoice("bloomling", {
-        notice: components["minecraft:behavior.tempt"].on_tempt_start,
-        open: components["minecraft:interact"].interactions[0].on_interact,
-        close: component_groups["utilitycraft:flower_open"]["minecraft:timer"].time_down_event,
-    });
+test("Bloomling reacts to a tear and plays each flower cue once on the animation", () => {
+    const { components, component_groups, events } = entity("bloomling");
+    checkVoice("bloomling", { notice: components["minecraft:behavior.tempt"].on_tempt_start });
+    const client = json("RP/entity/utilitycraft_bloomling.json")["minecraft:client_entity"].description;
+    const bloom = json("RP/animations/utilitycraft_bloomling.animation.json").animations[client.animations.bloom];
+    const timer = component_groups["utilitycraft:flower_open"]["minecraft:timer"];
+    assert.equal(timer.time, bloom.animation_length);
+    const open = components["minecraft:interact"].interactions[0].on_interact.event;
+    assert.equal(events[open].play_sound, undefined);
+    assert.equal(events[timer.time_down_event.event].play_sound, undefined);
+    const timeline = bloom.sound_effects;
+    assert.deepEqual(Object.keys(timeline), ["0.0", "4.44"]);
+    assert.ok(bloom.bones.petal_1.rotation["4.44"]);
+    for (const [time, action] of [["0.0", "open"], ["4.44", "close"]]) {
+        const sound = client.sound_effects[timeline[time].effect];
+        assert.equal(sound, "ascendant.ascent.bloomling_" + action);
+        const paths = definitions[sound].sounds;
+        assert.equal(paths.length, 2);
+        assert.notDeepEqual(...paths.map(path => readFileSync("RP/" + path + ".ogg")));
+    }
+});
+
+test("Both companions have dedicated death sounds", () => {
+    for (const mob of ["bloomling", "shardling"]) {
+        const id = entities["utilitycraft:" + mob].events.death;
+        assert.deepEqual(definitions[id].sounds, ["sounds/mob/ascent/" + mob + "_death"]);
+    }
 });

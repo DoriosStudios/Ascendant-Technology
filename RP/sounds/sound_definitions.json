@@ -41,6 +41,10 @@
 			"category": "neutral",
 			"sounds": ["sounds/mob/ascent/bloomling_ambient1", "sounds/mob/ascent/bloomling_ambient2"]
 		},
+		"ascendant.ascent.bloomling_death": {
+			"category": "neutral",
+			"sounds": ["sounds/mob/ascent/bloomling_death"]
+		},
 		"ascendant.ascent.bloomling_hurt": {
 			"category": "neutral",
 			"sounds": ["sounds/mob/ascent/bloomling_hurt"]
@@ -112,6 +116,10 @@
 		"ascendant.ascent.shardling_ambient": {
 			"category": "neutral",
 			"sounds": ["sounds/mob/ascent/shardling_ambient1", "sounds/mob/ascent/shardling_ambient2"]
+		},
+		"ascendant.ascent.shardling_death": {
+			"category": "neutral",
+			"sounds": ["sounds/mob/ascent/shardling_death"]
 		},
 		"ascendant.ascent.shardling_hurt": {
 			"category": "neutral",

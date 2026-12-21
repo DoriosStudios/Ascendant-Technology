@@ -950,6 +950,10 @@
     },
     "animation.utilitycraft_bloomling.bloom": {
       "animation_length": 5.0,
+      "sound_effects": {
+        "0.0": { "effect": "petals_open" },
+        "4.44": { "effect": "petals_close" }
+      },
       "bones": {
         "head": {
           "rotation": {

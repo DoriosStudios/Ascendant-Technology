@@ -9,6 +9,10 @@
         "open": "textures/entity/mobs/bloomling_open"
       },
       "geometry": { "default": "geometry.utilitycraft_bloomling" },
+      "sound_effects": {
+        "petals_open": "ascendant.ascent.bloomling_open",
+        "petals_close": "ascendant.ascent.bloomling_close"
+      },
       "animations": {
         "locomotion": "controller.animation.utilitycraft_bloomling.locomotion",
         "flower": "controller.animation.utilitycraft_bloomling.flower",

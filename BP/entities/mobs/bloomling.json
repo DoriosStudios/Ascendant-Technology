@@ -74,12 +74,10 @@
         "play_sound": { "sound": "tempt" }
       },
       "utilitycraft:open_flower": {
-        "play_sound": { "sound": "activate" },
         "set_property": { "utilitycraft:blooming": true },
         "add": { "component_groups": ["utilitycraft:flower_open"] }
       },
       "utilitycraft:close_flower": {
-        "play_sound": { "sound": "deactivate" },
         "set_property": { "utilitycraft:blooming": false },
         "remove": { "component_groups": ["utilitycraft:flower_open"] }
       }

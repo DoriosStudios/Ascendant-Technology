@@ -69,6 +69,7 @@
           "despawn_from_distance": {}
         },
         "minecraft:behavior.tempt": {
+          "on_tempt_start": { "event": "utilitycraft:notice_food", "target": "self" },
           "priority": 3,
           "speed_multiplier": 1.2,
           "items": [
@@ -79,7 +80,10 @@
       "utilitycraft:bonded": {
         "minecraft:is_tamed": {},
         "minecraft:persistent": {},
-        "minecraft:sittable": {},
+        "minecraft:sittable": {
+          "sit_event": { "event": "utilitycraft:settle", "target": "self" },
+          "stand_event": { "event": "utilitycraft:rise", "target": "self" }
+        },
         "minecraft:healable": {
           "items": [
             {
@@ -137,6 +141,15 @@
       }
     },
     "events": {
+      "utilitycraft:settle": {
+        "play_sound": { "sound": "deactivate" }
+      },
+      "utilitycraft:rise": {
+        "play_sound": { "sound": "activate" }
+      },
+      "utilitycraft:notice_food": {
+        "play_sound": { "sound": "tempt" }
+      },
       "minecraft:entity_spawned": {
         "add": {
           "component_groups": [
@@ -145,6 +158,7 @@
         }
       },
       "utilitycraft:befriend": {
+        "play_sound": { "sound": "celebrate" },
         "remove": {
           "component_groups": [
             "utilitycraft:wild"
@@ -157,6 +171,7 @@
         }
       },
       "minecraft:entity_born": {
+        "play_sound": { "sound": "born" },
         "remove": {
           "component_groups": [
             "utilitycraft:wild",
@@ -170,6 +185,7 @@
         }
       },
       "minecraft:ageable_grow_up": {
+        "play_sound": { "sound": "admire" },
         "remove": {
           "component_groups": [
             "utilitycraft:baby"

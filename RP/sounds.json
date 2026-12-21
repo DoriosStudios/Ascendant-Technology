@@ -69,6 +69,9 @@
 						0.91
 					],
 					"events": {
+						"tempt": { "sound": "ascendant.ascent.bloomling_notice", "volume": 0.29, "pitch": [0.97, 1.03] },
+						"activate": { "sound": "ascendant.ascent.bloomling_open", "volume": 0.52, "pitch": [0.97, 1.03] },
+						"deactivate": { "sound": "ascendant.ascent.bloomling_close", "volume": 0.32, "pitch": [0.97, 1.03] },
 						"ambient": { "sound": "ascendant.ascent.bloomling_ambient", "pitch": [0.97, 1.03] },
 						"hurt": { "sound": "ascendant.ascent.bloomling_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.wing_death"
@@ -189,6 +192,12 @@
 						1.34
 					],
 					"events": {
+						"tempt": { "sound": "ascendant.ascent.shardling_notice", "volume": 0.33, "pitch": [0.97, 1.03] },
+						"celebrate": { "sound": "ascendant.ascent.shardling_bond", "volume": 0.56, "pitch": [0.97, 1.03] },
+						"deactivate": { "sound": "ascendant.ascent.shardling_sit", "volume": 0.34, "pitch": [0.97, 1.03] },
+						"activate": { "sound": "ascendant.ascent.shardling_stand", "volume": 0.36, "pitch": [0.97, 1.03] },
+						"born": { "sound": "ascendant.ascent.shardling_born", "volume": 0.46, "pitch": [0.97, 1.03] },
+						"admire": { "sound": "ascendant.ascent.shardling_grow", "volume": 0.47, "pitch": [0.97, 1.03] },
 						"ambient": { "sound": "ascendant.ascent.shardling_ambient", "pitch": [0.97, 1.03] },
 						"hurt": { "sound": "ascendant.ascent.shardling_hurt", "pitch": [0.97, 1.03] },
 						"death": "ascendant.ascent.shard_death"

@@ -24,6 +24,6 @@ Apenas uma prova pode existir por mundo. A câmera, os avisos e a contagem de ac
 
 O Campeão dos Caídos, o Colosso da Geada, o Fantasma do Fim, o Cervo de Cristal, o Hushling, o Bloomling, o Recifante, o Arauto da Fenda, o Dorso de Brasa e o Cristalino usam [gravações de Yellowstone](vozes-do-fim.txt). Cada um tem duas chamadas de ambiente e uma reação a dano em Ogg Vorbis mono a 44,1 kHz. A edição combina trechos de animais com filtragem, transposição e sobreposição.
 
-O jogo sorteia uma das duas chamadas a cada evento de ambiente e pode repetir a anterior. O tom dos novos eventos varia de 0,97 a 1,03. Os sons de morte e os efeitos da simulação do Eco mantêm a configuração original.
+O jogo sorteia uma das duas chamadas a cada evento de ambiente e pode repetir a anterior. O tom dos novos eventos varia de 0,97 a 1,03. O Cristalino e o Bloomling também têm sons próprios de morte. Os efeitos da simulação do Eco mantêm a configuração original.
 
 Para testar, invoque uma criatura por vez e aguarde várias chamadas. Compare o volume em repouso e ao receber dano à mesma distância. Verifique se o fundo da gravação fica audível depois de cada chamada.

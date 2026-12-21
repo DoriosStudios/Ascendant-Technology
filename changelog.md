@@ -286,7 +286,7 @@ Bloomlings, Cinderbacks, Craglings, End Phantoms, Hushlings, Reeflings, Riftcall
 - **Fallen Champions** (56 HP) guard four training tower trials and deal 11 melee damage. Both residents and champions drop 1–2 Vitrified Slag. Completing the trials grants access to a rooftop cache.
 - Test the **Echo of the Broken Halo** with `/scriptevent utilitycraft:ascent start`. Dodge marked pulses and defeat the Echo before taking three hits.
 - Added ambient, hurt and death sounds for 16 End creatures. Ten of them use two ambient calls and a distinct hurt sound mixed from Yellowstone wildlife recordings.
-- Bloomlings chirp when following a tear and when their flower opens or closes. Shardlings respond to shards, taming, sitting, standing, birth and growth.
+- Bloomlings make soft bubbling calls and rustle their petals in time with the flower animation. Shardlings grunt and rattle their crystals when drawn to shards, tamed, seated, standing up, born or growing up.
 
 ## FLUIDS
 

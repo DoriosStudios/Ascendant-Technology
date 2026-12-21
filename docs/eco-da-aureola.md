@@ -6,7 +6,7 @@ A história proposta para a prova dá um destino às auréolas dos que falharam 
 
 ## Teste no Bedrock
 
-**A luta pode matar o jogador.** Em um mundo de teste com comandos habilitados, escolha uma planície sem árvores, de preferência com pelo menos 64 × 64 blocos. Fique perto do centro, com piso 18 blocos à frente e pelo menos 19 blocos de ar acima do local de invocação. A câmera também precisa de espaço atrás e dos lados. Use Sobrevivência ou Aventura para avaliar o dano.
+**A luta pode matar o jogador.** Em um mundo de teste com comandos habilitados, escolha uma planície sem árvores, de preferência com pelo menos 64 × 64 blocos. Fique perto do centro, com piso 18 blocos à frente e pelo menos 19 blocos de ar acima do local de invocação. A base do altar cobre um desnível de até um bloco. Evite bordas de ilhas e deixe as laterais livres para a câmera. Use Sobrevivência ou Aventura para avaliar o dano.
 
 - `/scriptevent utilitycraft:ascent start` apresenta Vórago e inicia o combate.
 - `/scriptevent utilitycraft:ascent stop` encerra a prova do próprio jogador, inclusive durante a introdução.
@@ -19,10 +19,10 @@ Apenas uma prova pode existir por mundo. O altar faz parte da criatura e não al
 | --- | --- | --- |
 | 0–2 s | Aproximação pelo chão | Inscrição no pedestal e frase de Vórago |
 | 2–4,8 s | Subida lateral | Seis braços se abrem e a auréola gira |
-| 4,8–6 s | Primeiro plano | A pupila se abre com um clarão |
+| 4,8–6 s | Primeiro plano | A pupila se abre entre pequenas faíscas |
 | 6–10,2 s | Recuo em plano aberto | Rugido, onda de partículas, nome e transição para a câmera normal |
 
-Durante a cena, o script cancela o dano aos dois participantes. A câmera e os comandos de movimento voltam em 10,2 s. A proteção dura até 10,7 s para cobrir a transição. Os tremores respeitam a configuração de câmera do jogador. As barras usam a interface JSON do HUD e podem depender da prioridade de outros pacotes de interface.
+Durante a cena, o script cancela o dano aos dois participantes. A câmera e os comandos de movimento voltam em 10,2 s. A proteção dura até 10,7 s para cobrir a transição. Os tremores respeitam a configuração de câmera do jogador. A frase aparece na barra inferior nos primeiros 3,2 s. Aos 7,2 s, o nome e o epíteto aparecem na parte inferior da tela. As barras e as legendas usam a interface JSON do HUD. Outros pacotes que substituem essa interface ou enviam títulos durante a cena podem interferir na exibição.
 
 Para testar a recuperação, cancele em cada plano e entre novamente no mundo durante uma tentativa interrompida. Confira se a câmera, os controles, o HUD e a vulnerabilidade voltam. Confira também se um título comum aparece sem barras.
 

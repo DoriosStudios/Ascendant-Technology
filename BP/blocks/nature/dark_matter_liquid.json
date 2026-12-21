@@ -8,6 +8,7 @@
             }
         },
         "components": {
+            "tag:dorios:world_fluid": {},
             "minecraft:geometry": {
                 "identifier": "geometry.utilitycraft_dark_matter_liquid",
                 "culling": "utilitycraft:dark_matter_liquid"

@@ -7,8 +7,18 @@ import numpy as np
 
 BP = Path(__file__).resolve().parents[1] / "BP"
 pools = {}
+roads = {"procession", "steps", "cloister", "fork", "bend", "turn", "lane", "alley", "row"}
+processor = json.loads((BP / "worldgen/processors/fallen_paving.json").read_text())
+paving = processor["minecraft:processor_list"]["description"]["identifier"]
 for path in (BP / "worldgen/template_pools").glob("fallen_*.json"):
     pool = json.loads(path.read_text())["minecraft:template_pool"]
+    for entry in pool["elements"]:
+        element = entry["element"]
+        if Path(element["location"]).name in roads:
+            assert element["projection"] == "terrain_matching"
+            assert element["processors"] == paving
+        else:
+            assert element["projection"] == "rigid"
     pools[pool["description"]["identifier"]] = [
         item["element"]["location"] for item in pool["elements"]
     ]
@@ -28,6 +38,12 @@ def inspect(location):
         block = tag["block_entity_data"]
         assert tuple(block[k] for k in "xyz") == point
         connectors.append(block)
+    if Path(location).name in roads:
+        assert shape[1] == 1 and (blocks >= 0).all()
+    elif any(b["name"] == "utilitycraft:door" for b in connectors):
+        assert len(connectors) == 1 and connectors[0]["y"] == 4
+        assert (blocks[:, :5, :] >= 0).all()
+        assert all(names[blocks[4, y, 0]] == "minecraft:air" for y in range(5, 8))
     if location.endswith("/vigil"):
         assert shape == (23, 78, 23) and not connectors
         for level in range(8):

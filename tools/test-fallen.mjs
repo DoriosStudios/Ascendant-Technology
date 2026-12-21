@@ -169,3 +169,33 @@ test("A plaza creates two guards, two merchants and eight residents without a tr
     assert.equal(JSON.parse(readFileSync("BP/"+trade.table)).tiers[0].trades.length,5);
     assert.ok(groups["utilitycraft:guard"]["minecraft:behavior.nearest_attackable_target"]);
 });
+
+test("Residents use local paving, skip blocked entrances and keep their home keys", () => {
+    const props = new Map(), spawned = [];
+    const world = {
+        gameRules: {doMobSpawning:true}, afterEvents: {entityDie: {subscribe() {}}},
+        getDynamicProperty:k => props.get(k), setDynamicProperty:(k,v) => props.set(k,v),
+    };
+    const {visitVillage} = script("fallen", {world});
+    let blocked = true;
+    const dimension = {
+        id:"minecraft:the_end", isChunkLoaded: () => true,
+        getBlock: ({x,y}) => {
+            const dx=x-2072;
+            const floor = Math.abs(dx)>7 ? 77+Math.sign(dx)*2 : 77;
+            if (y===floor) return {typeId:dx>7 ? "minecraft:cracked_polished_blackstone_bricks" :
+                dx < -7 ? "utilitycraft:vitrified_stone" : "minecraft:chiseled_polished_blackstone"};
+            return {isAir:y>floor && !(blocked && dx===14 && y===floor+2)};
+        },
+        spawnEntity(id,pos) { spawned.push(pos); return {triggerEvent() {}}; },
+    };
+    const visit = () => visitVillage({dimension,location:{x:2072,y:78,z:136}});
+    visit();
+    assert.equal(spawned.length,11);
+    blocked=false;
+    visit();
+    visit();
+    assert.equal(spawned.length,12);
+    assert.equal(spawned.filter(p=>p.y===80).length,2);
+    assert.equal(spawned.filter(p=>p.y===76).length,2);
+});

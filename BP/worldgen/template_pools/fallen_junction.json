@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.20",
+    "format_version": "1.21.100",
     "minecraft:template_pool": {
         "description": {
             "identifier": "utilitycraft:fallen_junction"
@@ -8,28 +8,44 @@
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/fork"
+                    "location": "utilitycraft/fallen/fork",
+                    "projection": "terrain_matching",
+                    "processors": "utilitycraft:fallen_paving"
                 },
                 "weight": 2
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/bend"
+                    "location": "utilitycraft/fallen/bend",
+                    "projection": "terrain_matching",
+                    "processors": "utilitycraft:fallen_paving"
+                },
+                "weight": 2
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/turn",
+                    "projection": "terrain_matching",
+                    "processors": "utilitycraft:fallen_paving"
+                },
+                "weight": 2
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/lane",
+                    "projection": "terrain_matching",
+                    "processors": "utilitycraft:fallen_paving"
                 },
                 "weight": 3
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/lane"
-                },
-                "weight": 3
-            },
-            {
-                "element": {
-                    "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/garden"
+                    "location": "utilitycraft/fallen/garden",
+                    "projection": "rigid"
                 },
                 "weight": 1
             }

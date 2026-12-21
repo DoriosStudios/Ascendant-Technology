@@ -54,7 +54,7 @@ test("Both lab sites have an open arch, exposed slag and tapered edges", () => {
                 assert.ok(Math.abs(v.at_ob_x) < 251 && Math.abs(v.at_ob_z) < 128);
                 assert.ok(v.at_ob_top > v.at_ob_depth && v.at_ob_depth >= v.at_ob_skin);
                 assert.ok(v.at_ob_height >= v.at_ob_base);
-                if (v.at_ob_lot <= 54) {
+                if (v.at_ob_lot <= 7 || v.at_ob_tower <= 12) {
                     assert.equal(v.at_ob_top, 77);
                     assert.equal(v.at_ob_height, 0);
                     assert.ok(v.at_ob_fault >= 3);
@@ -99,4 +99,29 @@ test("Cinderbacks ram before melee and drop local slag", () => {
     const [spawn] = read("BP/spawn_rules/cinderback.json")["minecraft:spawn_rules"].conditions;
     assert.equal(spawn["minecraft:biome_filter"].value, "the_end");
     assert.deepEqual(spawn["minecraft:spawns_on_block_filter"], ["stone","bank","slag"].map(k => feature(k+"_block").places_block));
+});
+
+test("Sampled Fallen district slopes stay walkable and within foundation depth", () => {
+    const v = {};
+    for (let phase = 0; phase < 360; phase += 3) {
+        v.at_ob_phase = phase;
+        const heights = new Map();
+        const key = (x,z) => 128*x+z;
+        for (let x=-55; x<=55; x++) for (let z=-55; z<=55; z++) {
+            if (Math.max(Math.abs(x),Math.abs(z)) + 0.5*Math.min(Math.abs(x),Math.abs(z)) > 55) continue;
+            Object.assign(v, {at_ob_ox: x+88, at_ob_oz: z+8, at_ob_i: 0});
+            assert.equal(sample(v),1);
+            assert.equal(v.at_ob_height,0);
+            assert.ok(v.at_ob_fault >= 3 && !v.at_ob_ore && v.at_ob_skin === 6);
+            const h = v.at_ob_top;
+            if (v.at_ob_lot <= 7) assert.equal(h,77);
+            if (v.at_ob_lot <= 14) assert.ok(Math.abs(h-77) <= 2);
+            for (const [dx,dz] of [[1,0],[0,1],[7,4],[7,-4],[4,7],[4,-7]]) {
+                const other = heights.get(key(x-dx,z-dz));
+                if (other !== undefined) assert.ok(Math.abs(h-other) <= (dx===0 || dz===0 ? 1 : 3));
+            }
+            heights.set(key(x,z),h);
+        }
+        assert.ok(new Set(heights.values()).size >= 9);
+    }
 });

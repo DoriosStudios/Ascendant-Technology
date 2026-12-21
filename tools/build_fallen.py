@@ -10,22 +10,25 @@ W.mkdir(parents=True, exist_ok=True)
 
 
 def pool(name, *items):
+    def element(k):
+        # The junction pool also contains a rigid garden terminus.
+        street = name in ("streets", "junction", "lanes") and k != "garden"
+        entry = dict(
+            element_type="minecraft:single_pool_element",
+            location="utilitycraft/fallen/" + k,
+            projection="terrain_matching" if street else "rigid",
+        )
+        if street:
+            entry["processors"] = "utilitycraft:fallen_paving"
+        return entry
+
     (W / ("fallen_" + name + ".json")).write_text(
         json.dumps(
             {
-                "format_version": "1.21.20",
+                "format_version": "1.21.100",
                 "minecraft:template_pool": dict(
                     description=dict(identifier="utilitycraft:fallen_" + name),
-                    elements=[
-                        dict(
-                            element=dict(
-                                element_type="minecraft:single_pool_element",
-                                location="utilitycraft/fallen/" + k,
-                            ),
-                            weight=w,
-                        )
-                        for k, w in items
-                    ],
+                    elements=[dict(element=element(k), weight=w) for k, w in items],
                 ),
             },
             indent=4,
@@ -87,6 +90,29 @@ def joint(
     )
 
 
+def foundation(depth=4):
+    """Keep rigid floors level with their street connector on a slope."""
+    global a, ents
+    width, height, length = a.shape
+    shifted = t()
+    for tag in ents.values():
+        data = tag["block_entity_data"]
+        data["y"] = n.Int(int(data["y"]) + depth)
+        point = tuple(int(data[axis]) for axis in "xyz")
+        index = np.ravel_multi_index(point, (width, height + depth, length))
+        shifted[str(index)] = tag
+    ents = shifted
+    a = np.pad(a, ((0, 0), (depth, 0), (0, 0)), constant_values=-1)
+    for x, z in np.ndindex(width, length):
+        corner = x in (0, width-1) and z in (0, length-1)
+        for y in range(depth):
+            put(x, y, z, rib if corner else stone if y == depth - 1 else "blackstone")
+        # -1 preserves existing blocks. Explicit air cuts a bank out of the doorway.
+        for y in range(depth + 1, 2 * depth + 1):
+            if a[x, y, z] == -1:
+                put(x, y, z, "air")
+
+
 def save(k):
     obj = n.File(
         dict(
@@ -134,6 +160,27 @@ def arch(x, y, z, r, b):
             put(x + u, y + i, z, b)
 
 
+processors = W.parent / "processors"
+processors.mkdir(exist_ok=True)
+(processors / "fallen_paving.json").write_text(json.dumps({
+    "format_version": "1.21.100",
+    "minecraft:processor_list": {
+        "description": {"identifier": "utilitycraft:fallen_paving"},
+        "processors": [{
+            "processor_type": "minecraft:rule",
+            "rules": [{
+                "input_predicate": {
+                    "block": "minecraft:polished_blackstone_bricks",
+                    "predicate_type": "minecraft:random_block_match",
+                    "probability": 0.18,
+                },
+                "location_predicate": {"predicate_type": "minecraft:always_true"},
+                "output_state": {"name": "minecraft:cracked_polished_blackstone_bricks"},
+            }],
+        }],
+    },
+}, indent=4) + "\n")
+
 pool("heart", ("market", 2), ("well", 2), ("court", 1))
 pool("streets", ("procession", 3), ("steps", 2), ("cloister", 2))
 pool(
@@ -145,7 +192,7 @@ pool(
     ("relic", 1),
 )
 pool("ends", ("chapel", 3), ("garden", 2), ("shrine", 2))
-pool("junction", ("fork", 2), ("bend", 3), ("lane", 3), ("garden", 1))
+pool("junction", ("fork", 2), ("bend", 2), ("turn", 2), ("lane", 3), ("garden", 1))
 # A standalone eight-storey arena. Keep the central axes clear for the four sentries.
 start(23, 78, 23)
 for i in range(9):
@@ -266,17 +313,17 @@ for i, k in enumerate(["market", "well", "court"]):
     save(k)
 for i, k in enumerate(["procession", "steps", "cloister"]):
     L = [14, 16, 18][i]
-    start(5, 7, L)
+    start(5, 1, L)
     for z in range(L):
         for x in range(5):
             put(x, 0, z, brick if x in (1, 3) else stone if x == 2 else ash)
+        # Project paving only. Overhead arches would shear across uneven columns.
         if z in (2, L - 2):
             for x in (0, 4):
-                line(x, z, 1, 2 + i, rib)
-                put(x, 3 + i, z, blue if i == 0 else lamp)
-            if i == 2:
-                for x in range(5):
-                    put(x, 6, z, stone)
+                put(x, 0, z, blue if i == 0 else lamp)
+        if i == 2 and z % 4 == 0:
+            for x in (1, 3):
+                put(x, 0, z, pale)
     joint(2, 0, 0, 2, "street")
     for x, f, z in [(0, 4, 7 + i), (4, 5, L - 6)]:
         joint(x, 0, z, f, "", "door", "homes")
@@ -284,20 +331,20 @@ for i, k in enumerate(["procession", "steps", "cloister"]):
     save(k)
 # A small junction at the end of each avenue branches into bounded residential lanes.
 pool("lanes", ("alley", 2), ("row", 3))
-for k in ("fork", "bend", "lane"):
-    start(5, 5, 5)
+for k in ("fork", "bend", "turn", "lane"):
+    start(5, 1, 5)
     for x, z in np.ndindex(5, 5):
         put(x, 0, z, stone if x == 2 or z == 2 else ash)
     joint(2, 0, 0, 2, "door")
-    if k != "lane":
+    if k in ("fork", "bend"):
         joint(0, 0, 2, 4, "", "lane", "lanes")
-    if k == "fork":
+    if k in ("fork", "turn"):
         joint(4, 0, 2, 5, "", "lane", "lanes")
     if k != "fork":
         joint(2, 0, 4, 3, "", "lane", "lanes")
     save(k)
 for k, L in [("alley", 10), ("row", 14)]:
-    start(5, 5, L)
+    start(5, 1, L)
     for x, z in np.ndindex(5, L):
         put(x, 0, z, stone if x == 2 else brick if x in (1, 3) else ash)
     joint(2, 0, 0, 2, "lane")
@@ -424,4 +471,5 @@ for k in (
                 for z in range(3, 6):
                     line(x, z, 1, 3, "bookshelf")
             put(4, 1, 4, "lectern")
+    foundation()
     save(k)

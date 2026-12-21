@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.20",
+    "format_version": "1.21.100",
     "minecraft:template_pool": {
         "description": {
             "identifier": "utilitycraft:fallen_lanes"
@@ -8,14 +8,18 @@
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/alley"
+                    "location": "utilitycraft/fallen/alley",
+                    "projection": "terrain_matching",
+                    "processors": "utilitycraft:fallen_paving"
                 },
                 "weight": 2
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/row"
+                    "location": "utilitycraft/fallen/row",
+                    "projection": "terrain_matching",
+                    "processors": "utilitycraft:fallen_paving"
                 },
                 "weight": 3
             }

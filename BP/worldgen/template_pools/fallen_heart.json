@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.20",
+    "format_version": "1.21.100",
     "minecraft:template_pool": {
         "description": {
             "identifier": "utilitycraft:fallen_heart"
@@ -8,21 +8,24 @@
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/market"
+                    "location": "utilitycraft/fallen/market",
+                    "projection": "rigid"
                 },
                 "weight": 2
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/well"
+                    "location": "utilitycraft/fallen/well",
+                    "projection": "rigid"
                 },
                 "weight": 2
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/court"
+                    "location": "utilitycraft/fallen/court",
+                    "projection": "rigid"
                 },
                 "weight": 1
             }

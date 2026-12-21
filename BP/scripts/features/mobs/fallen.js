@@ -13,6 +13,18 @@ const village = [
     [4,0,"guard"], [-4,0,"guard"], [0,4,"merchant"], [0,-4,"merchant"],
 ];
 
+// A street may climb or descend from the fixed plaza. A three-way plaza
+// can also leave one of the four approaches as bare vitrified stone.
+const streetFloors = new Set([
+    "minecraft:polished_blackstone_bricks", "minecraft:cracked_polished_blackstone_bricks",
+    "utilitycraft:vitrified_stone", "utilitycraft:refractory_bricks", PLAZA,
+]);
+function streetLevel(d, at, dx, dz) {
+    for (let y = 80; y >= 74; y--) {
+        if (streetFloors.has(d.getBlock(at(y, dx, dz))?.typeId)) return y + 1;
+    }
+}
+
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
     if (deadEntity.typeId !== GUARD) return;
     const key = deadEntity.getDynamicProperty(SLOT);
@@ -55,9 +67,11 @@ export function visitVillage(player) {
         for (const [dx, dz, role] of modern ? village : residents) {
             const legacy = dx === 14 ? [10,10] : dz === -14 ? [-10,-10] : [dx,dz];
             const home = key + 'home_' + legacy.join('_');
-            if (world.getDynamicProperty(home) || !d.isChunkLoaded(at(78,dx,dz)) ||
-                !d.getBlock(at(78,dx,dz))?.isAir || !d.getBlock(at(79,dx,dz))?.isAir) continue;
-            const npc = d.spawnEntity(VILLAGER, at(78,dx+.5,dz+.5));
+            if (world.getDynamicProperty(home) || !d.isChunkLoaded(at(78,dx,dz))) continue;
+            const y = modern && !role ? streetLevel(d, at, dx, dz) : 78;
+            if (y === undefined || !d.getBlock(at(y,dx,dz))?.isAir ||
+                !d.getBlock(at(y+1,dx,dz))?.isAir) continue;
+            const npc = d.spawnEntity(VILLAGER, at(y,dx+.5,dz+.5));
             if (role) npc.triggerEvent("utilitycraft:" + role);
             world.setDynamicProperty(home, true);
         }

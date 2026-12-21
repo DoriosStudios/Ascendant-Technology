@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.20",
+    "format_version": "1.21.100",
     "minecraft:template_pool": {
         "description": {
             "identifier": "utilitycraft:fallen_ends"
@@ -8,21 +8,24 @@
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/chapel"
+                    "location": "utilitycraft/fallen/chapel",
+                    "projection": "rigid"
                 },
                 "weight": 3
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/garden"
+                    "location": "utilitycraft/fallen/garden",
+                    "projection": "rigid"
                 },
                 "weight": 2
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/shrine"
+                    "location": "utilitycraft/fallen/shrine",
+                    "projection": "rigid"
                 },
                 "weight": 2
             }

@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.20",
+    "format_version": "1.21.100",
     "minecraft:template_pool": {
         "description": {
             "identifier": "utilitycraft:fallen_homes"
@@ -8,35 +8,40 @@
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/refuge"
+                    "location": "utilitycraft/fallen/refuge",
+                    "projection": "rigid"
                 },
                 "weight": 6
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/cottage"
+                    "location": "utilitycraft/fallen/cottage",
+                    "projection": "rigid"
                 },
                 "weight": 5
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/kiln"
+                    "location": "utilitycraft/fallen/kiln",
+                    "projection": "rigid"
                 },
                 "weight": 3
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/scriptorium"
+                    "location": "utilitycraft/fallen/scriptorium",
+                    "projection": "rigid"
                 },
                 "weight": 2
             },
             {
                 "element": {
                     "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/relic"
+                    "location": "utilitycraft/fallen/relic",
+                    "projection": "rigid"
                 },
                 "weight": 1
             }

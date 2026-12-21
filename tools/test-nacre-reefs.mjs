@@ -99,19 +99,35 @@ for (const [path] of feature("basins","weighted_random").features) {
             assert.ok(at(x,21,z) <= 0 && at(x,22,z) <= 0);
         }
         const depths = new Set();
-        let colonies = 0, candidates = 0;
+        let colonies = 0, falls = 0, drops = 0, bands = 0, tables = 0;
+        const solids = new Set();
+        const family = path.split("nacre_")[1];
+        for (const name of ["shell_limestone","shell_band","tide_vine","tide_drop","sea_lace","coral_rim"].map(id).concat("minecraft:flowing_water")) {
+            cursor = buf.indexOf(name,cursor+1);
+            assert.ok(cursor > 0);
+        }
         for (let x=0; x<w; x++) for (let z=0; z<d; z++) {
             const around = y => [at(x-1,y,z),at(x+1,y,z),at(x,y,z-1),at(x,y,z+1)];
             let depth = 0;
             for (let y=0; y<h; y++) {
                 const block = at(x,y,z);
-                if (index(x,y,z) === 11) candidates++;
+                if (block > 1 && block !== 17) solids.add((x*h+y)*d+z);
+                if (block === 12) bands++;
+                if (block === 16) tables++;
+                if (block === 14) drops++;
+                if ([13,14].includes(block)) assert.ok([2,3,4,5,11,12,13,16].includes(at(x,y+1,z)));
+                if ([7,15].includes(block)) assert.ok([2,3].includes(at(x,y-1,z)));
+                if (block === 17) {
+                    falls++;
+                    assert.ok([1,17].includes(at(x,y-1,z)));
+                    if (at(x,y+1,z) !== 17) assert.ok(around(y).includes(1));
+                }
                 if (block === 1) {
                     depth++;
                     assert.ok(x && z && y && x<w-1 && z<d-1);
-                    assert.ok([...around(y),at(x,y-1,z)].every(t => [1,2,3].includes(t)));
+                    assert.ok([...around(y),at(x,y-1,z)].every(t => [1,2,3,17].includes(t)));
                 }
-                if (block >= 8) {
+                if (block >= 8 && block <= 10) {
                     colonies++;
                     assert.equal(at(x,y-1,z),2);
                     assert.ok(around(y-1).includes(1));
@@ -121,7 +137,23 @@ for (const [path] of feature("basins","weighted_random").features) {
         }
         assert.deepEqual(depths,new Set([1,2,3]));
         assert.equal(colonies,9);
-        assert.equal(candidates,0);
+        assert.equal(falls > 0, ["lagoon","atoll","twins","crown"].includes(family));
+        assert.equal(drops > 0, ["lagoon","strait","inlet"].includes(family));
+        assert.equal(bands > 0, ["crescent","atoll","twins"].includes(family));
+        assert.ok(tables > 0);
+        // All solids, including hanging plants and fossil ribs, connect to the bank.
+        const stack = [solids.values().next().value];
+        solids.delete(stack[0]);
+        while (stack.length) {
+            const i = stack.pop(), z = i%d, y = Math.floor(i/d)%h;
+            const visit = j => { if (solids.delete(j)) stack.push(j); };
+            visit(i+h*d); visit(i-h*d);
+            if (z) visit(i-1);
+            if (z<d-1) visit(i+1);
+            if (y) visit(i-d);
+            if (y<h-1) visit(i+d);
+        }
+        assert.equal(solids.size,0);
     });
 }
 

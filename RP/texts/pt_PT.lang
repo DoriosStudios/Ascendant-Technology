@@ -2666,3 +2666,10 @@ item.spawn_egg.entity.utilitycraft:pallid_skitter.name=Ovo de geração de Corre
 entity.utilitycraft:veil_moth.name=Mariposa do Véu
 
 item.spawn_egg.entity.utilitycraft:veil_moth.name=Ovo de geração de Mariposa do Véu
+
+tile.utilitycraft:shell_limestone.name=Calcário de Concha
+tile.utilitycraft:shell_band.name=Concha Estriada
+tile.utilitycraft:tide_vine.name=Trepadeira da Maré
+tile.utilitycraft:tide_drop.name=Gota da Maré
+tile.utilitycraft:sea_lace.name=Renda do Mar
+tile.utilitycraft:coral_rim.name=Borda de Coral

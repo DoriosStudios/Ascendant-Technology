@@ -4,6 +4,24 @@
     "resource_pack_name": "UtilityCraft Expanded",
     "texture_name": "atlas.terrain",
     "texture_data": {
+        "utilitycraft_coral_rim": {
+            "textures": "textures/blocks/nature/coral_rim"
+        },
+        "utilitycraft_sea_lace": {
+            "textures": "textures/blocks/nature/sea_lace"
+        },
+        "utilitycraft_tide_drop": {
+            "textures": "textures/blocks/nature/tide_drop"
+        },
+        "utilitycraft_tide_vine": {
+            "textures": "textures/blocks/nature/tide_vine"
+        },
+        "utilitycraft_shell_band": {
+            "textures": "textures/blocks/nature/shell_band"
+        },
+        "utilitycraft_shell_limestone": {
+            "textures": "textures/blocks/nature/shell_limestone"
+        },
         "utilitycraft_distribution_pad": {
             "textures": "textures/blocks/transportation/distribution_pad"
         },

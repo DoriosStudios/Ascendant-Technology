@@ -1,0 +1,63 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:block": {
+        "description": {
+            "identifier": "utilitycraft:tide_drop",
+            "menu_category": {
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:collision_box": false,
+            "minecraft:selection_box": {
+                "origin": [
+                    -5,
+                    0,
+                    -5
+                ],
+                "size": [
+                    10,
+                    15,
+                    10
+                ]
+            },
+            "minecraft:geometry": "geometry.utilitycraft_corrupted_vine",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "utilitycraft_tide_drop",
+                    "render_method": "alpha_test",
+                    "ambient_occlusion": false,
+                    "face_dimming": false
+                }
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0.1
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 0
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:loot": "loot_tables/blocks/tide_drop.json",
+            "minecraft:placement_filter": {
+                "conditions": [
+                    {
+                        "allowed_faces": [
+                            "down"
+                        ],
+                        "block_filter": [
+                            "utilitycraft:nacre_stone",
+                            "utilitycraft:pearl_shelf",
+                            "utilitycraft:tide_vine",
+                            "utilitycraft:shell_limestone",
+                            "utilitycraft:shell_band",
+                            "utilitycraft:dawn_coral",
+                            "utilitycraft:rose_coral",
+                            "utilitycraft:coral_rim"
+                        ]
+                    }
+                ]
+            },
+            "minecraft:light_emission": 9
+        }
+    }
+}

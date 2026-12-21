@@ -4134,3 +4134,10 @@ item.spawn_egg.entity.utilitycraft:pallid_skitter.name=Яйцо призыва �
 entity.utilitycraft:veil_moth.name=Вуалевая моль
 
 item.spawn_egg.entity.utilitycraft:veil_moth.name=Яйцо призыва · Вуалевая моль
+
+tile.utilitycraft:shell_limestone.name=Ракушечник
+tile.utilitycraft:shell_band.name=Полосатая раковина
+tile.utilitycraft:tide_vine.name=Приливная лиана
+tile.utilitycraft:tide_drop.name=Капля прилива
+tile.utilitycraft:sea_lace.name=Морское кружево
+tile.utilitycraft:coral_rim.name=Коралловая кромка

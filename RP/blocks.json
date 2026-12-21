@@ -678,6 +678,24 @@
     "utilitycraft:pearl_bud": {
         "sound": "stone"
     },
+    "utilitycraft:shell_limestone": {
+        "sound": "stone"
+    },
+    "utilitycraft:shell_band": {
+        "sound": "stone"
+    },
+    "utilitycraft:tide_vine": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:tide_drop": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:sea_lace": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:coral_rim": {
+        "sound": "stone"
+    },
     "utilitycraft:nacre_fan": {
         "sound": "azalea_leaves"
     },

@@ -4342,3 +4342,10 @@ item.spawn_egg.entity.utilitycraft:pallid_skitter.name=Pallid Skitter Spawn Egg
 entity.utilitycraft:veil_moth.name=Veil Moth
 
 item.spawn_egg.entity.utilitycraft:veil_moth.name=Veil Moth Spawn Egg
+
+tile.utilitycraft:shell_limestone.name=Shell Limestone
+tile.utilitycraft:shell_band.name=Banded Shell
+tile.utilitycraft:tide_vine.name=Tide Vine
+tile.utilitycraft:tide_drop.name=Tide Drop
+tile.utilitycraft:sea_lace.name=Sea Lace
+tile.utilitycraft:coral_rim.name=Coral Rim

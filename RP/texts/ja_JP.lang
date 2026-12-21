@@ -4134,3 +4134,10 @@ item.spawn_egg.entity.utilitycraft:pallid_skitter.name=淡色のスキッター�
 entity.utilitycraft:veil_moth.name=ベールガ
 
 item.spawn_egg.entity.utilitycraft:veil_moth.name=ベールガのスポーンエッグ
+
+tile.utilitycraft:shell_limestone.name=貝殻石灰岩
+tile.utilitycraft:shell_band.name=縞模様の貝殻
+tile.utilitycraft:tide_vine.name=潮のツタ
+tile.utilitycraft:tide_drop.name=潮のしずく
+tile.utilitycraft:sea_lace.name=海のレース
+tile.utilitycraft:coral_rim.name=サンゴの縁

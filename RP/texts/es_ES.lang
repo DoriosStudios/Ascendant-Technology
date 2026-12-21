@@ -2634,3 +2634,10 @@ item.spawn_egg.entity.utilitycraft:pallid_skitter.name=Generar Corredor pálido
 entity.utilitycraft:veil_moth.name=Polilla del velo
 
 item.spawn_egg.entity.utilitycraft:veil_moth.name=Generar Polilla del velo
+
+tile.utilitycraft:shell_limestone.name=Caliza de conchas
+tile.utilitycraft:shell_band.name=Concha estriada
+tile.utilitycraft:tide_vine.name=Enredadera de marea
+tile.utilitycraft:tide_drop.name=Gota de marea
+tile.utilitycraft:sea_lace.name=Encaje marino
+tile.utilitycraft:coral_rim.name=Borde de coral

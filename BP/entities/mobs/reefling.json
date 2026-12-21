@@ -1,13 +1,85 @@
 {
-  "format_version": "1.26.0",
+  "format_version": "1.21.100",
   "minecraft:entity": {
     "description": {
       "identifier": "utilitycraft:reefling",
       "is_spawnable": true,
       "is_summonable": true
     },
+    "component_groups": {
+      "utilitycraft:adult": {
+        "minecraft:breedable": {
+          "require_tame": false,
+          "breed_items": [
+            "utilitycraft:end_nacre"
+          ],
+          "breeds_with": {
+            "mate_type": "utilitycraft:reefling",
+            "baby_type": "utilitycraft:reefling",
+            "breed_event": { "event": "minecraft:entity_born", "target": "baby" }
+          }
+        }
+      },
+      "utilitycraft:baby": {
+        "minecraft:is_baby": {},
+        "minecraft:scale": {
+          "value": 0.62
+        },
+        "minecraft:ageable": {
+          "duration": 1200,
+          "feed_items": [
+            "utilitycraft:end_nacre"
+          ],
+          "grow_up": {
+            "event": "minecraft:ageable_grow_up",
+            "target": "self"
+          }
+        },
+        "minecraft:behavior.follow_parent": {
+          "priority": 5,
+          "speed_multiplier": 1.1
+        }
+      }
+    },
     "events": {
-      "utilitycraft:reefling_natural_spawn": {}
+      "utilitycraft:reefling_natural_spawn": {
+        "add": {
+          "component_groups": [
+            "utilitycraft:adult"
+          ]
+        }
+      },
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "utilitycraft:adult"
+          ]
+        }
+      },
+      "minecraft:entity_born": {
+        "remove": {
+          "component_groups": [
+            "utilitycraft:adult"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "utilitycraft:baby"
+          ]
+        }
+      },
+      "minecraft:ageable_grow_up": {
+        "remove": {
+          "component_groups": [
+            "utilitycraft:baby"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "utilitycraft:adult"
+          ]
+        }
+      }
     },
     "components": {
       "minecraft:ambient_sound_interval": { "value": 14, "range": 12, "event_name": "ambient" },
@@ -27,6 +99,8 @@
         "width": 0.75,
         "height": 2
       },
+      "minecraft:behavior.breed": { "priority": 2, "speed_multiplier": 1.1 },
+      "minecraft:behavior.tempt": { "priority": 4, "speed_multiplier": 1.15, "items": ["utilitycraft:end_nacre"] },
       "minecraft:physics": {},
       "minecraft:nameable": {},
       "minecraft:pushable": {
@@ -49,7 +123,7 @@
         "speed_multiplier": 1.12
       },
       "minecraft:behavior.random_stroll": {
-        "priority": 7,
+        "priority": 8,
         "speed_multiplier": 0.78
       },
       "minecraft:behavior.random_look_around": {
@@ -76,13 +150,13 @@
         "alert_same_type": false
       },
       "minecraft:behavior.move_to_water": {
-        "priority": 5,
+        "priority": 6,
         "search_range": 10,
         "search_height": 4,
         "goal_radius": 1.0
       },
       "minecraft:behavior.random_swim": {
-        "priority": 6,
+        "priority": 7,
         "speed_multiplier": 1,
         "xz_dist": 6,
         "y_dist": 3,

@@ -4134,3 +4134,10 @@ item.spawn_egg.entity.utilitycraft:pallid_skitter.name=Blassflitzer-Spawn-Ei
 entity.utilitycraft:veil_moth.name=Schleiermotte
 
 item.spawn_egg.entity.utilitycraft:veil_moth.name=Schleiermotte-Spawn-Ei
+
+tile.utilitycraft:shell_limestone.name=Muschelkalk
+tile.utilitycraft:shell_band.name=Gebänderte Muschel
+tile.utilitycraft:tide_vine.name=Gezeitenranke
+tile.utilitycraft:tide_drop.name=Gezeitentropfen
+tile.utilitycraft:sea_lace.name=Seespitze
+tile.utilitycraft:coral_rim.name=Korallenrand

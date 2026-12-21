@@ -4135,3 +4135,10 @@ item.spawn_egg.entity.utilitycraft:pallid_skitter.name=Œuf d’apparition · Tr
 entity.utilitycraft:veil_moth.name=Phalène du voile
 
 item.spawn_egg.entity.utilitycraft:veil_moth.name=Œuf d’apparition · Phalène du voile
+
+tile.utilitycraft:shell_limestone.name=Calcaire coquillier
+tile.utilitycraft:shell_band.name=Coquille striée
+tile.utilitycraft:tide_vine.name=Liane de marée
+tile.utilitycraft:tide_drop.name=Goutte de marée
+tile.utilitycraft:sea_lace.name=Dentelle de mer
+tile.utilitycraft:coral_rim.name=Bordure de corail

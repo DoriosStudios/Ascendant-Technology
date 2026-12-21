@@ -284,6 +284,8 @@ Bloomlings, Cinderbacks, Craglings, End Phantoms, Hushlings, Reeflings, Riftcall
 - **Cinderback** (40 HP) raises its shell and lowers its head before charging for 8 damage. Drops 1–2 Vitrified Slag.
 - **The Fallen** inhabit villages with six masked residents. Residents have 26 HP and deal 5 melee damage.
 - **Fallen Champions** (56 HP) guard four training tower trials and deal 11 melee damage. Both residents and champions drop 1–2 Vitrified Slag. Completing the trials grants access to a rooftop cache.
+- Test the **Echo of the Broken Halo** with `/scriptevent utilitycraft:ascent start`. Dodge marked pulses and defeat the Echo before taking three hits.
+- Added ambient, hurt and death sounds for 16 End creatures.
 
 ## FLUIDS
 

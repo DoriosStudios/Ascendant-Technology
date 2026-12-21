@@ -152,3 +152,9 @@ Os chamados combinam o atrito de capim (23,22 e 34,01 s) com ressonâncias suave
 Seis recortes de capim (23,42, 24,23, 27,14, 34,19, 41,46 e 42,92 s) acompanham as pétalas.
 A animação inicia a faixa de abertura em 0 s. O botão estala em 0,2 s e as pétalas abrem até 0,65 s.
 A faixa de fechamento começa em 4,44 s e o botão se acomoda perto de 4,87 s.
+
+Nadir, o Devorador de Auréolas
+nadir_wake • Lobo (W, 65,25–67,5 s) invertido, tetraz (G, 5,02–7,54 s), grou (C, 10,32–11,12 s), bisão (B, 1,51–2,85 s) e uapiti (E, 76,29–77,31 s).
+nadir_roar • Grou (C, 10,31–11,07 s), bisões (B, 1,58–2,81 s e T, 7,69–8,41 s), uapiti (E, 76,27–77,45 s) e lobo (W, 67,18–68,64 s).
+nadir_hurt • Bisão (B, 5,56–6,18 s) e grou (C, 9,73–10,18 s).
+As misturas usam alterações de velocidade, reverberação curta e impactos graves sintetizados.

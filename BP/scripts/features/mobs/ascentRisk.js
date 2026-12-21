@@ -34,7 +34,7 @@ function approach(player, head) {
         const distance = 17 + Math.random() * 8;
         const point = {
             x: Math.floor(head.x + distance * Math.cos(angle)) + 0.5,
-            y: Math.min(d.heightRange.max - 4, Math.floor(head.y + 6 + Math.random() * 7)),
+            y: Math.min(d.heightRange.max - 4, Math.floor(head.y + 14 + Math.random() * 7)),
             z: Math.floor(head.z + distance * Math.sin(angle)) + 0.5,
         };
         try {

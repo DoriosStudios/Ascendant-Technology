@@ -42,8 +42,8 @@
         "priority": 3, "delay_range": { "min": 4, "max": 8 }, "damage_reach": 0.45, "speed_multiplier": 1.25
       },
       "minecraft:behavior.circle_around_anchor": {
-        "priority": 4, "radius_range": { "min": 7, "max": 13 }, "height_above_target_range": { "min": 6, "max": 10 },
-        "height_offset_range": { "min": -2, "max": 3 }, "angle_change": 20, "speed_multiplier": 1.0
+        "priority": 4, "radius_range": { "min": 12, "max": 18 }, "height_above_target_range": { "min": 14, "max": 20 },
+        "height_offset_range": { "min": -1, "max": 2 }, "angle_change": 20, "speed_multiplier": 1.0
       },
       "minecraft:despawn": { "despawn_from_distance": {} },
       "minecraft:experience_reward": { "on_death": "query.last_hit_by_player ? 5 : 0" },

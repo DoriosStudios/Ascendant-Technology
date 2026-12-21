@@ -61,6 +61,7 @@ for (const [y, delay, limit] of [[120, 60, 1], [160, 36, 2], [200, 22, 3], [225,
             assert.equal(options.initialPersistence, false);
             assert.equal(options.spawnEvent, "utilitycraft:ascent_hunt");
             assert.ok(location.y <= 252);
+            assert.ok(location.y >= Math.min(252, y + 15));
             const distance = Math.hypot(location.x, location.z);
             assert.ok(distance > 16 && distance < 26);
         }
@@ -116,6 +117,9 @@ test("Only ascent hunts expire and the flight controller references the rig", ()
     assert.equal(entity.description.identifier, type);
     assert.ok(entity.components["minecraft:behavior.swoop_attack"]);
     assert.ok(entity.components["minecraft:behavior.circle_around_anchor"]);
+    const orbit = entity.components["minecraft:behavior.circle_around_anchor"];
+    assert.equal(orbit.height_above_target_range.min + orbit.height_offset_range.min, 13);
+    assert.ok(Math.hypot(orbit.radius_range.max, orbit.height_above_target_range.max + orbit.height_offset_range.max) < entity.components["minecraft:follow_range"].value);
     assert.ok(entity.components["minecraft:behavior.hurt_by_target"]);
     assert.equal(entity.components["minecraft:timer"], undefined);
     const group = event => entity.component_groups[entity.events[event].add.component_groups[0]];

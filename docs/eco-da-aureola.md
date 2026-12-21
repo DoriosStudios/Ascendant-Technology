@@ -22,11 +22,8 @@ Apenas uma prova pode existir por mundo. A câmera, os avisos e a contagem de ac
 
 ## Sons das criaturas
 
-Os arquivos originais em `RP/sounds/mob/ascent` foram sintetizados localmente em Ogg Vorbis mono a 44,1 kHz. Cada família tem sons de ambiente, ferimento e morte. A faixa de altura varia por criatura. Escute os ambientes por pelo menos 30 segundos e compare com os impactos em combate.
+O Campeão dos Caídos, o Colosso da Geada, o Fantasma do Fim, o Cervo de Cristal, o Hushling, o Bloomling, o Recifante, o Arauto da Fenda, o Dorso de Brasa e o Cristalino usam [gravações de Yellowstone](vozes-do-fim.txt). Cada um tem duas chamadas de ambiente e uma reação a dano em Ogg Vorbis mono a 44,1 kHz. A edição combina trechos de animais com filtragem, transposição e sobreposição.
 
-- **Máscara** combina voz grave e sopro para os Caídos, Campeões, Riftcaller e Marrowsworn.
-- **Cristal** usa parciais metálicos para Geode Caller, Shardhart, Shardling e Prism Flare.
-- **Pedra** combina ruído e graves para Rime Colossus, Cinderback, Duskback e Cragling.
-- **Asa** usa chamados agudos para Bloomling, Reefling, Hushling e End Phantom.
+O jogo sorteia uma das duas chamadas a cada evento de ambiente e pode repetir a anterior. O tom dos novos eventos varia de 0,97 a 1,03. Os sons de morte e os efeitos da simulação do Eco mantêm a configuração original.
 
-Para dar mais variação às vozes, a skill oficial [ElevenLabs Sound Effects](https://github.com/elevenlabs/skills/tree/main/sound-effects) aceita descrições, duração e repetição. Requer chave de API. Para o Campeão, experimente pedir uma expiração abafada por uma máscara de cerâmica rachada, de 0,7 segundo, sem fala, música ou reverberação. Compare três tomadas em mono e no mesmo volume antes de incluí-las no evento de ambiente.
+Para testar, invoque uma criatura por vez e aguarde várias chamadas. Compare o volume em repouso e ao receber dano à mesma distância. Verifique se o fundo da gravação fica audível depois de cada chamada.

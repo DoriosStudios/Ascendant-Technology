@@ -1,0 +1,162 @@
+Vozes do Fim III • Ascendant Technology
+Gravações de campo do National Park Service, Yellowstone National Park, domínio público segundo a biblioteca.
+https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm
+Recortes em segundos, filtragem espectral, transposição por velocidade, ajustes de volume e sobreposição em mono a 44,1 kHz. Os sons de outros jogos foram usados apenas como referência.
+
+B • Bisão — https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLMM8K2005914Bison.mp3
+G • Tetraz-de-colar — https://www.nps.gov/yell/learn/photosmultimedia/sounds-ruffedgrouse.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-RuffedGrouse.mp3
+R • Corvo — https://www.nps.gov/yell/learn/photosmultimedia/sounds-raven.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-RavenBlackSandBasin.mp3
+F • Raposa-vermelha — https://www.nps.gov/yell/learn/photosmultimedia/sounds-redfox.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLMJ23200837redfox.mp3
+S • Esquilo-vermelho — https://www.nps.gov/yell/learn/photosmultimedia/sounds-redsquirrel.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLSGYredsquirrel2004320.mp3
+C • Grou-canadense — https://www.nps.gov/yell/learn/photosmultimedia/sounds-sandhillcrane.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLFLBCSACR20075171.mp3
+E • Uapiti — https://www.nps.gov/yell/learn/photosmultimedia/sounds-elk.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLLakeElkRut20160913T004ms1.mp3
+A • Águia-careca — https://www.nps.gov/yell/learn/photosmultimedia/sounds-goldeneagle.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLBAEA20160912T07ms.mp3
+L • Mergulhão — https://www.nps.gov/yell/learn/photosmultimedia/sounds-commonloon.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLCOLO20160913T18ms.mp3
+W • Lobo — https://www.nps.gov/yell/learn/photosmultimedia/sounds-wolves.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLWolves20160111T20ms2.mp3
+H • Ganso-do-canadá — https://www.nps.gov/yell/learn/photosmultimedia/sounds-canadagoose.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLCAGE20160914T04ms.mp3
+T • Bisão — https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm
+https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/YELL-BisonRut-JenniferJerrett.mp3
+
+Referências de criação
+Minecraft Dungeons • Endersent, Snareling, Blastling e Watchling. Nos arquivos do AT, o ambiente do Endersent dura 2,15 s e concentra metade da energia abaixo de 225 Hz. A chamada do Blastling dura 1,26 s. O dano do Watchling dura 0,97 s. Usei o contraste entre o peso do gigante e os ataques breves das criaturas menores para definir o ritmo do Colosso e do Hushling.
+Minecraft Legends • First of Stone. A preparação para arremessar uma rocha inspirou o gesto pesado antes do urro do Colosso. Referência de movimento, sem extração de áudio. https://www.minecraft.net/en-us/article/minecraft-legends-campaign-tips
+
+
+Campeão dos Caídos
+Um resmungo preso na máscara. O corvo articula as sílabas por cima do bisão.
+fallen_champion_ambient1.ogg
+  B 5.47–6.37 s | 0.78× | início 0 s | 0 dB
+  R 6.51–6.91 s | 0.46× | início 0.14 s | -7 dB
+fallen_champion_ambient2.ogg
+  R 3.82–4.31 s | 0.55× | início 0 s | 0 dB
+  B 9.21–9.99 s | 1.21× | início 0.41 s | -3 dB
+  R 5.64–6.03 s | 0.64× | início 0.66 s | -7 dB
+fallen_champion_hurt.ogg
+  B 1.62–2.29 s | 1.29× | início 0 s | 0 dB
+  R 8.39–8.78 s | 0.82× | início 0 s | -3 dB
+
+Colosso da Geada
+O bater de asas do tetraz funciona como uma batida no peito antes do urro.
+rime_colossus_ambient1.ogg
+  B 1.51–2.88 s | 0.66× | início 0.06 s | 0 dB
+  G 5.01–5.99 s | 1.32× | início 0 s | -4 dB
+  C 10.31–11.06 s | 0.46× | início 0.23 s | -10 dB
+rime_colossus_ambient2.ogg
+  T 7.6–8.36 s | 0.61× | início 0.35 s | 0 dB
+  G 6.05–7.49 s | 1.12× | início 0 s | -4 dB
+  B 9.18–9.96 s | 0.79× | início 0.72 s | -5 dB
+rime_colossus_hurt.ogg
+  B 5.51–6.27 s | 0.97× | início 0 s | 0 dB
+  C 9.71–10.19 s | 0.72× | início 0.018 s | -5 dB
+  G 4.27–4.7 s | 1.18× | início 0 s | -4 dB
+
+Fantasma do Fim
+Um grito de raposa corta o chamado distante do mergulhão.
+end_phantom_ambient1.ogg
+  F 0.54–1.24 s | 0.59× | início 0.29 s | 0 dB
+  L 63–63.95 s | 0.61× | início 0 s | -5 dB | invertido
+end_phantom_ambient2.ogg
+  L 64.39–65.34 s | 0.56× | início 0 s | 0 dB
+  F 4.16–4.73 s | 0.68× | início 0.55 s | -3 dB
+end_phantom_hurt.ogg
+  F 7.57–8.11 s | 0.97× | início 0 s | 0 dB
+  A 25.32–25.93 s | 0.88× | início 0.01 s | -7 dB
+
+Cervo de Cristal
+O bramido do uapiti termina num estalo vocal curto de ave.
+shardhart_ambient1.ogg
+  E 76.43–77.43 s | 0.71× | início 0 s | 0 dB
+  H 10.22–10.57 s | 0.88× | início 0.79 s | -8 dB
+shardhart_ambient2.ogg
+  E 72.18–73.32 s | 0.86× | início 0 s | 0 dB
+  A 24.78–25.26 s | 0.65× | início 0.06 s | -10 dB
+shardhart_hurt.ogg
+  E 76.84–77.34 s | 1.03× | início 0 s | 0 dB
+  F 2.31–2.8 s | 1.12× | início 0 s | -7 dB
+
+Hushling
+Uma chamada curta que se interrompe e recomeça. Os dois chamados vêm de um corvo.
+hushling_ambient1.ogg
+  R 4.88–5.32 s | 0.69× | início 0 s | 0 dB | invertido
+  F 2.31–2.81 s | 0.52× | início 0.06 s | -8 dB
+hushling_ambient2.ogg
+  R 7.3–7.74 s | 0.92× | início 0 s | 0 dB
+  R 7.91–8.26 s | 0.73× | início 0.63 s | -3 dB
+  S 7.79–8.09 s | 0.47× | início 0.68 s | -12 dB
+hushling_hurt.ogg
+  R 8.4–8.79 s | 0.81× | início 0 s | 0 dB
+  S 11.24–11.57 s | 0.64× | início 0.02 s | -6 dB
+
+Bloomling
+Pios leves, com a vibração fina do esquilo por baixo.
+bloomling_ambient1.ogg
+  A 24.79–25.28 s | 0.88× | início 0 s | 0 dB
+  A 26.04–26.64 s | 0.98× | início 0.39 s | -2 dB
+  S 7.78–8.16 s | 0.79× | início 0.17 s | -9 dB
+bloomling_ambient2.ogg
+  S 6.71–7.29 s | 0.89× | início 0 s | 0 dB
+  A 26.64–27.25 s | 0.99× | início 0.21 s | -4 dB
+bloomling_hurt.ogg
+  A 25.33–25.97 s | 1.13× | início 0 s | 0 dB
+  H 10.24–10.62 s | 1.31× | início 0 s | -7 dB
+
+Recifante
+O ganso abre o chamado e o grou responde com uma vibração rouca.
+reefling_ambient1.ogg
+  H 14.64–15.21 s | 0.91× | início 0 s | 0 dB
+  C 9.01–9.73 s | 0.93× | início 0.28 s | -4 dB
+reefling_ambient2.ogg
+  C 11.42–12.04 s | 1.09× | início 0 s | 0 dB
+  H 15.58–16.13 s | 0.82× | início 0.38 s | -3 dB
+reefling_hurt.ogg
+  H 13.32–13.84 s | 1.17× | início 0 s | 0 dB
+  R 5.64–6.06 s | 1.14× | início 0.02 s | -4 dB
+
+Arauto da Fenda
+Um uivo de lobo se aproxima por trás de uma nota longa de mergulhão.
+riftcaller_ambient1.ogg
+  W 66.03–67.55 s | 0.9× | início 0 s | 0 dB
+  L 63–63.77 s | 0.48× | início 0.12 s | -5 dB | invertido
+riftcaller_ambient2.ogg
+  L 64.37–65.05 s | 0.42× | início 0 s | 0 dB
+  W 67.81–68.9 s | 1.14× | início 0.44 s | -4 dB
+riftcaller_hurt.ogg
+  F 4.14–4.7 s | 0.85× | início 0 s | 0 dB
+  W 68.86–69.43 s | 1.17× | início 0 s | -4 dB
+
+Dorso de Brasa
+Um ronco curto e áspero, seguido pelo golpe seco das asas de um tetraz.
+cinderback_ambient1.ogg
+  T 2.53–3.44 s | 1.14× | início 0 s | 0 dB
+  C 9.72–10.22 s | 0.61× | início 0.13 s | -6 dB
+  G 5.53–5.94 s | 1.78× | início 0.61 s | -5 dB
+cinderback_ambient2.ogg
+  B 9.23–10.03 s | 1.43× | início 0 s | 0 dB
+  T 7.59–8.35 s | 1.32× | início 0.53 s | -2 dB
+  G 6.52–7.48 s | 1.63× | início 0.29 s | -5 dB
+cinderback_hurt.ogg
+  C 10.36–10.99 s | 1.18× | início 0 s | 0 dB
+  T 7.78–8.34 s | 1.19× | início 0 s | -2 dB
+
+Cristalino
+Trinados em pulsos de esquilo e respostas de águia em um registro mais baixo.
+shardling_ambient1.ogg
+  S 7.77–8.44 s | 0.68× | início 0 s | 0 dB
+  A 24.78–25.24 s | 0.88× | início 0.45 s | -6 dB
+shardling_ambient2.ogg
+  A 26.01–26.61 s | 0.78× | início 0 s | 0 dB
+  S 11.21–11.57 s | 0.81× | início 0.61 s | -2 dB
+shardling_hurt.ogg
+  S 6.98–7.29 s | 0.88× | início 0 s | 0 dB
+  F 2.32–2.77 s | 1.39× | início 0 s | -5 dB

@@ -1,0 +1,37 @@
+{
+  "namespace": "hud",
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "utilitycraft_nadir_frame": {
+              "type": "panel",
+              "layer": 100,
+              "size": ["100%", "100%"],
+              "bindings": [
+                { "binding_name": "#hud_title_text_string", "binding_type": "global" },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(not ((#hud_title_text_string - '§0§8§0§r') = #hud_title_text_string))",
+                  "target_property_name": "#visible"
+                }
+              ],
+              "controls": [
+                { "upper@hud.utilitycraft_nadir_bar": { "anchor_from": "top_middle", "anchor_to": "top_middle" } },
+                { "lower@hud.utilitycraft_nadir_bar": { "anchor_from": "bottom_middle", "anchor_to": "bottom_middle" } }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "utilitycraft_nadir_bar": {
+    "type": "image",
+    "size": ["100%", "11%"],
+    "texture": "textures/ui/nadir_black"
+  }
+}

@@ -1,6 +1,18 @@
 {
 	"format_version": "1.20.0",
 	"sound_definitions": {
+		"ascendant.ascent.nadir_wake": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/nadir_wake"]
+		},
+		"ascendant.ascent.nadir_roar": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/nadir_roar"]
+		},
+		"ascendant.ascent.nadir_hurt": {
+			"category": "hostile",
+			"sounds": ["sounds/mob/ascent/nadir_hurt"]
+		},
 		"ascendant.ascent.shardling_notice": {
 			"category": "neutral",
 			"sounds": ["sounds/mob/ascent/shardling_notice1", "sounds/mob/ascent/shardling_notice2"]

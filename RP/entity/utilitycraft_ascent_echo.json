@@ -3,27 +3,18 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "utilitycraft:ascent_echo",
-      "materials": {
-        "default": "entity_alphatest"
-      },
-      "textures": {
-        "default": "textures/entity/mobs/fallen_champion"
-      },
-      "geometry": {
-        "default": "geometry.utilitycraft_fallen_champion"
-      },
+      "materials": { "default": "entity_emissive_alpha" },
+      "textures": { "default": "textures/entity/mobs/ascent_echo" },
+      "geometry": { "default": "geometry.utilitycraft_ascent_echo" },
       "animations": {
-        "idle": "animation.utilitycraft_fallen_champion.idle",
-        "walk": "animation.utilitycraft_fallen_champion.walk",
-        "strike": "animation.utilitycraft_fallen_champion.strike",
-        "action": "controller.animation.utilitycraft_fallen_champion.action"
+        "awaken": "animation.utilitycraft_ascent_echo.awaken",
+        "idle": "animation.utilitycraft_ascent_echo.idle"
       },
-      "render_controllers": [
-        "controller.render.default"
-      ],
+      "render_controllers": ["controller.render.default"],
       "scripts": {
         "animate": [
-          "action"
+          { "awaken": "!query.property('utilitycraft:awake')" },
+          { "idle": "query.property('utilitycraft:awake')" }
         ]
       }
     }

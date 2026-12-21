@@ -1,0 +1,77 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "utilitycraft:nadir_eruption",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particle/spell_fang"
+      }
+    },
+    "components": {
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 64
+      },
+      "minecraft:emitter_shape_disc": {
+        "plane_normal": [
+          0,
+          1,
+          0
+        ],
+        "radius": 2,
+        "offset": [
+          0,
+          0.13,
+          0
+        ],
+        "surface_only": false,
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "0.34 + 0.48 * v.particle_random_2"
+      },
+      "minecraft:particle_initial_speed": "6 + 11 * v.particle_random_4",
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          -18,
+          0
+        ]
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          0.17,
+          "1.24*math.sin(180*(v.particle_age / v.particle_lifetime))"
+        ],
+        "facing_camera_mode": "lookat_y",
+        "uv": {
+          "texture_width": 8,
+          "texture_height": 8,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            8,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          "0.18 + 0.72 * v.particle_random_1",
+          0.12,
+          "1-(v.particle_age / v.particle_lifetime)"
+        ]
+      }
+    }
+  }
+}

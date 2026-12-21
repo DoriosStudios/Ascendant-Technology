@@ -4300,20 +4300,18 @@ tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Rate: 1.024 GDE/t\n§7  C
 entity.utilitycraft:kyarium_power_beacon.name=Kyarium Power Beacon
 
 ## Ascent Echo
-entity.utilitycraft:ascent_echo.name=Echo of the Broken Halo
-ascent.echo.title=Echo of the Broken Halo
-ascent.echo.intro=The Sift left us here. I still hear the call.
-ascent.echo.rules=Strike the Echo and leave the circle before impact. Three hits end the trial.
-ascent.echo.fracture=The halo has fractured. The pulses quicken.
-ascent.echo.hit=The pulse struck you.
-ascent.echo.defeat=Trial failed
-ascent.echo.defeat.line=Rise. We did, the first time.
-ascent.echo.victory=The halo opens
-ascent.echo.victory.line=For a moment, two shadows Ascend.
-ascent.echo.end=Echo dispersed
-ascent.echo.end.line=You may try again.
-ascent.echo.space=Stand on level ground with six clear blocks ahead and three blocks of headroom.
-ascent.echo.busy=A trial is already underway.
+entity.utilitycraft:ascent_echo.name=Nadir, Devourer of Halos
+ascent.echo.title=NADIR
+ascent.echo.intro=Each Fallen left me a halo. Did you bring yours?
+ascent.echo.epithet=Devourer of Halos
+ascent.echo.rules=Evade the seals before impact. Strike the pedestal or aim for the eye.
+ascent.echo.fracture=The halo breaks. Escape diagonally!
+ascent.echo.victory=The Sift opens
+ascent.echo.victory.line=Among the freed halos, one rises above the rest.
+ascent.echo.end=Nadir retreats
+ascent.echo.end.line=The pedestal crumbles.
+ascent.echo.space=Find open, level ground extending 18 blocks ahead with 19 blocks of clearance.
+ascent.echo.busy=A battle is already underway.
 
 tile.utilitycraft:pale_sand.name=Pale Sand
 

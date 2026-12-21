@@ -55,11 +55,11 @@
 				"utilitycraft:ascent_echo": {
 					"volume": 0.58,
 					"pitch": [
-						0.57,
-						0.65
+						0.91,
+						1.03
 					],
 					"events": {
-						"hurt": "ascendant.ascent.mask_hurt"
+						"hurt": "ascendant.ascent.nadir_hurt"
 					}
 				},
 				"utilitycraft:bloomling": {

@@ -4313,20 +4313,18 @@ tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Velocidade: 1,024 GDE/t\n
 entity.utilitycraft:kyarium_power_beacon.name=Emissor de Energia de Kyarium
 
 ## Ascent Echo
-entity.utilitycraft:ascent_echo.name=Eco da Auréola Partida
-ascent.echo.title=Eco da Auréola Partida
-ascent.echo.intro=O Sift nos deixou aqui. Ainda ouço o chamado.
-ascent.echo.rules=Ataque o Eco e saia do círculo antes do impacto. Três acertos encerram a prova.
-ascent.echo.fracture=A auréola se partiu. Os pulsos estão mais rápidos.
-ascent.echo.hit=O pulso atingiu você.
-ascent.echo.defeat=A prova terminou
-ascent.echo.defeat.line=Erga-se. Foi o que fizemos da primeira vez.
-ascent.echo.victory=A auréola se abre
-ascent.echo.victory.line=Por um instante, duas sombras Ascendem.
-ascent.echo.end=Eco dissipado
-ascent.echo.end.line=A prova pode ser repetida.
-ascent.echo.space=Escolha um piso plano com seis blocos livres à frente e três de altura.
-ascent.echo.busy=Já há uma prova em andamento.
+entity.utilitycraft:ascent_echo.name=Nadir, o Devorador de Auréolas
+ascent.echo.title=NADIR
+ascent.echo.intro=Cada Caído me deixou uma auréola. Trouxe a sua?
+ascent.echo.epithet=Devorador de Auréolas
+ascent.echo.rules=Saia dos selos antes do impacto. Ataque o pedestal ou mire no olho.
+ascent.echo.fracture=A auréola se parte. Fuja pelas diagonais!
+ascent.echo.victory=O Sift se abre
+ascent.echo.victory.line=Entre as auréolas libertas, uma se ergue acima das demais.
+ascent.echo.end=Nadir recuou
+ascent.echo.end.line=O pedestal se desfaz.
+ascent.echo.space=Procure uma planície aberta com chão a 18 blocos à frente e 19 blocos de altura livre.
+ascent.echo.busy=Já há um confronto em andamento.
 
 tile.utilitycraft:pale_sand.name=Areia Pálida
 

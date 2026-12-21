@@ -1,91 +1,168 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { distance } from "../BP/scripts/features/mobs/spellTarget.js";
 
 const read = path => readFileSync(path, "utf8");
 const json = path => JSON.parse(read(path));
 
-function arena() {
-    const hooks = {}, effects = [], titles = [];
-    const afterEvents = new Proxy({}, { get: (_, name) => ({ subscribe(fn) { hooks[name] = fn; } }) });
-    let job, camera, marker, hp = 100;
-    const system = { afterEvents, runInterval(fn) { job = fn; return 1; }, clearRun() { job = null; } };
+function arena(blocked = false) {
+    const hooks = {}, effects = [], titles = [], shots = [], damage = [];
+    const disabled = new Set([6]), hidden = new Set([2]);
+    const events = new Proxy({}, { get: (_, name) => ({ subscribe(fn) { hooks[name] = fn; } }) });
+    let job, camera, marker, hp = 360;
+    const system = { afterEvents: events, runInterval(fn) { job = fn; return 1; }, clearRun() { job = null; } };
     const boss = {
-        id: "boss", isValid: true, lookAt() {}, playAnimation() {},
-        getHeadLocation: () => ({ x: 0, y: 2, z: 6 }),
+        id: "boss", isValid: true, setRotation() {}, playAnimation() {},
         getComponent: () => ({ currentValue: hp }),
         triggerEvent(name) { effects.push(name); }, remove() { this.isValid = false; },
     };
     class Player {
         id = "owner";
         isValid = true;
-        dimension = { id: "end", getBlock: p => ({ isAir: p.y >= 0 }), spawnEntity: () => boss };
+        dimension = {
+            id: "end", getBlock: p => ({ isAir: p.y >= 0 }), containsBlock: () => blocked,
+            spawnEntity: () => boss,
+        };
         location = { x: 0, y: 0, z: 0 };
-        camera = { setCamera() { camera = true; }, clear() { camera = false; } };
-        onScreenDisplay = { setTitle(t) { titles.push(t.translate); }, setActionBar() {} };
+        camera = {
+            setCamera(_, pose) { camera = true; shots.push(pose); },
+            clear() { camera = false; }, fade() { effects.push("fade"); },
+        };
+        inputPermissions = {
+            isPermissionCategoryEnabled: key => !disabled.has(key),
+            setPermissionCategory: (key, value) => value ? disabled.delete(key) : disabled.add(key),
+        };
+        onScreenDisplay = {
+            setTitle(t) { titles.push(t.translate ?? t); },
+            getHiddenHudElements: () => [...hidden],
+            setHudVisibility(mode, elements) {
+                for (const e of elements) mode === 0 ? hidden.add(e) : hidden.delete(e);
+            },
+        };
+        applyDamage(amount, source) { damage.push({ amount, ...source }); }
         getRotation() { return { y: 0 }; }
-        getHeadLocation() { return this.location; }
         setDynamicProperty(_, value) { marker = value; }
         getDynamicProperty() { return marker; }
-        sendMessage() {}
+        runCommand(text) { effects.push(text); }
+        sendMessage(m) { effects.push(m.translate); }
         spawnParticle(key) { effects.push(key); }
         playSound(key) { effects.push(key); }
     }
     const player = new Player();
-    runInNewContext(read("BP/scripts/features/mobs/ascentEcho.js").replace(/^import .*;/gm, ""),
-        { distance, Player, system, world: { afterEvents }, EasingType: {}, console });
+    runInNewContext(read("BP/scripts/features/mobs/ascentEcho.js").replace(/^import .*;/gm, ""), {
+        distance, Player, system, world: { afterEvents: events, beforeEvents: events },
+        BlockVolume: class {}, EntityDamageCause: { magic: "magic" }, EasingType: {}, console,
+        InputPermissionCategory: { Camera: 1, LateralMovement: 4, Jump: 6, Sneak: 5 },
+        HudElement: { Armor: 1, ToolTips: 2 }, HudVisibility: { Hide: 0, Reset: 1 },
+    });
     const command = (message, sourceEntity = player) =>
         hooks.scriptEventReceive({ id: "utilitycraft:ascent", message, sourceEntity });
     command("start");
-    return { player, boss, command, effects, hooks, titles, camera: () => camera, active: () => !!job,
-        weaken() { hp = 50; }, advance(count) { while (count-- && job) job(); } };
+    const shielded = hurtEntity => {
+        const event = { hurtEntity, cancel: false };
+        hooks.entityHurt(event);
+        return event.cancel;
+    };
+    return { player, boss, command, effects, hooks, titles, shots, damage, shielded, disabled, hidden,
+        camera: () => camera, active: () => !!job, weaken() { hp = 180; },
+        advance(count) { while (count-- && job) job(); } };
 }
 
-test("Intro releases the camera, then three stationary hits end the simulation", () => {
+test("The camera cuts, iris reveal and return fade protect only the two participants", () => {
     const a = arena();
-    a.advance(59);
+    assert.ok(a.disabled.has(1) && a.hidden.has(1));
+    assert.equal(a.shielded({ id: "other" }), false);
+    assert.ok(a.shielded(a.boss) && a.shielded(a.player));
+    a.advance(203);
     assert.equal(a.camera(), true);
+    assert.equal(a.shots.filter(s => !s.easeOptions).length, 4);
+    assert.ok(a.effects.includes("fade") && a.effects.some(x => x.startsWith("camerashake add")));
     a.advance(1);
     assert.equal(a.camera(), false);
+    assert.deepEqual([...a.disabled], [6]);
+    assert.deepEqual([...a.hidden], [2]);
+    assert.ok(a.shielded(a.player));
+    a.advance(10);
     assert.ok(a.effects.includes("utilitycraft:begin"));
-    a.advance(173);
-    assert.ok(a.active());
-    a.advance(1);
-    assert.equal(a.titles.at(-1), "ascent.echo.defeat");
-    assert.equal(a.boss.isValid, false);
-    assert.equal(a.active(), false);
+    assert.equal(a.shielded(a.boss) || a.shielded(a.player), false);
 });
 
-test("Dodging a locked mark and accelerating recovery at half health", () => {
+test("Pulses apply boss-attributed damage once, leaving death to the engine", () => {
     const a = arena();
-    a.advance(90);
+    a.advance(275);
+    assert.equal(a.damage.length, 0);
+    a.advance(1);
+    assert.deepEqual(a.damage, [{ amount: 12, cause: "magic", damagingEntity: a.boss }]);
     a.weaken();
-    a.player.location = { x: 2, y: 0, z: 0 };
-    a.advance(40);
-    assert.equal(a.effects.filter(x => x === "utilitycraft:rift_warning").length, 2);
-    a.advance(80);
+    a.advance(57 + 41);
+    assert.deepEqual(a.damage.map(x => x.amount), [12, 16, 16]);
     assert.ok(a.active());
+    a.hooks.entityDie({ deadEntity: a.player });
+    assert.equal(a.active(), false);
+    assert.equal(a.boss.isValid, false);
+});
+
+test("Marks stay fixed during the windup. Only the boss death grants victory", () => {
+    const a = arena();
+    a.advance(252);
+    a.weaken();
+    a.player.location = { x: 2.1, y: 0, z: 0 };
+    a.advance(41);
+    assert.equal(a.damage.length, 0);
+    assert.equal(a.effects.filter(x => x === "utilitycraft:nadir_seal").length, 6);
     a.hooks.entityDie({ deadEntity: a.boss });
     assert.equal(a.titles.at(-1), "ascent.echo.victory");
     assert.equal(a.active(), false);
 });
 
-test("Only the owner can cancel. Death, disconnect and dimension changes clean up", () => {
+test("Only the owner can stop. Interruptions restore prior controls, HUD and damage", () => {
     for (const exit of [
         a => a.command("stop"),
         a => a.hooks.entityDie({ deadEntity: a.player }),
-        a => a.hooks.playerLeave({ playerId: a.player.id }),
+        a => { a.player.isValid = false; a.hooks.playerLeave({ playerId: a.player.id });
+            a.player.isValid = true; a.hooks.playerSpawn({ player: a.player }); },
         a => { a.player.dimension.id = "overworld"; a.advance(1); },
+        a => { a.player.location.x = 48; a.advance(1); },
     ]) {
         const a = arena();
         a.command("stop", Object.assign(new a.player.constructor(), { id: "other" }));
         assert.ok(a.active());
         exit(a);
         assert.equal(a.camera(), false);
+        assert.deepEqual([...a.disabled], [6]);
+        assert.deepEqual([...a.hidden], [2]);
+        assert.equal(a.shielded(a.player), false);
         assert.equal(a.boss.isValid, false);
         assert.equal(a.active(), false);
+    }
+    const blocked = arena(true);
+    assert.equal(blocked.active(), false);
+    assert.ok(blocked.effects.includes("ascent.echo.space"));
+});
+
+test("Rig, material, film bars and telegraphs resolve in the resource pack", () => {
+    const client = json("RP/entity/utilitycraft_ascent_echo.json")["minecraft:client_entity"].description;
+    const rig = json("RP/models/entity/utilitycraft_ascent_echo.geo.json")["minecraft:geometry"][0];
+    const animations = json("RP/animations/utilitycraft_ascent_echo.animation.json").animations;
+    assert.equal(rig.description.identifier, client.geometry.default);
+    const bones = new Set(rig.bones.map(b => b.name));
+    for (const anim of [...Object.values(client.animations), "animation.utilitycraft_ascent_echo.strike"]) {
+        for (const name of Object.keys(animations[anim].bones)) assert.ok(bones.has(name), name);
+    }
+    const png = readFileSync("RP/" + client.textures.default + ".png");
+    assert.equal(png.readUInt32BE(16), rig.description.texture_width);
+    assert.equal(png.readUInt32BE(20), rig.description.texture_height);
+    assert.match(JSON.stringify(json("RP/ui/hud_screen.json")), /§0§8§0§r/);
+    for (const name of ["cinders", "wave", "seal", "eruption", "shards"]) {
+        const p = json("RP/particles/nadir_" + name + ".particle.json").particle_effect;
+        assert.equal(p.description.identifier, "utilitycraft:nadir_" + name);
+        assert.ok(existsSync("RP/" + p.description.basic_render_parameters.texture + ".png"));
+        if (name === "seal") {
+            assert.equal(p.components["minecraft:emitter_shape_disc"].radius, 2);
+            assert.equal(p.components["minecraft:particle_lifetime_expression"].max_lifetime, 24 / 20);
+        }
     }
 });
 

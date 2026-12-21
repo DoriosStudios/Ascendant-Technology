@@ -153,8 +153,18 @@ Seis recortes de capim (23,42, 24,23, 27,14, 34,19, 41,46 e 42,92 s) acompanham 
 A animação inicia a faixa de abertura em 0 s. O botão estala em 0,2 s e as pétalas abrem até 0,65 s.
 A faixa de fechamento começa em 4,44 s e o botão se acomoda perto de 4,87 s.
 
-Nadir, o Devorador de Auréolas
-nadir_wake • Lobo (W, 65,25–67,5 s) invertido, tetraz (G, 5,02–7,54 s), grou (C, 10,32–11,12 s), bisão (B, 1,51–2,85 s) e uapiti (E, 76,29–77,31 s).
-nadir_roar • Grou (C, 10,31–11,07 s), bisões (B, 1,58–2,81 s e T, 7,69–8,41 s), uapiti (E, 76,27–77,45 s) e lobo (W, 67,18–68,64 s).
-nadir_hurt • Bisão (B, 5,56–6,18 s) e grou (C, 9,73–10,18 s).
-As misturas usam alterações de velocidade, reverberação curta e impactos graves sintetizados.
+Vórago, o Devorador de Auréolas
+Gravações complementares do National Park Service, Yellowstone, domínio público
+Trovão • https://www.nps.gov/yell/learn/photosmultimedia/sounds-thunder.htm • yell-Thunderandbirds140704.mp3
+Lago • https://www.nps.gov/yell/learn/photosmultimedia/sounds-singinglake.htm • yell-YellowstoneLakeSings.mp3
+Vapor • https://www.nps.gov/yell/learn/photosmultimedia/sounds-dragonsmouth.htm • yell-DragonsMouth.mp3
+Fogo • https://www.nps.gov/yell/learn/photosmultimedia/sounds-fire.htm • yell-YELLMapleFire20160814T04ms3.mp3
+
+Os sons vorago_* combinam os recortes abaixo com filtragem, mudanças de velocidade, inversão temporal, reverberação curta e impactos graves sintetizados. Os tempos indicam o início dos recortes em segundos.
+wake e roar • Lobo W, tetraz G, bisão B, grou C e uapiti E sobre trovão (12,89), lago (1,8 e 2,46) e vapor (53,81 e 53,92).
+hurt1–3 • Bisão B (5,57), fogo (22,23) e três estalos do lago (2,48, 8,07 e 61,01).
+seal e seal_hit • Dois chamados de grou C (9,73 e 10,4), lago (2,38), fogo (22 e 22,23) e vapor (54,05).
+gaze e gaze_hit • Uapiti E e vapor invertidos, grou C (11,43), lago (7,98 e 2,47) e fogo (27,1).
+claws e claws_hit • Estalos do lago (2,46, 8,05, 61,01 e 58,18), bisão B, vapor (44,71), fogo (22,2) e trovão (12,9).
+tide, tide_hit e jump • Tetraz G, lobo W, trovão (14,15 e 12,84), vapor (54,03), lago (78,23 e 8,07) e fogo (22,23).
+fracture e fall • Bisões B e T, uapiti E, lobo W, lago (2,42, 8,02, 2,39 e 8) e trovão (12,91).

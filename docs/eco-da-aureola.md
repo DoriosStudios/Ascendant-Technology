@@ -1,14 +1,14 @@
-# Nadir, o Devorador de Auréolas
+# Vórago, o Devorador de Auréolas
 
 > Cada Caído me deixou uma auréola. Trouxe a sua?
 
-A história proposta para a prova dá um destino às auréolas dos que falharam ao Ascender. Nadir as reúne no alto de um altar. Quando o jogador derruba a criatura, uma das auréolas se ergue acima das outras.
+A história proposta para a prova dá um destino às auréolas dos que falharam ao Ascender. Vórago as reúne no alto de um altar. Quando o jogador derruba a criatura, uma das auréolas se ergue acima das outras.
 
 ## Teste no Bedrock
 
 **A luta pode matar o jogador.** Em um mundo de teste com comandos habilitados, escolha uma planície sem árvores, de preferência com pelo menos 64 × 64 blocos. Fique perto do centro, com piso 18 blocos à frente e pelo menos 19 blocos de ar acima do local de invocação. A câmera também precisa de espaço atrás e dos lados. Use Sobrevivência ou Aventura para avaliar o dano.
 
-- `/scriptevent utilitycraft:ascent start` apresenta Nadir e inicia o combate.
+- `/scriptevent utilitycraft:ascent start` apresenta Vórago e inicia o combate.
 - `/scriptevent utilitycraft:ascent stop` encerra a prova do próprio jogador, inclusive durante a introdução.
 
 Apenas uma prova pode existir por mundo. O altar faz parte da criatura e não altera o terreno. A câmera e os selos são individuais. A criatura fica visível aos demais jogadores, que podem atacá-la depois da introdução. A prova não altera as torres nem concede itens. O chefe desaparece quando o participante morre, sai, muda de dimensão, se afasta mais de 32 blocos do altar ou deixa passar cinco minutos de combate.
@@ -17,7 +17,7 @@ Apenas uma prova pode existir por mundo. O altar faz parte da criatura e não al
 
 | Tempo | Plano | Sinal |
 | --- | --- | --- |
-| 0–2 s | Aproximação pelo chão | Inscrição no pedestal e frase de Nadir |
+| 0–2 s | Aproximação pelo chão | Inscrição no pedestal e frase de Vórago |
 | 2–4,8 s | Subida lateral | Seis braços se abrem e a auréola gira |
 | 4,8–6 s | Primeiro plano | A pupila se abre com um clarão |
 | 6–10,2 s | Recuo em plano aberto | Rugido, onda de partículas, nome e transição para a câmera normal |
@@ -28,10 +28,18 @@ Para testar a recuperação, cancele em cada plano e entre novamente no mundo du
 
 ## Combate
 
-Nadir tem 360 PV. Golpes no pedestal e flechas no corpo atingem a mesma caixa de colisão. A cada ataque, os selos fixam a posição do jogador por 1,2 s. Cada selo tem raio de dois blocos. Atingir a interseção de dois selos causa dano uma única vez.
+Vórago tem 360 PV. Golpes no pedestal e flechas no corpo atingem a mesma caixa de colisão. Os ataques fixam a mira no começo do aviso. As mensagens na barra de ação indicam a esquiva.
 
-- **Acima de 180 PV** alterna um selo e uma linha transversal de três selos. O dano mágico base é 12 e a recuperação dura 1,65 s.
-- **Com 180 PV ou menos** alterna uma linha longitudinal e uma cruz de cinco selos. O dano mágico base é 16 e a recuperação dura 0,85 s. Fuja pela diagonal.
+| Golpe | Sinal | Esquiva | Aviso | Dano base |
+| --- | --- | --- | --- | --- |
+| Selo do Sift | Dois chamados secos e círculos dourados | Saia do raio de 2 blocos. Na segunda fase, fuja pela diagonal. | 1,2 s | 12 |
+| Olhar do Abismo | Som de sucção e faixa azul | Dê um passo lateral de mais de 1,6 bloco. | 1,6 s | 16 |
+| Garras | Três estalos e faixa vermelha transversal | Avance ou recue mais de 2,2 blocos. | 1,4 s | 14 |
+| Maré da Ruína | Batidas graves e anel violeta | Salte ao ouvir o estalo curto e ver a indicação de salto. | 1,6 s até a onda sair | 10 |
+
+A onda sai do pedestal a 2,5 blocos do centro e avança 15 blocos por segundo. O aviso de salto considera a distância atual e antecipa a chegada em cerca de seis ticks para quem está parado. Os pés precisam estar pelo menos 0,55 bloco acima do piso do altar na passagem da onda. Teste em terreno plano.
+
+Ao chegar a 180 PV, Vórago termina a técnica atual antes de fraturar a auréola. A fratura leva 2,4 s. Os selos passam a formar uma cruz, a sequência de golpes muda, o dano mágico de cada golpe sobe 4 pontos e a recuperação cai de 1,6 para 0,95 s. A sobreposição de selos atinge o jogador uma única vez.
 
 O jogo aplica os modificadores de dano e as regras normais de morte. O modo Criativo mantém sua imunidade.
 

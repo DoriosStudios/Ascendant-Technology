@@ -392,11 +392,7 @@ tile.utilitycraft:arcane_enchanter.tooltip=§r§o§9@UC: Ascendant Technology
 
 ## Textes UI
 at:itemGroup.name.machines=Machines §u(Ascendant Technology)
-at:itemGroup.name.furnators=Furnators \n§u(Ascendant Technology)
-at:itemGroup.name.magmators=Magmators \n§u(Ascendant Technology)
-at:itemGroup.name.solar_panels=Panneaux solaires \n§u(Ascendant Technology)
-at:itemGroup.name.thermo_generators=Générateurs thermiques \n§u(Ascendant Technology)
-at:itemGroup.name.wind_turbines=Éoliennes \n§u(Ascendant Technology)
+at:itemGroup.name.generators=Générateurs \n§u(Ascendant Technology)
 at:itemGroup.name.power_beacons=Balises électriques \n§u( Ascendant Technology )
 at:itemGroup.name.capsules=Capsules de Liquides §u(Ascendant Technology)
 at:itemGroup.name.experimental=Expérimental §u(Ascendant Technology)

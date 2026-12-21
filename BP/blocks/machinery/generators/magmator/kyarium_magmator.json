@@ -5,7 +5,7 @@
 			"identifier": "utilitycraft:kyarium_magmator",
 			"menu_category": {
 				"category": "construction",
-				"group": "at:itemGroup.name.magmators"
+				"group": "at:itemGroup.name.generators"
 			},
 			"traits": {
 				"minecraft:placement_direction": {

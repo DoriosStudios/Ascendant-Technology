@@ -729,11 +729,7 @@ tile.utilitycraft:arcane_enchanter.tooltip=§r§9Ramo Superior da Estação de\n
 ## UI
 at:itemGroup.name.machines=Máquinas \n§u(Ascendant Technology)
 at:itemGroup.name.superior_machines=Máquinas Superiores \n§u(Ascendant Technology)
-at:itemGroup.name.furnators=Furnators \n§u(Ascendant Technology)
-at:itemGroup.name.magmators=Magmators \n§u(Ascendant Technology)
-at:itemGroup.name.solar_panels=Painéis Solares \n§u(Ascendant Technology)
-at:itemGroup.name.thermo_generators=Geradores Térmicos \n§u(Ascendant Technology)
-at:itemGroup.name.wind_turbines=Turbinas Eólicas \n§u(Ascendant Technology)
+at:itemGroup.name.generators=Geradores \n§u(Ascendant Technology)
 at:itemGroup.name.power_beacons=Emissores de Energia \n§u(Ascendant Technology)
 at:itemGroup.name.capsules=Cápsulas de Líquidos \n§u(Ascendant Technology)
 at:itemGroup.name.experimental=Experimental \n§u( Ascendant Technology )
@@ -4048,7 +4044,6 @@ tile.utilitycraft:creative_cryofluid_tank.name=Tanque criativo de Cryofluid
 tile.utilitycraft:creative_cryofluid_tank.tooltip=§r§7- Cryofluid — Infinito\n§o§9@UC: Ascendant Technology
 
 entity.utilitycraft:decay_generator.name=Gerador de Decaimento
-at:itemGroup.name.decay_generators=Geradores de Decaimento
 tile.utilitycraft:basic_decay_generator.name=Gerador de Decaimento Básico
 tile.utilitycraft:advanced_decay_generator.name=Gerador de Decaimento Avançado
 tile.utilitycraft:expert_decay_generator.name=Gerador de Decaimento Especialista

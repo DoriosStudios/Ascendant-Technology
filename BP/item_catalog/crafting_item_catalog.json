@@ -112,52 +112,27 @@
                     },
                     {
                         "group_identifier": {
-                            "icon": "utilitycraft:absolute_furnator",
-                            "name": "at:itemGroup.name.furnators"
+                            "icon": "utilitycraft:basic_decay_generator",
+                            "name": "at:itemGroup.name.generators"
                         },
                         "items": [
                             "utilitycraft:absolute_furnator",
-                            "utilitycraft:kyarium_furnator"
-                        ]
-                    },
-                    {
-                        "group_identifier": {
-                            "icon": "utilitycraft:absolute_magmator",
-                            "name": "at:itemGroup.name.magmators"
-                        },
-                        "items": [
+                            "utilitycraft:kyarium_furnator",
                             "utilitycraft:absolute_magmator",
-                            "utilitycraft:kyarium_magmator"
-                        ]
-                    },
-                    {
-                        "group_identifier": {
-                            "icon": "utilitycraft:absolute_solar_panel",
-                            "name": "at:itemGroup.name.solar_panels"
-                        },
-                        "items": [
+                            "utilitycraft:kyarium_magmator",
                             "utilitycraft:absolute_solar_panel",
-                            "utilitycraft:kyarium_solar_panel"
-                        ]
-                    },
-                    {
-                        "group_identifier": {
-                            "icon": "utilitycraft:absolute_thermo_generator",
-                            "name": "at:itemGroup.name.thermo_generators"
-                        },
-                        "items": [
+                            "utilitycraft:kyarium_solar_panel",
                             "utilitycraft:absolute_thermo_generator",
-                            "utilitycraft:kyarium_thermo_generator"
-                        ]
-                    },
-                    {
-                        "group_identifier": {
-                            "icon": "utilitycraft:absolute_wind_turbine",
-                            "name": "at:itemGroup.name.wind_turbines"
-                        },
-                        "items": [
+                            "utilitycraft:kyarium_thermo_generator",
                             "utilitycraft:absolute_wind_turbine",
-                            "utilitycraft:kyarium_wind_turbine"
+                            "utilitycraft:kyarium_wind_turbine",
+                            "utilitycraft:basic_decay_generator",
+                            "utilitycraft:advanced_decay_generator",
+                            "utilitycraft:expert_decay_generator",
+                            "utilitycraft:ultimate_decay_generator",
+                            "utilitycraft:absolute_decay_generator",
+                            "utilitycraft:pure_decay_generator",
+                            "utilitycraft:kyarium_decay_generator"
                         ]
                     },
                     {
@@ -172,21 +147,6 @@
                             "utilitycraft:ultimate_power_beacon",
                             "utilitycraft:absolute_power_beacon",
                             "utilitycraft:kyarium_power_beacon"
-                        ]
-                    },
-                    {
-                        "group_identifier": {
-                            "icon": "utilitycraft:basic_decay_generator",
-                            "name": "at:itemGroup.name.decay_generators"
-                        },
-                        "items": [
-                            "utilitycraft:basic_decay_generator",
-                            "utilitycraft:advanced_decay_generator",
-                            "utilitycraft:expert_decay_generator",
-                            "utilitycraft:ultimate_decay_generator",
-                            "utilitycraft:absolute_decay_generator",
-                            "utilitycraft:pure_decay_generator",
-                            "utilitycraft:kyarium_decay_generator"
                         ]
                     },
                     {

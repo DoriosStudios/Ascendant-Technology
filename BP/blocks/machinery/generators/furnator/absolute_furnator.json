@@ -5,7 +5,7 @@
 			"identifier": "utilitycraft:absolute_furnator",
 			"menu_category": {
 				"category": "construction",
-				"group": "at:itemGroup.name.furnators"
+				"group": "at:itemGroup.name.generators"
 			},
 			"traits": {
 				"minecraft:placement_direction": {

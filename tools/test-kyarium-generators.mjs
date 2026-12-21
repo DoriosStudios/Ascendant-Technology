@@ -57,3 +57,32 @@ for (const [name, folder] of Object.entries(folders)) {
 test("Kyarium decay keeps the niobium multiplier", () => {
     assert.equal(resolveDecaySource(6, "utilitycraft:niobium_block").rate, 4_096_000);
 });
+
+test("AT generators share a single localized creative group without duplicate entries", () => {
+    const key = "at:itemGroup.name.generators";
+    const categories = json("BP/item_catalog/crafting_item_catalog.json")["minecraft:crafting_items_catalog"].categories;
+    const groups = categories.flatMap(category => category.groups);
+    const matches = groups.filter(group => group.group_identifier?.name === key);
+    assert.equal(matches.length, 1);
+    const [group] = matches;
+    const expected = [];
+    for (const [name, folder] of Object.entries(folders)) {
+        const tiers = name === "decay_generator" ? ["basic", "advanced", "expert", "ultimate", "absolute", "pure", "kyarium"] : ["absolute", "kyarium"];
+        for (const tier of tiers) {
+            const file = `BP/blocks/machinery/generators/${folder}/${tier}_${name}.json`;
+            const { identifier, menu_category } = json(file)["minecraft:block"].description;
+            assert.equal(menu_category.group, key, identifier);
+            assert.ok(categories.find(c => c.category_name === menu_category.category)?.groups.includes(group));
+            expected.push(identifier);
+        }
+    }
+    assert.ok(expected.includes(group.group_identifier.icon));
+    assert.deepEqual([...group.items].sort(), expected.sort());
+    const entries = groups.flatMap(g => g.items ?? []);
+    assert.deepEqual(entries.filter(id => expected.includes(id)).sort(), expected);
+    for (const locale of json("RP/texts/languages.json")) {
+        const labels = read(`RP/texts/${locale}.lang`).split(/\r?\n/).filter(line => line.startsWith(key + "="));
+        assert.equal(labels.length, 1, locale);
+        assert.ok(labels[0].includes("Ascendant Technology"), locale);
+    }
+});

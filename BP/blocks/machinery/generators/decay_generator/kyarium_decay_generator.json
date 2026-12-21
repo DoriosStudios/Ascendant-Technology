@@ -5,7 +5,7 @@
             "identifier": "utilitycraft:kyarium_decay_generator",
             "menu_category": {
                 "category": "construction",
-                "group": "at:itemGroup.name.decay_generators"
+                "group": "at:itemGroup.name.generators"
             },
             "traits": {
                 "minecraft:placement_direction": {

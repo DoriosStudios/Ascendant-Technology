@@ -203,3 +203,22 @@ test("A cancelled hit and a lethal hit do not arm the next life", async t => {
     f.hit(19);
     assert.equal(f.effect(),undefined);
 });
+
+test("BDS scorpion hit exposes post-hit HP to both hurt events before healthChanged", async t => {
+    const f = await fixture(t);
+    const event = {hurtEntity:f.player, damage:8,
+        damageSource:{cause:"entityAttack", damagingEntity:{typeId:"utilitycraft:echo_scorpion"}}};
+    f.health.currentValue = 12;
+    f.before.entityHurt.fire(event);
+    f.after.entityHurt.fire(event);
+    f.after.entityHealthChanged.fire({entity:f.player, oldValue:20, newValue:12});
+    assert.equal(f.effect().currentCharges,8);
+    assert.equal(f.effect().expiresAtTick,1900);
+    f.health.setCurrentValue(20);
+    assert.equal(f.health.currentValue,12);
+    f.hit(0,undefined,"entityAttack",8);
+    f.hit(2,undefined,"poison");
+    f.heal(5);
+    assert.equal(f.health.currentValue,12);
+    assert.equal(f.effect().currentCharges,8);
+});

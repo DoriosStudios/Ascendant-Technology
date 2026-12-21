@@ -5,7 +5,7 @@ const ID = "crystallized";
 const PLAYER = "minecraft:player";
 const DURATION = 90 * 20;
 const ATTACKS = new Set(["entityAttack", "projectile", "maceSmash", "ramAttack", "sonicBoom", "charging"]);
-const beforeHit = new Map();
+const pending = new Map();
 
 function isInflictor(source) {
     if (source.cause === "entityAttack") return source.damagingEntity?.typeId === "utilitycraft:echo_scorpion";
@@ -32,29 +32,48 @@ export function applyCrystallization(player, durationTicks, lost = 0) {
     });
 }
 
-function rememberHealth({ hurtEntity, damageSource, cancel }) {
-    if (cancel || hurtEntity.typeId !== PLAYER || !ATTACKS.has(damageSource.cause)) return;
-    // Prism bolts can be removed on impact before the after-event runs.
-    const inflicts = isInflictor(damageSource);
-    if (!inflicts && !peekActiveEffect(hurtEntity, ID)) return;
-    const health = hurtEntity.getComponent("minecraft:health");
-    if (health) beforeHit.set(hurtEntity.id, { tick: system.currentTick, hp: health.currentValue, inflicts, cause: damageSource.cause });
+// Bedrock 1.26.70 can expose post-hit HP even in beforeEvents.entityHurt.
+// Keep the source (bolts can despawn) and pair the two after-events in either
+// order. Each new hit discards any unmatched, e.g. fully absorbed, attack.
+function rememberSource({ hurtEntity, damageSource, cancel }) {
+    if (hurtEntity.typeId !== PLAYER) return;
+    pending.delete(hurtEntity.id);
+    if (cancel || !ATTACKS.has(damageSource.cause)) return;
+    pending.set(hurtEntity.id, {
+        tick: system.currentTick,
+        cause: damageSource.cause,
+        inflicts: isInflictor(damageSource),
+    });
+}
+
+function matchLoss(player, hit) {
+    if (hit.damage === undefined || hit.loss === undefined) return;
+    pending.delete(player.id);
+    if (hit.hp !== hit.newValue) return;
+    const lost = Math.min(hit.damage, hit.loss);
+    if (!(lost >= 1)) return;
+    if (hit.inflicts) return applyCrystallization(player, DURATION, lost);
+    const active = peekActiveEffect(player, ID);
+    if (active) applyCrystallization(player, active.expiresAtTick - system.currentTick, lost);
 }
 
 function recordHit({ hurtEntity: player, damageSource, damage }) {
-    if (player.typeId !== PLAYER || !ATTACKS.has(damageSource.cause)) return;
-    const before = beforeHit.get(player.id);
-    beforeHit.delete(player.id);
-    if (!before || before.cause !== damageSource.cause || system.currentTick - before.tick > 1 || !(damage > 0)) return;
-    const health = player.getComponent("minecraft:health");
-    if (!health || health.currentValue <= 0) return;
+    const hit = pending.get(player.id);
+    if (hit?.tick !== system.currentTick || hit.cause !== damageSource.cause) return;
+    hit.hp = player.getComponent("minecraft:health")?.currentValue;
+    hit.damage = damage;
+    matchLoss(player, hit);
+}
 
-    // Absorption and mitigation must never turn blocked damage into locked red HP.
-    const lost = Math.min(damage, before.hp - health.currentValue);
-    if (!(lost >= 1)) return;
-    const active = peekActiveEffect(player, ID);
-    if (before.inflicts) applyCrystallization(player, DURATION, lost);
-    else if (active) applyCrystallization(player, active.expiresAtTick - system.currentTick, lost);
+function recordHealthChange(event) {
+    const { entity, oldValue, newValue } = event;
+    if (entity.typeId !== PLAYER) return;
+    if (newValue >= oldValue) return limitDirectWrite(event);
+    const hit = pending.get(entity.id);
+    if (hit?.tick !== system.currentTick) return;
+    hit.newValue = newValue;
+    hit.loss = oldValue - newValue;
+    matchLoss(entity, hit);
 }
 
 function ceiling(health, effect) {
@@ -87,9 +106,10 @@ function limitDirectWrite({ entity, oldValue, newValue }) {
 }
 
 export function initializeCrystallization() {
-    world.beforeEvents.entityHurt.subscribe(rememberHealth);
+    world.beforeEvents.entityHurt.subscribe(rememberSource);
     world.afterEvents.entityHurt.subscribe(recordHit);
     world.beforeEvents.entityHeal?.subscribe(limitHealing);
-    world.afterEvents.entityHealthChanged.subscribe(limitDirectWrite);
-    world.afterEvents.playerLeave.subscribe(({ playerId }) => beforeHit.delete(playerId));
+    world.afterEvents.entityHealthChanged.subscribe(recordHealthChange);
+    world.afterEvents.entityDie.subscribe(({ deadEntity }) => pending.delete(deadEntity.id));
+    world.afterEvents.playerLeave.subscribe(({ playerId }) => pending.delete(playerId));
 }

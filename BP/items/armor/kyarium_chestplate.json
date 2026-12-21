@@ -19,6 +19,10 @@
                 "slot": "armor_torso",
                 "value": 30
             },
+            "utilitycraft:armor": {
+                "damage_reduction": 0.15,
+                "reduces": "all"
+            },
             "minecraft:durability": {
                 "max_durability": 16400
             }

@@ -73,6 +73,30 @@
 					"sounds/mob/ascent/wing_death"
 				]
 			},
+			"ascendant.ascent.open": {
+				"category": "hostile",
+				"sounds": [
+					"sounds/mob/ascent/open"
+				]
+			},
+			"ascendant.ascent.rise": {
+				"category": "hostile",
+				"sounds": [
+					"sounds/mob/ascent/rise"
+				]
+			},
+			"ascendant.ascent.warn": {
+				"category": "hostile",
+				"sounds": [
+					"sounds/mob/ascent/warn"
+				]
+			},
+			"ascendant.ascent.impact": {
+				"category": "hostile",
+				"sounds": [
+					"sounds/mob/ascent/impact"
+				]
+			},
 		"utilitycraft.distribution_pad.portal_spawn": {
 			"category": "player",
 			"sounds": [

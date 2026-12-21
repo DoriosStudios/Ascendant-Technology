@@ -1,0 +1,35 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "utilitycraft:ascent_echo",
+      "is_spawnable": false,
+      "is_summonable": false
+    },
+    "component_groups": {
+      "utilitycraft:sealed": {
+        "minecraft:damage_sensor": { "triggers": [{ "cause": "all", "deals_damage": "no" }] }
+      },
+      "utilitycraft:expired": { "minecraft:instant_despawn": {} }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["ascent_echo", "boss"] },
+      "minecraft:boss": { "name": "entity.utilitycraft:ascent_echo.name", "hud_range": 18, "should_darken_sky": false },
+      "minecraft:health": { "value": 100, "max": 100 },
+      "minecraft:collision_box": { "width": 0.9, "height": 2.5 },
+      "minecraft:scale": { "value": 1.25 },
+      "minecraft:physics": { "has_gravity": false },
+      "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
+      "minecraft:knockback_resistance": { "value": 1 },
+      "minecraft:timer": {
+        "time": 125, "looping": false,
+        "time_down_event": { "event": "utilitycraft:expire", "target": "self" }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": { "add": { "component_groups": ["utilitycraft:sealed"] } },
+      "utilitycraft:begin": { "remove": { "component_groups": ["utilitycraft:sealed"] } },
+      "utilitycraft:expire": { "add": { "component_groups": ["utilitycraft:expired"] } }
+    }
+  }
+}

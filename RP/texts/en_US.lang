@@ -4298,3 +4298,19 @@ tile.utilitycraft:kyarium_battery.tooltip=§r§7  Rate: 102.4 MDE/t\n§o§9@UC: 
 tile.utilitycraft:kyarium_power_beacon.name=Kyarium Power Beacon
 tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Rate: 1.024 GDE/t\n§7  Capacity: 131.072 GDE\n§7  Range: 72 blocks\n§o§9@UC: Ascendant Technology
 entity.utilitycraft:kyarium_power_beacon.name=Kyarium Power Beacon
+
+## Ascent Echo
+entity.utilitycraft:ascent_echo.name=Echo of the Broken Halo
+ascent.echo.title=Echo of the Broken Halo
+ascent.echo.intro=The Sift left us here. I still hear the call.
+ascent.echo.rules=Strike the Echo and leave the circle before impact. Three hits end the trial.
+ascent.echo.fracture=The halo has fractured. The pulses quicken.
+ascent.echo.hit=The pulse struck you.
+ascent.echo.defeat=Trial failed
+ascent.echo.defeat.line=Rise. We did, the first time.
+ascent.echo.victory=The halo opens
+ascent.echo.victory.line=For a moment, two shadows Ascend.
+ascent.echo.end=Echo dispersed
+ascent.echo.end.line=You may try again.
+ascent.echo.space=Stand on level ground with six clear blocks ahead and three blocks of headroom.
+ascent.echo.busy=A trial is already underway.

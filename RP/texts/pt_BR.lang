@@ -4311,3 +4311,19 @@ tile.utilitycraft:kyarium_battery.tooltip=§r§7  Velocidade: 102,4 MDE/t\n§o§
 tile.utilitycraft:kyarium_power_beacon.name=Emissor de Energia de Kyarium
 tile.utilitycraft:kyarium_power_beacon.tooltip=§r§7  Velocidade: 1,024 GDE/t\n§7  Capacidade: 131,072 GDE\n§7  Alcance: 72 blocos\n§o§9@UC: Ascendant Technology
 entity.utilitycraft:kyarium_power_beacon.name=Emissor de Energia de Kyarium
+
+## Ascent Echo
+entity.utilitycraft:ascent_echo.name=Eco da Auréola Partida
+ascent.echo.title=Eco da Auréola Partida
+ascent.echo.intro=O Sift nos deixou aqui. Ainda ouço o chamado.
+ascent.echo.rules=Ataque o Eco e saia do círculo antes do impacto. Três acertos encerram a prova.
+ascent.echo.fracture=A auréola se partiu. Os pulsos estão mais rápidos.
+ascent.echo.hit=O pulso atingiu você.
+ascent.echo.defeat=A prova terminou
+ascent.echo.defeat.line=Erga-se. Foi o que fizemos da primeira vez.
+ascent.echo.victory=A auréola se abre
+ascent.echo.victory.line=Por um instante, duas sombras Ascendem.
+ascent.echo.end=Eco dissipado
+ascent.echo.end.line=A prova pode ser repetida.
+ascent.echo.space=Escolha um piso plano com seis blocos livres à frente e três de altura.
+ascent.echo.busy=Já há uma prova em andamento.

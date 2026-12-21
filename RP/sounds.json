@@ -49,6 +49,16 @@
 						"death": "ascendant.ascent.mask_death"
 					}
 				},
+				"utilitycraft:ascent_echo": {
+					"volume": 0.58,
+					"pitch": [
+						0.57,
+						0.65
+					],
+					"events": {
+						"hurt": "ascendant.ascent.mask_hurt"
+					}
+				},
 				"utilitycraft:bloomling": {
 					"volume": 0.58,
 					"pitch": [

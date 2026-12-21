@@ -1,0 +1,7 @@
+{
+    "format_version": "1.21.30",
+    "minecraft:texture_set": {
+        "color": "amber_shale_aetherium_ore",
+        "metalness_emissive_roughness": "amber_shale_aetherium_ore_mer"
+    }
+}

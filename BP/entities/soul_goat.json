@@ -18,7 +18,8 @@
                 "minecraft:breedable": {
                     "require_tame": false,
                     "breed_items": [
-                        "minecraft:wheat"
+                        "minecraft:wheat",
+                        "utilitycraft:frostbell"
                     ],
                     "breeds_with": {
                         "mate_type": "utilitycraft:soul_goat",
@@ -41,7 +42,8 @@
                 "minecraft:ageable": {
                     "duration": 1200,
                     "feed_items": [
-                        "minecraft:wheat"
+                        "minecraft:wheat",
+                        "utilitycraft:frostbell"
                     ],
                     "grow_up": {
                         "event": "minecraft:ageable_grow_up",
@@ -117,7 +119,8 @@
                 "priority": 4,
                 "speed_multiplier": 1.1,
                 "items": [
-                    "minecraft:wheat"
+                    "minecraft:wheat",
+                    "utilitycraft:frostbell"
                 ]
             },
             "minecraft:behavior.jump_to_block": {

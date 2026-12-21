@@ -4,6 +4,12 @@
     "resource_pack_name": "UtilityCraft Expanded",
     "texture_name": "atlas.terrain",
     "texture_data": {
+        "utilitycraft_rime_chimes": {
+            "textures": "textures/blocks/nature/rime_chimes"
+        },
+        "utilitycraft_dusk_catkin": {
+            "textures": "textures/blocks/nature/dusk_catkin"
+        },
         "utilitycraft_coral_rim": {
             "textures": "textures/blocks/nature/coral_rim"
         },

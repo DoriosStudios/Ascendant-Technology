@@ -696,6 +696,12 @@
     "utilitycraft:coral_rim": {
         "sound": "stone"
     },
+    "utilitycraft:dusk_catkin": {
+        "sound": "azalea_leaves"
+    },
+    "utilitycraft:rime_chimes": {
+        "sound": "glass"
+    },
     "utilitycraft:nacre_fan": {
         "sound": "azalea_leaves"
     },

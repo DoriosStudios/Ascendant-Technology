@@ -6,7 +6,7 @@
         },
         "places_feature": "utilitycraft:soul_peaks_frostbell",
         "distribution": {
-            "iterations": "math.random(0, 1) < (v.at_sp_frost ? 0.09 : 0.018 * v.at_sp_grove) ? 1 : 0",
+            "iterations": "math.random(0, 1) < (v.at_sp_frost ? (math.sin(v.worldx * 21 + v.worldz * 7) + math.cos(v.worldz * 25 - v.worldx * 11) > 0.92 ? 0.34 : 0.033) : 0.021 * v.at_sp_grove) ? 1 : 0",
             "coordinate_eval_order": "xyz",
             "x": 0,
             "y": 1,

@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_lily_patch"
+        },
+        "places_feature": "utilitycraft:corrupted_end_plains_dusk_lily",
+        "distribution": {
+            "iterations": "math.random_integer(2, 5)",
+            "coordinate_eval_order": "xzy",
+            "x": "math.random_integer(-2, 2)",
+            "z": "math.random_integer(-2, 2)",
+            "y": 0
+        }
+    }
+}

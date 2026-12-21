@@ -39,7 +39,7 @@
         "speed_multiplier": 1.1,
         "within_radius": 8,
         "stop_distance": 1.5,
-        "items": ["utilitycraft:enderling_tear", "utilitycraft:pure_enderling_tear"]
+        "items": ["utilitycraft:enderling_tear", "utilitycraft:pure_enderling_tear", "utilitycraft:dusk_lily"]
       },
       "minecraft:behavior.random_stroll": { "priority": 3, "speed_multiplier": 0.65 },
       "minecraft:behavior.look_at_player": { "priority": 4, "look_distance": 6 },
@@ -56,6 +56,7 @@
                   { "test": "bool_property", "subject": "self", "domain": "utilitycraft:blooming", "value": false },
                   {
                     "any_of": [
+                      { "test": "has_equipment", "subject": "other", "domain": "hand", "value": "utilitycraft:dusk_lily" },
                       { "test": "has_equipment", "subject": "other", "domain": "hand", "value": "utilitycraft:enderling_tear" },
                       { "test": "has_equipment", "subject": "other", "domain": "hand", "value": "utilitycraft:pure_enderling_tear" }
                     ]

@@ -1,0 +1,42 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "utilitycraft:fallen_frontage"
+        },
+        "elements": [
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/cottage",
+                    "projection": "rigid"
+                },
+                "weight": 2
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/kiln",
+                    "projection": "rigid"
+                },
+                "weight": 3
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/scriptorium",
+                    "projection": "rigid"
+                },
+                "weight": 2
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/relic",
+                    "projection": "rigid"
+                },
+                "weight": 1
+            }
+        ]
+    }
+}

@@ -11,8 +11,7 @@ W.mkdir(parents=True, exist_ok=True)
 
 def pool(name, *items):
     def element(k):
-        # The junction pool also contains a rigid garden terminus.
-        street = name in ("streets", "junction", "lanes") and k != "garden"
+        street = name in ("streets", "junction", "lanes", "west", "east", "close")
         entry = dict(
             element_type="minecraft:single_pool_element",
             location="utilitycraft/fallen/" + k,
@@ -183,16 +182,14 @@ processors.mkdir(exist_ok=True)
 
 pool("heart", ("market", 2), ("well", 2), ("court", 1))
 pool("streets", ("procession", 3), ("steps", 2), ("cloister", 2))
-pool(
-    "homes",
-    ("refuge", 6),
-    ("cottage", 5),
-    ("kiln", 3),
-    ("scriptorium", 2),
-    ("relic", 1),
-)
+pool("homes", ("refuge", 4), ("cottage", 5))
+pool("frontage", ("cottage", 2), ("kiln", 3), ("scriptorium", 2), ("relic", 1))
 pool("ends", ("chapel", 3), ("garden", 2), ("shrine", 2))
-pool("junction", ("fork", 2), ("bend", 2), ("turn", 2), ("lane", 3), ("garden", 1))
+pool("junction", ("fork", 2), ("bend", 3), ("turn", 3), ("lane", 4))
+pool("lanes", ("alley", 2), ("row", 3))
+pool("west", ("west_mews", 3), ("west_path", 2))
+pool("east", ("east_mews", 3), ("east_path", 2))
+pool("close", ("close", 1))
 # A standalone eight-storey arena. Keep the central axes clear for the four sentries.
 start(23, 78, 23)
 for i in range(9):
@@ -309,10 +306,13 @@ for i, k in enumerate(["market", "well", "court"]):
         put(7, 5, 7, blue)
     for x, z, f in [(7, 0, 2), (7, 14, 3), (0, 7, 4), (14, 7, 5)][: 4 if i == 2 else 3]:
         joint(x, 0, z, f, "", "street", "streets")
+    if k == "market":
+        # A short residential court behind the stalls, opposite the long avenue.
+        joint(14, 0, 7, 5, "", "street", "close")
     joint(7, 0, 7, 0, "origin", final="chiseled_polished_blackstone")
     save(k)
 for i, k in enumerate(["procession", "steps", "cloister"]):
-    L = [14, 16, 18][i]
+    L = [16, 17, 18][i]
     start(5, 1, L)
     for z in range(L):
         for x in range(5):
@@ -325,33 +325,68 @@ for i, k in enumerate(["procession", "steps", "cloister"]):
             for x in (1, 3):
                 put(x, 0, z, pale)
     joint(2, 0, 0, 2, "street")
-    for x, f, z in [(0, 4, 7 + i), (4, 5, L - 6)]:
-        joint(x, 0, z, f, "", "door", "homes")
+    # Keep adjacent avenues clear of each other at the plaza corners.
+    near, far = (7, L - 5) if i != 1 else (L - 5, 7)
+    joint(0, 0, near, 4, "", "door", "frontage" if i == 2 else "homes")
+    joint(4, 0, far, 5, "", "door", "homes" if i == 2 else "frontage")
     joint(2, 0, L - 1, 3, "", "door", "junction")
     save(k)
-# A small junction at the end of each avenue branches into bounded residential lanes.
-pool("lanes", ("alley", 2), ("row", 3))
+
+# All directions below are local to the incoming road. Bends leave room for
+# outward-facing houses instead of trying to fill the same corner twice.
 for k in ("fork", "bend", "turn", "lane"):
     start(5, 1, 5)
     for x, z in np.ndindex(5, 5):
         put(x, 0, z, stone if x == 2 or z == 2 else ash)
     joint(2, 0, 0, 2, "door")
     if k in ("fork", "bend"):
-        joint(0, 0, 2, 4, "", "lane", "lanes")
+        joint(0, 0, 2, 4, "", "lane", "west")
     if k in ("fork", "turn"):
-        joint(4, 0, 2, 5, "", "lane", "lanes")
-    if k != "fork":
+        joint(4, 0, 2, 5, "", "lane", "east")
+    if k == "lane":
         joint(2, 0, 4, 3, "", "lane", "lanes")
+    elif k in ("fork", "turn"):
+        joint(2, 0, 4, 3, "", "door", "ends")
+    else:
+        put(2, 0, 4, blue)
     save(k)
-for k, L in [("alley", 10), ("row", 14)]:
-    start(5, 1, L)
-    for x, z in np.ndindex(5, L):
+
+
+def residential_road(length, entrance="lane"):
+    start(5, 1, length)
+    for x, z in np.ndindex(5, length):
         put(x, 0, z, stone if x == 2 else brick if x in (1, 3) else ash)
-    joint(2, 0, 0, 2, "lane")
-    joint(0, 0, 5, 4, "", "door", "homes")
-    joint(4, 0, L - 5, 5, "", "door", "homes")
-    joint(2, 0, L - 1, 3, "", "door", "ends")
+    joint(2, 0, 0, 2, entrance)
+
+
+for k, length in [("alley", 11), ("row", 14)]:
+    residential_road(length)
+    joint(0, 0, 4, 4, "", "door", "homes")
+    joint(4, 0, length - 5, 5, "", "door", "homes" if k == "row" else "frontage")
+    joint(2, 0, length - 1, 3, "", "door", "ends")
     save(k)
+
+residential_road(13, "street")
+joint(4, 0, 7, 5, "", "door", "homes")
+joint(2, 0, 12, 3, "", "door", "homes")
+save("close")
+
+# Only the west arm uses the inner quadrant shared with the next avenue.
+# Two 9-wide lots on the outside have a one-block gap between their roofs.
+for side, x, face in [("west", 4, 5), ("east", 0, 4)]:
+    for kind, length in [("mews", 21), ("path", 18 if side == "west" else 14)]:
+        residential_road(length)
+        if kind == "mews":
+            joint(x, 0, 6, face, "", "door", "homes")
+            joint(x, 0, 16, face, "", "door", "homes" if side == "east" else "frontage")
+        else:
+            joint(x, 0, 8, face, "", "door", "homes")
+        if side == "west":
+            joint(0, 0, 13, 4, "", "door", "homes")
+        for edge in (0, 4):
+            put(edge, 0, length - 1, lamp)
+        save(side + "_" + kind)
+
 for k in (
     "refuge",
     "cottage",

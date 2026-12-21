@@ -1,0 +1,28 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "utilitycraft:fallen_east"
+        },
+        "elements": [
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/east_mews",
+                    "projection": "terrain_matching",
+                    "processors": "utilitycraft:fallen_paving"
+                },
+                "weight": 3
+            },
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/east_path",
+                    "projection": "terrain_matching",
+                    "processors": "utilitycraft:fallen_paving"
+                },
+                "weight": 2
+            }
+        ]
+    }
+}

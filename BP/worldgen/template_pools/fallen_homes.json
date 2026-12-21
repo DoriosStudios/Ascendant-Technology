@@ -11,7 +11,7 @@
                     "location": "utilitycraft/fallen/refuge",
                     "projection": "rigid"
                 },
-                "weight": 6
+                "weight": 4
             },
             {
                 "element": {
@@ -20,30 +20,6 @@
                     "projection": "rigid"
                 },
                 "weight": 5
-            },
-            {
-                "element": {
-                    "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/kiln",
-                    "projection": "rigid"
-                },
-                "weight": 3
-            },
-            {
-                "element": {
-                    "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/scriptorium",
-                    "projection": "rigid"
-                },
-                "weight": 2
-            },
-            {
-                "element": {
-                    "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/relic",
-                    "projection": "rigid"
-                },
-                "weight": 1
             }
         ]
     }

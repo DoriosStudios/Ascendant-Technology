@@ -6,9 +6,17 @@ A vila continua vinculada ao marcador do bioma no Fim. O script aguarda os chunk
 
 A praça de 15 × 15 blocos fica em Y=77. Na vizinhança, duas ondas em eixos diferentes criam encostas entre Y=72 e Y=82. A distância usada para proteger os caminhos é o maior deslocamento horizontal em relação à praça mais metade do menor. Até 55 blocos nessa métrica, não há pilares nem fendas quentes. A transição de volta ao relevo natural ocupa mais 18 blocos.
 
-As ruas e os cruzamentos usam `terrain_matching` com uma única camada de piso. O processador `utilitycraft:fallen_paving` troca 18% dos tijolos de pedra-negra polida por tijolos rachados em média. Os pontos de luz ficam no piso. As praças, casas e jardins usam `rigid`. O jardim também aparece no sorteio dos cruzamentos, onde encerra um ramo.
+As ruas e os cruzamentos usam `terrain_matching` com uma única camada de piso. O processador `utilitycraft:fallen_paving` troca 18% dos tijolos de pedra-negra polida por tijolos rachados em média. Os pontos de luz ficam no piso. As praças, casas e jardins usam `rigid`.
 
 A entrada de cada prédio fica quatro blocos acima do fundo da peça. A base preenche o declive e os blocos de ar explícitos dão passagem na subida. Os moradores procuram o piso local perto da praça. Guardas e mercadores permanecem no centro nivelado.
+
+## Distribuição dos lotes
+
+Cada avenida reserva uma fachada para moradia e outra para uma casa menor, forja, biblioteca ou ruína. O grupo `fallen_homes` contém apenas as duas casas com camas. O mercado tem uma travessa curta com duas moradias, o poço tem três saídas e o pátio tem quatro.
+
+As ruas podem continuar em frente, dobrar ou bifurcar. Os grupos `fallen_west` e `fallen_east` descrevem os lados locais da avenida antes da rotação da peça. Apenas um lado usa o espaço interno entre avenidas vizinhas. Capelas, jardins e santuários ficam no fim dos eixos principais.
+
+Ao alterar um lote, verifique também as combinações entre ruas vizinhas. O auditor lê as posições e orientações dos conectores nos arquivos Bedrock. Ele une as áreas possíveis de alternativas mutuamente exclusivas e verifica se ramos simultâneos se sobrepõem ou saem do limite protegido. A maior extensão permitida continua em 52 blocos por eixo.
 
 ## Verificação
 

@@ -1,0 +1,19 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "utilitycraft:fallen_close"
+        },
+        "elements": [
+            {
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "utilitycraft/fallen/close",
+                    "projection": "terrain_matching",
+                    "processors": "utilitycraft:fallen_paving"
+                },
+                "weight": 1
+            }
+        ]
+    }
+}

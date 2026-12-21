@@ -21,7 +21,7 @@
                     "projection": "terrain_matching",
                     "processors": "utilitycraft:fallen_paving"
                 },
-                "weight": 2
+                "weight": 3
             },
             {
                 "element": {
@@ -30,7 +30,7 @@
                     "projection": "terrain_matching",
                     "processors": "utilitycraft:fallen_paving"
                 },
-                "weight": 2
+                "weight": 3
             },
             {
                 "element": {
@@ -39,15 +39,7 @@
                     "projection": "terrain_matching",
                     "processors": "utilitycraft:fallen_paving"
                 },
-                "weight": 3
-            },
-            {
-                "element": {
-                    "element_type": "minecraft:single_pool_element",
-                    "location": "utilitycraft/fallen/garden",
-                    "projection": "rigid"
-                },
-                "weight": 1
+                "weight": 4
             }
         ]
     }

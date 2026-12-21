@@ -19,6 +19,7 @@ const RESTORABLE_EFFECT_IDS = new Set([
     "marked",
     "blessed",
     "cursed",
+    "crystallized",
     "berserk",
     "adaptive_resilience",
     "soul_collector",
@@ -223,6 +224,11 @@ function restoreEntityState(entity) {
 
     const state = createState(entity, savedEffects);
     for (const effect of Array.isArray(effects) ? effects : []) {
+        // Script ticks can restart with the runtime. Restore the remaining world
+        // ticks, including time spent disconnected while the world kept running.
+        if (effect?.id === "crystallized" && Number.isFinite(effect.data?.endWorldTick)) {
+            effect.expiresAtTick = system.currentTick + effect.data.endWorldTick - world.getAbsoluteTime();
+        }
         const normalized = normalizeEffect(effect, normalizeEffectSource(effect?.source));
         if (normalized && canRestoreEffect(normalized)) state.effects.set(normalized.key, normalized);
     }
@@ -349,6 +355,13 @@ export function upsertStatsCoreEffect(entity, effect) {
     if (canRestoreEffect(normalized) || state.savedEffects) queueEffectSave(state);
     syncState(state, true);
     return true;
+}
+
+// Read-only lookup for restricted before-events. Expiry and publication stay
+// in syncState, where dynamic properties and script events may be written.
+export function peekActiveEffect(entity, id) {
+    const effect = statesByEntity.get(entityKey(entity))?.effects.get(effectKey(id));
+    return effect?.expiresAtTick > system.currentTick ? effect : undefined;
 }
 
 export function getStatsCoreEffect(

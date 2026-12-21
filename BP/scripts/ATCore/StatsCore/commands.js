@@ -39,10 +39,12 @@ import {
     getStatsCoreEffectDefinition,
     upsertStatsCoreEffect,
 } from "./effects/index.js";
+import { applyCrystallization } from "./effects/crystallized.js";
 import { applyCommandBleeding } from "./combat/effects.js";
 import { applyEffectById } from "./shared/effects.js";
 
 function applyCommandEffectGameplay(entity, effect, durationTicks) {
+    if (effect.id === "crystallized") return applyCrystallization(entity, durationTicks);
     if (effect.id === "bleeding") {
         return applyCommandBleeding(entity, durationTicks);
     }

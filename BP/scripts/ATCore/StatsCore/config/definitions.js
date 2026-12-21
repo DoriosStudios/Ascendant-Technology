@@ -101,6 +101,15 @@ export const STATSCORE_EFFECT_CATALOG = Object.freeze({
         glyph: STATSCORE_ICONS.curse,
         order: 35,
     }),
+    crystallized: Object.freeze({
+        id: "crystallized",
+        name: "Crystallized",
+        polarity: "debuff",
+        icon: "crystallized",
+        glyph: STATSCORE_ICONS.emptyHeart,
+        displayMode: "charges_and_duration",
+        order: 36,
+    }),
     berserk: Object.freeze({
         id: "berserk",
         name: "Berserk",

@@ -5,6 +5,7 @@ import { initializeArmorComponentRegistry } from "./support/armorComponent.js";
 import { initializeBootDashModule } from "./support/dash.js";
 import { initializeElytraSupportModule } from "./support/elytra.js";
 import "./commands.js";
+import { initializeCrystallization } from "./effects/crystallized.js";
 import { initializeStatsCoreRuntime } from "./runtime.js";
 import { initializeStatsCoreScriptEvents } from "./scriptEvents.js";
 import { initializeUtilityInteractionModule } from "./utility/index.js";
@@ -29,6 +30,8 @@ if (!globalThis.__statsCoreInitialized) {
     initializeEventDrivenStatsModule();
     initializeWindMiningElement();
     initializeCombatModule();
+    // Cap healing after equipment has applied its healing efficiency.
+    initializeCrystallization();
     initializeMiningModule();
     initializeBootDashModule();
     initializeElytraSupportModule();

@@ -410,6 +410,11 @@
           "rotation": [101, 61, -35],
           "position": [1, -2, 1],
           "scale": 0.5
+        },
+        "view_mount": {
+          "position": [0, -41, 36],
+          "rotation": [0, 180, 0],
+          "scale": 2.0
         }
       }
     },

@@ -41,3 +41,17 @@ test("Cannon poses and cycle resolve to the held model and match use and cooldow
     assert.equal(duration("charge") + duration("fire"), item.components["minecraft:use_modifiers"].use_duration);
     assert.equal(duration("overheat") + duration("cool"), item.components["minecraft:cooldown"].duration);
 });
+
+test("Only first person reverses the barrel relative to the grip", () => {
+    const [geo] = read("RP/models/entity/kyarium_cannon.geo.json")["minecraft:geometry"];
+    const parents = Object.fromEntries(geo.bones.map(b => [b.name, b.parent]));
+    assert.equal(parents.frame, "view_mount");
+    assert.equal(parents.view_mount, "grip");
+    const { animations } = read("RP/animations/kyarium_cannon.animation.json");
+    const mount = animations["animation.at.cannon.first"].bones.view_mount;
+    assert.deepEqual(mount.rotation, [0, 180, 0]);
+    assert.ok(mount.position[1] < 0);
+    for (const [name, animation] of Object.entries(animations)) {
+        if (name !== "animation.at.cannon.first") assert.ok(!animation.bones.view_mount);
+    }
+});

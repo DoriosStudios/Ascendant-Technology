@@ -86,6 +86,7 @@
                             "utilitycraft:energizer",
                             "utilitycraft:kyarium_matrix",
                             "utilitycraft:laser_barrier",
+                            "utilitycraft:distribution_pad",
                             "utilitycraft:laser_bridge",
                             "utilitycraft:liquifier",
                             "utilitycraft:mob_magnet",
@@ -178,40 +179,6 @@
                             "utilitycraft:compressed_aetherium_crystal_block_2",
                             "utilitycraft:compressed_aetherium_crystal_block_3",
                             "utilitycraft:compressed_aetherium_crystal_block_4"
-                        ]
-                    },
-                    {
-                        "group_identifier": {
-                            "icon": "utilitycraft:copper_conveyor_horizontal",
-                            "name": "at:itemGroup.name.conveyors"
-                        },
-                        "items": [
-                            "utilitycraft:conveyor_junction",
-                            "utilitycraft:conveyor_network_updater",
-                            "utilitycraft:conveyor_overflow",
-                            "utilitycraft:conveyor_router",
-                            "utilitycraft:conveyor_sorter",
-                            "utilitycraft:conveyor_smart_router",
-                            "utilitycraft:conveyor_inverted_sorter",
-                            "utilitycraft:conveyor_underflow",
-                            "utilitycraft:aetherium_conveyor_bridge_receiver",
-                            "utilitycraft:aetherium_conveyor_bridge_transmitter",
-                            "utilitycraft:aetherium_conveyor_declined",
-                            "utilitycraft:aetherium_conveyor_horizontal",
-                            "utilitycraft:aetherium_conveyor_inclined",
-                            "utilitycraft:aetherium_conveyor_vertical",
-                            "utilitycraft:copper_conveyor_bridge_receiver",
-                            "utilitycraft:copper_conveyor_bridge_transmitter",
-                            "utilitycraft:copper_conveyor_declined",
-                            "utilitycraft:copper_conveyor_horizontal",
-                            "utilitycraft:copper_conveyor_inclined",
-                            "utilitycraft:copper_conveyor_vertical",
-                            "utilitycraft:titanium_conveyor_bridge_receiver",
-                            "utilitycraft:titanium_conveyor_bridge_transmitter",
-                            "utilitycraft:titanium_conveyor_declined",
-                            "utilitycraft:titanium_conveyor_horizontal",
-                            "utilitycraft:titanium_conveyor_inclined",
-                            "utilitycraft:titanium_conveyor_vertical"
                         ]
                     },
                     {

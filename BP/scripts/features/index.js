@@ -8,7 +8,7 @@ import "./multiblocks/fluidCrystallizer/index.js";
 import "./multiblocks/mobChamber/index.js";
 import "./alchemy/potionItems.js";
 import "./endProvisions.js";
-import "./transportation/index.js";
+import "./transportation/universalPorts.js";
 import "./drops/index.js";
 import "./overclock/index.js";
 import "./mobs/stalkerEnderman.js";

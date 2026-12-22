@@ -21,10 +21,6 @@ export const crafterRecipeAdditions = {
         output: "utilitycraft:refined_aetherium_crystal",
         amount: 1,
     },
-    "copper_ingot,copper_ingot,copper_ingot,redstone,crafting_table,redstone,air,air,air": {
-        output: "utilitycraft:conveyor_table",
-        amount: 1,
-    },
     "air,titanium,air,diamond_sword,mob_grinder,diamond_sword,reinforced_machine_case,reinforced_machine_case,reinforced_machine_case": {
         output: "utilitycraft:mob_slasher",
         amount: 1,
@@ -425,91 +421,6 @@ export const crafterRecipeAdditions = {
         {
             output: "utilitycraft:reinforced_cable",
             amount: 8,
-        },
-    // BP/recipes/blocks/machinery/transportation/aetherium_conveyor_bridge_receiver.json
-    "energized_iron_dust,redstone,energized_iron_dust,aetherium,energized_iron_dust,aetherium,redstone_block,redstone_block,redstone_block":
-        {
-            output: "utilitycraft:aetherium_conveyor_bridge_receiver",
-            amount: 1,
-        },
-    // BP/recipes/blocks/machinery/transportation/aetherium_conveyor_bridge_transmitter.json
-    "aetherium,redstone_block,aetherium,redstone_block,redstone,redstone_block,aetherium,redstone_block,aetherium":
-        {
-            output: "utilitycraft:aetherium_conveyor_bridge_transmitter",
-            amount: 1,
-        },
-    // BP/recipes/blocks/machinery/transportation/aetherium_conveyor_horizontal.json
-    "aetherium,aetherium,aetherium,redstone,energized_iron_dust,redstone,air,air,air": {
-        output: "utilitycraft:aetherium_conveyor_horizontal",
-        amount: 16,
-    },
-    // BP/recipes/blocks/machinery/transportation/aetherium_conveyor_inclined.json
-    "air,air,aetherium,air,aetherium,energized_iron_dust,aetherium,energized_iron_dust,redstone": {
-        output: "utilitycraft:aetherium_conveyor_inclined",
-        amount: 16,
-    },
-    // BP/recipes/blocks/machinery/transportation/aetherium_conveyor_vertical.json
-    "air,aetherium,redstone,air,aetherium,energized_iron_dust,air,aetherium,redstone": {
-        output: "utilitycraft:aetherium_conveyor_vertical",
-        amount: 16,
-    },
-    // BP/recipes/blocks/machinery/transportation/copper_conveyor_bridge_receiver.json
-    "energized_iron_dust,redstone,energized_iron_dust,copper_ingot,energized_iron_dust,copper_ingot,redstone_block,redstone_block,redstone_block":
-        {
-            output: "utilitycraft:copper_conveyor_bridge_receiver",
-            amount: 1,
-        },
-    // BP/recipes/blocks/machinery/transportation/copper_conveyor_bridge_transmitter.json
-    "copper_ingot,redstone_block,copper_ingot,redstone_block,redstone,redstone_block,copper_ingot,redstone_block,copper_ingot":
-        {
-            output: "utilitycraft:copper_conveyor_bridge_transmitter",
-            amount: 1,
-        },
-    // BP/recipes/blocks/machinery/transportation/copper_conveyor_horizontal.json
-    "copper_ingot,copper_ingot,copper_ingot,redstone,energized_iron_dust,redstone,air,air,air": {
-        output: "utilitycraft:copper_conveyor_horizontal",
-        amount: 16,
-    },
-    // BP/recipes/blocks/machinery/transportation/copper_conveyor_inclined.json
-    "air,air,copper_ingot,air,copper_ingot,energized_iron_dust,copper_ingot,energized_iron_dust,redstone":
-        {
-            output: "utilitycraft:copper_conveyor_inclined",
-            amount: 16,
-        },
-    // BP/recipes/blocks/machinery/transportation/copper_conveyor_vertical.json
-    "air,copper_ingot,redstone,air,copper_ingot,energized_iron_dust,air,copper_ingot,redstone": {
-        output: "utilitycraft:copper_conveyor_vertical",
-        amount: 16,
-    },
-    // BP/recipes/blocks/machinery/transportation/titanium_conveyor_bridge_receiver.json
-    "energized_iron_dust,redstone,energized_iron_dust,titanium_plate,energized_iron_dust,titanium_plate,redstone_block,redstone_block,redstone_block":
-        {
-            output: "utilitycraft:titanium_conveyor_bridge_receiver",
-            amount: 1,
-        },
-    // BP/recipes/blocks/machinery/transportation/titanium_conveyor_bridge_transmitter.json
-    "titanium_plate,redstone_block,titanium_plate,redstone_block,redstone,redstone_block,titanium_plate,redstone_block,titanium_plate":
-        {
-            output: "utilitycraft:titanium_conveyor_bridge_transmitter",
-            amount: 1,
-        },
-    // BP/recipes/blocks/machinery/transportation/titanium_conveyor_horizontal.json
-    "titanium_plate,titanium_plate,titanium_plate,redstone,energized_iron_dust,redstone,air,air,air":
-        {
-            output: "utilitycraft:titanium_conveyor_horizontal",
-            amount: 16,
-        },
-    // BP/recipes/blocks/machinery/transportation/titanium_conveyor_inclined.json
-    "air,air,titanium_plate,air,titanium_plate,energized_iron_dust,titanium_plate,energized_iron_dust,redstone":
-        {
-            output: "utilitycraft:titanium_conveyor_inclined",
-            amount: 16,
-        },
-    // BP/recipes/blocks/machinery/transportation/titanium_conveyor_vertical.json
-    "air,titanium_plate,redstone,air,titanium_plate,energized_iron_dust,air,titanium_plate,redstone":
-        {
-            output: "utilitycraft:titanium_conveyor_vertical",
-            amount: 16,
         },
     // BP/recipes/items/machinery/ultimate_chip.json
     "redstone,aetherium,redstone,aetherium,ultimate_chip,aetherium,redstone,aetherium,redstone": {

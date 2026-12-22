@@ -66,7 +66,6 @@ A Cryo Chamber precisa acomodar uma receita inteira. Seu tanque-base é 64.000 m
 - **Duplicator:** usa Liquified Aetherium e aplica restrições a cristais, blocos minerais, comprimidos e alvos reservados ao Fabricator.
 - **Singularity Fabricator:** o catálogo atual contém dez cópias especiais com Dark Matter. Não foi encontrada receita de obtenção da máquina no pack/Assembler, inclusive na base 0.9.1. Isso precisa ser definido para acesso survival a essa ramificação.
 - **Digital Storage/Bountiful Crops:** célula/parte e cultivos ampliam automação com os addons correspondentes; não são requisitos para o primeiro metal.
-- **Conveyor Table:** obtida na bancada comum ou Assembler com três Copper Ingots, dois Redstone e Crafting Table. Permite fabricar os 15 conveyors/endpoints transferidos para ela no trabalho local.
 
 ## Compatibilidade e limite de conteúdo
 

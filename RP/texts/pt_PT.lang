@@ -130,7 +130,6 @@ ui.ascendant:liquifier.recipes.dark_matter=Matéria Escura
 
 
 
-tile.utilitycraft:conveyor_table.name=Mesa de Transportadores
 
 tile.utilitycraft:mob_slasher.name=Mob Slasher
 tile.utilitycraft:mob_slasher.tooltip=§r§7 Dano: 8 + 2 por melhoria (máx. 16)\n§7 §9§7 §c§7\n§o§9@UC: Ascendant Technology

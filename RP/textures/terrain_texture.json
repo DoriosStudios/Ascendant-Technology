@@ -178,15 +178,6 @@
         "utilitycraft_titanium_item_port": {
             "textures": "textures/blocks/multiblock/titanium_item_port"
         },
-        "utilitycraft_ctup": {
-            "textures": "textures/blocks/conveyor_table_top"
-        },
-        "utilitycraft_ctside": {
-            "textures": "textures/blocks/conveyor_table_side"
-        },
-        "utilitycraft_ctbottom": {
-            "textures": "textures/blocks/conveyor_table_bottom"
-        },
         "utilitycraft_mob_slasher": {
             "textures": "textures/blocks/mob_slasher_v2"
         },
@@ -952,87 +943,6 @@
         },
         "utilitycraft_item_conduit": {
             "textures": "textures/blocks/pipes/flat_conduit"
-        },
-        "utilitycraft_conveyor_1": {
-            "textures": "textures/blocks/transportation/conveyor_1"
-        },
-        "utilitycraft_router": {
-            "textures": "textures/blocks/transportation/router"
-        },
-        "utilitycraft_smart_router": {
-            "textures": "textures/blocks/transportation/smart_router"
-        },
-        "utilitycraft_sorter": {
-            "textures": "textures/blocks/transportation/sorter"
-        },
-        "utilitycraft_inverted_sorter": {
-            "textures": "textures/blocks/transportation/inverted_sorter"
-        },
-        "utilitycraft_junction": {
-            "textures": "textures/blocks/transportation/junction"
-        },
-        "utilitycraft_underflow_conveyor": {
-            "textures": "textures/blocks/transportation/underflow_conveyor"
-        },
-        "utilitycraft_overflow_conveyor": {
-            "textures": "textures/blocks/transportation/overflow_conveyor"
-        },
-        "utilitycraft_copper_bridge_controller": {
-            "textures": "textures/blocks/transportation/conveyor_copper_bridge"
-        },
-        "utilitycraft_titanium_bridge_controller": {
-            "textures": "textures/blocks/transportation/conveyor_titanium_bridge"
-        },
-        "utilitycraft_aetherium_bridge_controller": {
-            "textures": "textures/blocks/transportation/conveyor_aetherium_bridge"
-        },
-        "utilitycraft_conveyor_copper": {
-            "textures": "textures/blocks/transportation/conveyor_copper"
-        },
-        "utilitycraft_conveyor_titanium": {
-            "textures": "textures/blocks/transportation/conveyor_titanium"
-        },
-        "utilitycraft_conveyor_aetherium": {
-            "textures": "textures/blocks/transportation/conveyor_aetherium"
-        },
-        "utilitycraft_conveyor_inclined": {
-            "textures": "textures/blocks/transportation/conveyor_inclined"
-        },
-        "utilitycraft_conveyor_inclined_2": {
-            "textures": "textures/blocks/transportation/conveyor_inclined"
-        },
-        "utilitycraft_conveyor_copper_inclined": {
-            "textures": "textures/blocks/transportation/conveyor_copper_inclined"
-        },
-        "utilitycraft_conveyor_copper_inclined_2": {
-            "textures": "textures/blocks/transportation/conveyor_copper_inclined"
-        },
-        "utilitycraft_conveyor_titanium_inclined": {
-            "textures": "textures/blocks/transportation/conveyor_titanium_inclined"
-        },
-        "utilitycraft_conveyor_titanium_inclined_2": {
-            "textures": "textures/blocks/transportation/conveyor_titanium_inclined"
-        },
-        "utilitycraft_conveyor_aetherium_inclined": {
-            "textures": "textures/blocks/transportation/conveyor_aetherium_inclined"
-        },
-        "utilitycraft_conveyor_aetherium_inclined_2": {
-            "textures": "textures/blocks/transportation/conveyor_aetherium_inclined"
-        },
-        "utilitycraft_conveyor_bridge_path": {
-            "textures": "textures/blocks/laser_barrier_field"
-        },
-        "utilitycraft_conveyor_bridge_path_copper": {
-            "textures": "textures/blocks/transportation/copper_bridge_path"
-        },
-        "utilitycraft_conveyor_bridge_path_titanium": {
-            "textures": "textures/blocks/transportation/titanium_bridge_path"
-        },
-        "utilitycraft_conveyor_bridge_path_aetherium": {
-            "textures": "textures/blocks/transportation/aetherium_bridge_path"
-        },
-        "utilitycraft_updater": {
-            "textures": "textures/blocks/transportation/updater"
         },
         "utilitycraft_reinforced_cable": {
             "textures": "textures/blocks/pipes/reinforced_cable"

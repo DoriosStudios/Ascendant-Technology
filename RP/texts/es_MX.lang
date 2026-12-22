@@ -195,76 +195,16 @@ tile.utilitycraft:reinforced_cable.name=Cable Reforzado
 tile.utilitycraft:reinforced_cable.tooltip=§r§7- Espina dorsal reforzada para\n  energía, fluidos y overclock\n- Acepta mejoras: §a§r, §b§r, §d§r\n§o§9@UC: Ascendant Technology
 
 ## Transporte - Transportadores
-tile.utilitycraft:copper_conveyor_horizontal.name=§vTransportador de Cobre
-tile.utilitycraft:copper_conveyor_horizontal.tooltip=§r§7  Velocidad: 1 bloque/s\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:copper_conveyor_vertical.name=§vTransportador de Cobre (Vertical)
-tile.utilitycraft:copper_conveyor_vertical.tooltip=§r§7  Velocidad: 1 bloque/s\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:copper_conveyor_inclined.name=§vTransportador de Cobre (Inclinado)
-tile.utilitycraft:copper_conveyor_inclined.tooltip=§r§7  Velocidad: 1 bloque/s\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:copper_conveyor_declined.name=§vTransportador de Cobre (Declinado)
-tile.utilitycraft:copper_conveyor_declined.tooltip=§r§7  Velocidad: 1 bloque/s\n§o§9@UC: Ascendant Technology
 
-tile.utilitycraft:titanium_conveyor_horizontal.name=§tTransportador de Titanio
-tile.utilitycraft:titanium_conveyor_horizontal.tooltip=§r§7  Velocidad: 2 bloques/s\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:titanium_conveyor_vertical.name=§tTransportador de Titanio (Vertical)
-tile.utilitycraft:titanium_conveyor_vertical.tooltip=§r§7  Velocidad: 2 bloques/s\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:titanium_conveyor_inclined.name=§tTransportador de Titanio (Inclinado)
-tile.utilitycraft:titanium_conveyor_inclined.tooltip=§r§7  Velocidad: 2 bloques/s\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:titanium_conveyor_declined.name=§tTransportador de Titanio (Declinado)
-tile.utilitycraft:titanium_conveyor_declined.tooltip=§r§7  Velocidad: 2 bloques/s\n§o§9@UC: Ascendant Technology
 
-tile.utilitycraft:aetherium_conveyor_horizontal.name=§uTransportador de Aetherium
-tile.utilitycraft:aetherium_conveyor_horizontal.tooltip=§r§7  Velocidad: 5 bloques/s\n  Transporta mobs\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:aetherium_conveyor_vertical.name=§uTransportador de Aetherium (Vertical)
-tile.utilitycraft:aetherium_conveyor_vertical.tooltip=§r§7  Velocidad: 5 bloques/s\n  Transporta mobs\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:aetherium_conveyor_inclined.name=§uTransportador de Aetherium (Inclinado)
-tile.utilitycraft:aetherium_conveyor_inclined.tooltip=§r§7  Velocidad: 5 bloques/s\n  Transporta mobs\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:aetherium_conveyor_declined.name=§uTransportador de Aetherium (Declinado)
-tile.utilitycraft:aetherium_conveyor_declined.tooltip=§r§7  Velocidad: 5 bloques/s\n  Transporta mobs\n§o§9@UC: Ascendant Technology
 
 ## Transporte - Transportadores Puente
-tile.utilitycraft:copper_conveyor_bridge_transmitter.name=§vTransmisor de Puente de Cobre
-tile.utilitycraft:copper_conveyor_bridge_transmitter.tooltip=§r§7  Alcance: 8 bloques\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:copper_conveyor_bridge_receiver.name=§vReceptor de Puente de Cobre
-tile.utilitycraft:copper_conveyor_bridge_receiver.tooltip=§r§7  Alcance: 8 bloques\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:copper_conveyor_bridge_path.name=§vRuta de Puente de Cobre
-tile.utilitycraft:copper_conveyor_bridge_path.tooltip=§r§o§9@UC: Ascendant Technology
 
-tile.utilitycraft:titanium_conveyor_bridge_transmitter.name=§tTransmisor de Puente de Titanio
-tile.utilitycraft:titanium_conveyor_bridge_transmitter.tooltip=§r§7  Alcance: 16 bloques\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:titanium_conveyor_bridge_receiver.name=§tReceptor de Puente de Titanio
-tile.utilitycraft:titanium_conveyor_bridge_receiver.tooltip=§r§7  Alcance: 16 bloques\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:titanium_conveyor_bridge_path.name=§tRuta de Puente de Titanio
-tile.utilitycraft:titanium_conveyor_bridge_path.tooltip=§r§o§9@UC: Ascendant Technology
 
-tile.utilitycraft:aetherium_conveyor_bridge_transmitter.name=§uTransmisor de Puente de Aetherium
-tile.utilitycraft:aetherium_conveyor_bridge_transmitter.tooltip=§r§7  Alcance: 32 bloques\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:aetherium_conveyor_bridge_receiver.name=§uReceptor de Puente de Aetherium
-tile.utilitycraft:aetherium_conveyor_bridge_receiver.tooltip=§r§7  Alcance: 32 bloques\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:aetherium_conveyor_bridge_path.name=§uRuta de Puente de Aetherium
-tile.utilitycraft:aetherium_conveyor_bridge_path.tooltip=§r§o§9@UC: Ascendant Technology
 
 ## Transporte - Transportadores Especiales
-tile.utilitycraft:conveyor_junction.name=Unión de Transportador
-tile.utilitycraft:conveyor_junction.tooltip=§r§7- Permite que las líneas se\n  crucen\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:conveyor_overflow.name=Transportador de Desbordamiento
-tile.utilitycraft:conveyor_overflow.tooltip=§r§7- Avanza primero; alterna\n  salidas laterales\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:conveyor_router.name=Enrutador de Transportador
-tile.utilitycraft:conveyor_router.tooltip=§r§7- Mantiene una salida y rota\n  cada 10 ticks\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:conveyor_sorter.name=Transportador Clasificador
-tile.utilitycraft:conveyor_sorter.tooltip=§r§7- Los ítems filtrados van al\n  frente; los demás a los lados\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:conveyor_smart_router.name=Enrutador Inteligente
-tile.utilitycraft:conveyor_smart_router.tooltip=§r§7- Enruta basado en asignaciones\n  de ítems\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:conveyor_inverted_sorter.name=Transportador Clasificador Invertido
-tile.utilitycraft:conveyor_inverted_sorter.tooltip=§r§7- Los ítems filtrados van a los\n  lados; los demás al frente\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:conveyor_underflow.name=Transportador de Subdesbordamiento
-tile.utilitycraft:conveyor_underflow.tooltip=§r§7- Prioriza salidas laterales\n§o§9@UC: Ascendant Technology
 
 ## Transporte - Utilidades
-tile.utilitycraft:conveyor_bridge_path.name=§aCamino Puente de Transportador
-tile.utilitycraft:conveyor_bridge_path.tooltip=§r§7- Conexión de puente activa\n  entre transmisor y receptor\n§o§9@UC: Ascendant Technology
-tile.utilitycraft:conveyor_network_updater.name=Actualizador de Red de Transportador
-tile.utilitycraft:conveyor_network_updater.tooltip=§r§7- Reconstruye caché de red\n§o§9@UC: Ascendant Technology
 
 ## Otros Bloques
 tile.utilitycraft:titanium_block.name=Bloque de Titanio
@@ -666,7 +606,6 @@ at:itemGroup.name.experimental=Experimental
 at:itemGroup.name.armor=Armaduras \n§u(Ascendant Technology)
 at:itemGroup.name.materials_resources=Materiales y Recursos \n§u(Ascendant Technology)
 at:itemGroup.name.pipes=Tuberías \n§u(Ascendant Technology)
-at:itemGroup.name.conveyors=Cintas Transportadoras \n§u(Ascendant Technology)
 at:itemGroup.name.modules=Módulos Arcanos \n§u(Ascendant Technology)
 at:itemGroup.name.compressed_blocks=Bloques Comprimidos \n§u(Ascendant Technology)
 
@@ -727,32 +666,6 @@ ui.utilitycraft.mob_magnet.filter.mode_switched=§bModo cambiado a %1
 ui.utilitycraft.mob_magnet.filter.mode_switched.whitelist=§bModo cambiado a Lista Blanca
 ui.utilitycraft.mob_magnet.filter.mode_switched.blacklist=§bModo cambiado a Lista Negra
 
-ui.utilitycraft.smart_router.title=Enrutador Inteligente
-ui.utilitycraft.smart_router.body_held=Ítem seleccionado: %1
-ui.utilitycraft.smart_router.body_empty=Sostén un ítem para asignar rutas.
-ui.utilitycraft.smart_router.button.assign_left=Asignar a la Izquierda
-ui.utilitycraft.smart_router.button.assign_front=Asignar al Frente
-ui.utilitycraft.smart_router.button.assign_right=Asignar a la Derecha
-ui.utilitycraft.smart_router.button.remove_item=Quitar Asignación del Ítem
-ui.utilitycraft.smart_router.button.view=Ver Asignaciones
-ui.utilitycraft.smart_router.button.clear_all=Limpiar Todas las Asignaciones
-ui.utilitycraft.smart_router.button.close=Cerrar
-ui.utilitycraft.smart_router.saved=§aAsignación del Enrutador Inteligente guardada.
-ui.utilitycraft.smart_router.removed=§eAsignación del Enrutador Inteligente eliminada.
-ui.utilitycraft.smart_router.cleared=§cAsignaciones del Enrutador Inteligente limpiadas.
-ui.utilitycraft.conveyor.bridge_obstructed=§cCamino del puente obstruido.
-ui.utilitycraft.conveyor.sorter.title=Filtro de Cinta
-ui.utilitycraft.conveyor.sorter.mode_label=Modo: %1
-ui.utilitycraft.conveyor.sorter.mode.standard=Clasificador
-ui.utilitycraft.conveyor.sorter.mode.inverted=Clasificador Invertido
-ui.utilitycraft.conveyor.sorter.current_filter=Filtro Actual: %1
-ui.utilitycraft.conveyor.sorter.current_filter.none=Ninguno
-ui.utilitycraft.conveyor.sorter.held_item=Objeto en Mano: %1
-ui.utilitycraft.conveyor.sorter.button.set_filter=Establecer filtro a %1
-ui.utilitycraft.conveyor.sorter.button.clear_filter=Limpiar filtro
-ui.utilitycraft.conveyor.sorter.button.close=Cerrar
-ui.utilitycraft.conveyor.sorter.filter_set=§aFiltro establecido a %1
-ui.utilitycraft.conveyor.sorter.filter_cleared=§eFiltro del clasificador limpiado.
 ui.utilitycraft.generator.transfer.title=Modo de Transferencia del Generador
 ui.utilitycraft.generator.transfer.body=Selecciona cómo este generador distribuye su salida:
 ui.utilitycraft.generator.transfer.mode.nearest=Más Cercano
@@ -1261,7 +1174,6 @@ ui.ascendant:liquifier.recipes.dark_matter=Materia oscura
 
 
 
-tile.utilitycraft:conveyor_table.name=Mesa de transportadores
 
 tile.utilitycraft:mob_slasher.name=Triturador de criaturas
 tile.utilitycraft:mob_slasher.tooltip=§r§7 Daño: 8 + 2 por mejora (máx. 16)\n§7 §9§7 §c§7\n§o§9@UC: Ascendant Technology

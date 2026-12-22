@@ -128,7 +128,6 @@ ui.ascendant:liquifier.recipes.dark_matter=Materia oscura
 
 
 
-tile.utilitycraft:conveyor_table.name=Mesa de cintas transportadoras
 
 tile.utilitycraft:mob_slasher.name=Mob Slasher
 tile.utilitycraft:mob_slasher.tooltip=§r§7 Daño: 8 + 2 por mejora (máx. 16)\n§7 §9§7 §c§7\n§o§9@UC: Ascendant Technology

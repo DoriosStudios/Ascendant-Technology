@@ -20,7 +20,7 @@ Feature status legend for machines, items, mobs and biomes
 |---|---|
 | 🟢 **Distribution Pad** | 🟢 **Abyssal Fisher** |
 | 🟢 **Absolute Container** | 🟢 **Arc-Press Forge** |
-| 🟢 **Alchemical Station** | 🟢 **Arcane Enchanter** |
+|  | 🟢 **Arcane Enchanter** |
 | 🟠 **Atmospheric Synchronizer** | 🟢 **Centrifugal Siever** |
 | 🟡 **Aurora's Lance** | 🟢 **Cryo Freezer** |
 | 🟢 **Catalyst Weaver** | 🟢 **Cryo Stabilizer** |
@@ -214,7 +214,7 @@ The 1.0 roster incorporates the [earlier machine progression map](extras/progres
 
 - **Titanium** introduces Compactor, Decompactor, the Steam Boiler/Vaporizer line, Cryo Chamber, Cryo Reservoir, and Cold Fusion Reactor. Steam Boiler and Vaporizer carry forward the processing role previously assigned to Vaporworks Processor.
 - **Tungsten** introduces the [Superior Machines program](#superior-machines-program). The branches share the Superior tier and provide production choices within that stage.
-- **Aetherium Crystals** covers Enchantment Station, Refining Table, Alchemical Station, Essence Collector, Mob Chamber, and Catalyst Weaver.
+- **Aetherium Crystals** covers Enchantment Station, Refining Table, Essence Collector, Mob Chamber, and Catalyst Weaver.
 - **Aetherium Metal** covers Absolute Container, Liquifier, Fluid Crystallizer, Energizer, Residue Processor, Laser Barrier, Laser Bridge, and Network Center. It also covers the Absolute generator/storage line, Overclock Tower, Overclock Relay, Reinforced Cable, Universal Cable, Universal Importer, Universal Exporter, and Power Beacons.
   - The stage's generator/storage roster includes Absolute Furnator, Absolute Magmator, Absolute Thermo Generator, Absolute Solar Panel, and Absolute Battery.
 - **Niobium** introduces the main Decay Generator power route alongside Climate Controller, Duplicator, and Aurora's Lance. Quantum Reactor remains a candidate for an optional generator. Item Phaser, Liquid Phaser, and Gas Phaser join the transport line. Energy Core, Thermal Regulator, Containment Cell, Resonant Casing, Way Device, Resonance Probe and Niobium Grapple belong to this stage.
@@ -287,17 +287,6 @@ The [46-family Singularity catalog](docs/singularity-catalog.md) assigns each fa
   - **Operating Mode:** 14×12 item grid + fluid/energy indicators.
   - **Notes:** Storage-only, no upgrade clutter.
     - To be updated. Will receive a storage size buff, as long as upgrades for capacity.
-
-- 🟢 **Alchemical Station** *(formerly the `Enchanted Brewing Stand` concept)*
-  - **Purpose:** Late-game brewing machine that combines alchemy and science to produce stronger, longer-lasting, and otherwise unobtainable potions.
-  - **Operating Mode:** Uses a brewing input, effect reagents, catalysts, and optional conversion components to process upgraded potion recipes in a dedicated station interface.
-  - **Core Progression:** For each supported effect, the initial scope includes at least three new potion variants:
-    1. **Maximum Extended Level I:** the Level I effect with four times the duration of the normal long potion.
-    2. **Extended Level II:** the long-duration version of the Level II effect.
-    3. **Level III:** a stronger third-level version of the effect.
-  - **Missing Effects:** Adds new potion families for effects that are absent from the current brewing progression, subject to recipe, balance, and effect-availability review.
-  - **Potion Conversion:** Supports deliberate conversion paths between compatible potion forms and states, such as normal, splash, and lingering variants where the effect and recipe rules allow it. Conversion must preserve the intended effect tier and duration instead of silently resetting progression.
-  - Available since 0.9.3 with six-bottle brewing, amplification and extension through a shared central potion slot, drinkable/splash/lingering forms, and 35 potion families. Amplification and extension use 1,000/750 mB Aetherium respectively. Brewing consumes 250 mB Blaze per batch, and the Blaze/Aetherium reservoirs store 64,000/128,000 mB.
 
 - 🟡 **Aurora's Lance**
   - **Purpose:** Multiblock defensive turret designed to eliminate hostile targets with high-energy beams.
@@ -899,7 +888,7 @@ The consolidated plan is a design proposal. New recipes, rates and post-Kyarium 
 
 ### Progression and balance checks
 
-- Keep Titanium and Tungsten linked through the Cryo Chamber. Verify all four Aetherium recipes and both initial Cryofluid sources. Preserve horizontal Superior Machine specialization and standalone Alchemical Station and Conveyor scope.
+- Keep Titanium and Tungsten linked through the Cryo Chamber. Verify all four Aetherium recipes and both initial Cryofluid sources. Keep Superior Machines specialized. Brewing stations and conveyor lines belong in standalone add-ons.
 - Test direct mining and rare Aetherium Mesh sieving. Move the Duplicator recipe to stable Niobium and verify the Reinforced Machine Case change without introducing a Matrix dependency cycle.
 - Exclude reagent preservation from reversible Compactor and Decompactor conversions. Keep speed and energy benefits. Test storage blocks, powders, compressed equivalents, pickup, reload and cloning.
 - Verify active families in each pack stack. Budget at least 49,152 Netherite Scrap equivalents across Ancient Debris, Netherite and Aetherium Metal under the proposed accounting. One Dark Matter Crystal Singularity requires 4,096,000 mB for its crystals (65,536 Obsidian or 8,192 Void Essence before modifiers and final compression).

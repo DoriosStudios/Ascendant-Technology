@@ -5,7 +5,7 @@
             "identifier": "utilitycraft:distribution_pad",
             "menu_category": {
                 "category": "construction",
-                "group": "at:itemGroup.name.conveyors"
+                "group": "at:itemGroup.name.machines"
             }
         },
         "components": {

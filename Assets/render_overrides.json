@@ -1,15 +1,5 @@
 {
-    "path_rules": [
-        {
-            "contains": "_conveyor_inclined.json",
-            "view": "iso-se"
-        },
-        {
-            "contains": "_conveyor_vertical.json",
-            "view": "iso-se",
-            "model_rotation": "90,0,0"
-        }
-    ],
+    "path_rules": [],
     "blocks": {
         "utilitycraft:universal_cable": {
             "hide_bones": ["up", "down", "east", "west", "cables_north", "cables_south"]

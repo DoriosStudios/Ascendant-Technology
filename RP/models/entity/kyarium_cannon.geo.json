@@ -13,7 +13,7 @@
       "bones": [
         {
           "name": "grip",
-          "binding": "q.item_slot_to_bone_name(c.item_slot)",
+          "binding": "'rightitem'",
           "pivot": [0, 0, 0]
         },
         {

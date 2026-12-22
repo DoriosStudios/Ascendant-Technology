@@ -422,17 +422,7 @@
       "loop": true,
       "bones": {
         "grip": {
-          "rotation": [144, 0, -180],
-          "position": [0, 0, 0],
-          "scale": 0.53
-        }
-      }
-    },
-    "animation.at.cannon.aim": {
-      "loop": true,
-      "bones": {
-        "grip": {
-          "rotation": [90, 0, -180],
+          "rotation": ["q.main_hand_item_use_duration > 0.0 ? 90.0 : 144.0", 0, -180],
           "position": [0, 0, 0],
           "scale": 0.53
         }

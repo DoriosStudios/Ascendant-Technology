@@ -20,7 +20,6 @@
         "cool": "animation.at.cannon.cool",
         "first": "animation.at.cannon.first",
         "third": "animation.at.cannon.third",
-        "aim": "animation.at.cannon.aim",
         "cycle": "controller.animation.at.cannon"
       },
       "scripts": {
@@ -29,16 +28,13 @@
             "first": "c.is_first_person"
           },
           {
-            "third": "!c.is_first_person && !(q.main_hand_item_use_duration > 0.0)"
-          },
-          {
-            "aim": "!c.is_first_person && q.main_hand_item_use_duration > 0.0"
+            "third": "!c.is_first_person"
           },
           "cycle"
         ]
       },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.utilitycraft.kyarium_cannon"
       ]
     }
   }

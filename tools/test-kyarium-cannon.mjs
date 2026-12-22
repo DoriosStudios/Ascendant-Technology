@@ -55,3 +55,17 @@ test("Only first person reverses the barrel relative to the grip", () => {
         if (name !== "animation.at.cannon.first") assert.ok(!animation.bones.view_mount);
     }
 });
+
+test("The main-hand mount stays visible in third person throughout use", () => {
+    const [geo] = read("RP/models/entity/kyarium_cannon.geo.json")["minecraft:geometry"];
+    const attach = read("RP/attachables/kyarium_cannon.json")["minecraft:attachable"].description;
+    const render = read("RP/render_controllers/kyarium_cannon.json").render_controllers[attach.render_controllers[0]];
+    assert.equal(geo.bones.find(b => b.name === "grip").binding, "'rightitem'");
+    assert.deepEqual(render.part_visibility, [{ "*": true }]);
+    assert.equal(render.geometry, "Geometry.default");
+    assert.ok(attach.scripts.animate.some(entry => entry.third === "!c.is_first_person"));
+    const { animations } = read("RP/animations/kyarium_cannon.animation.json");
+    const grip = animations[attach.animations.third].bones.grip;
+    assert.ok(grip.scale > 0);
+    assert.match(grip.rotation[0], /main_hand_item_use_duration/);
+});

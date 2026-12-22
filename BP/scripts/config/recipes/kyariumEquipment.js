@@ -58,4 +58,5 @@ export const kyariumEquipmentRecipes = [
     equipment("chestplate", [".KNMNK.", ".ANANA.", "..NKN.."], ["..NAN..", "..NKN.."]),
     equipment("leggings", [".NNKNN.", ".NNMNN.", ".NK.KN."], [".NN.NN.", ".NN.NN."]),
     equipment("boots", [".N...N.", ".NN.NN.", ".NN.NN."], [".NK.KN.", ".NNMNN."]),
+    equipment("cannon", [".KTAKT.", "NRRMRRN", ".KTAKT."], ["..ENE..", "...R..."]),
 ];

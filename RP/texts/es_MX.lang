@@ -3723,6 +3723,7 @@ tile.utilitycraft:frostbell.name=Campana de escarcha
 tile.utilitycraft:soul_riverbank.name=Pasto de almas escarchado
 tile.utilitycraft:soul_deadwood.name=Tronco seco de las almas
 tile.utilitycraft:soul_deadwood.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:kyarium_cannon=Cañón láser de Kyarium
 item.utilitycraft:kyarium_sword=Espada de Kyarium
 item.utilitycraft:kyarium_axe=Hacha de Kyarium
 item.utilitycraft:kyarium_pickaxe=Pico de Kyarium

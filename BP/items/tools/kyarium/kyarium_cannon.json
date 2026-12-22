@@ -1,0 +1,21 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:item": {
+        "description": {
+            "identifier": "utilitycraft:kyarium_cannon",
+            "menu_category": { "category": "equipment" }
+        },
+        "components": {
+            "minecraft:icon": "utilitycraft_kyarium_cannon",
+            "minecraft:max_stack_size": 1,
+            "minecraft:hand_equipped": true,
+            "minecraft:tags": { "tags": ["utilitycraft:energy_container"] },
+            "minecraft:durability": { "max_durability": 1200, "damage_chance": { "min": 0, "max": 0 } },
+            "minecraft:use_animation": "bow",
+            "minecraft:use_modifiers": { "use_duration": 3.2, "movement_modifier": 0.55 },
+            "minecraft:interact_button": true,
+            "minecraft:cooldown": { "category": "at_cannon", "duration": 3.2 },
+            "ascendant:cannon": {}
+        }
+    }
+}

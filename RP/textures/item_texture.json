@@ -2,6 +2,9 @@
     "resource_pack_name": "UtilityCraft Expanded",
     "texture_name": "atlas.items",
     "texture_data": {
+        "utilitycraft_kyarium_cannon": {
+            "textures": "textures/items/tools/kyarium_cannon"
+        },
         "utilitycraft_frostbell_candy": {
             "textures": "textures/items/food/frostbell_candy"
         },

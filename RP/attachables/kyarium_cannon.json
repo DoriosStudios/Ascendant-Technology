@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "utilitycraft:kyarium_cannon",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/kyarium_cannon"
+      },
+      "geometry": {
+        "default": "geometry.at.kyarium_cannon"
+      },
+      "animations": {
+        "idle": "animation.at.cannon.idle",
+        "charge": "animation.at.cannon.charge",
+        "fire": "animation.at.cannon.fire",
+        "overheat": "animation.at.cannon.overheat",
+        "cool": "animation.at.cannon.cool",
+        "first": "animation.at.cannon.first",
+        "third": "animation.at.cannon.third",
+        "aim": "animation.at.cannon.aim",
+        "cycle": "controller.animation.at.cannon"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "first": "c.is_first_person"
+          },
+          {
+            "third": "!c.is_first_person && !(q.main_hand_item_use_duration > 0.0)"
+          },
+          {
+            "aim": "!c.is_first_person && q.main_hand_item_use_duration > 0.0"
+          },
+          "cycle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

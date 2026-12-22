@@ -3872,6 +3872,7 @@ tile.utilitycraft:frostbell.name=Sino de Geada
 tile.utilitycraft:soul_riverbank.name=Grama das Almas Gelada
 tile.utilitycraft:soul_deadwood.name=Tronco Seco das Almas
 tile.utilitycraft:soul_deadwood.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:kyarium_cannon=Canhão Laser de Kyarium
 item.utilitycraft:kyarium_sword=Espada de Kyarium
 item.utilitycraft:kyarium_axe=Machado de Kyarium
 item.utilitycraft:kyarium_pickaxe=Picareta de Kyarium

@@ -950,6 +950,70 @@
             {"ghost_78":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,128],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_78"}}]}}
         ]
     },
+    "kyarium_cannon_guide": {
+        "type": "panel",
+        "size": [
+            144,
+            144
+        ],
+        "$guide_A|default": "",
+        "$guide_T|default": "",
+        "$guide_N|default": "",
+        "$guide_K|default": "",
+        "$guide_R|default": "",
+        "$guide_M|default": "",
+        "$guide_E|default": "",
+        "$guide_C|default": "",
+        "controls": [
+            {"ghost_2":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,0],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_2"}}]}},
+            {"ghost_3":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[48,0],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_3"}}]}},
+            {"ghost_4":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,0],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_4"}}]}},
+            {"ghost_5":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[80,0],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_5"}}]}},
+            {"ghost_6":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,0],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_6"}}]}},
+            {"ghost_10":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[16,16],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_10"}}]}},
+            {"ghost_13":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,16],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_T","$slot_control":"matrix_input_13"}}]}},
+            {"ghost_16":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[112,16],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_16"}}]}},
+            {"ghost_18":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[0,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_18"}}]}},
+            {"ghost_20":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_K","$slot_control":"matrix_input_20"}}]}},
+            {"ghost_21":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[48,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_T","$slot_control":"matrix_input_21"}}]}},
+            {"ghost_22":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_22"}}]}},
+            {"ghost_23":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[80,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_K","$slot_control":"matrix_input_23"}}]}},
+            {"ghost_24":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_T","$slot_control":"matrix_input_24"}}]}},
+            {"ghost_26":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[128,32],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_26"}}]}},
+            {"ghost_27":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[0,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_27"}}]}},
+            {"ghost_28":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[16,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_N","$slot_control":"matrix_input_28"}}]}},
+            {"ghost_29":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_R","$slot_control":"matrix_input_29"}}]}},
+            {"ghost_30":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[48,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_R","$slot_control":"matrix_input_30"}}]}},
+            {"ghost_31":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_M","$slot_control":"matrix_input_31"}}]}},
+            {"ghost_32":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[80,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_R","$slot_control":"matrix_input_32"}}]}},
+            {"ghost_33":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_R","$slot_control":"matrix_input_33"}}]}},
+            {"ghost_34":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[112,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_N","$slot_control":"matrix_input_34"}}]}},
+            {"ghost_35":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[128,48],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_35"}}]}},
+            {"ghost_36":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[0,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_36"}}]}},
+            {"ghost_38":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_K","$slot_control":"matrix_input_38"}}]}},
+            {"ghost_39":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[48,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_T","$slot_control":"matrix_input_39"}}]}},
+            {"ghost_40":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_40"}}]}},
+            {"ghost_41":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[80,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_K","$slot_control":"matrix_input_41"}}]}},
+            {"ghost_42":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_T","$slot_control":"matrix_input_42"}}]}},
+            {"ghost_44":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[128,64],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_44"}}]}},
+            {"ghost_45":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[0,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_45"}}]}},
+            {"ghost_48":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[48,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_E","$slot_control":"matrix_input_48"}}]}},
+            {"ghost_49":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_N","$slot_control":"matrix_input_49"}}]}},
+            {"ghost_50":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[80,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_E","$slot_control":"matrix_input_50"}}]}},
+            {"ghost_53":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[128,80],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_53"}}]}},
+            {"ghost_54":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[0,96],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_54"}}]}},
+            {"ghost_58":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,96],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_R","$slot_control":"matrix_input_58"}}]}},
+            {"ghost_62":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[128,96],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_62"}}]}},
+            {"ghost_64":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[16,112],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_64"}}]}},
+            {"ghost_67":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,112],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_E","$slot_control":"matrix_input_67"}}]}},
+            {"ghost_70":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[112,112],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_70"}}]}},
+            {"ghost_74":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[32,128],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_74"}}]}},
+            {"ghost_75":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[48,128],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_75"}}]}},
+            {"ghost_76":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[64,128],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_C","$slot_control":"matrix_input_76"}}]}},
+            {"ghost_77":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[80,128],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_77"}}]}},
+            {"ghost_78":{"type":"panel","anchor_from":"top_left","anchor_to":"top_left","offset":[96,128],"size":[16,16],"controls":[{"icon@kyarium_matrix.ghost_icon":{"$ingredient":"$guide_A","$slot_control":"matrix_input_78"}}]}}
+        ]
+    },
     "kyarium_guide": {
         "type": "panel",
         "size": [
@@ -2885,6 +2949,51 @@
                                 "$toggle_index": 33,
                                 "$toggle_default_state": false,
                                 "$toggle_control_name": "recipe_33",
+                                "$recipe_icon": "textures/items/tools/kyarium_cannon",
+                                "$toggle_icon_uv_size": [
+                                    18,
+                                    18
+                                ],
+                                "$toggle_hover_text": "item.utilitycraft:kyarium_cannon",
+                                "$toggle_tts_name": "item.utilitycraft:kyarium_cannon"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "option_34": {
+                    "type": "panel",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        63,
+                        166
+                    ],
+                    "size": [
+                        18,
+                        18
+                    ],
+                    "layer": 2,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "matrix_state",
+                            "resolve_sibling_scope": false,
+                            "source_property_name": "(not ((#matrix_state - '|ry|') = #matrix_state))",
+                            "target_property_name": "#visible"
+                        }
+                    ],
+                    "controls": [
+                        {
+                            "button@kyarium_matrix.recipe_toggle": {
+                                "size": [
+                                    18,
+                                    18
+                                ],
+                                "$toggle_index": 34,
+                                "$toggle_default_state": false,
+                                "$toggle_control_name": "recipe_34",
                                 "$recipe_icon": "textures/items/ores/kyarium",
                                 "$toggle_icon_uv_size": [
                                     16,
@@ -4616,6 +4725,57 @@
                                     112,
                                     20
                                 ],
+                                "text": "item.utilitycraft:kyarium_cannon",
+                                "font_scale_factor": 0.88,
+                                "localize": true,
+                                "color": [
+                                    0.23,
+                                    0.23,
+                                    0.23
+                                ],
+                                "layer": 3,
+                                "text_alignment": "center"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "caption_34": {
+                    "type": "panel",
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        0,
+                        205
+                    ],
+                    "size": [
+                        126,
+                        24
+                    ],
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "recipe_34",
+                            "resolve_sibling_scope": false,
+                            "source_property_name": "#toggle_state",
+                            "target_property_name": "#visible"
+                        }
+                    ],
+                    "controls": [
+                        {
+                            "name": {
+                                "type": "label",
+                                "anchor_from": "top_left",
+                                "anchor_to": "top_left",
+                                "offset": [
+                                    7,
+                                    2
+                                ],
+                                "size": [
+                                    112,
+                                    20
+                                ],
                                 "text": "item.utilitycraft:kyarium",
                                 "font_scale_factor": 0.88,
                                 "localize": true,
@@ -6160,13 +6320,54 @@
                                 ],
                                 "controls": [
                                     {
-                                        "available@kyarium_matrix.kyarium_guide": {
+                                        "available@kyarium_matrix.kyarium_cannon_guide": {
                                             "bindings": [
                                                 {
                                                     "binding_type": "view",
                                                     "source_control_name": "matrix_state",
                                                     "resolve_sibling_scope": false,
                                                     "source_property_name": "(not ((#matrix_state - '|rx|') = #matrix_state))",
+                                                    "target_property_name": "#visible"
+                                                }
+                                            ],
+                                            "$guide_A": "textures/items/ores/aetherium_plate",
+                                            "$guide_T": "textures/items/machinery/advanced_thermal_regulator",
+                                            "$guide_N": "textures/items/ores/niobium_ingot",
+                                            "$guide_K": "textures/items/ores/kyarium",
+                                            "$guide_R": "textures/items/ores/divine_rod",
+                                            "$guide_M": "textures/items/machinery/advanced_containment_matrix",
+                                            "$guide_E": "textures/items/machinery/advanced_energy_core",
+                                            "$guide_C": "textures/blocks/machines/resonant_casing_side"
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "recipe_guide_34": {
+                                "type": "panel",
+                                "size": [
+                                    144,
+                                    144
+                                ],
+                                "bindings": [
+                                    {
+                                        "binding_type": "view",
+                                        "source_control_name": "recipe_34",
+                                        "resolve_sibling_scope": false,
+                                        "source_property_name": "#toggle_state",
+                                        "target_property_name": "#visible"
+                                    }
+                                ],
+                                "controls": [
+                                    {
+                                        "available@kyarium_matrix.kyarium_guide": {
+                                            "bindings": [
+                                                {
+                                                    "binding_type": "view",
+                                                    "source_control_name": "matrix_state",
+                                                    "resolve_sibling_scope": false,
+                                                    "source_property_name": "(not ((#matrix_state - '|ry|') = #matrix_state))",
                                                     "target_property_name": "#visible"
                                                 }
                                             ]
@@ -7235,6 +7436,33 @@
                             "source_control_name": "matrix_state",
                             "resolve_sibling_scope": false,
                             "source_property_name": "(not ((#matrix_state - '|px|') = #matrix_state))",
+                            "target_property_name": "#visible"
+                        }
+                    ],
+                    "$output_icon": "textures/items/tools/kyarium_cannon",
+                    "$output_count": "",
+                    "$output_name": "item.utilitycraft:kyarium_cannon"
+                }
+            },
+            {
+                "result_34@kyarium_matrix.result_button": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                        165,
+                        93
+                    ],
+                    "size": [
+                        24,
+                        24
+                    ],
+                    "layer": 5,
+                    "bindings": [
+                        {
+                            "binding_type": "view",
+                            "source_control_name": "matrix_state",
+                            "resolve_sibling_scope": false,
+                            "source_property_name": "(not ((#matrix_state - '|py|') = #matrix_state))",
                             "target_property_name": "#visible"
                         }
                     ],

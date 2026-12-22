@@ -24,3 +24,4 @@ import "./mobs/ascentEcho.js";
 import "./mobs/rimeColossus.js";
 import "./tools/kyariumMining.js";
 import "./tools/kyariumCombat.js";
+import "./tools/kyariumCannon.js";

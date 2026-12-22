@@ -3853,6 +3853,7 @@ tile.utilitycraft:frostbell.name=Frostbell
 tile.utilitycraft:soul_riverbank.name=Frosted Soul Grass
 tile.utilitycraft:soul_deadwood.name=Soul Deadwood Log
 tile.utilitycraft:soul_deadwood.tooltip=§r§o§9@UC: Ascendant Technology
+item.utilitycraft:kyarium_cannon=Kyarium Laser Cannon
 item.utilitycraft:kyarium_sword=Kyarium Sword
 item.utilitycraft:kyarium_axe=Kyarium Axe
 item.utilitycraft:kyarium_pickaxe=Kyarium Pickaxe

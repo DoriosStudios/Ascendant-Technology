@@ -1,0 +1,74 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.at.cannon": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "charge": "q.main_hand_item_use_duration > 0.0"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "charge": {
+          "animations": [
+            "charge"
+          ],
+          "transitions": [
+            {
+              "idle": "!(q.main_hand_item_use_duration > 0.0)"
+            },
+            {
+              "fire": "q.state_time >= 1.2"
+            }
+          ],
+          "blend_transition": 0
+        },
+        "fire": {
+          "animations": [
+            "fire"
+          ],
+          "transitions": [
+            {
+              "overheat": "q.state_time >= 1.98 || (q.state_time >= 1.85 && !(q.main_hand_item_use_duration > 0.0))"
+            },
+            {
+              "idle": "!(q.main_hand_item_use_duration > 0.0)"
+            }
+          ],
+          "blend_transition": 0
+        },
+        "overheat": {
+          "animations": [
+            "overheat"
+          ],
+          "transitions": [
+            {
+              "cool": "q.state_time >= 1.2"
+            }
+          ],
+          "blend_transition": 0
+        },
+        "cool": {
+          "animations": [
+            "cool"
+          ],
+          "transitions": [
+            {
+              "charge": "q.main_hand_item_use_duration > 0.0"
+            },
+            {
+              "idle": "q.state_time >= 2.0"
+            }
+          ],
+          "blend_transition": 0
+        }
+      }
+    }
+  }
+}

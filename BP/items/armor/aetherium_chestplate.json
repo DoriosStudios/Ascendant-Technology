@@ -25,9 +25,14 @@
             "minecraft:fire_resistant": { },
             "minecraft:max_stack_size": 1,
             "minecraft:durability": {
+                "damage_chance": {
+                    "min": 90,
+                    "max": 90
+                },
                 "max_durability": 1504
             },
             "utilitycraft:armor": {
+                "toughness": 2,
                 "damage_reduction": 0.1,
                 "damage_negation": 0.025,
                 "knockback_resistance": 1,

@@ -19,8 +19,16 @@
                 "value": 18
             },
             "minecraft:max_stack_size": 1,
+            "utilitycraft:armor": {
+                "toughness": 1,
+                "reduces": "all"
+            },
             "minecraft:durability": {
-                "max_durability": 455
+                "damage_chance": {
+                    "min": 95,
+                    "max": 95
+                },
+                "max_durability": 520
             },
             "minecraft:repairable": {
                 "repair_items": [

@@ -20,10 +20,15 @@
                 "value": 30
             },
             "utilitycraft:armor": {
+                "toughness": 2,
                 "damage_reduction": 0.1,
                 "reduces": "all"
             },
             "minecraft:durability": {
+                "damage_chance": {
+                    "min": 80,
+                    "max": 80
+                },
                 "max_durability": 13325
             }
         }

@@ -304,6 +304,15 @@ function applySupportEffects(event, entries) {
     }
 }
 
+function applyImpactToughness(damage, mitigatedDamage, profile) {
+    if (profile.totalToughness <= 0 || !TOUGHNESS_DAMAGE_TYPES.has(profile.damageType)) return mitigatedDamage;
+
+    const { impactThreshold, absorptionPerPoint, maxAbsorption } = ARMOR_VALUES.toughness;
+    const excessDamage = Math.max(0, damage - impactThreshold) * (1 - profile.totalReduction);
+    const absorption = Math.min(maxAbsorption, profile.totalToughness * absorptionPerPoint);
+    return Math.max(damage * (1 - MAX_TOTAL_DAMAGE_REDUCTION), mitigatedDamage - excessDamage * absorption);
+}
+
 function applyArmorMitigation(event, entries) {
     if (!entries.length) return null;
 
@@ -325,7 +334,7 @@ function applyArmorMitigation(event, entries) {
 
     const mitigatedDamage =
         profile.totalReduction > 0 ? damage * (1 - profile.totalReduction) : damage;
-    event.damage = Math.max(0, mitigatedDamage);
+    event.damage = applyImpactToughness(damage, mitigatedDamage, profile);
     return profile;
 }
 

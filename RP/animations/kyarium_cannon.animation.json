@@ -423,7 +423,7 @@
       "bones": {
         "grip": {
           "rotation": ["q.main_hand_item_use_duration > 0.0 ? 90.0 : 144.0", 0, -180],
-          "position": [0, 0, 0],
+          "position": [0, 24, 0],
           "scale": 0.53
         }
       }

@@ -67,5 +67,7 @@ test("The main-hand mount stays visible in third person throughout use", () => {
     const { animations } = read("RP/animations/kyarium_cannon.animation.json");
     const grip = animations[attach.animations.third].bones.grip;
     assert.ok(grip.scale > 0);
+    // Bedrock offsets bound items by -24 along the local Y axis before posing the arm.
+    assert.deepEqual(grip.position, [0, 24, 0]);
     assert.match(grip.rotation[0], /main_hand_item_use_duration/);
 });

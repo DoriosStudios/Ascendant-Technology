@@ -1,3 +1,4 @@
+import { ascentDamage } from "../../ATCore/StatsCore/shared/ascentDamage.js";
 import { BlockVolume, EasingType, EntityDamageCause, HudElement, HudVisibility, InputPermissionCategory, Player, system, world } from "@minecraft/server";
 import { distance } from "./spellTarget.js";
 
@@ -95,6 +96,7 @@ function introduction({ player, origin, age, at }) {
     }
     switch (age) {
         case 0:
+            particle(player, "vorago_crown", above(origin, .08));
             shot([9, .65, -4], [18, 2, 0]);
             sound(player, "vorago_wake");
             break;
@@ -141,14 +143,32 @@ const MOVES = {
     seal:  { ticks: 24, damage: 12, animation: "strike" },
     gaze:  { ticks: 32, damage: 16, animation: "gaze" },
     claws: { ticks: 28, damage: 14, animation: "claws" },
+    wall:  { ticks: 32, damage: 14, animation: "gaze" },
+    crown: { ticks: 32, damage: 15, animation: "tide" },
     tide:  { ticks: 32, damage: 10, animation: "tide" },
 };
-const CYCLE = ["seal", "gaze", "claws", "tide"];
-const FRACTURED = ["seal", "claws", "tide", "gaze", "seal", "tide", "claws", "gaze"];
+const GAP_RADIUS = 1.75;
+const CYCLE = ["seal", "gaze", "claws", "tide", "wall", "crown"];
+const FRACTURED = ["seal", "wall", "claws", "crown", "tide", "gaze", "wall", "seal", "tide", "crown", "claws", "gaze"];
 
 function linePoint(cast, along, side, height = .12) {
     const { start, dx, dz } = cast;
     return { x: start.x + along*dx - side*dz, y: start.y + height, z: start.z + along*dz + side*dx };
+}
+
+// Project the warning onto the floor even if the player jumps during targeting.
+function ground(player, point) {
+    const floor = player.dimension.getBlockFromRay(above(point, 1), { x: 0, y: -1, z: 0 },
+        { maxDistance: 5, includePassableBlocks: false, includeLiquidBlocks: false });
+    return floor ? { ...point, y: floor.block.y + 1 } : point;
+}
+
+function wallRow(player, cast, along, warning) {
+    for (let side = -8; side <= 8; side += .5) {
+        if (Math.abs(side - cast.gap) < GAP_RADIUS) continue;
+        const point = linePoint(cast, along, side, .08);
+        particle(player, warning ? "vorago_brand" : "vorago_fire", point);
+    }
 }
 
 function warn(state) {
@@ -156,13 +176,23 @@ function warn(state) {
     const cycle = fractured ? FRACTURED : CYCLE;
     const name = cycle[state.volley++ % cycle.length];
     const move = MOVES[name];
-    const p = player.location;
+    const p = ground(player, { ...player.location });
     const angle = Math.atan2(p.z - origin.z, p.x - origin.x);
     const dx = Math.cos(angle), dz = Math.sin(angle);
-    const cast = { name, dx, dz, start: origin, damage: move.damage + (fractured ? 4 : 0),
+    const cast = { name, dx, dz, start: origin, damage: move.damage * (fractured ? 1.3 : 1),
         impact: age + move.ticks, marks: [], length: 0, width: 0 };
 
-    if (name === "seal") {
+    if (name === "wall") {
+        cast.start = p;
+        cast.gap = state.rightGap ? -3 : 3;
+        state.rightGap = !state.rightGap;
+        for (const along of [-4, 0, 4]) wallRow(player, cast, along, true);
+    } else if (name === "crown") {
+        // Offset the safe center away from the altar, or inward near the arena boundary.
+        const offset = distance(p, origin) > RANGE - 5 ? -3.5 : 3.5;
+        cast.start = ground(player, { x: p.x + dx*offset, y: p.y, z: p.z + dz*offset });
+        particle(player, "vorago_crown", above(cast.start, .08));
+    } else if (name === "seal") {
         cast.marks.push(p);
         if (fractured) {
             for (const sign of [-1, 1]) {
@@ -170,7 +200,11 @@ function warn(state) {
                 cast.marks.push({ x: p.x - 3.6*sign*dz, y: p.y, z: p.z + 3.6*sign*dx });
             }
         }
-        for (const mark of cast.marks) particle(player, "vorago_seal", above(mark, .09));
+        for (const mark of cast.marks) {
+            mark.y = ground(player, mark).y;
+            particle(player, "vorago_seal", above(mark, .09));
+            particle(player, "vorago_rune", above(mark, .06));
+        }
     } else if (name === "tide") {
         particle(player, "vorago_charge", origin);
     } else {
@@ -187,6 +221,7 @@ function warn(state) {
             cast.width = 2.2;
         }
         for (let i = 0; i <= cast.length; i++) {
+            if (i % 3 === 0) particle(player, "vorago_brand", linePoint(cast, i, 0, .06));
             for (const side of [-cast.width, cast.width]) {
                 particle(player, "vorago_" + name, linePoint(cast, i, side));
             }
@@ -217,7 +252,31 @@ function resolveAttack(state) {
     if (elapsed < 0) return;
     if (elapsed === 0) sound(player, "vorago_" + name + "_hit");
     let hit;
-    if (name === "tide") {
+    if (name === "wall") {
+        // Sweep eight blocks over sixteen ticks. Use the same opening for the art and hit test.
+        const front = -4 + .5*elapsed;
+        if (elapsed % 2 === 0) wallRow(player, cast, front, false);
+        const x = p.x - start.x, z = p.z - start.z;
+        const side = z*dx - x*dz;
+        if (!cast.hit && Math.abs(x*dx + z*dz - front) <= .65 && Math.abs(side) <= 8 &&
+            Math.abs(side - cast.gap) >= GAP_RADIUS && Math.abs(p.y - start.y) < 3) {
+            cast.hit = true;
+            shake(player, .33, .27);
+            strike(player, boss, damage);
+        }
+        if (elapsed >= 16) recover(state);
+        return;
+    } else if (name === "crown") {
+        for (const r of [2, 3.5, 5]) {
+            const count = Math.ceil(2 * Math.PI * r / .8);
+            for (let i = 0; i < count; i++) {
+                const angle = 2 * Math.PI * i / count;
+                particle(player, "vorago_fire", linePoint(cast, r*Math.cos(angle), r*Math.sin(angle), .05));
+            }
+        }
+        const radius = Math.hypot(p.x - start.x, p.z - start.z);
+        hit = radius >= 2 && radius <= 5 && Math.abs(p.y - start.y) < 3;
+    } else if (name === "tide") {
         // The ground front starts at the altar edge and travels 15 blocks/second.
         if (elapsed === 0) {
             particle(player, "vorago_tide", origin);
@@ -240,7 +299,11 @@ function resolveAttack(state) {
     }
     recover(state);
     shake(player, hit ? .33 : .09, .27);
-    if (hit) player.applyDamage(damage, { cause: EntityDamageCause.magic, damagingEntity: boss });
+    if (hit) strike(player, boss, damage);
+}
+
+function strike(player, boss, damage) {
+    player.applyDamage(ascentDamage(player, damage), { cause: EntityDamageCause.magic, damagingEntity: boss });
 }
 
 function tick(state) {
@@ -304,7 +367,7 @@ function start(player) {
 
     const boss = d.spawnEntity(ECHO, origin);
     const state = { player, boss, origin, at, dimension: d.id, age: 0, next: INTRO + 38,
-        fractured: false, volley: 0, cast: undefined, job: undefined };
+        fractured: false, rightGap: false, volley: 0, cast: undefined, job: undefined };
     duel = state;
     boss.setRotation({ x: 0, y: Math.atan2(origin.x - p.x, p.z - origin.z) * 180 / Math.PI });
     state.job = system.runInterval(() => {
@@ -335,9 +398,20 @@ system.afterEvents.scriptEventReceive.subscribe(({ id, message: action, sourceEn
 });
 
 world.beforeEvents.entityHurt.subscribe(event => {
-    if (!duel || duel.age >= INTRO) return;
+    if (!duel) return;
     const id = event.hurtEntity.id;
-    if (id === duel.player.id || id === duel.boss.id) event.cancel = true;
+    if (duel.age < INTRO) {
+        if (id === duel.player.id || id === duel.boss.id) event.cancel = true;
+    } else if (duel.fractured && id === duel.boss.id) {
+        event.damage *= .75;
+    }
+});
+
+const immuneEffects = new Set(["poison", "fatal_poison", "levitation"]);
+world.beforeEvents.effectAdd.subscribe(event => {
+    if (event.entity.typeId === ECHO && immuneEffects.has(event.effectType.replace(/^minecraft:/, ""))) {
+        event.cancel = true;
+    }
 });
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
     if (!duel) return;

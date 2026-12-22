@@ -20,6 +20,8 @@
     },
     "components": {
       "minecraft:type_family": { "family": ["ascent_echo", "boss"] },
+      "minecraft:fire_immune": {},
+      "minecraft:breathable": { "breathes_air": true, "breathes_water": true, "total_supply": 15 },
       "minecraft:health": { "value": 360, "max": 360 },
       "minecraft:collision_box": { "width": 4.8, "height": 13 },
       "minecraft:physics": { "has_gravity": false },

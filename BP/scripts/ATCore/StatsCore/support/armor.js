@@ -1,3 +1,4 @@
+import { mitigateAscentHit } from "../shared/ascentDamage.js";
 import { ARMOR_VALUES } from "../config/values.js";
 import { PRESERVING_DAMAGE_TYPES, KNOCKBACK_DAMAGE_TYPES } from "../config/definitions.js";
 import { system, world } from "@minecraft/server";
@@ -310,7 +311,13 @@ function applyArmorMitigation(event, entries) {
     if (!Number.isFinite(damage) || damage <= 0) return null;
 
     const profile = getArmorMitigationProfile(entries, getEventDamageType(event));
-    if (rollChance(profile.totalNegation, 0)) {
+    const negated = rollChance(profile.totalNegation, 0);
+    if (event.damageSource?.damagingEntity?.typeId === "utilitycraft:ascent_echo" &&
+        event.damageSource.cause === "magic") {
+        event.damage = mitigateAscentHit(event.hurtEntity, damage, negated ? 1 : profile.totalReduction);
+        return profile;
+    }
+    if (negated) {
         event.damage = 0;
         event.cancel = true;
         return profile;

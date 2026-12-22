@@ -1,3 +1,4 @@
+import { ascentDamage, mitigateAscentHit } from "../BP/scripts/ATCore/StatsCore/shared/ascentDamage.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -22,7 +23,7 @@ function arena(blocked = false, floor = () => 0) {
         id = "owner";
         isValid = true;
         dimension = {
-            id: "end", getBlock: p => ({ isAir: p.y >= floor(p) }), containsBlock: () => blocked,
+            id: "end", getBlockFromRay: p => ({ block: { y: floor(p) - 1 } }), getBlock: p => ({ isAir: p.y >= floor(p) }), containsBlock: () => blocked,
             spawnEntity: () => boss,
         };
         location = { x: 0, y: 0, z: 0 };
@@ -42,6 +43,8 @@ function arena(blocked = false, floor = () => 0) {
                 for (const e of elements) mode === 0 ? hidden.add(e) : hidden.delete(e);
             },
         };
+        armor = 0;
+        getComponent() { return { totalArmor: this.armor }; }
         applyDamage(amount, source) { damage.push({ amount, ...source }); }
         getRotation() { return { y: 0 }; }
         setDynamicProperty(_, value) { marker = value; }
@@ -53,7 +56,7 @@ function arena(blocked = false, floor = () => 0) {
     }
     const player = new Player();
     runInNewContext(read("BP/scripts/features/mobs/ascentEcho.js").replace(/^import .*;/gm, ""), {
-        distance, Player, system, world: { afterEvents: events, beforeEvents: events },
+        ascentDamage, distance, Player, system, world: { afterEvents: events, beforeEvents: events },
         BlockVolume: class {}, EntityDamageCause: { magic: "magic" }, EasingType: {}, console,
         InputPermissionCategory: { Camera: 1, LateralMovement: 4, Jump: 6, Sneak: 5 },
         HudElement: { Armor: 1, ToolTips: 2 }, HudVisibility: { Hide: 0, Reset: 1 },
@@ -126,7 +129,7 @@ test("The six arm beams follow the slope from the shoulder to the claw in Bedroc
     }
 });
 
-test("Four distinct attacks deal damage once each with no hit counter", () => {
+test("Six distinct attacks deal damage once each with no hit counter", () => {
     const a = arena();
     a.advance(275);
     assert.equal(a.damage.length, 0);
@@ -137,8 +140,10 @@ test("Four distinct attacks deal damage once each with no hit counter", () => {
     assert.ok(a.active());
     a.advance(1);
     assert.deepEqual(a.damage.map(x => x.amount), [12, 16, 14, 10]);
+    a.advance(629 - 485);
+    assert.deepEqual(a.damage.map(x => x.amount), [12, 16, 14, 10, 14, 15]);
     const defs = json("RP/sounds/sound_definitions.json").sound_definitions;
-    for (const name of ["seal", "gaze", "claws", "tide"]) {
+    for (const name of ["seal", "gaze", "claws", "tide", "wall", "crown"]) {
         const cue = "ascendant.ascent.vorago_" + name;
         assert.ok(a.effects.indexOf(cue) >= 0 && a.effects.indexOf(cue) < a.effects.indexOf(cue + "_hit"));
         assert.notDeepEqual(defs[cue].sounds, defs[cue + "_hit"].sounds);
@@ -146,6 +151,85 @@ test("Four distinct attacks deal damage once each with no hit counter", () => {
     a.hooks.entityDie({ deadEntity: a.player });
     assert.equal(a.active(), false);
     assert.equal(a.boss.isValid, false);
+});
+
+test("The moving wall leaves its marked passage open, and the crown spares both exits", () => {
+    const a = arena();
+    a.advance(517);
+    assert.ok(a.effects.includes("utilitycraft:vorago_rune"));
+    a.player.location.x = 3;
+    a.advance(48);
+    assert.equal(a.damage.length, 4);
+    assert.ok(a.effects.includes("utilitycraft:vorago_fire"));
+    for (const [z, hits] of [[-3.5, 5], [2, 5], [-1.5, 6], [1.5, 6]]) {
+        const b = arena();
+        b.advance(597);
+        b.player.location.z = z;
+        b.advance(32);
+        assert.equal(b.damage.length, hits);
+    }
+});
+
+test("Armor protects only the ordinary share, including StatsCore negation", () => {
+    const a = arena();
+    a.player.armor = 20;
+    a.advance(276);
+    assert.equal(a.damage.length, 1);
+    const raw = a.damage[0].amount;
+    assert.ok(Math.abs(raw - 12 * .36) < 1e-6);
+    assert.ok(Math.abs(mitigateAscentHit(a.player, raw, .5) - 12 * .28) < 1e-6);
+    assert.ok(Math.abs(mitigateAscentHit(a.player, raw, 1) - 12 * .2) < 1e-6);
+    a.player.armor = 0;
+    assert.ok(Math.abs(mitigateAscentHit(a.player, 12, .5) - 12 * .6) < 1e-6);
+});
+
+test("StatsCore armor negation leaves the piercing share only for Vórago spells", () => {
+    const code = read("BP/scripts/ATCore/StatsCore/support/armor.js");
+    const start = code.indexOf("function applyArmorMitigation(");
+    const mitigate = runInNewContext(code.slice(start, code.indexOf("\n}", start) + 2) + "\napplyArmorMitigation", {
+        getArmorMitigationProfile: () => ({ totalNegation: 1 }),
+        getEventDamageType: () => "magic", rollChance: () => true, mitigateAscentHit,
+    });
+    const { player } = arena();
+    player.armor = 20;
+    for (const typeId of ["utilitycraft:ascent_echo", "minecraft:witch"]) {
+        const event = { damage: ascentDamage(player, 10), hurtEntity: player, cancel: false,
+            damageSource: { cause: "magic", damagingEntity: { typeId } } };
+        mitigate(event, [{}]);
+        assert.equal(event.cancel, typeId === "minecraft:witch");
+        assert.ok(Math.abs(event.damage - (event.cancel ? 0 : 2)) < 1e-6);
+    }
+});
+
+test("Fracture reduces incoming boss damage only and boosts the armored hit", () => {
+    const a = arena();
+    const hurt = hurtEntity => {
+        const event = { hurtEntity, damage: 20, cancel: false };
+        a.hooks.entityHurt(event);
+        return event.damage;
+    };
+    a.advance(214);
+    assert.equal(hurt(a.boss), 20);
+    a.weaken();
+    a.player.armor = 20;
+    a.advance(73);
+    assert.equal(hurt(a.boss), 15);
+    assert.equal(hurt(a.player), 20);
+    assert.ok(Math.abs(a.damage[0].amount - 12 * 1.3 * .36) < 1e-6);
+});
+
+test("Only Vórago rejects poison and levitation, while Wither and other effects remain", () => {
+    const a = arena();
+    const entity = json("BP/entities/mobs/ascent_echo.json")["minecraft:entity"];
+    assert.ok(entity.components["minecraft:fire_immune"]);
+    assert.ok(entity.components["minecraft:breathable"].breathes_water);
+    for (const effectType of ["poison", "minecraft:poison", "fatal_poison", "minecraft:levitation", "wither", "minecraft:slowness"]) {
+        for (const typeId of [entity.description.identifier, "minecraft:player"]) {
+            const event = { entity: { typeId }, effectType, cancel: false };
+            a.hooks.effectAdd(event);
+            assert.equal(event.cancel, typeId !== "minecraft:player" && /poison|levitation/.test(effectType));
+        }
+    }
 });
 
 test("The gaze locks its direction and the claws lock the transverse lane", () => {
@@ -185,7 +269,8 @@ test("Fracture waits for the pending attack, then warns before the five-seal cro
     a.advance(49);
     assert.equal(a.effects.filter(x => x === "utilitycraft:vorago_seal").length, 6);
     a.advance(24);
-    assert.deepEqual(a.damage.map(x => x.amount), [16]);
+    assert.equal(a.damage.length, 1);
+    assert.ok(Math.abs(a.damage[0].amount - 15.6) < 1e-6);
     a.hooks.entityDie({ deadEntity: a.boss });
     assert.equal(a.titles.at(-1), "ascent.echo.victory");
     assert.equal(a.active(), false);
@@ -229,7 +314,7 @@ test("Rig, material, film bars and telegraphs resolve in the resource pack", () 
     assert.equal(png.readUInt32BE(16), rig.description.texture_width);
     assert.equal(png.readUInt32BE(20), rig.description.texture_height);
     assert.match(JSON.stringify(json("RP/ui/hud_screen.json")), /§0§8§0§r/);
-    for (const name of ["cinders", "wave", "seal", "eruption", "shards", "iris", "gaze", "claws", "charge", "tide", "ray", "cut"]) {
+    for (const name of ["cinders", "wave", "seal", "eruption", "shards", "iris", "brand", "fire", "rune", "crown", "gaze", "claws", "charge", "tide", "ray", "cut"]) {
         const p = json("RP/particles/vorago_" + name + ".particle.json").particle_effect;
         assert.equal(p.description.identifier, "utilitycraft:vorago_" + name);
         assert.ok(existsSync("RP/" + p.description.basic_render_parameters.texture + ".png"));

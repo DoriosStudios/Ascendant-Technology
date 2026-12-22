@@ -78,6 +78,10 @@ Feature status legend for machines, items, mobs and biomes
 | 🟢 **End Chop, Soul Haunch, Crystal Venison and Dusk Ribs** | — |
 | 🟢 **Divine Rod Blank and Divine Rod** | — |
 
+### Planned ranged gear
+
+- **Aetherium Repeating Crossbow** — One reload holds up to three arrows. A single release fires them in sequence and follows the player’s aim between shots. Three crystal indicators show the remaining shots. Allow partial loads and consume one arrow per shot. Test the interval against Bedrock damage immunity before tuning damage.
+
 ## Mobs
 
 Implementation status refers to pack content. Natural spawning still needs in-game sampling. The mob-free build must keep every essential material obtainable.

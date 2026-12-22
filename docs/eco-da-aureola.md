@@ -17,7 +17,7 @@ Apenas uma prova pode existir por mundo. O altar faz parte da criatura e não al
 
 | Tempo | Plano | Sinal |
 | --- | --- | --- |
-| 0–2 s | Aproximação pelo chão | Inscrição no pedestal e frase de Vórago |
+| 0–2 s | Aproximação pelo chão | Círculo de runas ao redor do altar e frase de Vórago |
 | 2–4,8 s | Subida lateral | Seis braços se abrem e a auréola gira |
 | 4,8–6 s | Primeiro plano | A pupila se abre entre pequenas faíscas |
 | 6–10,2 s | Recuo em plano aberto | Rugido, onda de partículas, nome e transição para a câmera normal |
@@ -36,16 +36,22 @@ Vórago tem 360 PV. Golpes no pedestal e flechas no corpo atingem a mesma caixa 
 | Olhar do Abismo | Som de sucção e faixa azul | Dê um passo lateral de mais de 1,6 bloco. | 1,6 s | 16 |
 | Garras | Três estalos e faixa vermelha transversal | Avance ou recue mais de 2,2 blocos. | 1,4 s | 14 |
 | Maré da Ruína | Batidas graves e anel violeta | Salte ao ouvir o estalo curto e ver a indicação de salto. | 1,6 s até a onda sair | 10 |
+| Muralha do Sift | Três fileiras de runas com uma abertura alinhada | Atravesse pela passagem de 3,5 blocos. Ela alterna de lado a cada muralha. | 1,6 s | 14 |
+| Coroa de Cinzas | Anel de runas douradas e vermelhas | Fique a menos de 2 ou a mais de 5 blocos do centro. | 1,6 s | 15 |
+
+A muralha percorre 8 blocos em 0,8 s e só acerta uma vez. A coroa explode de uma vez. As chamas são partículas e não incendeiam o terreno.
 
 A onda sai do pedestal a 2,5 blocos do centro e avança 15 blocos por segundo. O aviso de salto considera a distância atual e antecipa a chegada em cerca de seis ticks para quem está parado. Os pés precisam estar pelo menos 0,55 bloco acima do piso do altar na passagem da onda. Teste em terreno plano.
 
-Ao chegar a 180 PV, Vórago termina a técnica atual antes de fraturar a auréola. A fratura leva 2,4 s. Os selos passam a formar uma cruz, a sequência de golpes muda, o dano mágico de cada golpe sobe 4 pontos e a recuperação cai de 1,6 para 0,95 s. A sobreposição de selos atinge o jogador uma única vez.
+Ao chegar a 180 PV, Vórago termina a técnica atual antes de fraturar a auréola. A fratura leva 2,4 s. Os selos passam a formar uma cruz, a sequência de golpes muda, Vórago causa 30% mais dano e recebe 25% menos dano e a recuperação cai de 1,6 para 0,95 s. A sobreposição de selos atinge o jogador uma única vez.
 
-O jogo aplica os modificadores de dano e as regras normais de morte. O modo Criativo mantém sua imunidade.
+Nas duas fases, 20% do dano de cada golpe ignora a armadura. Nos 80% restantes, cada ponto de armadura reduz 4% até o limite de 20 pontos. O StatsCore aplica a redução adicional da armadura nessa mesma parcela. Com 20 pontos e sem outras defesas, o Selo do Sift passa de 12 para 4,32 de dano na primeira fase. A segunda fase eleva esse valor para 5,616 antes do arredondamento do jogo. Um único impacto preserva as regras de morte, absorção e demais modificadores.
+
+Vórago é imune ao fogo, afogamento, veneno comum e fatal e levitação. Decomposição e outros efeitos continuam válidos. O modo Criativo mantém sua imunidade.
 
 ## Recursos
 
-Execute `python tools/build_ascent_echo.py` com Pillow para reconstruir o modelo, a textura, as poses e a textura das barras. Os sons de despertar, rugido e dano usam as [gravações do National Park Service](vozes-do-fim.txt).
+Execute `python tools/build_ascent_echo.py` com Pillow para reconstruir o modelo, a textura, as poses e a textura das barras. Use `python tools/build_ascent_runes.py` para gerar as runas e chamas. Os sons de despertar, rugido e dano usam as [gravações do National Park Service](vozes-do-fim.txt).
 
 ## Sons das criaturas
 

@@ -168,3 +168,5 @@ gaze e gaze_hit • Uapiti E e vapor invertidos, grou C (11,43), lago (7,98 e 2,
 claws e claws_hit • Estalos do lago (2,46, 8,05, 61,01 e 58,18), bisão B, vapor (44,71), fogo (22,2) e trovão (12,9).
 tide, tide_hit e jump • Tetraz G, lobo W, trovão (14,15 e 12,84), vapor (54,03), lago (78,23 e 8,07) e fogo (22,23).
 fracture e fall • Bisões B e T, uapiti E, lobo W, lago (2,42, 8,02, 2,39 e 8) e trovão (12,91).
+wall e wall_hit • Mistura de gaze e tide com atraso de 250 ms. O impacto combina tide_hit e claws_hit com atraso de 95 ms.
+crown e crown_hit • Mistura de claws e seal com atraso de 310 ms. O impacto combina seal_hit e fracture com atraso de 105 ms.

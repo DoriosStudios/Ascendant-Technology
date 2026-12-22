@@ -68,6 +68,11 @@ export const CACHE_LIMITS = Object.freeze({
 
 export const ARMOR_VALUES = Object.freeze({
     totalDamageReduction: 0.9,
+    toughness: Object.freeze({
+        impactThreshold: 8,
+        absorptionPerPoint: 0.02,
+        maxAbsorption: 0.2,
+    }),
     totalKnockbackResistance: 1,
     componentDamageReduction: 0.05,
     componentDamageNegation: 0.025,

@@ -128,9 +128,11 @@ export function resolveArmorComponentMitigation(stack, damageType = "all") {
         DEFAULT_KNOCKBACK_RESISTANCE,
         MAX_KNOCKBACK_RESISTANCE
     );
-    if (damageReduction <= 0 && damageNegation <= 0 && knockbackResistance <= 0) return null;
+    const toughnessPoints = Number(profile.toughness);
+    const toughness = Number.isFinite(toughnessPoints) ? Math.max(0, toughnessPoints) : 0;
+    if (damageReduction <= 0 && damageNegation <= 0 && knockbackResistance <= 0 && toughness <= 0) return null;
 
-    return { damageReduction, damageNegation, knockbackResistance };
+    return { damageReduction, damageNegation, knockbackResistance, toughness };
 }
 
 export function initializeArmorComponentRegistry() {

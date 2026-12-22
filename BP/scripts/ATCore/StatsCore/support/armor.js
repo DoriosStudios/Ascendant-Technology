@@ -26,6 +26,9 @@ import { getArmorComponentDefinition, resolveArmorComponentMitigation } from "./
 
 const MAX_TOTAL_DAMAGE_REDUCTION = ARMOR_VALUES.totalDamageReduction;
 const MAX_TOTAL_KNOCKBACK_RESISTANCE = ARMOR_VALUES.totalKnockbackResistance;
+const TOUGHNESS_DAMAGE_TYPES = new Set([
+    "entity_attack", "projectile", "charging", "ram_attack", "block_explosion", "entity_explosion",
+]);
 const supportEffectCooldowns = new Map();
 /** @type {Map<string, { velocity: import("@minecraft/server").Vector3, resistance: number, damageType: string }>} */
 const pendingArmorKnockback = new Map();
@@ -141,6 +144,7 @@ function resolveEntryMitigation(entry, damageType) {
             Number(support.negateAllDamageChance ?? 0),
         ].filter((value) => Number.isFinite(value) && value > 0),
         knockbackResistance: Math.max(0, Number(component?.knockbackResistance ?? 0) || 0),
+        toughness: component?.toughness ?? 0,
     };
 }
 
@@ -166,6 +170,7 @@ function getArmorMitigationProfile(entries, damageType) {
     const reductionValues = [];
     const negationValues = [];
     const knockbackResistanceValues = [];
+    let totalToughness = 0;
     let reinforcement = 0;
     let reinforcementMaximum = 0;
 
@@ -175,6 +180,7 @@ function getArmorMitigationProfile(entries, damageType) {
         negationValues.push(...resolved.negationChances);
         if (resolved.knockbackResistance > 0)
             knockbackResistanceValues.push(resolved.knockbackResistance);
+        totalToughness += resolved.toughness;
         reinforcement += getReinforcementPoints(entry.item);
         reinforcementMaximum += getReinforcementMaximum(entry.item);
     }
@@ -191,6 +197,7 @@ function getArmorMitigationProfile(entries, damageType) {
             MAX_TOTAL_KNOCKBACK_RESISTANCE,
             knockbackResistanceValues.reduce((sum, value) => sum + value, 0),
         ),
+        totalToughness,
         reinforcement,
         reinforcementMaximum,
     };

@@ -5,7 +5,6 @@ export const ALCHEMY_POTION_COMPONENTS = {
     throwable: "ascendant:alchemical_throwable_potion",
 };
 
-export const ALCHEMY_UI = { blazeFrames: 52, blazeItemPrefix: "utilitycraft:alchemical_blaze_" };
 
 const family = (id, effect, normal, long, ingredient, options = {}) => ({
     id, effect, normal, long, ingredient, brewInput: "awkward", maxLevel: 3, native: id, ...options,
@@ -50,29 +49,6 @@ export const POTION_FAMILIES = [
     family("adaptive_resilience", "adaptive_resilience", 60, 180, "utilitycraft:steel_dust", { brewInput: "resistance", native: null, statsCore: true, paletteGlyph: "fullArmor" }),
     family("soul_collector", "soul_collector", 30, 60, "utilitycraft:enderling_tear", { maximum: 120, native: null, statsCore: true, paletteGlyph: "soul" }),
 ];
-
-export const ALCHEMY = {
-    energyCapacity: 2048000,
-    brewEnergy: 12000,
-    upgradeEnergy: 16000,
-    brewTicks: 400,
-    upgradeTicks: 200,
-    blazeCapacity: 64000,
-    aetheriumCapacity: 128000,
-    blazePerPowder: 1000,
-    blazePerBrew: 250,
-    amplifyCost: 1000,
-    extendCost: 750,
-};
-
-export const ALCHEMY_SLOTS = {
-    energy: 0, status: 1, progress: 2, ingredient: 3,
-    bottles: [4, 5, 6, 7, 8, 9], fuel: 10, blaze: 11, aetherium: 12,
-    amplify: 13, extend: 14, amplifyButton: 15, extendButton: 16,
-    amplifyProgress: 17, speed: 18, efficiency: 19, extendProgress: 20,
-    itemIO: [21, 22, 23, 24, 25, 26], fluidIO: [27, 28, 29, 30, 31, 32],
-    size: 34,
-};
 
 export const POTION_FORMS = ["drink", "splash", "lingering"];
 export const POTION_EXTENTS = ["normal", "long", "maximum"];

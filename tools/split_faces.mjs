@@ -9,7 +9,6 @@ const MATERIALS = 'minecraft:material_instances';
 
 // Only full-block Box-UV models belong here. Solar/Wind keep their own geometry.
 export const BLOCKS = [
-    { name: 'alchemical_station', block: 'machines/alchemical_station', output: 'machines', states: ['off'], atlases: { off: 'alchemy_table.png' } },
     { name: 'decompactor', block: 'machines/decompactor', atlas: 'machines/legacy_atlases', output: 'machines' },
     { name: 'industrial_crucible', block: 'machines/industrial_crucible', atlas: 'machines/legacy_atlases', output: 'machines' },
     { name: 'absolute_furnator', block: 'generators/furnator/absolute_furnator', atlas: 'generators', output: 'generators' },

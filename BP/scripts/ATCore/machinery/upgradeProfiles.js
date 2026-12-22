@@ -18,10 +18,6 @@ export const UPGRADE_PROFILES = {
         gas_types: 1,
         resource_efficiency: true,
     },
-    "utilitycraft:alchemical_station": {
-        slots: [18, 19],
-        energy_cap: 2048000,
-    },
     "utilitycraft:abyssal_fisher": {
         slots: [3, 4, 5, 6],
         energy_cap: 64000000,

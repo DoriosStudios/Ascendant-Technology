@@ -72,4 +72,4 @@ A Cryo Chamber precisa acomodar uma receita inteira. Seu tanque-base é 64.000 m
 
 O antigo `utilitycraft:refined_aetherium_shard` foi preservado como item de compatibilidade, fora do menu criativo, e pode ser convertido **1:1** para `utilitycraft:refined_aetherium_crystal` na bancada, Workbench ou Assembler. É uma conversão manual; ainda precisa ser testada com inventários reais de um mundo 0.9.1.
 
-A cadeia futura **Nióbio → singularidades materiais → Kyarium** não existe como percurso jogável neste snapshot. Mob Temporal Chamber, Alchemical Station, Fluid Crystallizer e outras entradas do roadmap também não devem ser confundidas com funcionalidades entregues. O fim atual da progressão é a expansão e otimização da infraestrutura de Aetherium.
+A cadeia futura **Nióbio → singularidades materiais → Kyarium** não existe como percurso jogável neste snapshot. Mob Temporal Chamber, Fluid Crystallizer e outras entradas do roadmap também não devem ser confundidas com funcionalidades entregues. O fim atual da progressão é a expansão e otimização da infraestrutura de Aetherium.

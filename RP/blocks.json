@@ -74,9 +74,6 @@
     "utilitycraft:titanium_item_port": {
         "sound": "metal"
     },
-    "utilitycraft:alchemical_station": {
-        "sound": "wood"
-    },
     "utilitycraft:mob_slasher": {
         "sound": "metal"
     },

@@ -57,8 +57,6 @@
         "ui/recipes/crusher.json",
         "ui/recipes/electro_press.json",
         "ui/recipes/seed_synthesizer.json",
-        "ui/alchemical_station.json",
-        "ui/recipes/alchemical_station.json",
         "ui/recipes/machine_books.json",
         "ui/steam_boiler.json",
         "ui/vaporizer.json",

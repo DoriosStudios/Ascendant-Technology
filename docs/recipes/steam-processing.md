@@ -62,5 +62,5 @@ implementation with mocked Bedrock objects. They do not establish in-game result
 Before release, reload the world and validate both screens with mouse, controller
 and touch, bucket/capsule returns, every I/O side, upgrades, overclock, Arc-Press
 steam supply, reopening migrated machines and an old Vaporworks. Validate
-Alchemical Station's native potion API and thrown/cloud effects in the same game
+existing potions and their thrown and lingering effects in the same game
 version. Static checks and mocked Bedrock APIs do not establish these results.

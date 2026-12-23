@@ -35,6 +35,15 @@
 					"rotation": [18, 22, -53]
 				}
 			}
+		},
+		"animation.at.kyarium_sword.roll": {
+			"loop": true,
+			"blend_weight": "math.sin(180.0 * math.pow(math.clamp(c.owning_entity->v.attack_time, 0.0, 1.0), 0.6))",
+			"bones": {
+				"blade_roll": {
+					"rotation": [0, -76, 0]
+				}
+			}
 		}
 	}
 }

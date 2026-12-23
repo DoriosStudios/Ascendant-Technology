@@ -22,7 +22,24 @@
             0,
             24,
             0
-          ],
+          ]
+        },
+        {
+          "name": "blade_axis",
+          "parent": "hilt",
+          "pivot": [0, 24, 0],
+          "rotation": [45, 0, 0]
+        },
+        {
+          "name": "blade_roll",
+          "parent": "blade_axis",
+          "pivot": [0, 24, 0]
+        },
+        {
+          "name": "blade",
+          "parent": "blade_roll",
+          "pivot": [0, 24, 0],
+          "rotation": [-45, 0, 0],
           "cubes": [
             {"origin": [-0.5, 37.5, -12.5], "size": [1, 1, 1], "uv": {"west": {"uv": [15, 0], "uv_size": [1, 1]}, "east": {"uv": [15, 0], "uv_size": [1, 1]}, "north": {"uv": [15, 0], "uv_size": [1, 1]}, "south": {"uv": [15, 0], "uv_size": [1, 1]}, "up": {"uv": [15, 0], "uv_size": [1, 1]}, "down": {"uv": [15, 0], "uv_size": [1, 1]}}},
             {"origin": [-0.5, 37.5, -13.5], "size": [1, 1, 1], "uv": {"west": {"uv": [16, 0], "uv_size": [1, 1]}, "east": {"uv": [16, 0], "uv_size": [1, 1]}, "north": {"uv": [16, 0], "uv_size": [1, 1]}, "south": {"uv": [16, 0], "uv_size": [1, 1]}, "up": {"uv": [16, 0], "uv_size": [1, 1]}, "down": {"uv": [16, 0], "uv_size": [1, 1]}}},

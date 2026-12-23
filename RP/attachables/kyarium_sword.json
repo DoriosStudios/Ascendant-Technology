@@ -17,6 +17,7 @@
       "animations": {
         "first": "animation.at.kyarium_sword.first",
         "third": "animation.at.kyarium_sword.third",
+        "roll": "animation.at.kyarium_sword.roll",
         "swing": "animation.at.kyarium_sword.swing"
       },
       "scripts": {
@@ -26,6 +27,9 @@
           },
           {
             "third": "!c.is_first_person"
+          },
+          {
+            "roll": "c.is_first_person"
           },
           {
             "swing": "c.is_first_person && (c.owning_entity->v.attack_time) > 0.0 && (c.owning_entity->v.attack_time) < 1.0"

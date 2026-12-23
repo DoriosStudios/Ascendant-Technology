@@ -16,7 +16,8 @@
       },
       "animations": {
         "first": "animation.at.kyarium_sword.first",
-        "third": "animation.at.kyarium_sword.third"
+        "third": "animation.at.kyarium_sword.third",
+        "swing": "animation.at.kyarium_sword.swing"
       },
       "scripts": {
         "animate": [
@@ -25,6 +26,9 @@
           },
           {
             "third": "!c.is_first_person"
+          },
+          {
+            "swing": "c.is_first_person && v.attack_time > 0.0 && v.attack_time < 1.0"
           }
         ]
       },

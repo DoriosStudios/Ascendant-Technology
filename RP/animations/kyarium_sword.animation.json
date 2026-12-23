@@ -29,7 +29,7 @@
 		},
 		"animation.at.kyarium_sword.swing": {
 			"loop": true,
-			"blend_weight": "math.pow(math.sin(180.0 * math.pow(math.clamp((c.owning_entity->v.attack_time ?? 0.0), 0.0, 1.0), 0.75)), 2.0)",
+			"blend_weight": "math.pow(math.sin(180.0 * math.pow(math.clamp((c.owning_entity->v.attack_time), 0.0, 1.0), 0.75)), 2.0)",
 			"bones": {
 				"hilt": {
 					"rotation": [18, 22, -53]

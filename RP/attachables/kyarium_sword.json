@@ -28,7 +28,7 @@
             "third": "!c.is_first_person"
           },
           {
-            "swing": "c.is_first_person && v.attack_time > 0.0 && v.attack_time < 1.0"
+            "swing": "c.is_first_person && (c.owning_entity->v.attack_time ?? 0.0) > 0.0 && (c.owning_entity->v.attack_time ?? 0.0) < 1.0"
           }
         ]
       },

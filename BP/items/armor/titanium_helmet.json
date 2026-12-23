@@ -21,6 +21,7 @@
             "minecraft:max_stack_size": 1,
             "utilitycraft:armor": {
                 "toughness": 1,
+                "knockback_resistance": 0.04,
                 "reduces": "all"
             },
             "minecraft:durability": {

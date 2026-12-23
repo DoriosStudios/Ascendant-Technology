@@ -31,7 +31,7 @@
                 "toughness": 1.5,
                 "damage_reduction": 0.075,
                 "damage_negation": 0.025,
-                "knockback_resistance": 1,
+                "knockback_resistance": 0.35,
                 "reduces": "all"
             },
             "minecraft:repairable": {

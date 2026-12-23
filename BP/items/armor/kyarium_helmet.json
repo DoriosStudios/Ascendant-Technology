@@ -22,6 +22,7 @@
             "utilitycraft:armor": {
                 "toughness": 2,
                 "damage_reduction": 0.1,
+                "knockback_resistance": 0.15,
                 "reduces": "all"
             },
             "minecraft:durability": {

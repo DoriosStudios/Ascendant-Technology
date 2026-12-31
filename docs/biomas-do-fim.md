@@ -22,6 +22,10 @@ A Ardósia do Ossuário forma uma camada profunda abaixo de uma transição irre
 
 Na seed de laboratório, o recorte de 103 × 103 blocos centrado em X 3488 Z 256 ficou com piso entre Y 34 e 46. Na [geração anterior](pics/ossuary-tunnels.jpg), o piso variava de Y 39 a 46. As imagens usam iluminação de estudo no Blender.
 
+## Cobertura da Floresta Corrompida
+
+A posição de cada tentativa de vegetação escolhe entre a mistura original, clareiras de lírios, galerias de copas com corredores de vegetação baixa e bosquetes densos. As quatro tabelas têm peso total 44. O número de tentativas continua em 47 por chunk elegível. As árvores ainda exigem solo corrompido e desnível de até dois blocos nas quatro sondagens a cinco blocos do tronco.
+
 ## Geração natural de criaturas
 
 A fauna comum usa as [regras de spawn do Bedrock](../BP/spawn_rules). O jogo escolhe posições, grupos e momentos de reaparecimento. A densidade local depende do piso, da distância aos jogadores e da população já carregada. Não há reposição periódica por script.

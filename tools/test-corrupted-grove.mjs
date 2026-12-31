@@ -100,3 +100,23 @@ test("All three trees have buried roots, broad trunks and supported vine chains"
         assert.ok(vines >= 8);
     }
 });
+
+test("Forest cover follows world positions and selects one plant pool per attempt", () => {
+    const choose = new Function("v", "math", plains("habitat").distribution.iterations);
+    const math = {abs: Math.abs, sin: a => Math.sin(a*Math.PI/180), cos: a => Math.cos(a*Math.PI/180)};
+    const gates = plains("canopy").features.map(name => feature(name.split(":")[1]));
+    const hits = new Set();
+    for (let worldx = -2100; worldx < -1600; worldx += 3) for (let worldz = -64; worldz < 64; worldz += 3) {
+        const v = {worldx, worldz};
+        assert.equal(choose(v, math), 1);
+        hits.add(v.at_cp_cover);
+    }
+    assert.equal(hits.size, 4);
+    for (const at_cp_cover of hits) {
+        const pools = gates.filter(g => new Function("v","return " + g.distribution.iterations)({at_cp_cover}));
+        assert.equal(pools.length, 1);
+        const entries = feature(pools[0].places_feature.split(":")[1]).features;
+        assert.equal(entries.reduce((sum, [,weight]) => sum + weight, 0), 44);
+        for (const [plant] of entries) feature(plant.split(":")[1]);
+    }
+});

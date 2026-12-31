@@ -1,0 +1,30 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_understory"
+        },
+        "features": [
+            [
+                "utilitycraft:corrupted_end_plains_corrupted_tuft",
+                22
+            ],
+            [
+                "utilitycraft:corrupted_end_plains_corrupted_plume",
+                12
+            ],
+            [
+                "utilitycraft:corrupted_end_plains_lily_patch",
+                2
+            ],
+            [
+                "utilitycraft:corrupted_end_plains_veil_orchid",
+                3
+            ],
+            [
+                "utilitycraft:corrupted_end_plains_shrub",
+                5
+            ]
+        ]
+    }
+}

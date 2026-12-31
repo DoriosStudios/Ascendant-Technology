@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_canopy_2"
+        },
+        "places_feature": "utilitycraft:corrupted_end_plains_grove",
+        "distribution": {
+            "iterations": "v.at_cp_cover == 2 ? 1 : 0",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": 0
+        }
+    }
+}

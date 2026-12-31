@@ -1,0 +1,15 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:corrupted_end_plains_canopy"
+        },
+        "features": [
+            "utilitycraft:corrupted_end_plains_canopy_0",
+            "utilitycraft:corrupted_end_plains_canopy_1",
+            "utilitycraft:corrupted_end_plains_canopy_2",
+            "utilitycraft:corrupted_end_plains_canopy_3"
+        ],
+        "early_out": "first_success"
+    }
+}

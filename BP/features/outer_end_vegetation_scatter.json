@@ -4,7 +4,7 @@
         "description": {
             "identifier": "utilitycraft:outer_end_vegetation_scatter"
         },
-        "places_feature": "utilitycraft:corrupted_end_plains_vegetation",
+        "places_feature": "utilitycraft:corrupted_end_plains_habitat",
         "distribution": {
             "iterations": "v.at_end_vegetated ? 47 : 0",
             "coordinate_eval_order": "xzy",

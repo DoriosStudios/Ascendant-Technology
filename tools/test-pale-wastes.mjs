@@ -71,3 +71,29 @@ test("Actual columns cover about 140% of an Ossuary with traversable arches", ()
         assert.ok(area > 288000 && area < 312000 && arches>500);
     }
 });
+
+test("Pale transitions keep four profiles, open sand and reachable ceilings", () => {
+    for (const a of [0,55,112,137,200,300]) {
+        const v = {at_pd_a:a, at_pd_i:0};
+        let area = 0, high = 0, openings = 0;
+        const profiles = new Set();
+        for (let x=-180; x<184; x+=3) for (let z=-504; z<504; z+=3) {
+            v.at_pd_ox=x;
+            v.at_pd_oz=z;
+            if (!inside(v)) continue;
+            surface(v);
+            area++;
+            const weights = [v.at_pd_old, v.at_pd_mesa, v.at_pd_bowl, v.at_pd_eroded];
+            assert.ok(weights.every(w => w >= 0 && w <= 1));
+            assert.ok(Math.abs(weights.reduce((sum,w) => sum+w,0)-1) < 1e-6);
+            profiles.add(weights.indexOf(Math.max(...weights)));
+            if (v.at_pd_rise >= 12 && v.at_pd_rise > v.at_pd_gap) {
+                high++;
+                if (v.at_pd_gap >= 3) openings++;
+            }
+        }
+        assert.equal(profiles.size, 4);
+        assert.ok(high/area > 0.06 && high/area < 0.11);
+        assert.ok(openings > high*0.16);
+    }
+});

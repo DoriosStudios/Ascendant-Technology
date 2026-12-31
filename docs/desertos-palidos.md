@@ -19,3 +19,9 @@ Quatro fragmentos formam um cristal na bancada. O adaptador da sonda continua no
 ## Validação
 
 Execute `node --test tools/test-pale-*.mjs tools/test-ascent-risk.mjs`. No Bedrock, compare a travessia agachado e em corrida, recarregue um chunk com uma emboscada e observe a primeira pinçada. Confira as passagens perto do terreno vanilla e a altitude do Fantasma durante a órbita e o mergulho.
+
+## Relevo regional
+
+Em chunks novos, a mesma região combina trechos de cordilheira, mesas entre dunas, anfiteatros abertos e cristas fragmentadas. O campo espacial da coluna calcula os quatro pesos antes de arredondar a altura. O quartzo continua na primeira camada sobre os vãos. Um segundo conjunto de cortes abre as formações novas.
+
+Para comparar mudanças, amostre X 288–671 e Z 1024–2047. Conte apenas as colunas aceitas por `pale_column`. Uma crista tem elevação adicional de pelo menos 12 blocos e teto acima do vão. A simulação dessas regras sem relevo vanilla cobre cerca de 9,5% da área com cristas. Vãos de três blocos indicam locais para verificar a pé, sem garantir uma rota completa.

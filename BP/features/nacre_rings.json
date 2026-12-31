@@ -1,0 +1,30 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "utilitycraft:nacre_rings"
+        },
+        "features": [
+            [
+                "utilitycraft:nacre_lagoon",
+                1
+            ],
+            [
+                "utilitycraft:nacre_crescent",
+                2
+            ],
+            [
+                "utilitycraft:nacre_atoll",
+                6
+            ],
+            [
+                "utilitycraft:nacre_inlet",
+                1
+            ],
+            [
+                "utilitycraft:nacre_crown",
+                6
+            ]
+        ]
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "utilitycraft:nacre_layout"
+        },
+        "features": [
+            "utilitycraft:nacre_layout_0",
+            "utilitycraft:nacre_layout_1",
+            "utilitycraft:nacre_layout_2",
+            "utilitycraft:nacre_layout_3",
+            "utilitycraft:nacre_layout_4",
+            "utilitycraft:nacre_layout_5",
+            "utilitycraft:nacre_layout_6"
+        ],
+        "early_out": "first_success"
+    }
+}

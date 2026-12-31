@@ -46,7 +46,7 @@ test("Nacre banks follow successful basins within the same three chunks per axis
     assert.equal(existsSync("BP/feature_rules/nacre_banks_rule.json"), false);
     const support = feature("support", "scatter");
     assert.equal(support.places_feature, id("nacre_reef"));
-    assert.deepEqual(feature("reef", "sequence").features, [id("nacre_basins"), id("nacre_finish")]);
+    assert.deepEqual(feature("reef", "sequence").features, [id("nacre_layout"), id("nacre_finish")]);
     assert.deepEqual(feature("finish", "aggregate").features, [id("nacre_bank_chunk"), id("reef_ores")]);
     const bank = feature("bank_chunk", "scatter").distribution;
     const count = new Function("v", bank.iterations);
@@ -265,4 +265,34 @@ test("End Stone tapers under the connected reef before the basins are placed", (
         }
         assert.equal(count,active ? 10 : 0);
     }
+});
+
+test("Reef layouts share one regional style and resolve a single supported basin", () => {
+    const locate = new Function("v","math", json("BP/feature_rules/nacre_reefs_rule.json")["minecraft:feature_rules"].distribution.y);
+    const gates = feature("layout","aggregate").features.map(key => feature(key.split("nacre_")[1],"scatter"));
+    const templates = new Set(feature("basins","weighted_random").features.map(([key]) => key));
+    const pools = new Set();
+    for (let col = -15; col <= 15; col++) for (let row = -14; row <= 14; row++) {
+        const styles = new Set();
+        for (let x = -64; x <= 48; x += 16) for (let z = -80; z <= 64; z += 48) {
+            const v = {worldx: col*768+192+x, worldz: row*256+z};
+            locate(v, {floor:Math.floor, abs:Math.abs, mod:(a,b) => a%b});
+            if (!v.at_nr_candidate) continue;
+            styles.add(v.at_nr_style);
+            pools.add(v.at_nr_pool);
+            const chosen = gates.filter(g => new Function("v","return "+g.distribution.iterations)(v));
+            assert.equal(chosen.length,1);
+            const key = chosen[0].places_feature;
+            if (templates.has(key)) continue;
+            for (const [entry] of feature(key.split("nacre_")[1],"weighted_random").features) {
+                const basin = feature(entry.split("nacre_")[1],"structure_template");
+                assert.ok(templates.has(basin.structure_name));
+                const source = feature(basin.structure_name.split("nacre_")[1],"structure_template");
+                assert.deepEqual(basin.constraints, source.constraints);
+                assert.equal(basin.rotate_around_center, true);
+            }
+        }
+        assert.ok(styles.size <= 1);
+    }
+    assert.equal(pools.size,7);
 });

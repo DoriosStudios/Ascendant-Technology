@@ -5,7 +5,7 @@
             "identifier": "utilitycraft:nacre_reef"
         },
         "features": [
-            "utilitycraft:nacre_basins",
+            "utilitycraft:nacre_layout",
             "utilitycraft:nacre_finish"
         ]
     }

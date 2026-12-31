@@ -161,6 +161,8 @@ Os estudos usam volumes de 96³ com materiais provisórios. O recorte define o t
 
 A [fundação](../BP/feature_rules/nacre_foundation_rule.json) ocupa o vazio sob os recifes com Pedra do Fim. O centro é mais profundo e as extremidades afinam em degraus irregulares até encontrar o relevo existente. A geração calcula a altura de cada coluna a partir das coordenadas do mundo. Duas camadas de Banco Perolado cobrem o interior e formam passagens secas entre as margens. A base surge antes das lagoas e pode ficar exposta nos pontos onde o terreno bloqueia uma bacia.
 
+Cada recife escolhe um perfil regional. O mosaico conserva os oito modelos com pesos iguais. A cadeia de estreitos favorece canais e lagoas gêmeas alinhadas. As coroas concentram atóis no interior e meias-luas nas extremidades. As baías em leque usam deltas ao centro e enseadas com orientações opostas nas laterais. O mesmo perfil altera as ondulações dos bancos. As bacias continuam separadas para conter a água quando uma posição vizinha falha.
+
 Há oito variantes. A lagoa, a meia-lua, o estreito, o atol e o delta se juntam às lagoas gêmeas ligadas por um canal, à enseada em U e à coroa com uma ilhota central. O novo relevo aparece em chunks novos.
 
 **Geração.** A [regra das bacias](../BP/feature_rules/nacre_reefs_rule.json) seleciona uma em cada cinco células da grade de 768 × 256, com centro em X = 768n + 192 e Z = 256m, além de 1.550 blocos da origem. Em cada região selecionada, seis posições centrais e quatro laterais ocupam uma área de até 144 × 192 blocos. As extremidades mudam de lado conforme a região. As posições ficam espaçadas em 48 blocos. Os terraços ocupam inclusive o intervalo de um bloco entre estruturas vizinhas.

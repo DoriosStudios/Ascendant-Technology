@@ -1,0 +1,16 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "utilitycraft:nacre_layout_3"
+        },
+        "places_feature": "utilitycraft:nacre_bays",
+        "distribution": {
+            "iterations": "v.at_nr_pool == 3 ? 1 : 0",
+            "coordinate_eval_order": "xzy",
+            "x": 0,
+            "z": 0,
+            "y": 0
+        }
+    }
+}

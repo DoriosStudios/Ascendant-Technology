@@ -4,7 +4,7 @@
         "description": {
             "identifier": "utilitycraft:ossuary_outer"
         },
-        "places_feature": "utilitycraft:ossuary_formations",
+        "places_feature": "utilitycraft:ossuary_landscape",
         "distribution": {
             "iterations": "v.at_os_core ? 0 : 1",
             "coordinate_eval_order": "xzy",

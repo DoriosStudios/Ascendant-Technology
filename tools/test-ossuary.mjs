@@ -560,3 +560,31 @@ test("Deep slate preserves mineral placement and can be carved and decorated", (
     }
     assert.ok(target("niobium_end_vein").replace_rules.some(r => r.may_replace.includes(slate)));
 });
+
+test("Regional Ossuary profiles agree at landmarks and leave dry geode cores", () => {
+    const seen = new Set(), pools = new Set();
+    for (let i = -12; i <= 12; i++) for (let j = -12; j <= 12; j++) {
+        const x = i*768+416, z = j*512+256;
+        const v = {worldx:x, worldz:z, at_os_i:136};
+        terrain(v);
+        if (!v.at_os_active) continue;
+        column(v);
+        assert.ok(!v.at_os_wet && v.at_os_fault >= 33);
+        if (seen.has(v.at_os_style)) continue;
+        seen.add(v.at_os_style);
+        for (let dx = -192; dx <= 192; dx += 16) for (let dz = -160; dz <= 160; dz += 16) {
+            const point = {worldx:x+dx,worldz:z+dz};
+            const ground = {...point, at_os_i:136};
+            terrain(ground);
+            column(ground);
+            landmarks(point);
+            site(point);
+            assert.equal(point.at_os_top, ground.at_os_top);
+            assert.equal(point.at_os_fault, ground.at_os_fault);
+            if (ground.at_os_wet) assert.ok(ground.at_os_radius > 33 && ground.at_os_top === 69);
+            if (point.at_os_anchor && !point.at_os_core && point.at_os_fault > 11) pools.add(point.at_os_pool);
+        }
+    }
+    assert.equal(seen.size, 4);
+    assert.equal(pools.size, 3);
+});

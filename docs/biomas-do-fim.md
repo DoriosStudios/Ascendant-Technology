@@ -213,6 +213,8 @@ Colocar a Colônia de Nácar sobre Pedra de Nácar com água ao lado da pedra, n
 
 ## Ossuário de Aetherium
 
+A bacia original divide as regiões com três outros perfis. O vale de costelas afasta os rios do eixo e favorece fósseis no corredor seco. O delta abre um braço adicional. O anel de cristais curva o leito ao redor do núcleo e concentra formações cristalinas nas proximidades. A superfície e os marcos calculam as mesmas margens antes de excluir o líquido da área central.
+
 ![Distribuição antes e depois da expansão e mapa do Ossuário perto de X 1184, Z −1280](pics/ossuary-distribution.png)
 
 Entre as costelas claras e as agulhas de pontas rosadas, procure uma abertura na encosta de uma elevação coberta de cinzas. Ela leva a uma geoda. A rocha das agulhas é decorativa. As matrizes no interior das geodas são a fonte renovável de fragmentos.

@@ -53,47 +53,96 @@ test("Pale Wastes leave both Ossuary slots free and are reachable from outer rou
     assert.ok(distances.at(-1) < 2400);
     assert.ok(distances[Math.floor(distances.length * .95)] < 1600);
 });
-test("Actual columns cover about 140% of an Ossuary with traversable arches", () => {
-    for (const a of [0,55,112,200,300]) {
-        let area = 0, arches = 0;
-        const v = { at_pd_a:a };
-        for (let x=-192;x<192;x+=16) for (let z=-512;z<512;z+=16) {
-            v.at_pd_ox=x; v.at_pd_oz=z;
-            for (v.at_pd_i=0;v.at_pd_i<256;v.at_pd_i++) {
-                if (!inside(v)) continue;
-                area++;
-                const y=surface(v);
-                assert.ok(y>45 && y+v.at_pd_rise<140 && v.at_pd_gap<=v.at_pd_rise);
-                if (v.at_pd_gap>=4 && v.at_pd_rise>v.at_pd_gap) arches++;
-            }
-        }
-        console.log("Pale area",a,area);
-        assert.ok(area > 288000 && area < 312000 && arches>500);
-    }
-});
 
-test("Pale transitions keep four profiles, open sand and reachable ceilings", () => {
-    for (const a of [0,55,112,137,200,300]) {
-        const v = {at_pd_a:a, at_pd_i:0};
-        let area = 0, high = 0, openings = 0;
-        const profiles = new Set();
-        for (let x=-180; x<184; x+=3) for (let z=-504; z<504; z+=3) {
-            v.at_pd_ox=x;
-            v.at_pd_oz=z;
-            if (!inside(v)) continue;
-            surface(v);
-            area++;
-            const weights = [v.at_pd_old, v.at_pd_mesa, v.at_pd_bowl, v.at_pd_eroded];
-            assert.ok(weights.every(w => w >= 0 && w <= 1));
-            assert.ok(Math.abs(weights.reduce((sum,w) => sum+w,0)-1) < 1e-6);
-            profiles.add(weights.indexOf(Math.max(...weights)));
-            if (v.at_pd_rise >= 12 && v.at_pd_rise > v.at_pd_gap) {
-                high++;
-                if (v.at_pd_gap >= 3) openings++;
+// Both masks have a guaranteed empty border. Each entry is the largest square ending here.
+function squareSizes(mask) {
+    const squares = new Uint16Array(mask.length);
+    for (let i = 769; i < mask.length; i++) {
+        if (mask[i]) squares[i] = 1 + Math.min(squares[i-1], squares[i-768], squares[i-769]);
+    }
+    return squares;
+}
+
+// Ignore detached needles smaller than 100 columns.
+function mountainWidths(mask) {
+    const squares = squareSizes(mask);
+    const widths = [];
+    for (let i = 0; i < mask.length; i++) {
+        if (!mask[i]) continue;
+        const stack = [i];
+        mask[i] = 0;
+        let size = 0, width = 0;
+        while (stack.length) {
+            const j = stack.pop();
+            size++;
+            width = Math.max(width, squares[j]);
+            for (const next of [j-1, j+1, j-768, j+768]) {
+                if (!mask[next]) continue;
+                mask[next] = 0;
+                stack.push(next);
             }
         }
-        assert.equal(profiles.size, 4);
-        assert.ok(high/area > 0.06 && high/area < 0.11);
-        assert.ok(openings > high*0.16);
+        if (size >= 100) widths.push(width);
     }
+    return widths.sort((a,b) => a-b);
+}
+
+test("Wider Pale Wastes leave large level plains, broad massifs and exposed quartz", () => {
+    const profiles = new Set();
+    const ore = expression(feature("ore").distribution.iterations);
+    const reef = expression(rule("nacre_foundation_rule").distribution.y);
+    const cells = [[0,1],[0,-2],[-1,-3],[1,2],[2,3],[3,1],[4,2],[5,3],[6,1]];
+    for (const [col,row] of cells) {
+        const high = new Uint8Array(768*1024);
+        const floor = new Uint8Array(high.length);
+        let area = 0, peaks = 0, arches = 0, quartz = 0;
+        for (let z = 0; z < 1024; z += 16) for (let x = 0; x < 768; x += 16) {
+            const v = {worldx:768*col+x, worldz:1024*row+z};
+            region(v);
+            assert.ok(v.at_pd_region);
+            if (!v.at_pd_active) continue;
+            const neighbor = {worldx:v.worldx, worldz:v.worldz};
+            reef(neighbor);
+            for (v.at_pd_i = 0; v.at_pd_i < 256; v.at_pd_i++) {
+                if (!inside(v)) continue;
+                const y = surface(v);
+                const dx = v.at_pd_i % 16, dz = Math.floor(v.at_pd_i / 16);
+                const index = (z+dz)*768+x+dx;
+                assert.ok(x+dx >= 112 && x+dx < 656 && z+dz > 8 && z+dz < 1016);
+                if (neighbor.at_nr_active) {
+                    // The foundation's maximum reach from the aligned reef center is 99 blocks.
+                    assert.ok(Math.abs(neighbor.at_nr_x-8+dx) >= 100);
+                }
+                area++;
+                const {at_pd_rise: rise, at_pd_gap: gap} = v;
+                assert.ok(y > 45 && y+rise < 140 && gap <= rise);
+                if (rise === gap && y >= 62) floor[index] = y;
+                if (rise >= 12 && rise > gap) {
+                    high[index] = 1;
+                    profiles.add(v.at_pd_style);
+                    peaks++;
+                }
+                if (gap >= 4 && rise > gap) {
+                    arches++;
+                    v.at_pd_j = gap+1;
+                    quartz += ore(v);
+                }
+            }
+        }
+        const widths = mountainWidths(high);
+        assert.ok(area > 365000 && area < 475000);
+        assert.ok(widths.length >= 3 && widths.length <= 12);
+        assert.ok(widths[Math.floor(widths.length/2)] >= 15);
+        assert.ok(peaks/area > 0.025 && peaks/area < 0.09);
+        assert.ok(arches > 3000 && quartz > 150);
+
+        // A single uninterrupted 128-block square must fit within six consecutive Y levels.
+        let largest = 0;
+        for (let low = 62; low <= 64 && largest < 128; low++) {
+            const level = floor.map(y => y >= low && y <= low+5 ? 1 : 0);
+            largest = squareSizes(level).reduce((best, side) => Math.max(best, side), largest);
+        }
+        assert.ok(largest >= 128);
+    }
+    assert.deepEqual([...profiles].sort(), [0,1,2,3]);
 });

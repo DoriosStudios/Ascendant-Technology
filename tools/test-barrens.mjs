@@ -125,3 +125,29 @@ test("Sampled Fallen district slopes stay walkable and within foundation depth",
         assert.ok(new Set(heights.values()).size >= 9);
     }
 });
+
+test("All four Barrens landscapes occur in eligible cells and keep the Fallen sites clear", () => {
+    const seen = new Set();
+    for (let i = -12; i <= 12; i++) for (let j = -12; j <= 12; j++) {
+        const v = {worldx:768*i+448, worldz:256*j+128, at_ob_i:0};
+        choose(v);
+        if (!v.at_ob_active) continue;
+        sample(v);
+        const style = v.at_ob_style;
+        if (seen.has(style)) continue;
+        seen.add(style);
+        let extra = 0, hot = 0;
+        for (let x = -210; x < 210; x += 2) for (let z = -92; z < 92; z += 2) {
+            v.at_ob_ox = x;
+            v.at_ob_oz = z;
+            if (!sample(v)) continue;
+            assert.ok(v.at_ob_height >= v.at_ob_base && v.at_ob_top > v.at_ob_depth);
+            if (v.at_ob_clear <= 0) assert.ok(!v.at_ob_height && !v.at_ob_ore && v.at_ob_fault >= 0);
+            if (v.at_ob_extra && v.at_ob_base >= 3) extra++;
+            if (v.at_ob_skin && v.at_ob_fault < 0) hot++;
+        }
+        assert.ok(hot > 100);
+        assert.equal(extra > 0, style === 3);
+    }
+    assert.equal(seen.size, 4);
+});

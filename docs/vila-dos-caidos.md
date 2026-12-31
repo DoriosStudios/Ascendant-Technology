@@ -25,3 +25,7 @@ Ao alterar um lote, verifique também as combinações entre ruas vizinhas. O au
 - No Bedrock, use chunks novos no Fim. Os centros de teste ficam em X 2072, Z 136 e X -1768, Z 1416. Aproxime-se da praça para carregar os ramos. Confira as soleiras nas ladeiras, o contato das fundações com o chão e os moradores após sair e voltar. A primeira torre fica em X 1880, Z 136.
 
 Os testes locais verificam as expressões de relevo e os conectores. A projeção final depende do mapa de alturas do Bedrock. Vilas já montadas não são reconstruídas.
+
+## Paisagens dos Ermos
+
+A região dos Ermos pode ter dorsais fraturadas, caldeiras abertas, lajes deslocadas ou corredores de arcos. O último perfil acrescenta dois arcos afastados da praça e da torre. Todos passam pelas mesmas proteções do distrito. As regiões elegíveis têm fase par, por isso o seletor divide a fase por dois antes de distribuir os quatro perfis.
